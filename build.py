@@ -1,0 +1,643 @@
+#!/usr/bin/env python3
+import datetime
+import html
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+from html.parser import HTMLParser
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE = "https://gheymat.pl"
+APPSTORE = "https://apps.apple.com/app/id6823214886"
+PAGES = ["index", "privacy", "terms", "support"]
+LANGS = ["en", "fa"]
+VOID = {"meta", "link", "img", "input", "br", "hr", "area", "base", "col", "embed", "source", "track", "wbr"}
+WIDGET_IMAGES = ["img/widget-small.png", "img/widget-medium.png", "img/widget-lock.png"]
+FA_RE = re.compile(r"[؀-ۿ]")
+LATIN_RE = re.compile(r"[A-Za-z]")
+
+META = {
+    "index": {
+        "en": {
+            "title": "Gheymat | قیمت: Dollar, gold and coin prices in Tehran today",
+            "desc": "Gheymat shows Tehran free-market rates for 36 currencies, gold, coins and Bitcoin, each with the time it is from. Works offline, with widgets, an Apple Watch app and Gheymat Pro.",
+            "ogt": "Gheymat | قیمت",
+            "ogd": "Dollar, gold and coin prices in Tehran. Always fresh, always with the time.",
+        },
+        "fa": {
+            "title": "قیمت | Gheymat: قیمت دلار، طلا و سکه، نرخ روز ارز",
+            "desc": "اپ «قیمت» نرخ روز بازار آزاد تهران را برای ۳۶ ارز، طلا، سکه و بیت‌کوین نشان می‌دهد، هر کدام با زمانش. آفلاین، با ویجت، اپل واچ و قیمت پرو.",
+            "ogt": "قیمت | Gheymat",
+            "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه تازه، همیشه با زمانش.",
+        },
+    },
+    "privacy": {
+        "en": {"title": "Privacy Policy | Gheymat", "desc": "How Gheymat handles your data."},
+        "fa": {"title": "سیاست حریم خصوصی | قیمت", "desc": "اپ «قیمت» چگونه با داده‌های شما رفتار می‌کند."},
+    },
+    "terms": {
+        "en": {"title": "Terms of Use | Gheymat", "desc": "Terms of use for Gheymat and Gheymat Pro."},
+        "fa": {"title": "شرایط استفاده | قیمت", "desc": "شرایط استفاده از اپ «قیمت» و قیمت پرو."},
+    },
+    "support": {
+        "en": {"title": "Support | Gheymat", "desc": "Help and contact for Gheymat."},
+        "fa": {"title": "پشتیبانی | قیمت", "desc": "راهنما و تماس با پشتیبانی «قیمت»."},
+    },
+}
+for _p in ("privacy", "terms", "support"):
+    for _l in LANGS:
+        META[_p][_l]["ogt"] = META[_p][_l]["title"]
+        META[_p][_l]["ogd"] = META[_p][_l]["desc"]
+
+OG_ALT = {
+    "en": "Gheymat app showing Tehran dollar, gold and coin prices",
+    "fa": "اپ قیمت با نرخ دلار، طلا و سکه در تهران",
+}
+APP_DESC = {
+    "en": "Tehran free-market rates for currencies, gold, coins and Bitcoin, each with the time it is from.",
+    "fa": "نرخ بازار آزاد تهران برای ارز، طلا، سکه و بیت‌کوین، هر کدام با زمانش.",
+}
+LANG_NAME = {"en": "English", "fa": "فارسی"}
+
+FA_ATTR = {
+    "Main": "اصلی",
+    "Footer": "پایین صفحه",
+    "Theme": "ظاهر",
+    "Language": "زبان",
+    "Google Play, coming soon": "گوگل‌پلی، به‌زودی",
+    "Converter screen": "صفحهٔ مبدل",
+    "Gold gram detail": "جزئیات قیمت گرم طلا",
+    "Persian converter": "مبدل فارسی",
+    "List layout": "نمای فهرست",
+    "Favourites on Apple Watch": "علاقه‌مندی‌ها روی اپل واچ",
+    "Dollar detail on Apple Watch": "جزئیات دلار روی اپل واچ",
+    "One-year range on Apple Watch": "بازهٔ یک‌ساله روی اپل واچ",
+    "Watch face complications": "کامپلیکیشن‌های صفحهٔ ساعت",
+    "Home Screen widgets": "ویجت‌های صفحهٔ اصلی",
+    "Medium widget": "ویجت متوسط",
+    "Lock Screen widgets": "ویجت‌های صفحهٔ قفل",
+}
+
+
+def page_path(lang, page):
+    if lang == "en":
+        return "/" if page == "index" else "/" + page
+    return "/fa/" if page == "index" else "/fa/" + page
+
+
+def page_url(lang, page):
+    return SITE + page_path(lang, page)
+
+
+def out_file(lang, page):
+    return ("fa/" if lang == "fa" else "") + page + ".html"
+
+
+def read(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+def image_size(path):
+    with open(os.path.join(ROOT, path), "rb") as f:
+        b = f.read()
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", b[16:24])
+    if b[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(b):
+            if b[i] != 0xFF:
+                i += 1
+                continue
+            m = b[i + 1]
+            if m in (0xD8, 0x01) or 0xD0 <= m <= 0xD7:
+                i += 2
+                continue
+            n = struct.unpack(">H", b[i + 2:i + 4])[0]
+            if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                h, w = struct.unpack(">HH", b[i + 5:i + 9])
+                return w, h
+            i += 2 + n
+    raise ValueError("unknown image format: " + path)
+
+
+def have_widgets():
+    return all(os.path.exists(os.path.join(ROOT, p)) for p in WIDGET_IMAGES)
+
+
+def build_tag(name, attrs, selfclose=False):
+    parts = []
+    for k, v in attrs:
+        parts.append(" " + k if v is None else ' %s="%s"' % (k, html.escape(v, quote=True)))
+    return "<" + name + "".join(parts) + (" /" if selfclose else "") + ">"
+
+
+def class_tokens(d):
+    return (d.get("class") or "").split()
+
+
+class Rewriter(HTMLParser):
+    def __init__(self, lang, page, widgets):
+        super().__init__(convert_charrefs=False)
+        self.lang, self.page, self.widgets = lang, page, widgets
+        self.out = []
+        self.stack = []
+        self.in_head = False
+        self.marker_skip = False
+        self.hero_done = False
+        self.faq = []
+        self.cap = None
+
+    def dropping(self):
+        return self.marker_skip or any(e[1] == "drop" for e in self.stack)
+
+    def emit(self, s):
+        if not self.in_head and not self.dropping():
+            self.out.append(s)
+
+    def fix_href(self, href):
+        if href == "#main":
+            return href
+        if href.startswith(("https://", "http://")):
+            return href
+        path, sep, frag = href.partition("#")
+        if path == "":
+            return page_path(self.lang, self.page) + "#" + frag
+        if path == "/":
+            return page_path(self.lang, "index") + sep + frag
+        name = path.lstrip("/")
+        if path.startswith("/") and name in PAGES and name != "index":
+            return page_path(self.lang, name) + sep + frag
+        raise ValueError("unhandled href " + href)
+
+    def fa_attr(self, v):
+        if self.lang == "en":
+            return v
+        if v == "":
+            return v
+        if v not in FA_ATTR:
+            raise KeyError("no Persian text for attribute value: " + v)
+        return FA_ATTR[v]
+
+    def rewrite(self, tag, attrs, raw, selfclose):
+        d = dict(attrs)
+        new = []
+        changed = False
+        for k, v in attrs:
+            nv = v
+            if tag == "a" and k == "href":
+                nv = self.fix_href(v)
+            elif tag == "img" and k == "src":
+                if v.startswith("img/"):
+                    nv = "/" + v
+            elif k in ("alt", "aria-label") and v:
+                nv = self.fa_attr(v)
+            if nv != v:
+                changed = True
+            new.append((k, nv))
+        if tag == "img":
+            src = d["src"]
+            w, h = image_size(src)
+            width = int(d["width"]) if "width" in d else w
+            height = str(round(width * h / w))
+            keys = [k for k, _ in new]
+            if "width" not in keys:
+                new.append(("width", str(width)))
+            if "height" not in keys:
+                new.append(("height", height))
+            else:
+                new = [(k, height if k == "height" else v) for k, v in new]
+            if not self.hero_done and any("phone" in class_tokens(e[3]) and "a" in class_tokens(e[3]) for e in self.stack if e[3]):
+                new.append(("fetchpriority", "high"))
+                self.hero_done = True
+            changed = True
+        return build_tag(tag, new, selfclose) if changed else raw
+
+    def _start(self, tag, attrs, selfclose):
+        raw = self.get_starttag_text()
+        d = dict(attrs)
+        if tag == "html":
+            self.out.append('<html lang="%s" dir="%s" data-lang="%s">' % (self.lang, "rtl" if self.lang == "fa" else "ltr", self.lang))
+            self.stack.append((tag, "keep", None, None))
+            return
+        if tag == "head":
+            self.out.append("<head>\n@@HEAD@@</head>")
+            self.in_head = True
+            return
+        if self.in_head:
+            return
+        push = not (selfclose or tag in VOID)
+        mode, role, cls = "keep", None, None
+        text = raw
+        if "data-l" in d:
+            assert tag == "span" and len(d) == 1, raw
+            mode = "unwrap" if d["data-l"] == self.lang else "drop"
+            text = None
+        elif tag == "button" and "data-lang-set" in d:
+            target = d["data-lang-set"]
+            mode = "swap"
+            text = build_tag("a", [
+                ("role", d["role"]),
+                ("href", page_path(target, self.page)),
+                ("hreflang", target),
+                ("lang", target),
+                ("aria-checked", "true" if target == self.lang else "false"),
+            ])
+        else:
+            if tag == "div" and "faq" in class_tokens(d):
+                role = "faq"
+            elif tag == "summary" and any(e[2] == "faq" for e in self.stack):
+                role = "q"
+            elif tag == "p" and any(e[2] == "faq" for e in self.stack):
+                role = "a"
+            if tag == "div":
+                cls = d
+            text = raw if self.dropping() else self.rewrite(tag, attrs, raw, selfclose)
+        if push:
+            self.stack.append((tag, mode, role, cls))
+            if role in ("q", "a"):
+                self.cap = []
+        if text is not None and not self.dropping():
+            self.out.append(text)
+        if d.get("id") == "langCur" and not self.dropping():
+            self.out.append(LANG_NAME[self.lang])
+
+    def handle_starttag(self, tag, attrs):
+        self._start(tag, attrs, False)
+
+    def handle_startendtag(self, tag, attrs):
+        self._start(tag, attrs, True)
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+            return
+        if self.in_head:
+            return
+        if tag in VOID:
+            return
+        while self.stack and self.stack[-1][0] != tag:
+            raise ValueError("unbalanced </%s> near %r" % (tag, self.stack[-1][0]))
+        if not self.stack:
+            raise ValueError("stray </%s>" % tag)
+        _, mode, role, _ = self.stack.pop()
+        if role in ("q", "a") and self.cap is not None:
+            text = " ".join(html.unescape("".join(self.cap)).split())
+            if role == "q":
+                self.faq.append([text, None])
+            else:
+                self.faq[-1][1] = text
+            self.cap = None
+        if mode == "keep":
+            self.emit("</%s>" % tag)
+        elif mode == "swap":
+            self.emit("</a>")
+
+    def _text(self, s):
+        if self.in_head or self.dropping():
+            return
+        self.out.append(s)
+        if self.cap is not None:
+            self.cap.append(s)
+
+    def handle_data(self, data):
+        self._text(data)
+
+    def handle_entityref(self, name):
+        self._text("&%s;" % name)
+
+    def handle_charref(self, name):
+        self._text("&#%s;" % name)
+
+    def handle_comment(self, data):
+        if data == "widgets":
+            self.marker_skip = not self.widgets
+        elif data == "/widgets":
+            self.marker_skip = False
+        else:
+            self.emit("<!--%s-->" % data)
+
+    def handle_decl(self, decl):
+        self.out.append("<!%s>" % decl)
+
+
+def ld_json(lang, faq):
+    u = page_url(lang, "index")
+    graph = [
+        {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat", "url": SITE + "/",
+         "logo": SITE + "/img/icon.png", "sameAs": [APPSTORE]},
+        {"@type": "WebSite", "@id": u + "#site", "url": u, "name": "Gheymat", "inLanguage": lang,
+         "publisher": {"@id": SITE + "/#org"}},
+        {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": "iOS, watchOS",
+         "applicationCategory": "FinanceApplication", "url": APPSTORE, "image": SITE + "/img/icon.png",
+         "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+        {"@type": "FAQPage", "@id": u + "#faq", "inLanguage": lang,
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+    ]
+    s = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    return s.replace("</", "<\\/")
+
+
+def head_html(lang, page, faq):
+    m = META[page][lang]
+    e = html.escape
+    u = page_url(lang, page)
+    other = "fa" if lang == "en" else "en"
+    loc = {"en": "en_US", "fa": "fa_IR"}
+    L = []
+    a = L.append
+    a('<meta charset="utf-8">')
+    a('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
+    a("<title>%s</title>" % e(m["title"]))
+    a('<meta name="description" content="%s">' % e(m["desc"], quote=True))
+    a('<meta property="og:title" content="%s">' % e(m["ogt"], quote=True))
+    a('<meta property="og:description" content="%s">' % e(m["ogd"], quote=True))
+    a('<meta property="og:type" content="website">')
+    a('<meta property="og:url" content="%s">' % u)
+    a('<meta property="og:image" content="%s/img/og.jpg">' % SITE)
+    a('<meta property="og:image:width" content="1200">')
+    a('<meta property="og:image:height" content="514">')
+    a('<meta property="og:image:alt" content="%s">' % e(OG_ALT[lang], quote=True))
+    a('<meta property="og:site_name" content="Gheymat">')
+    a('<meta property="og:locale" content="%s">' % loc[lang])
+    a('<meta property="og:locale:alternate" content="%s">' % loc[other])
+    a('<meta name="twitter:card" content="summary_large_image">')
+    a('<meta name="twitter:title" content="%s">' % e(m["ogt"], quote=True))
+    a('<meta name="twitter:description" content="%s">' % e(m["ogd"], quote=True))
+    a('<meta name="twitter:image" content="%s/img/og.jpg">' % SITE)
+    a('<link rel="canonical" href="%s">' % u)
+    a('<link rel="alternate" hreflang="en" href="%s">' % page_url("en", page))
+    a('<link rel="alternate" hreflang="fa" href="%s">' % page_url("fa", page))
+    a('<link rel="alternate" hreflang="x-default" href="%s">' % page_url("en", page))
+    a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
+    if page == "index":
+        a('<script type="application/ld+json">%s</script>' % ld_json(lang, faq))
+    a('<meta name="theme-color" content="#050506">')
+    a('<meta name="apple-itunes-app" content="app-id=6823214886">')
+    a('<link rel="icon" href="/img/icon.png">')
+    a('<link rel="apple-touch-icon" href="/img/icon.png">')
+    a('<link rel="preconnect" href="https://fonts.googleapis.com">')
+    a('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
+    if lang == "fa":
+        a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet">')
+    else:
+        a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
+        a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
+    a('<link rel="stylesheet" href="/styles.css?v=6">')
+    return "\n".join(L) + "\n"
+
+
+def render(lang, page, widgets):
+    p = Rewriter(lang, page, widgets)
+    p.feed(read(page + ".html"))
+    p.close()
+    if p.stack:
+        raise ValueError("%s: unclosed %r" % (page, p.stack[-1][0]))
+    if page == "index" and not p.faq:
+        raise ValueError("no FAQ found")
+    return "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
+
+
+def lastmod(path):
+    try:
+        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip()
+    except OSError:
+        pass
+    return datetime.date.fromtimestamp(os.path.getmtime(os.path.join(ROOT, path))).isoformat()
+
+
+def sitemap():
+    L = ['<?xml version="1.0" encoding="UTF-8"?>',
+         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for lang in LANGS:
+        for page in PAGES:
+            L.append("  <url>")
+            L.append("    <loc>%s</loc>" % page_url(lang, page))
+            L.append("    <lastmod>%s</lastmod>" % lastmod(page + ".html"))
+            L.append('    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % page_url("en", page))
+            L.append('    <xhtml:link rel="alternate" hreflang="fa" href="%s"/>' % page_url("fa", page))
+            L.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % page_url("en", page))
+            L.append("  </url>")
+    L.append("</urlset>")
+    return "\n".join(L) + "\n"
+
+
+def build(out):
+    out = os.path.abspath(out)
+    if out == ROOT or ROOT.startswith(out + os.sep):
+        raise SystemExit("refusing to use %s as output" % out)
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    os.makedirs(os.path.join(out, "fa"))
+    widgets = have_widgets()
+    for lang in LANGS:
+        for page in PAGES:
+            with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
+                f.write(render(lang, page, widgets))
+    for name in ("styles.css", "site.js", "_headers", "robots.txt", "404.html"):
+        shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
+    shutil.copytree(os.path.join(ROOT, "img"), os.path.join(out, "img"))
+    with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
+        f.write(sitemap())
+    print("built %d pages%s into %s" % (len(LANGS) * len(PAGES), " (with widgets)" if widgets else "", out))
+
+
+class Text(HTMLParser):
+    def __init__(self, lang=None, widgets=True):
+        super().__init__(convert_charrefs=True)
+        self.lang, self.widgets = lang, widgets
+        self.stack = []
+        self.parts = []
+        self.attrs = []
+        self.in_body = False
+        self.marker_skip = False
+        self.lds = []
+        self.imgs = []
+        self.links = []
+        self._ld = None
+
+    def ignoring(self):
+        return self.marker_skip or any(e[1] for e in self.stack)
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag == "body":
+            self.in_body = True
+        if tag == "script" and d.get("type") == "application/ld+json":
+            self._ld = []
+        for k in ("href", "src"):
+            if k in d and tag != "html":
+                self.links.append((tag, k, d[k]))
+        if tag == "img":
+            self.imgs.append(d)
+        if tag in VOID:
+            if self.in_body and not self.ignoring():
+                self.collect_attrs(d)
+            return
+        ignore = (
+            tag in ("script", "style", "title")
+            or (self.lang is not None and d.get("data-l") not in (None, self.lang))
+            or d.get("id") == "langCur"
+            or "data-lang-set" in d
+            or "hreflang" in d
+        )
+        if self.in_body and not self.ignoring() and not ignore:
+            self.collect_attrs(d)
+        self.stack.append((tag, ignore))
+
+    def collect_attrs(self, d):
+        for k in ("alt", "aria-label"):
+            if d.get(k):
+                self.attrs.append(d[k])
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.stack.pop()
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        while self.stack and self.stack[-1][0] != tag:
+            self.stack.pop()
+        if self.stack:
+            self.stack.pop()
+        if tag == "script" and self._ld is not None:
+            self.lds.append("".join(self._ld))
+            self._ld = None
+
+    def handle_data(self, data):
+        if self._ld is not None:
+            self._ld.append(data)
+        elif self.in_body and not self.ignoring():
+            self.parts.append(data)
+
+    def handle_comment(self, data):
+        if self.lang is not None:
+            if data == "widgets":
+                self.marker_skip = not self.widgets
+            elif data == "/widgets":
+                self.marker_skip = False
+
+    def text(self):
+        return " ".join("".join(self.parts).split())
+
+
+def parse(s, lang=None, widgets=True):
+    t = Text(lang, widgets)
+    t.feed(s)
+    t.close()
+    return t
+
+
+def resolves(out, path):
+    path = path.split("#")[0].split("?")[0]
+    rel = path.lstrip("/")
+    cands = [rel, rel + ".html", os.path.join(rel, "index.html")] if rel else ["index.html"]
+    return any(os.path.isfile(os.path.join(out, c)) for c in cands)
+
+
+def check(out):
+    out = os.path.abspath(out)
+    errs = []
+    widgets = have_widgets()
+    n = 0
+    for lang in LANGS:
+        for page in PAGES:
+            name = "%s [%s]" % (page, lang)
+            f = os.path.join(out, out_file(lang, page))
+            if not os.path.isfile(f):
+                errs.append(name + ": missing output")
+                continue
+            with open(f, encoding="utf-8") as fh:
+                s = fh.read()
+            n += 1
+            if re.search(r"\bdata-l\s*=", s) or "data-lang-set" in s:
+                errs.append(name + ": data-l or data-lang-set remains")
+            exp = '<html lang="%s" dir="%s" data-lang="%s">' % (lang, "rtl" if lang == "fa" else "ltr", lang)
+            if exp not in s:
+                errs.append(name + ": wrong html attributes")
+            t = parse(s)
+            for img in t.imgs:
+                if not re.fullmatch(r"\d+", img.get("width", "")) or not re.fullmatch(r"\d+", img.get("height", "")):
+                    errs.append("%s: img %s lacks numeric width/height" % (name, img.get("src")))
+            for tag, k, v in t.links:
+                if not (v.startswith("/") and not v.startswith("//")) and not v.startswith("https://") and v != "#main":
+                    errs.append("%s: relative or odd %s=%r on <%s>" % (name, k, v, tag))
+                elif v.startswith("/") and not resolves(out, v):
+                    errs.append("%s: %s=%r does not resolve to a file" % (name, k, v))
+            if len(t.lds) != (1 if page == "index" else 0):
+                errs.append("%s: expected %d JSON-LD blocks, found %d" % (name, 1 if page == "index" else 0, len(t.lds)))
+            for raw in t.lds:
+                try:
+                    j = json.loads(raw)
+                except ValueError as ex:
+                    errs.append("%s: JSON-LD does not parse: %s" % (name, ex))
+                    continue
+                if "aggregateRating" in raw or '"review"' in raw.lower() or "Review" in raw:
+                    errs.append(name + ": JSON-LD has rating/review data")
+                types = [g.get("@type") for g in j["@graph"]]
+                if types != ["Organization", "WebSite", "MobileApplication", "FAQPage"]:
+                    errs.append("%s: unexpected JSON-LD types %r" % (name, types))
+            hre = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', s)
+            want = [("en", page_url("en", page)), ("fa", page_url("fa", page)), ("x-default", page_url("en", page))]
+            if hre != want:
+                errs.append("%s: hreflang set %r != %r" % (name, hre, want))
+            can = re.findall(r'<link rel="canonical" href="([^"]+)">', s)
+            if can != [page_url(lang, page)]:
+                errs.append("%s: canonical %r != %s" % (name, can, page_url(lang, page)))
+            if '<meta name="apple-itunes-app"' not in s:
+                errs.append(name + ": apple-itunes-app missing")
+            src = parse(read(page + ".html"), lang, widgets)
+            if t.text() != src.text():
+                a, b = t.text(), src.text()
+                i = next((i for i in range(min(len(a), len(b))) if a[i] != b[i]), min(len(a), len(b)))
+                errs.append("%s: visible text differs from source at %d: out=%r src=%r" % (name, i, a[i:i + 50], b[i:i + 50]))
+            body_text = t.text() + " " + " ".join(t.attrs)
+            if lang == "en":
+                if FA_RE.search(body_text.replace("قیمت", "").replace("فارسی", "")):
+                    errs.append(name + ": Persian letters in English page outside brand word")
+            else:
+                for v in t.attrs:
+                    if LATIN_RE.search(v):
+                        errs.append("%s: Latin text in alt/aria-label %r" % (name, v))
+    sm = os.path.join(out, "sitemap.xml")
+    if os.path.isfile(sm):
+        x = open(sm, encoding="utf-8").read()
+        if x.count("<loc>") != 8 or x.count("<xhtml:link") != 24:
+            errs.append("sitemap.xml: expected 8 urls with 3 alternates each")
+        for lang in LANGS:
+            for page in PAGES:
+                if "<loc>%s</loc>" % page_url(lang, page) not in x:
+                    errs.append("sitemap.xml: missing " + page_url(lang, page))
+    else:
+        errs.append("sitemap.xml missing")
+    for name in ("styles.css", "site.js", "_headers", "robots.txt", "404.html"):
+        if not os.path.isfile(os.path.join(out, name)):
+            errs.append(name + " missing from output")
+    if errs:
+        print("CHECK FAILED (%d):" % len(errs))
+        for e in errs:
+            print("  - " + e)
+        return 1
+    print("check ok: %d pages, widgets section %s" % (n, "on" if widgets else "off"))
+    return 0
+
+
+def main(argv):
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    out = args[0] if args else "out"
+    if "--check" not in argv:
+        build(out)
+    return check(out)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

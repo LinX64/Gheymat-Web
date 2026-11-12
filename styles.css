@@ -168,11 +168,12 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; } footer a { text-decora
 .dd > summary svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .dd .menu { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); min-width: 170px; padding: 6px; border-radius: 18px; background: var(--surface);
   border: 1px solid var(--line); box-shadow: var(--shadow); z-index: 30; display: grid; gap: 2px; }
-.dd .menu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: start; padding: 10px 12px; border: 0; border-radius: 12px;
+.dd .menu button, .dd .menu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: start; padding: 10px 12px; border: 0; border-radius: 12px;
   background: transparent; color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; }
-.dd .menu button:hover { background: var(--glass); }
-.dd .menu button[aria-checked="true"] { background: var(--glass); font-weight: 600; }
-.dd .menu button[aria-checked="true"]::after { content: ""; width: 6px; height: 11px; border-right: 2px solid var(--up); border-bottom: 2px solid var(--up); transform: rotate(45deg) translateY(-2px); }
+.dd .menu button:hover, .dd .menu a:hover { background: var(--glass); }
+.dd .menu button[aria-checked="true"], .dd .menu a[aria-checked="true"] { background: var(--glass); font-weight: 600; }
+.dd .menu button[aria-checked="true"]::after, .dd .menu a[aria-checked="true"]::after { content: ""; width: 6px; height: 11px; border-right: 2px solid var(--up); border-bottom: 2px solid var(--up); transform: rotate(45deg) translateY(-2px); }
+.dd .menu a { text-decoration: none; }
 .dd .cur { max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 520px) { .dd .cur { display: none; } .dd > summary { padding: 9px 12px; } }
 
@@ -189,8 +190,8 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; } footer a { text-decora
 .dd > summary { outline: none; -webkit-tap-highlight-color: transparent; }
 .dd > summary:focus:not(:focus-visible) { outline: none; box-shadow: none; }
 .dd > summary:focus-visible { outline: 2px solid var(--up); outline-offset: 2px; border-radius: 999px; }
-.dd .menu button:focus:not(:focus-visible) { outline: none; }
-.dd .menu button:focus-visible { outline: 2px solid var(--up); outline-offset: -2px; border-radius: 12px; }
+.dd .menu button:focus:not(:focus-visible), .dd .menu a:focus:not(:focus-visible) { outline: none; }
+.dd .menu button:focus-visible, .dd .menu a:focus-visible { outline: 2px solid var(--up); outline-offset: -2px; border-radius: 12px; }
 
 .cform { display: grid; gap: 10px; max-width: 560px; margin-inline: auto; }
 #contact { text-align: center; }
