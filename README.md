@@ -1,3 +1,9 @@
 # Gheymat website
 
-Static site for gheymat.pl (home, privacy, terms, support). English and Persian, dark and light.
+Static site for gheymat.pl (home, privacy, terms, support), English and Persian, dark and light.
+
+- Source: the four bilingual files `index.html`, `privacy.html`, `terms.html`, `support.html` (each text is a pair of `data-l="en"` / `data-l="fa"` spans). Titles, descriptions, Open Graph, hreflang, JSON-LD and Persian alt text live in `build.py`.
+- Build: `python3 build.py out` (python3 stdlib only) writes one static page per language and runs the self-check; `python3 build.py out --check` only re-checks an existing `out/`. `out/` is what Cloudflare Pages serves (`deploy.yml`, full git history needed for sitemap `lastmod`).
+- URLs: English at `/`, `/privacy`, `/terms`, `/support`; Persian at `/fa/`, `/fa/privacy`, `/fa/terms`, `/fa/support`. The language menu is plain links between the twins; there is no redirect by browser language.
+- The Widgets section (`<!--widgets-->` markers in `index.html`) appears only when `img/widget-small.png`, `img/widget-medium.png` and `img/widget-lock.png` all exist.
+- Bump `?v=` in `build.py` (head), the sources and `404.html` when `styles.css` or `site.js` change.

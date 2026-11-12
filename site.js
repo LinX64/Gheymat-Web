@@ -3,7 +3,6 @@
   root.classList.add('js');
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var names = { en: 'English', fa: 'فارسی' };
   var themeNames = { en: { system: 'System', dark: 'Dark', light: 'Light' }, fa: { system: 'سیستم', dark: 'تیره', light: 'روشن' } };
 
   function mark(sel, attr, value) {
@@ -17,26 +16,10 @@
     var cur = document.getElementById('themeCur');
     if (cur) cur.textContent = themeNames[l][t];
   }
-  function setLang(l) {
-    if (l !== 'fa') l = 'en';
-    root.setAttribute('data-lang', l);
-    root.setAttribute('lang', l);
-    root.setAttribute('dir', l === 'fa' ? 'rtl' : 'ltr');
-    put('lang', l);
-    mark('[data-lang-set]', 'data-lang-set', l);
-    var cur = document.getElementById('langCur');
-    if (cur) cur.textContent = names[l];
-    setTheme(get('theme') || 'system');
-  }
-  var guess = (navigator.language || '').toLowerCase().indexOf('fa') === 0 ? 'fa' : 'en';
   setTheme(get('theme') || 'system');
-  setLang(get('lang') || guess);
 
   document.querySelectorAll('[data-theme-set]').forEach(function (b) {
     b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set')); var d = b.closest('details'); if (d) d.open = false; });
-  });
-  document.querySelectorAll('[data-lang-set]').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang-set')); var d = b.closest('details'); if (d) d.open = false; });
   });
   document.addEventListener('click', function (e) {
     document.querySelectorAll('details.dd[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });

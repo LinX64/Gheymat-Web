@@ -21,11 +21,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
-      - name: Stage
-        run: |
-          mkdir -p out
-          cp -R index.html privacy.html terms.html support.html styles.css site.js _headers robots.txt sitemap.xml 404.html img out/
+      - name: Build
+        run: python3 build.py out
 
       - name: Deploy
         env:
