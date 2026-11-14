@@ -72,7 +72,7 @@ FA_ATTR = {
     "Converter screen": "صفحهٔ مبدل",
     "Gold gram detail": "جزئیات قیمت گرم طلا",
     "Persian converter": "مبدل فارسی",
-    "Prices on the unfolded iPhone Duo": "قیمت‌ها روی آیفون Duo باز",
+    "Prices on the unfolded iPhone Duo": "قیمت‌ها روی آیفون دوئو",
     "List layout": "نمای فهرست",
     "Favourites on Apple Watch": "علاقه‌مندی‌ها روی اپل واچ",
     "Dollar detail on Apple Watch": "جزئیات دلار روی اپل واچ",
