@@ -113,6 +113,15 @@ figure { margin: 0; }
 .points li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; font-size: 17px; }
 .points li svg { width: 26px; height: 26px; stroke: var(--up); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
 .points b { font-weight: 600; } .points span { color: var(--fg2); display: block; font-size: 15px; }
+.pro-tools { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+.pro-tools h3 { margin: 0 0 20px; font-size: 24px; letter-spacing: -.02em; }
+.tool-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tool-group { padding: 20px 22px; border-radius: 22px; background: var(--raised); border: 1px solid var(--line); }
+.tool-group h4 { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--fg2); }
+.tool-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.tool-group li b { font-weight: 600; font-size: 16px; display: block; } .tool-group li span span { color: var(--fg2); font-size: 14px; }
+.tool-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 32px auto 0; max-width: 780px; }
+@media (max-width: 960px) { .tool-groups { grid-template-columns: 1fr; } .tool-shots { gap: 10px; } }
 .prices { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 8px; }
 .plan { padding: 18px 22px; border-radius: 22px; background: var(--raised); border: 1px solid var(--line); min-width: 190px; }
 .plan.best { border-color: color-mix(in srgb, var(--gold2) 70%, transparent); }

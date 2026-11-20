@@ -72,6 +72,9 @@ FA_ATTR = {
     "Converter screen": "صفحهٔ مبدل",
     "Gold gram detail": "جزئیات قیمت گرم طلا",
     "Persian converter": "مبدل فارسی",
+    "My portfolio screen": "صفحهٔ سبد دارایی من",
+    "Trip budget screen": "صفحهٔ بودجه سفر",
+    "Market map screen": "صفحهٔ نقشه بازار",
     "Prices on the unfolded iPhone Duo": "قیمت‌ها روی آیفون دوئو",
     "List layout": "نمای فهرست",
     "Favourites on Apple Watch": "علاقه‌مندی‌ها روی اپل واچ",
@@ -389,7 +392,7 @@ def head_html(lang, page, faq):
     else:
         a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
         a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
-    a('<link rel="stylesheet" href="/styles.css?v=6">')
+    a('<link rel="stylesheet" href="/styles.css?v=7">')
     return "\n".join(L) + "\n"
 
 
