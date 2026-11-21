@@ -267,4 +267,10 @@ html[data-lang="fa"] .pg h1, html[data-lang="fa"] .pro-card h1 { letter-spacing:
 .tile .tico.green { color: #10b981; background: rgba(16,185,129,.15); }
 .tile .tico.blue { color: #3b82f6; background: rgba(59,130,246,.15); }
 .btn.soon { opacity: .9; }
+.ico.c-green { background: rgba(16,185,129,.15); }
+.ico.c-green svg { stroke: #10b981; }
+.ico.c-violet { background: rgba(139,92,246,.15); }
+.ico.c-violet svg { stroke: #8b5cf6; }
+.ico.c-orange { background: rgba(249,115,22,.15); }
+.ico.c-orange svg { stroke: #f97316; }
 
