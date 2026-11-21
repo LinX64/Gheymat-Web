@@ -13,7 +13,6 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://gheymat.pl"
 APPSTORE = "https://apps.apple.com/app/id6823214886"
-PAGES = ["index", "privacy", "terms", "support"]
 LANGS = ["en", "fa"]
 VOID = {"meta", "link", "img", "input", "br", "hr", "area", "base", "col", "embed", "source", "track", "wbr"}
 WIDGET_IMAGES = ["img/widget-small.png", "img/widget-medium.png", "img/widget-lock.png"]
@@ -23,16 +22,46 @@ LATIN_RE = re.compile(r"[A-Za-z]")
 META = {
     "index": {
         "en": {
-            "title": "Gheymat | قیمت: Dollar, gold and coin prices in Tehran today",
+            "title": "Gheymat: Dollar, gold and coin prices in Tehran today",
             "desc": "Gheymat shows Tehran free-market rates for 36 currencies, gold, coins and Bitcoin, each with the time it is from. Works offline, with widgets, an Apple Watch app and Gheymat Pro.",
-            "ogt": "Gheymat | قیمت",
+            "ogt": "Gheymat",
             "ogd": "Dollar, gold and coin prices in Tehran. Always fresh, always with the time.",
         },
         "fa": {
-            "title": "قیمت | Gheymat: قیمت دلار، طلا و سکه، نرخ روز ارز",
+            "title": "قیمت: قیمت دلار، طلا و سکه، نرخ روز ارز",
             "desc": "اپ «قیمت» نرخ روز بازار آزاد تهران رو برای ۳۶ ارز، طلا، سکه و بیت‌کوین نشون می‌ده، کنار هرکدوم ساعتش هم هست. آفلاین کار می‌کنه و ویجت، اپل واچ و قیمت پرو داره.",
-            "ogt": "قیمت | Gheymat",
+            "ogt": "قیمت",
             "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه تازه، با ساعت آپدیت.",
+        },
+    },
+    "pro": {
+        "en": {
+            "title": "Gheymat Pro: price estimates, news and Pro tools",
+            "desc": "Next-week estimates with a likely range, news that moves prices, Ask Gheymat and Pro tools like My portfolio, Market map and Coin bubble.",
+        },
+        "fa": {
+            "title": "قیمت پرو: پیش‌بینی قیمت دلار و حباب سکه",
+            "desc": "برآورد هفتهٔ بعد با بازهٔ محتمل، خبرهایی که روی قیمت اثر دارن، سبد دارایی، نقشه بازار و حباب سکه. همه‌ش تو قیمت پرو.",
+        },
+    },
+    "watch": {
+        "en": {
+            "title": "Gheymat for Apple Watch: rates on your wrist",
+            "desc": "Your favourites, the rate and chart for any range up to a year, and complications on the watch face. The watch app is free.",
+        },
+        "fa": {
+            "title": "قیمت ارز روی اپل واچ: نرخ‌ها رو مچت",
+            "desc": "علاقه‌مندی‌هات، نرخ و نمودار هر بازه تا یک سال و کامپلیکیشن صفحهٔ ساعت. اپ ساعت رایگانه.",
+        },
+    },
+    "widgets": {
+        "en": {
+            "title": "Gheymat: Home Screen and Lock Screen widgets",
+            "desc": "Prices at a glance on the Home Screen, Lock Screen and StandBy, with a short guide to add a widget and fix one that is not updating.",
+        },
+        "fa": {
+            "title": "قیمت: ویجت قیمت دلار برای آیفون",
+            "desc": "ویجت قیمت ارز آیفون برای صفحهٔ اصلی، قفل و حالت استندبای. راهنمای اضافه کردن ویجت و رفع مشکل آپدیت هم هست.",
         },
     },
     "privacy": {
@@ -48,7 +77,7 @@ META = {
         "fa": {"title": "پشتیبانی | قیمت", "desc": "راهنما و تماس با پشتیبانی «قیمت»."},
     },
 }
-for _p in ("privacy", "terms", "support"):
+for _p in ("pro", "watch", "widgets", "privacy", "terms", "support"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -68,7 +97,8 @@ FA_ATTR = {
     "Footer": "پایین صفحه",
     "Theme": "ظاهر",
     "Language": "زبان",
-    "Google Play, coming soon": "گوگل‌پلی، به‌زودی",
+    "Prices screen": "صفحهٔ قیمت‌ها",
+    "Pro estimate screen": "صفحهٔ برآورد پرو",
     "Converter screen": "صفحهٔ مبدل",
     "Gold gram detail": "جزئیات قیمت گرم طلا",
     "Persian converter": "مبدل فارسی",
@@ -131,6 +161,9 @@ def image_size(path):
 
 def have_widgets():
     return all(os.path.exists(os.path.join(ROOT, p)) for p in WIDGET_IMAGES)
+
+
+PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["privacy", "terms", "support"]
 
 
 def build_tag(name, attrs, selfclose=False):
@@ -215,7 +248,7 @@ class Rewriter(HTMLParser):
                 new.append(("height", height))
             else:
                 new = [(k, height if k == "height" else v) for k, v in new]
-            if not self.hero_done and any("phone" in class_tokens(e[3]) and "a" in class_tokens(e[3]) for e in self.stack if e[3]):
+            if not self.hero_done and any("phone" in class_tokens(e[3]) for e in self.stack if e[3]):
                 new.append(("fetchpriority", "high"))
                 self.hero_done = True
             changed = True
@@ -329,20 +362,23 @@ class Rewriter(HTMLParser):
         self.out.append("<!%s>" % decl)
 
 
-def ld_json(lang, faq):
-    u = page_url(lang, "index")
-    graph = [
-        {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat", "url": SITE + "/",
-         "logo": SITE + "/img/icon.png", "sameAs": [APPSTORE]},
-        {"@type": "WebSite", "@id": u + "#site", "url": u, "name": "Gheymat", "inLanguage": lang,
-         "publisher": {"@id": SITE + "/#org"}},
-        {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": "iOS, watchOS",
-         "applicationCategory": "FinanceApplication", "url": APPSTORE, "image": SITE + "/img/icon.png",
-         "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
-         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
-        {"@type": "FAQPage", "@id": u + "#faq", "inLanguage": lang,
-         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
-    ]
+def ld_json(lang, page, faq):
+    if page == "support":
+        u = page_url(lang, "support")
+        graph = [{"@type": "FAQPage", "@id": u + "#faq", "inLanguage": lang,
+                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    else:
+        u = page_url(lang, "index")
+        graph = [
+            {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat", "url": SITE + "/",
+             "logo": SITE + "/img/icon.png", "sameAs": [APPSTORE]},
+            {"@type": "WebSite", "@id": u + "#site", "url": u, "name": "Gheymat", "inLanguage": lang,
+             "publisher": {"@id": SITE + "/#org"}},
+            {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": "iOS, watchOS",
+             "applicationCategory": "FinanceApplication", "url": APPSTORE, "image": SITE + "/img/icon.png",
+             "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+        ]
     s = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return s.replace("</", "<\\/")
 
@@ -379,8 +415,8 @@ def head_html(lang, page, faq):
     a('<link rel="alternate" hreflang="fa" href="%s">' % page_url("fa", page))
     a('<link rel="alternate" hreflang="x-default" href="%s">' % page_url("en", page))
     a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
-    if page == "index":
-        a('<script type="application/ld+json">%s</script>' % ld_json(lang, faq))
+    if page in ("index", "support"):
+        a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
     a('<meta name="theme-color" content="#050506">')
     a('<meta name="apple-itunes-app" content="app-id=6823214886">')
     a('<link rel="icon" href="/img/icon.png">')
@@ -392,7 +428,7 @@ def head_html(lang, page, faq):
     else:
         a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
         a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
-    a('<link rel="stylesheet" href="/styles.css?v=7">')
+    a('<link rel="stylesheet" href="/styles.css?v=8">')
     return "\n".join(L) + "\n"
 
 
@@ -402,7 +438,7 @@ def render(lang, page, widgets):
     p.close()
     if p.stack:
         raise ValueError("%s: unclosed %r" % (page, p.stack[-1][0]))
-    if page == "index" and not p.faq:
+    if page == "support" and not p.faq:
         raise ValueError("no FAQ found")
     return "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
 
@@ -577,8 +613,8 @@ def check(out):
                     errs.append("%s: relative or odd %s=%r on <%s>" % (name, k, v, tag))
                 elif v.startswith("/") and not resolves(out, v):
                     errs.append("%s: %s=%r does not resolve to a file" % (name, k, v))
-            if len(t.lds) != (1 if page == "index" else 0):
-                errs.append("%s: expected %d JSON-LD blocks, found %d" % (name, 1 if page == "index" else 0, len(t.lds)))
+            if len(t.lds) != (1 if page in ("index", "support") else 0):
+                errs.append("%s: expected %d JSON-LD blocks, found %d" % (name, 1 if page in ("index", "support") else 0, len(t.lds)))
             for raw in t.lds:
                 try:
                     j = json.loads(raw)
@@ -588,7 +624,7 @@ def check(out):
                 if "aggregateRating" in raw or '"review"' in raw.lower() or "Review" in raw:
                     errs.append(name + ": JSON-LD has rating/review data")
                 types = [g.get("@type") for g in j["@graph"]]
-                if types != ["Organization", "WebSite", "MobileApplication", "FAQPage"]:
+                if types != (["FAQPage"] if page == "support" else ["Organization", "WebSite", "MobileApplication"]):
                     errs.append("%s: unexpected JSON-LD types %r" % (name, types))
             hre = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', s)
             want = [("en", page_url("en", page)), ("fa", page_url("fa", page)), ("x-default", page_url("en", page))]
@@ -615,8 +651,8 @@ def check(out):
     sm = os.path.join(out, "sitemap.xml")
     if os.path.isfile(sm):
         x = open(sm, encoding="utf-8").read()
-        if x.count("<loc>") != 8 or x.count("<xhtml:link") != 24:
-            errs.append("sitemap.xml: expected 8 urls with 3 alternates each")
+        if x.count("<loc>") != 2 * len(PAGES) or x.count("<xhtml:link") != 6 * len(PAGES):
+            errs.append("sitemap.xml: expected %d urls with 3 alternates each" % (2 * len(PAGES)))
         for lang in LANGS:
             for page in PAGES:
                 if "<loc>%s</loc>" % page_url(lang, page) not in x:
