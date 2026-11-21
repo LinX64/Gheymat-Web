@@ -15,7 +15,7 @@ SITE = "https://gheymat.pl"
 APPSTORE = "https://apps.apple.com/app/id6823214886"
 LANGS = ["en", "fa"]
 VOID = {"meta", "link", "img", "input", "br", "hr", "area", "base", "col", "embed", "source", "track", "wbr"}
-WIDGET_IMAGES = ["img/widget-small.png", "img/widget-medium.png", "img/widget-lock.png"]
+WIDGET_IMAGES = ["img/wg-small.png", "img/wg-medium.png", "img/wg-lock-circle.png", "img/wg-lock-rect.png"]
 FA_RE = re.compile(r"[؀-ۿ]")
 LATIN_RE = re.compile(r"[A-Za-z]")
 
@@ -421,7 +421,7 @@ def head_html(lang, page, faq):
     a('<meta property="og:url" content="%s">' % u)
     a('<meta property="og:image" content="%s/img/og.jpg">' % SITE)
     a('<meta property="og:image:width" content="1200">')
-    a('<meta property="og:image:height" content="514">')
+    a('<meta property="og:image:height" content="630">')
     a('<meta property="og:image:alt" content="%s">' % e(OG_ALT[lang], quote=True))
     a('<meta property="og:site_name" content="Gheymat">')
     a('<meta property="og:locale" content="%s">' % loc[lang])
@@ -450,7 +450,7 @@ def head_html(lang, page, faq):
     else:
         a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
         a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
-    a('<link rel="stylesheet" href="/styles.css?v=10">')
+    a('<link rel="stylesheet" href="/styles.css?v=11">')
     return "\n".join(L) + "\n"
 
 
