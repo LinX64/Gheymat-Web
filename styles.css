@@ -259,3 +259,13 @@ html[data-lang="fa"] .pg h1, html[data-lang="fa"] .pro-card h1 { letter-spacing:
 .tile span { color: var(--fg2); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .btn:hover, .card:hover { transform: none; } }
 .hero::before { display: none; }
+.tile { display: flex; align-items: center; gap: 14px; }
+.tile .ttx { display: grid; gap: 2px; min-width: 0; color: var(--fg); }
+.tile .tico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; }
+.tile .tico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tile .tico.gold { color: #e3a93a; background: rgba(227,169,58,.16); }
+.tile .tico.gold svg .fill { fill: currentColor; }
+.tile .tico.green { color: #10b981; background: rgba(16,185,129,.15); }
+.tile .tico.blue { color: #3b82f6; background: rgba(59,130,246,.15); }
+.btn.soon { opacity: .9; }
+
