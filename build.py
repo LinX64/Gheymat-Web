@@ -54,6 +54,16 @@ META = {
             "desc": "علاقه‌مندی‌هات، نرخ و نمودار هر بازه تا یک سال و کامپلیکیشن صفحه ساعت. اپ ساعت رایگانه.",
         },
     },
+    "about": {
+        "en": {
+            "title": "Gheymat: About",
+            "desc": "Why Gheymat exists: Tehran dollar, gold and coin prices with the time on every price, made by one independent developer.",
+        },
+        "fa": {
+            "title": "قیمت: درباره",
+            "desc": "چرا «قیمت» ساخته شد: قیمت دلار، طلا و سکه‌ی تهران با ساعت کنار هر قیمت، ساخته‌ی یه سازنده‌ی مستقل.",
+        },
+    },
     "widgets": {
         "en": {
             "title": "Gheymat: Home Screen and Lock Screen widgets",
@@ -77,7 +87,7 @@ META = {
         "fa": {"title": "پشتیبانی | قیمت", "desc": "راهنما و تماس با پشتیبانی «قیمت»."},
     },
 }
-for _p in ("pro", "watch", "widgets", "privacy", "terms", "support"):
+for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -168,7 +178,7 @@ def have_widgets():
     return all(os.path.exists(os.path.join(ROOT, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["privacy", "terms", "support"]
+PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support"]
 
 
 def build_tag(name, attrs, selfclose=False):

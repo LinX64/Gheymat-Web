@@ -301,3 +301,15 @@ html[data-lang="fa"] ol { list-style-type: persian; }
 .dd > summary { background: none; border: 0; box-shadow: none; padding-inline: 6px; }
 .dd > summary:hover { background: none; opacity: .7; }
 .dd[open] > summary { background: none; }
+.story { max-width: 62ch; display: grid; gap: 12px; font-size: 18px; line-height: 1.7; color: var(--fg); }
+.story p { margin: 0; }
+.sub a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.hero::before { animation: glow-drift 18s ease-in-out infinite alternate; will-change: transform, opacity; }
+@keyframes glow-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  50% { transform: translate3d(5%, 4%, 0) scale(1.08); opacity: .85; }
+  100% { transform: translate3d(-4%, 2%, 0) scale(1.04); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .grid.two { grid-template-columns: 1fr; } }
