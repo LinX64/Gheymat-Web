@@ -114,6 +114,9 @@ FA_ATTR = {
     "Home Screen widgets": "ویجت‌های صفحهٔ اصلی",
     "Medium widget": "ویجت متوسط",
     "Lock Screen widgets": "ویجت‌های صفحهٔ قفل",
+    "Dollar detail screen": "جزئیات قیمت دلار",
+    "Pro news screen": "صفحهٔ خبر پرو",
+    "Screenshots": "تصویرهایی از اپ",
 }
 
 
