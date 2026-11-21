@@ -298,3 +298,6 @@ html[data-lang="fa"] .sec h2 { letter-spacing: 0; }
 .shot.solo { max-width: 270px; margin: 28px auto 0; }
 .doc h3 { font-size: 18px; margin: 28px 0 4px; font-weight: 600; }
 html[data-lang="fa"] ol { list-style-type: persian; }
+.dd > summary { background: none; border: 0; box-shadow: none; padding-inline: 6px; }
+.dd > summary:hover { background: none; opacity: .7; }
+.dd[open] > summary { background: none; }
