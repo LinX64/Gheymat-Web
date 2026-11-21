@@ -258,7 +258,6 @@ html[data-lang="fa"] .pg h1, html[data-lang="fa"] .pro-card h1 { letter-spacing:
 .tile b { font-weight: 600; font-size: 16px; }
 .tile span { color: var(--fg2); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .btn:hover, .card:hover { transform: none; } }
-.hero::before { display: none; }
 .tile { display: flex; align-items: center; gap: 14px; }
 .tile .ttx { display: grid; gap: 2px; min-width: 0; color: var(--fg); }
 .tile .tico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; }
