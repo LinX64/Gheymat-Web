@@ -98,6 +98,7 @@ FA_ATTR = {
     "Theme": "ظاهر",
     "Language": "زبان",
     "Prices screen": "صفحهٔ قیمت‌ها",
+    "Price app on Apple Watch": "اپ قیمت روی اپل واچ",
     "Pro estimate screen": "صفحهٔ برآورد پرو",
     "Converter screen": "صفحهٔ مبدل",
     "Gold gram detail": "جزئیات قیمت گرم طلا",
