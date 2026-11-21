@@ -7,3 +7,4 @@ Static site for gheymat.pl (home, privacy, terms, support), English and Persian,
 - URLs: English at `/`, `/privacy`, `/terms`, `/support`; Persian at `/fa/`, `/fa/privacy`, `/fa/terms`, `/fa/support`. The language menu is plain links between the twins; there is no redirect by browser language.
 - The Widgets section (`<!--widgets-->` markers in `index.html`) appears only when `img/wg-small.png`, `img/wg-medium.png`, `img/wg-lock-circle.png` and `img/wg-lock-rect.png` all exist.
 - Bump `?v=` in `build.py` (head), the sources and `404.html` when `styles.css` or `site.js` change.
+- Image URLs carry a content hash (`?h=`), added by `build.py`, so a replaced image is fetched fresh despite `immutable` caching. Never bump a manual `?v=` on images.

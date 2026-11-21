@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -15,6 +16,16 @@ SITE = "https://gheymat.pl"
 APPSTORE = "https://apps.apple.com/app/id6823214886"
 LANGS = ["en", "fa"]
 VOID = {"meta", "link", "img", "input", "br", "hr", "area", "base", "col", "embed", "source", "track", "wbr"}
+_IMG_HASH = {}
+
+
+def img_url(rel):
+    if rel not in _IMG_HASH:
+        with open(os.path.join(ROOT, rel), "rb") as f:
+            _IMG_HASH[rel] = hashlib.sha256(f.read()).hexdigest()[:10]
+    return "/%s?h=%s" % (rel, _IMG_HASH[rel])
+
+
 WIDGET_IMAGES = ["img/wg-small.png", "img/wg-medium.png", "img/wg-lock-circle.png", "img/wg-lock-rect.png"]
 FA_RE = re.compile(r"[؀-ۿ]")
 LATIN_RE = re.compile(r"[A-Za-z]")
@@ -247,7 +258,7 @@ class Rewriter(HTMLParser):
                 nv = self.fix_href(v)
             elif tag == "img" and k == "src":
                 if v.startswith("img/"):
-                    nv = "/" + v
+                    nv = img_url(v)
             elif k in ("alt", "aria-label") and v:
                 nv = self.fa_attr(v)
             if nv != v:
@@ -419,7 +430,7 @@ def head_html(lang, page, faq):
     a('<meta property="og:description" content="%s">' % e(m["ogd"], quote=True))
     a('<meta property="og:type" content="website">')
     a('<meta property="og:url" content="%s">' % u)
-    a('<meta property="og:image" content="%s/img/og.jpg?v=2">' % SITE)
+    a('<meta property="og:image" content="%s%s">' % (SITE, img_url("img/og.jpg")))
     a('<meta property="og:image:width" content="1200">')
     a('<meta property="og:image:height" content="630">')
     a('<meta property="og:image:alt" content="%s">' % e(OG_ALT[lang], quote=True))
@@ -429,7 +440,7 @@ def head_html(lang, page, faq):
     a('<meta name="twitter:card" content="summary_large_image">')
     a('<meta name="twitter:title" content="%s">' % e(m["ogt"], quote=True))
     a('<meta name="twitter:description" content="%s">' % e(m["ogd"], quote=True))
-    a('<meta name="twitter:image" content="%s/img/og.jpg?v=2">' % SITE)
+    a('<meta name="twitter:image" content="%s%s">' % (SITE, img_url("img/og.jpg")))
     a('<meta name="twitter:image:alt" content="%s">' % e(OG_ALT[lang], quote=True))
     a('<link rel="canonical" href="%s">' % u)
     a('<link rel="alternate" hreflang="en" href="%s">' % page_url("en", page))
