@@ -23,7 +23,7 @@ META = {
     "index": {
         "en": {
             "title": "Gheymat: Dollar, gold and coin prices in Tehran today",
-            "desc": "Gheymat shows Tehran free-market rates for 36 currencies, gold, coins and Bitcoin, each with the time it is from. Works offline, with widgets, an Apple Watch app and Gheymat Pro.",
+            "desc": "Tehran free-market rates for 36 currencies, gold, coins and Bitcoin, each with its time. Works offline, with widgets, an Apple Watch app and Gheymat Pro.",
             "ogt": "Gheymat",
             "ogd": "Dollar, gold and coin prices in Tehran. Always fresh, always with the time.",
         },
@@ -56,12 +56,12 @@ META = {
     },
     "about": {
         "en": {
-            "title": "Gheymat: About",
-            "desc": "Why Gheymat exists: Tehran dollar, gold and coin prices with the time on every price, made by one independent developer.",
+            "title": "About Gheymat: Tehran dollar, gold and coin prices app",
+            "desc": "Why Gheymat exists: an app for Tehran dollar, gold and coin prices with the time on every price, made by one independent developer. Read the story.",
         },
         "fa": {
-            "title": "قیمت: درباره",
-            "desc": "چرا «قیمت» ساخته شد: قیمت دلار، طلا و سکه‌ی تهران با ساعت کنار هر قیمت، ساخته‌ی یه سازنده‌ی مستقل.",
+            "title": "قیمت: درباره اپ قیمت دلار، طلا و سکه تهران",
+            "desc": "چرا «قیمت» ساخته شد: اپ قیمت دلار، طلا و سکه تهران با ساعت کنار هر قیمت، ساخته یه سازنده مستقل. داستانش رو بخون.",
         },
     },
     "widgets": {
@@ -75,16 +75,16 @@ META = {
         },
     },
     "privacy": {
-        "en": {"title": "Privacy Policy | Gheymat", "desc": "How Gheymat handles your data."},
-        "fa": {"title": "سیاست حریم خصوصی | قیمت", "desc": "اپ «قیمت» چگونه با داده‌های شما رفتار می‌کند."},
+        "en": {"title": "Gheymat privacy policy", "desc": "How Gheymat handles your data: what the app and this website collect, what stays on your device, and how to contact us with privacy questions."},
+        "fa": {"title": "قیمت: سیاست حریم خصوصی", "desc": "اپ «قیمت» با داده‌های شما چطور رفتار می‌کند: اپ و این سایت چه چیزی جمع می‌کنند، چه چیزی روی دستگاه شما می‌ماند و چطور با ما تماس بگیرید."},
     },
     "terms": {
-        "en": {"title": "Terms of Use | Gheymat", "desc": "Terms of use for Gheymat and Gheymat Pro."},
-        "fa": {"title": "شرایط استفاده | قیمت", "desc": "شرایط استفاده از اپ «قیمت» و قیمت پرو."},
+        "en": {"title": "Gheymat terms of use", "desc": "Terms of use for Gheymat and Gheymat Pro: how to use the app and its prices, subscriptions, limits of liability and how to contact us about the terms."},
+        "fa": {"title": "قیمت: شرایط استفاده", "desc": "شرایط استفاده از اپ «قیمت» و قیمت پرو: نحوه استفاده از اپ و قیمت‌ها، اشتراک، محدودیت مسئولیت و راه تماس با ما درباره این شرایط."},
     },
     "support": {
-        "en": {"title": "Support | Gheymat", "desc": "Help and contact for Gheymat."},
-        "fa": {"title": "پشتیبانی | قیمت", "desc": "راهنما و تماس با پشتیبانی «قیمت»."},
+        "en": {"title": "Gheymat support: help, FAQ and contact", "desc": "Help for Gheymat: answers to common questions about prices, widgets, the Apple Watch app and Gheymat Pro, and how to contact support."},
+        "fa": {"title": "قیمت: پشتیبانی، سوال‌های پرتکرار و تماس", "desc": "راهنمای اپ «قیمت»: جواب سوال‌های پرتکرار درباره قیمت‌ها، ویجت، اپل واچ و قیمت پرو و راه تماس با پشتیبانی، هر وقت سوالی داشتی."},
     },
 }
 for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support"):
@@ -110,6 +110,8 @@ FA_ATTR = {
     "Language": "زبان",
     "Prices screen": "صفحه قیمت‌ها",
     "Price app on Apple Watch": "اپ قیمت روی اپل واچ",
+    "Gheymat on Apple Watch": "قیمت روی اپل واچ",
+    "Gheymat prices screen": "صفحه قیمت‌ها در اپ قیمت",
     "Pro estimate screen": "صفحه برآورد پرو",
     "Converter screen": "صفحه مبدل",
     "Gold gram detail": "جزئیات قیمت گرم طلا",
@@ -263,7 +265,7 @@ class Rewriter(HTMLParser):
                 new.append(("height", height))
             else:
                 new = [(k, height if k == "height" else v) for k, v in new]
-            if not self.hero_done and any("phone" in class_tokens(e[3]) for e in self.stack if e[3]):
+            if not self.hero_done and "fetchpriority" not in keys and "lazy" not in [v for k, v in new if k == "loading"] and any("phone" in class_tokens(e[3]) for e in self.stack if e[3]):
                 new.append(("fetchpriority", "high"))
                 self.hero_done = True
             changed = True
@@ -317,6 +319,8 @@ class Rewriter(HTMLParser):
             self.out.append(text)
         if d.get("id") == "langCur" and not self.dropping():
             self.out.append(LANG_NAME[self.lang])
+        if d.get("id") == "themeCur" and not self.dropping():
+            self.out.append("System" if self.lang == "en" else "سیستم")
 
     def handle_starttag(self, tag, attrs):
         self._start(tag, attrs, False)
@@ -408,6 +412,7 @@ def head_html(lang, page, faq):
     a = L.append
     a('<meta charset="utf-8">')
     a('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
+    a('<script src="/theme.js?v=9"></script>')
     a("<title>%s</title>" % e(m["title"]))
     a('<meta name="description" content="%s">' % e(m["desc"], quote=True))
     a('<meta property="og:title" content="%s">' % e(m["ogt"], quote=True))
@@ -425,6 +430,7 @@ def head_html(lang, page, faq):
     a('<meta name="twitter:title" content="%s">' % e(m["ogt"], quote=True))
     a('<meta name="twitter:description" content="%s">' % e(m["ogd"], quote=True))
     a('<meta name="twitter:image" content="%s/img/og.jpg">' % SITE)
+    a('<meta name="twitter:image:alt" content="%s">' % e(OG_ALT[lang], quote=True))
     a('<link rel="canonical" href="%s">' % u)
     a('<link rel="alternate" hreflang="en" href="%s">' % page_url("en", page))
     a('<link rel="alternate" hreflang="fa" href="%s">' % page_url("fa", page))
@@ -432,7 +438,8 @@ def head_html(lang, page, faq):
     a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
     if page in ("index", "support"):
         a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
-    a('<meta name="theme-color" content="#050506">')
+    a('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">')
+    a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">')
     a('<meta name="apple-itunes-app" content="app-id=6823214886">')
     a('<link rel="icon" href="/img/icon.png">')
     a('<link rel="apple-touch-icon" href="/img/icon.png">')
@@ -443,13 +450,15 @@ def head_html(lang, page, faq):
     else:
         a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
         a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
-    a('<link rel="stylesheet" href="/styles.css?v=8">')
+    a('<link rel="stylesheet" href="/styles.css?v=9">')
     return "\n".join(L) + "\n"
 
 
 def render(lang, page, widgets):
     p = Rewriter(lang, page, widgets)
-    p.feed(read(page + ".html"))
+    src = read(page + ".html")
+    p.hero_done = "fetchpriority" in src
+    p.feed(src)
     p.close()
     if p.stack:
         raise ValueError("%s: unclosed %r" % (page, p.stack[-1][0]))
@@ -496,7 +505,7 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
-    for name in ("styles.css", "site.js", "_headers", "robots.txt", "404.html"):
+    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "404.html"):
         shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
     shutil.copytree(os.path.join(ROOT, "img"), os.path.join(out, "img"))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
@@ -539,7 +548,7 @@ class Text(HTMLParser):
         ignore = (
             tag in ("script", "style", "title")
             or (self.lang is not None and d.get("data-l") not in (None, self.lang))
-            or d.get("id") == "langCur"
+            or d.get("id") in ("langCur", "themeCur")
             or "data-lang-set" in d
             or "hreflang" in d
         )
@@ -620,6 +629,28 @@ def check(out):
             if exp not in s:
                 errs.append(name + ": wrong html attributes")
             t = parse(s)
+            for mt in re.finditer(r"<([a-zA-Z][a-zA-Z0-9]*)((?:\s+[^\s<>=/\"']+(?:=(?:\"[^\"]*\"|'[^']*'|[^\s>\"']+))?)*)\s*/?>", s):
+                names = re.findall(r"\s([^\s<>=/\"']+)(?:=(?:\"[^\"]*\"|'[^']*'|[^\s>\"']+))?", mt.group(2))
+                dup = sorted({x for x in names if names.count(x) > 1})
+                if dup:
+                    errs.append("%s: duplicate attribute %s on <%s>" % (name, ", ".join(dup), mt.group(1)))
+            body_s = re.sub(r"<script.*?</script>|<!--.*?-->", "", s, flags=re.S)
+            levels = [int(x) for x in re.findall(r"<h([1-6])[\s>]", body_s)]
+            if levels.count(1) != 1:
+                errs.append("%s: expected exactly one h1, found %d" % (name, levels.count(1)))
+            for prev, cur in zip(levels, levels[1:]):
+                if cur > prev + 1:
+                    errs.append("%s: heading level skipped (h%d followed by h%d)" % (name, prev, cur))
+            if not re.search(r"<a[^>]*\shref=\"#main\"", s):
+                errs.append(name + ": skip link to #main missing")
+            if not re.search(r"\sid=\"main\"", s):
+                errs.append(name + ": element with id=main missing")
+            for img in t.imgs:
+                if "lazy" == img.get("loading") and "fetchpriority" in img:
+                    errs.append("%s: img %s has both loading=lazy and fetchpriority" % (name, img.get("src")))
+            md = re.search(r'<meta name="description" content="([^"]*)">', s)
+            if md and len(html.unescape(md.group(1))) > 160:
+                errs.append("%s: meta description is %d chars, max 160" % (name, len(html.unescape(md.group(1)))))
             for img in t.imgs:
                 if not re.fullmatch(r"\d+", img.get("width", "")) or not re.fullmatch(r"\d+", img.get("height", "")):
                     errs.append("%s: img %s lacks numeric width/height" % (name, img.get("src")))
@@ -674,7 +705,7 @@ def check(out):
                     errs.append("sitemap.xml: missing " + page_url(lang, page))
     else:
         errs.append("sitemap.xml missing")
-    for name in ("styles.css", "site.js", "_headers", "robots.txt", "404.html"):
+    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "404.html"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
     if errs:

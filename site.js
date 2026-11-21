@@ -25,7 +25,7 @@
     document.querySelectorAll('details.dd[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('details.dd[open]').forEach(function (d) { d.open = false; });
+    if (e.key === 'Escape') document.querySelectorAll('details.dd[open]').forEach(function (d) { d.open = false; var m = d.querySelector('summary'); if (m) m.focus(); });
   });
   document.querySelectorAll('details.dd').forEach(function (d) {
     d.addEventListener('toggle', function () {
@@ -61,11 +61,6 @@
       }).catch(function () { status.textContent = msgs[l].fail; }).then(function () { btn.disabled = false; });
     });
   }
-
-  var faqAll = document.getElementById('faqAll');
-  function openFaq() { if (faqAll && location.hash === '#faq') faqAll.open = true; }
-  openFaq(); window.addEventListener('hashchange', openFaq);
-  document.querySelectorAll('a[href$="#faq"]').forEach(function (a) { a.addEventListener('click', function () { if (faqAll) faqAll.open = true; }); });
 
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach(function (e) { e.classList.add('in'); }); return; }
