@@ -419,7 +419,7 @@ def head_html(lang, page, faq):
     a('<meta property="og:description" content="%s">' % e(m["ogd"], quote=True))
     a('<meta property="og:type" content="website">')
     a('<meta property="og:url" content="%s">' % u)
-    a('<meta property="og:image" content="%s/img/og.jpg">' % SITE)
+    a('<meta property="og:image" content="%s/img/og.jpg?v=2">' % SITE)
     a('<meta property="og:image:width" content="1200">')
     a('<meta property="og:image:height" content="630">')
     a('<meta property="og:image:alt" content="%s">' % e(OG_ALT[lang], quote=True))
@@ -429,7 +429,7 @@ def head_html(lang, page, faq):
     a('<meta name="twitter:card" content="summary_large_image">')
     a('<meta name="twitter:title" content="%s">' % e(m["ogt"], quote=True))
     a('<meta name="twitter:description" content="%s">' % e(m["ogd"], quote=True))
-    a('<meta name="twitter:image" content="%s/img/og.jpg">' % SITE)
+    a('<meta name="twitter:image" content="%s/img/og.jpg?v=2">' % SITE)
     a('<meta name="twitter:image:alt" content="%s">' % e(OG_ALT[lang], quote=True))
     a('<link rel="canonical" href="%s">' % u)
     a('<link rel="alternate" hreflang="en" href="%s">' % page_url("en", page))
@@ -450,7 +450,7 @@ def head_html(lang, page, faq):
     else:
         a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
         a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
-    a('<link rel="stylesheet" href="/styles.css?v=11">')
+    a('<link rel="stylesheet" href="/styles.css?v=17">')
     return "\n".join(L) + "\n"
 
 
