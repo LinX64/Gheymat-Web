@@ -93,6 +93,7 @@ APP_DESC = {
 LANG_NAME = {"en": "English", "fa": "فارسی"}
 
 FA_ATTR = {
+    "Google Play, coming soon": "گوگل‌پلی، به‌زودی",
     "Main": "اصلی",
     "Footer": "پایین صفحه",
     "Theme": "ظاهر",
