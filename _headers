@@ -21,3 +21,6 @@
   Cache-Control: public, max-age=3600
 /sitemap.xml
   Cache-Control: public, max-age=3600
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
