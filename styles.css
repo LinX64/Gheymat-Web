@@ -340,6 +340,7 @@ html[data-lang="fa"] .tile:hover::after { translate: -3px 0; }
 @media (max-width: 600px) { .feat { grid-template-columns: 1fr; grid-template-rows: auto; padding-top: 24px; text-align: center; justify-items: center; } .feat-tx .sub { margin-inline: auto; } .feat-shot { padding-top: 0; height: 240px; } }
 
 .tgi { width: 20px; height: 20px; flex: none; fill: #229ED9; }
+.igi { fill: #E4405F; }
 .fstart { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 footer a.tgl { display: inline-flex; align-items: center; gap: 7px; color: var(--fg); font-weight: 500; min-height: 44px; }
 
