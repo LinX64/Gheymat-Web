@@ -401,7 +401,7 @@ def ld_json(lang, page, faq):
         u = page_url(lang, "index")
         graph = [
             {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat", "url": SITE + "/",
-             "logo": SITE + "/img/icon.png", "sameAs": [APPSTORE]},
+             "logo": SITE + "/img/icon.png", "sameAs": [APPSTORE, "https://www.instagram.com/gheymat.app/"]},
             {"@type": "WebSite", "@id": u + "#site", "url": u, "name": "Gheymat", "inLanguage": lang,
              "publisher": {"@id": SITE + "/#org"}},
             {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": "iOS, watchOS",
@@ -461,7 +461,7 @@ def head_html(lang, page, faq):
     else:
         a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
         a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
-    a('<link rel="stylesheet" href="/styles.css?v=17">')
+    a('<link rel="stylesheet" href="/styles.css?v=18">')
     return "\n".join(L) + "\n"
 
 
