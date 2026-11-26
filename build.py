@@ -14,6 +14,7 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://gheymat.pl"
 APPSTORE = "https://apps.apple.com/app/id6823214886"
+PLAY = "https://play.google.com/store/apps/details?id=com.gheymat.app"
 LANGS = ["en", "fa"]
 VOID = {"meta", "link", "img", "input", "br", "hr", "area", "base", "col", "embed", "source", "track", "wbr"}
 _IMG_HASH = {}
@@ -34,13 +35,13 @@ META = {
     "index": {
         "en": {
             "title": "Gheymat: Dollar, gold and coin prices in Tehran today",
-            "desc": "Tehran free-market rates for 36 currencies, gold, coins and Bitcoin, each with its time. Works offline, with widgets, an Apple Watch app and Gheymat Pro.",
+            "desc": "Tehran free-market rates for 36 currencies, gold, coins and Bitcoin, each with its time. For iPhone and Android, offline, with widgets and Gheymat Pro.",
             "ogt": "Gheymat",
             "ogd": "Dollar, gold and coin prices in Tehran. Always fresh, always with the time.",
         },
         "fa": {
             "title": "قیمت: قیمت دلار، طلا و سکه، نرخ روز ارز",
-            "desc": "اپ «قیمت» نرخ روز بازار آزاد تهران رو برای ۳۶ ارز، طلا، سکه و بیت‌کوین نشون می‌ده، کنار هرکدوم ساعتش هم هست. آفلاین کار می‌کنه و ویجت، اپل واچ و قیمت پرو داره.",
+            "desc": "اپ «قیمت» نرخ روز بازار آزاد تهران رو برای ۳۶ ارز، طلا، سکه و بیت‌کوین با ساعتش نشون می‌ده. برای آیفون و اندروید، آفلاین، با ویجت و قیمت پرو.",
             "ogt": "قیمت",
             "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه جدید، با ساعت آپدیت.",
         },
@@ -114,7 +115,6 @@ APP_DESC = {
 LANG_NAME = {"en": "English", "fa": "فارسی"}
 
 FA_ATTR = {
-    "Google Play, coming soon": "گوگل‌پلی، به‌زودی",
     "Main": "اصلی",
     "Footer": "پایین صفحه",
     "Theme": "ظاهر",
@@ -401,11 +401,15 @@ def ld_json(lang, page, faq):
         u = page_url(lang, "index")
         graph = [
             {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat", "url": SITE + "/",
-             "logo": SITE + "/img/icon.png", "sameAs": [APPSTORE, "https://www.instagram.com/gheymat.app/"]},
+             "logo": SITE + "/img/icon.png", "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/"]},
             {"@type": "WebSite", "@id": u + "#site", "url": u, "name": "Gheymat", "inLanguage": lang,
              "publisher": {"@id": SITE + "/#org"}},
             {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": "iOS, watchOS",
              "applicationCategory": "FinanceApplication", "url": APPSTORE, "image": SITE + "/img/icon.png",
+             "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+            {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": "Android",
+             "applicationCategory": "FinanceApplication", "url": PLAY, "image": SITE + "/img/icon.png",
              "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
         ]
@@ -681,7 +685,7 @@ def check(out):
                 if "aggregateRating" in raw or '"review"' in raw.lower() or "Review" in raw:
                     errs.append(name + ": JSON-LD has rating/review data")
                 types = [g.get("@type") for g in j["@graph"]]
-                if types != (["FAQPage"] if page == "support" else ["Organization", "WebSite", "MobileApplication"]):
+                if types != (["FAQPage"] if page == "support" else ["Organization", "WebSite", "MobileApplication", "MobileApplication"]):
                     errs.append("%s: unexpected JSON-LD types %r" % (name, types))
             hre = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', s)
             want = [("en", page_url("en", page)), ("fa", page_url("fa", page)), ("x-default", page_url("en", page))]
