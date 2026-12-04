@@ -54,7 +54,8 @@ export function validate(input, now) {
   const elapsed = Number(input?.elapsed);
   if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return { error: "too_fast" };
   if (message.length < MIN_MESSAGE) return { error: "message_short" };
-  if (email && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(email)) return { error: "email_invalid" };
+  if (!email) return { error: "email_required" };
+  if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(email)) return { error: "email_invalid" };
   return { ok: { name, email, message } };
 }
 
@@ -63,7 +64,7 @@ export function buildMime(to, form, now, id) {
   const lines = [
     `From: ${encodeWord("Gheymat site")} <${FROM}>`,
     `To: <${to}>`,
-    form.email ? `Reply-To: <${form.email}>` : null,
+    `Reply-To: <${form.email}>`,
     `Subject: ${encodeWord(subject)}`,
     `Date: ${new Date(now).toUTCString()}`,
     `Message-ID: <${id}@gheymat.pl>`,
@@ -71,8 +72,8 @@ export function buildMime(to, form, now, id) {
     "Content-Type: text/plain; charset=utf-8",
     "Content-Transfer-Encoding: base64",
     "",
-  ].filter((l) => l !== null);
-  const body = `Name: ${form.name || "-"}\nEmail: ${form.email || "-"}\n\n${form.message}\n`;
+  ];
+  const body = `Name: ${form.name || "-"}\nEmail: ${form.email}\n\n${form.message}\n`;
   return lines.join("\r\n") + "\r\n" + b64(body);
 }
 
