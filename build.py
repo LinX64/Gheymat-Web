@@ -95,11 +95,15 @@ META = {
         "fa": {"title": "قیمت: شرایط استفاده", "desc": "شرایط استفاده از اپ «قیمت» و قیمت پرو: نحوه استفاده از اپ و قیمت‌ها، اشتراک، محدودیت مسئولیت و راه تماس با ما درباره این شرایط."},
     },
     "support": {
-        "en": {"title": "Gheymat support: help, FAQ and contact", "desc": "Help for Gheymat: answers to common questions about prices, widgets, the Apple Watch app and Gheymat Pro, and how to contact support."},
-        "fa": {"title": "قیمت: پشتیبانی، سوال‌های پرتکرار و تماس", "desc": "راهنمای اپ «قیمت»: جواب سوال‌های پرتکرار درباره قیمت‌ها، ویجت، اپل واچ و قیمت پرو و راه تماس با پشتیبانی، هر وقت سوالی داشتی."},
+        "en": {"title": "Gheymat support: write to us", "desc": "Contact Gheymat support: send a question, feedback or a bug report about the app, widgets, the Apple Watch app or Gheymat Pro, and get a reply by email."},
+        "fa": {"title": "قیمت: پشتیبانی و تماس", "desc": "تماس با پشتیبانی اپ «قیمت»: سوال، پیشنهاد یا گزارش مشکل درباره اپ، ویجت، اپل واچ یا قیمت پرو رو بفرست و جوابش رو با ایمیل بگیر."},
+    },
+    "faq": {
+        "en": {"title": "Gheymat FAQ: questions and answers", "desc": "Answers to common questions about Gheymat: where prices come from, Gheymat Pro and subscriptions, deleting your account, widgets and the Apple Watch app."},
+        "fa": {"title": "قیمت: سوال‌های پرتکرار", "desc": "جواب سوال‌های پرتکرار درباره اپ «قیمت»: منبع قیمت‌ها، قیمت پرو و اشتراک، حذف حساب، ویجت و اپل واچ. اگه جوابت نبود، برامون بنویس."},
     },
 }
-for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support"):
+for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "faq"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -191,7 +195,7 @@ def have_widgets():
     return all(os.path.exists(os.path.join(ROOT, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support"]
+PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "faq"]
 
 
 def build_tag(name, attrs, selfclose=False):
@@ -393,8 +397,8 @@ class Rewriter(HTMLParser):
 
 
 def ld_json(lang, page, faq):
-    if page == "support":
-        u = page_url(lang, "support")
+    if page == "faq":
+        u = page_url(lang, "faq")
         graph = [{"@type": "FAQPage", "@id": u + "#faq", "inLanguage": lang,
                   "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     else:
@@ -451,7 +455,7 @@ def head_html(lang, page, faq):
     a('<link rel="alternate" hreflang="fa" href="%s">' % page_url("fa", page))
     a('<link rel="alternate" hreflang="x-default" href="%s">' % page_url("en", page))
     a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
-    if page in ("index", "support"):
+    if page in ("index", "faq"):
         a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
     a('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">')
     a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">')
@@ -465,7 +469,7 @@ def head_html(lang, page, faq):
     else:
         a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
         a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
-    a('<link rel="stylesheet" href="/styles.css?v=18">')
+    a('<link rel="stylesheet" href="/styles.css?v=19">')
     return "\n".join(L) + "\n"
 
 
@@ -477,7 +481,7 @@ def render(lang, page, widgets):
     p.close()
     if p.stack:
         raise ValueError("%s: unclosed %r" % (page, p.stack[-1][0]))
-    if page == "support" and not p.faq:
+    if page == "faq" and not p.faq:
         raise ValueError("no FAQ found")
     return "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
 
@@ -674,8 +678,8 @@ def check(out):
                     errs.append("%s: relative or odd %s=%r on <%s>" % (name, k, v, tag))
                 elif v.startswith("/") and not resolves(out, v):
                     errs.append("%s: %s=%r does not resolve to a file" % (name, k, v))
-            if len(t.lds) != (1 if page in ("index", "support") else 0):
-                errs.append("%s: expected %d JSON-LD blocks, found %d" % (name, 1 if page in ("index", "support") else 0, len(t.lds)))
+            if len(t.lds) != (1 if page in ("index", "faq") else 0):
+                errs.append("%s: expected %d JSON-LD blocks, found %d" % (name, 1 if page in ("index", "faq") else 0, len(t.lds)))
             for raw in t.lds:
                 try:
                     j = json.loads(raw)
@@ -685,7 +689,7 @@ def check(out):
                 if "aggregateRating" in raw or '"review"' in raw.lower() or "Review" in raw:
                     errs.append(name + ": JSON-LD has rating/review data")
                 types = [g.get("@type") for g in j["@graph"]]
-                if types != (["FAQPage"] if page == "support" else ["Organization", "WebSite", "MobileApplication", "MobileApplication"]):
+                if types != (["FAQPage"] if page == "faq" else ["Organization", "WebSite", "MobileApplication", "MobileApplication"]):
                     errs.append("%s: unexpected JSON-LD types %r" % (name, types))
             hre = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', s)
             want = [("en", page_url("en", page)), ("fa", page_url("fa", page)), ("x-default", page_url("en", page))]
