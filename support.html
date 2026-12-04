@@ -42,50 +42,26 @@
   </div>
 </header>
 <main class="wrap doc support" id="main">
-<h1><span data-l="en">Support</span><span data-l="fa">پشتیبانی</span></h1><h2 id="contact"><span data-l="en">Contact</span><span data-l="fa">تماس</span></h2>
+<h1 id="contact"><span data-l="en">Support</span><span data-l="fa">پشتیبانی</span></h1>
+<p><span data-l="en">Have a question? The <a href="/faq">FAQ</a> may already answer it. If not, write to us here.</span><span data-l="fa">سوالی داری؟ شاید جوابش تو <a href="/faq">سوال‌های پرتکرار</a> باشه. اگه نبود، همین‌جا برامون بنویس.</span></p>
 <form id="contactForm" class="cform" novalidate>
 <label for="cName"><span data-l="en">Name (optional)</span><span data-l="fa">نام (اختیاری)</span></label>
 <input id="cName" name="name" type="text" maxlength="80" autocomplete="name">
-<label for="cEmail"><span data-l="en">Email, so we can reply (optional)</span><span data-l="fa">ایمیل، که جوابت رو بدیم (اختیاری)</span></label>
-<input id="cEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email">
+<label for="cEmail"><span data-l="en">Email, so we can reply</span><span data-l="fa">ایمیل، که جوابت رو بدیم</span></label>
+<input id="cEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="cEmailErr">
+<p class="cerr" id="cEmailErr"></p>
 <label for="cMsg"><span data-l="en">Message</span><span data-l="fa">پیام</span></label>
-<textarea id="cMsg" name="message" rows="6" maxlength="3000" required></textarea>
+<textarea id="cMsg" name="message" rows="6" maxlength="3000" required aria-describedby="cMsgErr"></textarea>
+<p class="cerr" id="cMsgErr"></p>
 <input class="hp" id="cHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" type="submit" id="cSend"><span data-l="en">Send</span><span data-l="fa">ارسال</span></button>
+<div class="cbar" id="cBar" aria-hidden="true" hidden><span></span></div>
 <p class="cstatus" id="cStatus" role="status" aria-live="polite"></p>
 </form>
-<h2><span data-l="en">Delete your account</span><span data-l="fa">حذف حساب</span></h2><p><span data-l="en">Open Settings &gt; Account &gt; Delete account in the app. It removes your account for good.</span><span data-l="fa">تو اپ برو تنظیمات &gt; حساب &gt; حذف حساب. حسابت برای همیشه پاک می‌شه.</span></p><h2 id="faq"><span data-l="en">Questions</span><span data-l="fa">سوال‌ها</span></h2>
-<h3><span data-l="en">Prices and data</span><span data-l="fa">قیمت‌ها و داده</span></h3>
-<div class="faq">
-<details><summary><span data-l="en">Where do the prices come from?</span><span data-l="fa">قیمت‌ها از کجا میان؟</span></summary><p><span data-l="en">Public Iranian market data, refreshed every few minutes. Each price shows its time.</span><span data-l="fa">داده‌های عمومی بازار ایران، هر چند دقیقه یه بار آپدیت می‌شه. کنار هر قیمت ساعتش هم هست.</span></p></details>
-<details><summary><span data-l="en">Prices look stale or wrong</span><span data-l="fa">قیمت‌ها قدیمی یا اشتباه به نظر می‌رسن</span></summary><p><span data-l="en">Every price shows the time it is from. Upstream market data updates on its own schedule and is not updated to the second. If it has been stuck for a long time, pull down on the Prices screen to refresh and check your internet connection.</span><span data-l="fa">کنار هر قیمت ساعتش نوشته شده. داده‌های بازار طبق برنامه خودشون آپدیت می‌شن و ثانیه‌به‌ثانیه نیستن. اگه مدت زیادیه تکون نخورده، تو صفحه قیمت‌ها صفحه رو بکش پایین تا آپدیت بشه و نتت رو هم چک کن.</span></p></details>
-<details><summary><span data-l="en">What can I see?</span><span data-l="fa">چی رو می‌تونم ببینم؟</span></summary><p><span data-l="en">Buy and sell prices for 36 currencies, gold, coins and Bitcoin.</span><span data-l="fa">قیمت خرید و فروش ۳۶ ارز، طلا، سکه و بیت‌کوین.</span></p></details>
-<details><summary><span data-l="en">Does it work offline?</span><span data-l="fa">بدون اینترنت کار می‌کنه؟</span></summary><p><span data-l="en">Yes. Your last prices stay on screen with their time.</span><span data-l="fa">آره. آخرین قیمت‌ها با زمانشون رو صفحه می‌مونن.</span></p></details>
-<details><summary><span data-l="en">Why is there no history for gold and coins?</span><span data-l="fa">چرا برای طلا و سکه تاریخچه نیست؟</span></summary><p><span data-l="en">The dollar and main currencies have daily history from 2018. Gold and coins have no history chart yet.</span><span data-l="fa">دلار و ارزهای اصلی تاریخچه روزانه از ۱۳۹۷ دارن. برای طلا و سکه هنوز نمودار تاریخچه نیست.</span></p></details>
-</div>
-<h3><span data-l="en">Pro and subscriptions</span><span data-l="fa">پرو و اشتراک</span></h3>
-<div class="faq">
-<details><summary><span data-l="en">Is it free?</span><span data-l="fa">رایگانه؟</span></summary><p><span data-l="en">Prices, charts, converter, widgets, watch app and alerts are free. Pro adds estimates, news, Ask and the Pro tools.</span><span data-l="fa">قیمت‌ها، نمودار، مبدل، ویجت، اپ ساعت و هشدار رایگانن. پرو برآورد، خبر، «از قیمت بپرس» و ابزارهای پرو رو اضافه می‌کنه.</span></p></details>
-<details><summary><span data-l="en">Is the estimate financial advice?</span><span data-l="fa">برآورد توصیه مالیه؟</span></summary><p><span data-l="en">No. It is statistical and can be wrong. Without enough confidence, Gheymat shows nothing. Gheymat shows market prices, charts and estimates, and none of it is financial advice.</span><span data-l="fa">نه. آماریه و ممکنه اشتباه باشه. اگه اطمینان کافی نباشه، چیزی نشون داده نمی‌شه. «قیمت» قیمت بازار، نمودار و برآورد نشون می‌ده و هیچ‌کدومشون توصیه مالی نیست.</span></p></details>
-<details><summary><span data-l="en">What does Ask Gheymat send?</span><span data-l="fa">«از قیمت بپرس» چی می‌فرسته؟</span></summary><p><span data-l="en">Your question plus a small snapshot of rates and headlines, sent to a language model through Gheymat's service. Not linked to your name.</span><span data-l="fa">سوالت و یه خلاصه کوچیک از نرخ‌ها و تیترها، از طریق سرویس «قیمت» به یه مدل زبانی. به اسم تو وصل نیست.</span></p></details>
-<details><summary><span data-l="en">Do I need an account?</span><span data-l="fa">حساب لازمه؟</span></summary><p><span data-l="en">Only to subscribe to Pro. Prices never ask for one.</span><span data-l="fa">فقط برای اشتراک پرو. دیدن قیمت‌ها هیچ‌وقت حساب نمی‌خواد.</span></p></details>
-<details><summary><span data-l="en">Is there a free trial?</span><span data-l="fa">دوره رایگان داره؟</span></summary><p><span data-l="en">Yes, 7 days on the yearly plan. The price and the trial are shown before you buy.</span><span data-l="fa">آره، ۷ روز تو طرح سالانه. قیمت و دوره رایگان قبل از خرید نشون داده می‌شه.</span></p></details>
-<details><summary><span data-l="en">How do I manage, cancel or restore Pro?</span><span data-l="fa">چطور پرو رو مدیریت، لغو یا بازیابی کنم؟</span></summary><p><span data-l="en">On iPhone, manage or cancel Gheymat Pro in your Apple ID settings. On Android, use Google Play → Payments &amp; subscriptions → Subscriptions. To restore, tap Restore on the Pro screen in the app. Refund requests go to Apple or Google Play, wherever you bought.</span><span data-l="fa">روی آیفون، قیمت پرو رو تو تنظیمات اپل آی‌دی مدیریت یا لغو کن. روی اندروید، از گوگل‌پلی ← پرداخت‌ها و اشتراک‌ها ← اشتراک‌ها. برای بازیابی، تو صفحه پرو دکمه بازیابی رو بزن. درخواست بازپرداخت هم با اپل یا گوگل‌پلیه، هرجا که خریدی.</span></p></details>
-</div>
-<h3><span data-l="en">App and devices</span><span data-l="fa">اپ و دستگاه‌ها</span></h3>
-<div class="faq">
-<details><summary><span data-l="en">Does it have ads or tracking?</span><span data-l="fa">تبلیغ یا ردیابی داره؟</span></summary><p><span data-l="en">No ads and no tracking.</span><span data-l="fa">بدون تبلیغ و بدون ردیابی.</span></p></details>
-<details><summary><span data-l="en">Is there an Android app?</span><span data-l="fa">اپ اندروید داره؟</span></summary><p><span data-l="en">Yes, on <a href="https://play.google.com/store/apps/details?id=com.gheymat.app">Google Play</a>, with the same prices, widgets and Gheymat Pro.</span><span data-l="fa">آره، تو <a href="https://play.google.com/store/apps/details?id=com.gheymat.app">گوگل‌پلی</a> هست، با همون قیمت‌ها، ویجت‌ها و قیمت پرو.</span></p></details>
-<details><summary><span data-l="en">Is there an Apple Watch app?</span><span data-l="fa">اپ اپل واچ داره؟</span></summary><p><span data-l="en">Yes, and it is free.</span><span data-l="fa">آره، و رایگانه.</span></p></details>
-<details><summary><span data-l="en">Which widgets are there?</span><span data-l="fa">چه ویجت‌هایی داره؟</span></summary><p><span data-l="en">Widgets for your Home Screen, Lock Screen and StandBy.</span><span data-l="fa">ویجت برای صفحه اصلی، صفحه قفل و استندبای.</span></p></details>
-<details><summary><span data-l="en">Can I set price alerts?</span><span data-l="fa">می‌شه هشدار قیمت گذاشت؟</span></summary><p><span data-l="en">Yes. The app has price alerts, plus Siri and Shortcuts.</span><span data-l="fa">آره. اپ هشدار قیمت داره، و سیری و میان‌برها.</span></p></details>
-<details><summary><span data-l="en">Toman or rial? Persian?</span><span data-l="fa">تومان یا ریال؟ فارسی؟</span></summary><p><span data-l="en">You can pick toman or rial, and list or cards. The app is fully in Persian: right-to-left, Jalali dates and Persian digits.</span><span data-l="fa">می‌تونی تومان یا ریال و فهرست یا کارت رو انتخاب کنی. اپ فارسی کامله: راست‌به‌چپ، تاریخ شمسی و ارقام فارسی.</span></p></details>
-<details><summary><span data-l="en">Is Gheymat affiliated with a rate website?</span><span data-l="fa">«قیمت» به سایت نرخ ارز وابسته‌ست؟</span></summary><p><span data-l="en">No. Gheymat is independent and not affiliated with any exchange-rate website.</span><span data-l="fa">نه. «قیمت» مستقله و به هیچ وب‌سایت نرخ ارزی وابسته نیست.</span></p></details>
-</div>
 <p><a href="/privacy"><span data-l="en">Privacy Policy</span><span data-l="fa">سیاست حریم خصوصی</span></a> · <a href="/terms"><span data-l="en">Terms of Use</span><span data-l="fa">شرایط استفاده</span></a></p>
 </main>
 <footer><div class="wrap"><div class="fstart"><span>© 2026 <span data-l="en">Gheymat</span><span data-l="fa">قیمت</span></span><a class="tgl" href="https://t.me/gheymat_fresh" rel="noopener"><svg class="tgi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1 .4-1 1.1-.2 1.4l4.7 1.5 1.8 5.6c.2.6.4.8.9.8s.7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3-14.4c.3-1.3-.5-1.9-1.3-1.6zM8.3 13.3l9.200-5.8c.4-.3.800-.1.5.2l-7.600 6.900-.3 3.300z"/></svg><span data-l="en">Telegram channel</span><span data-l="fa">کانال تلگرام</span></a><a class="tgl" href="https://www.instagram.com/gheymat.app/" rel="noopener"><svg class="tgi igi" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.3-4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg><span data-l="en">Instagram</span><span data-l="fa">اینستاگرام</span></a></div>
 <nav aria-label="Footer"><a href="/about"><span data-l="en">About</span><span data-l="fa">درباره</span></a>
-      <a href="/privacy"><span data-l="en">Privacy</span><span data-l="fa">حریم خصوصی</span></a><a href="/terms"><span data-l="en">Terms</span><span data-l="fa">شرایط</span></a><a href="/support"><span data-l="en">Support</span><span data-l="fa">پشتیبانی</span></a></nav></div></footer>
-<script src="/site.js?v=10"></script>
+      <a href="/privacy"><span data-l="en">Privacy</span><span data-l="fa">حریم خصوصی</span></a><a href="/terms"><span data-l="en">Terms</span><span data-l="fa">شرایط</span></a><a href="/faq"><span data-l="en">FAQ</span><span data-l="fa">سوال‌ها</span></a><a href="/support"><span data-l="en">Support</span><span data-l="fa">پشتیبانی</span></a></nav></div></footer>
+<script src="/site.js?v=11"></script>
 </body></html>

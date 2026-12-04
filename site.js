@@ -36,29 +36,71 @@
   var form = document.getElementById('contactForm');
   if (form) {
     var opened = Date.now();
+    var busy = false;
     var status = document.getElementById('cStatus');
+    var bar = document.getElementById('cBar');
+    var btn = document.getElementById('cSend');
+    var emailRe = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
     var msgs = {
-      en: { sending: 'Sending…', ok: 'Sent. Thank you.', short: 'Please write a little more.', email: 'That email looks wrong.', fast: 'Please wait a moment and send again.', limit: 'Too many messages. Try again later.', fail: 'Could not send. Try again later.' },
-      fa: { sending: 'در حال ارسال…', ok: 'ارسال شد. سپاس.', short: 'کمی بیشتر بنویسید.', email: 'ایمیل درست نیست.', fast: 'کمی صبر کنید و دوباره بفرستید.', limit: 'پیام‌های زیاد. بعداً دوباره تلاش کنید.', fail: 'ارسال نشد. بعداً دوباره تلاش کنید.' }
+      en: { sending: 'Sending…', ok: 'Sent. Thank you.', needMessage: 'Write your message.', short: 'Please write a little more.', needEmail: 'Enter your email so we can reply.', email: 'That email looks wrong.', limit: 'Too many messages. Try again later.', fail: 'Something went wrong. Please try again.' },
+      fa: { sending: 'در حال ارسال…', ok: 'ارسال شد. سپاس.', needMessage: 'پیام‌تان را بنویسید.', short: 'کمی بیشتر بنویسید.', needEmail: 'ایمیل‌تان را وارد کنید تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌های زیاد. بعداً دوباره تلاش کنید.', fail: 'مشکلی پیش آمد. دوباره تلاش کنید.' }
     };
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var l = root.getAttribute('data-lang') === 'fa' ? 'fa' : 'en';
-      var btn = document.getElementById('cSend');
-      status.textContent = msgs[l].sending;
-      btn.disabled = true;
+    function say(kind, text) { status.textContent = text; status.className = 'cstatus' + (kind ? ' ' + kind : ''); }
+    function fieldError(el, text) {
+      document.getElementById(el.id + 'Err').textContent = text || '';
+      if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    }
+    function setBusy(on) {
+      busy = on;
+      btn.disabled = on;
+      bar.hidden = !on;
+      if (on) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
+    }
+    [form.email, form.message].forEach(function (el) {
+      el.addEventListener('input', function () { fieldError(el, ''); });
+    });
+    function send(m, body) {
+      var ctl = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
       fetch('/api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: form.name.value, email: form.email.value, message: form.message.value, website: form.website.value, elapsed: Date.now() - opened })
-      }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); }).then(function (x) {
-        if (x.s === 200) { status.textContent = msgs[l].ok; form.reset(); opened = Date.now(); }
-        else if (x.j && x.j.error === 'message_short') status.textContent = msgs[l].short;
-        else if (x.j && x.j.error === 'email_invalid') status.textContent = msgs[l].email;
-        else if (x.j && x.j.error === 'too_fast') status.textContent = msgs[l].fast;
-        else if (x.s === 429) status.textContent = msgs[l].limit;
-        else status.textContent = msgs[l].fail;
-      }).catch(function () { status.textContent = msgs[l].fail; }).then(function () { btn.disabled = false; });
+        body: JSON.stringify(body),
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (j) { return { s: r.status, ok: !!(j && j.ok), code: j && j.error }; });
+      }).then(function (x) {
+        if (x.s === 200 && x.ok) { say('ok', m.ok); form.reset(); opened = Date.now(); return; }
+        say('', '');
+        if (x.code === 'email_required' || x.code === 'email_invalid') { fieldError(form.email, x.code === 'email_required' ? m.needEmail : m.email); form.email.focus(); }
+        else if (x.code === 'message_short') { fieldError(form.message, m.short); form.message.focus(); }
+        else if (x.s === 429) say('err', m.limit);
+        else say('err', m.fail);
+      }).catch(function () {
+        say('err', m.fail);
+      }).then(function () {
+        clearTimeout(timer);
+        setBusy(false);
+        if (document.activeElement === document.body) btn.focus();
+      });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var m = msgs[root.getAttribute('data-lang')] || msgs.en;
+      var email = form.email.value.trim();
+      var message = form.message.value.trim();
+      var emailErr = !email ? m.needEmail : !emailRe.test(email) ? m.email : '';
+      var messageErr = !message ? m.needMessage : message.length < 10 ? m.short : '';
+      fieldError(form.email, emailErr);
+      fieldError(form.message, messageErr);
+      if (emailErr || messageErr) { say('', ''); (emailErr ? form.email : form.message).focus(); return; }
+      setBusy(true);
+      say('', m.sending);
+      var wait = Math.max(0, 2600 - (Date.now() - opened));
+      setTimeout(function () {
+        send(m, { name: form.name.value, email: email, message: message, website: form.website.value, elapsed: Date.now() - opened });
+      }, wait);
     });
   }
 
