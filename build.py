@@ -95,8 +95,12 @@ META = {
         "fa": {"title": "قیمت: شرایط استفاده", "desc": "شرایط استفاده از اپ «قیمت» و قیمت پرو: نحوه استفاده از اپ و قیمت‌ها، اشتراک، محدودیت مسئولیت و راه تماس با ما درباره این شرایط."},
     },
     "support": {
-        "en": {"title": "Gheymat support: help, FAQ and contact", "desc": "Help for Gheymat: answers to common questions about prices, widgets, the Apple Watch app and Gheymat Pro, and how to contact support."},
-        "fa": {"title": "قیمت: پشتیبانی، سوال‌های پرتکرار و تماس", "desc": "راهنمای اپ «قیمت»: جواب سوال‌های پرتکرار درباره قیمت‌ها، ویجت، اپل واچ و قیمت پرو و راه تماس با پشتیبانی، هر وقت سوالی داشتی."},
+        "en": {"title": "Gheymat support: write to us", "desc": "Contact Gheymat support: send a question, feedback or a bug report about the app, widgets, the Apple Watch app or Gheymat Pro, and get a reply by email."},
+        "fa": {"title": "قیمت: پشتیبانی و تماس", "desc": "تماس با پشتیبانی اپ «قیمت»: سوال، پیشنهاد یا گزارش مشکل درباره اپ، ویجت، اپل واچ یا قیمت پرو رو بفرست و جوابش رو با ایمیل بگیر."},
+    },
+    "faq": {
+        "en": {"title": "Gheymat FAQ: questions and answers", "desc": "Answers to common questions about Gheymat: where prices come from, Gheymat Pro and subscriptions, deleting your account, widgets and the Apple Watch app."},
+        "fa": {"title": "قیمت: سوال‌های پرتکرار", "desc": "جواب سوال‌های پرتکرار درباره اپ «قیمت»: منبع قیمت‌ها، قیمت پرو و اشتراک، حذف حساب، ویجت و اپل واچ. اگه جوابت نبود، برامون بنویس."},
     },
 }
 TRANSLATED_META = {
@@ -109,6 +113,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat Datenschutzerklärung", "desc": "Wie Gheymat mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
         "terms": {"title": "Gheymat Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
         "support": {"title": "Gheymat Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
+        "faq": {"title": "Gheymat FAQ: Fragen und Antworten", "desc": "Antworten auf häufige Fragen zu Gheymat: woher die Preise kommen, Gheymat Pro und Abos, Konto löschen, Widgets und die Apple-Watch-App."},
     },
     "fr": {
         "index": {"title": "Gheymat : prix du dollar, de l'or et des pièces à Téhéran aujourd'hui", "desc": "Cours du marché libre à Téhéran : 36 devises, or, pièces et Bitcoin, avec l'heure. Pour iPhone et Android, hors ligne, avec widgets et Gheymat Pro.", "ogt": "Gheymat", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
@@ -119,6 +124,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat : politique de confidentialité", "desc": "Comment Gheymat traite vos données : ce que l'app et ce site collectent, ce qui reste sur votre appareil, et comment nous contacter."},
         "terms": {"title": "Gheymat : conditions d'utilisation", "desc": "Conditions de Gheymat et Gheymat Pro : utilisation de l'app et des prix, abonnements, limites de responsabilité et contact pour ces conditions."},
         "support": {"title": "Gheymat : assistance, FAQ et contact", "desc": "Aide pour Gheymat : réponses aux questions fréquentes sur les prix, les widgets, l'app Apple Watch et Gheymat Pro, et contact du support."},
+        "faq": {"title": "Gheymat : FAQ, questions et réponses", "desc": "Réponses aux questions fréquentes sur Gheymat : d'où viennent les prix, Gheymat Pro et abonnements, suppression du compte, widgets et app Apple Watch."},
     },
     "es": {
         "index": {"title": "Gheymat: precios del dólar, el oro y las monedas en Teherán hoy", "desc": "Cotizaciones del mercado libre de Teherán: 36 divisas, oro, monedas y Bitcoin, con su hora. Para iPhone y Android, sin conexión, con widgets y Pro.", "ogt": "Gheymat", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
@@ -129,6 +135,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat: política de privacidad", "desc": "Cómo gestiona Gheymat tus datos: qué recopilan la app y este sitio, qué se queda en tu dispositivo y cómo contactarnos por preguntas de privacidad."},
         "terms": {"title": "Gheymat: términos de uso", "desc": "Términos de uso de Gheymat y Gheymat Pro: cómo usar la app y sus precios, suscripciones, límites de responsabilidad y cómo contactarnos sobre estos términos."},
         "support": {"title": "Gheymat: soporte, preguntas frecuentes y contacto", "desc": "Ayuda para Gheymat: respuestas a preguntas comunes sobre precios, widgets, la app de Apple Watch y Gheymat Pro, y cómo contactar con soporte."},
+        "faq": {"title": "Gheymat: preguntas frecuentes y respuestas", "desc": "Respuestas a preguntas comunes sobre Gheymat: de dónde salen los precios, Gheymat Pro y suscripciones, eliminar tu cuenta, widgets y la app de Apple Watch."},
     },
     "it": {
         "index": {"title": "Gheymat: prezzi del dollaro, dell'oro e delle monete a Teheran oggi", "desc": "Quotazioni del mercato libero di Teheran per 36 valute, oro, monete e Bitcoin, con orario. Per iPhone e Android, offline, con widget e Gheymat Pro.", "ogt": "Gheymat", "ogd": "Prezzi del dollaro, dell'oro e delle monete a Teheran. Sempre aggiornati, sempre con l'orario."},
@@ -139,6 +146,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat: informativa sulla privacy", "desc": "Come Gheymat gestisce i tuoi dati: cosa raccolgono l'app e questo sito, cosa resta sul tuo dispositivo e come contattarci per domande sulla privacy."},
         "terms": {"title": "Gheymat: termini di utilizzo", "desc": "Termini di utilizzo di Gheymat e Gheymat Pro: come usare l'app e i suoi prezzi, abbonamenti, limiti di responsabilità e come contattarci su questi termini."},
         "support": {"title": "Gheymat: assistenza, FAQ e contatti", "desc": "Aiuto per Gheymat: risposte alle domande più frequenti su prezzi, widget, app per Apple Watch e Gheymat Pro, e come contattare l'assistenza."},
+        "faq": {"title": "Gheymat: FAQ, domande e risposte", "desc": "Risposte alle domande più frequenti su Gheymat: da dove vengono i prezzi, Gheymat Pro e abbonamenti, eliminare l'account, widget e app per Apple Watch."},
     },
     "nl": {
         "index": {"title": "Gheymat: dollar-, goud- en muntprijzen in Teheran vandaag", "desc": "Vrijemarktkoersen uit Teheran voor 36 valuta's, goud, munten en Bitcoin, elk met het tijdstip. Voor iPhone en Android, offline, met widgets en Gheymat Pro.", "ogt": "Gheymat", "ogd": "Dollar-, goud- en muntprijzen in Teheran. Altijd actueel, altijd met het tijdstip."},
@@ -149,6 +157,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat: privacybeleid", "desc": "Hoe Gheymat met je gegevens omgaat: wat de app en deze website verzamelen, wat op je apparaat blijft en hoe je ons bereikt met privacyvragen."},
         "terms": {"title": "Gheymat: gebruiksvoorwaarden", "desc": "Gebruiksvoorwaarden van Gheymat en Gheymat Pro: gebruik van de app en prijzen, abonnementen, aansprakelijkheid en contact over deze voorwaarden."},
         "support": {"title": "Gheymat: hulp, veelgestelde vragen en contact", "desc": "Hulp voor Gheymat: antwoorden op veelgestelde vragen over prijzen, widgets, de Apple Watch-app en Gheymat Pro, en hoe je support bereikt."},
+        "faq": {"title": "Gheymat: veelgestelde vragen en antwoorden", "desc": "Antwoorden op veelgestelde vragen over Gheymat: herkomst van de prijzen, Gheymat Pro en abonnementen, je account verwijderen, widgets en de Apple Watch-app."},
     },
     "tr": {
         "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran serbest piyasa kurları: 36 para birimi, altın, sikke ve Bitcoin, her biri saatiyle. iPhone ve Android için, çevrimdışı, widget ve Gheymat Pro ile.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
@@ -159,13 +168,14 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat gizlilik politikası", "desc": "Gheymat verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
         "terms": {"title": "Gheymat kullanım koşulları", "desc": "Gheymat ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
         "support": {"title": "Gheymat destek: yardım, SSS ve iletişim", "desc": "Gheymat yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destekle nasıl iletişime geçeceğiniz."},
+        "faq": {"title": "Gheymat SSS: sorular ve yanıtlar", "desc": "Gheymat hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
     },
 }
 for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support"):
+for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "faq"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -408,7 +418,7 @@ def have_widgets():
     return all(os.path.exists(os.path.join(ROOT, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support"]
+PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "faq"]
 
 
 def build_tag(name, attrs, selfclose=False):
@@ -610,8 +620,8 @@ class Rewriter(HTMLParser):
 
 
 def ld_json(lang, page, faq):
-    if page == "support":
-        u = page_url(lang, "support")
+    if page == "faq":
+        u = page_url(lang, "faq")
         graph = [{"@type": "FAQPage", "@id": u + "#faq", "inLanguage": lang,
                   "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     else:
@@ -669,7 +679,7 @@ def head_html(lang, page, faq):
         a('<link rel="alternate" hreflang="%s" href="%s">' % (_l, page_url(_l, page)))
     a('<link rel="alternate" hreflang="x-default" href="%s">' % page_url("en", page))
     a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
-    if page in ("index", "support"):
+    if page in ("index", "faq"):
         a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
     a('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">')
     a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">')
@@ -683,7 +693,7 @@ def head_html(lang, page, faq):
     else:
         a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
         a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
-    a('<link rel="stylesheet" href="/styles.css?v=18">')
+    a('<link rel="stylesheet" href="/styles.css?v=19">')
     return "\n".join(L) + "\n"
 
 
@@ -695,7 +705,7 @@ def render(lang, page, widgets):
     p.close()
     if p.stack:
         raise ValueError("%s: unclosed %r" % (page, p.stack[-1][0]))
-    if page == "support" and not p.faq:
+    if page == "faq" and not p.faq:
         raise ValueError("no FAQ found")
     return "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
 
@@ -894,8 +904,8 @@ def check(out):
                     errs.append("%s: relative or odd %s=%r on <%s>" % (name, k, v, tag))
                 elif v.startswith("/") and not resolves(out, v):
                     errs.append("%s: %s=%r does not resolve to a file" % (name, k, v))
-            if len(t.lds) != (1 if page in ("index", "support") else 0):
-                errs.append("%s: expected %d JSON-LD blocks, found %d" % (name, 1 if page in ("index", "support") else 0, len(t.lds)))
+            if len(t.lds) != (1 if page in ("index", "faq") else 0):
+                errs.append("%s: expected %d JSON-LD blocks, found %d" % (name, 1 if page in ("index", "faq") else 0, len(t.lds)))
             for raw in t.lds:
                 try:
                     j = json.loads(raw)
@@ -905,7 +915,7 @@ def check(out):
                 if "aggregateRating" in raw or '"review"' in raw.lower() or "Review" in raw:
                     errs.append(name + ": JSON-LD has rating/review data")
                 types = [g.get("@type") for g in j["@graph"]]
-                if types != (["FAQPage"] if page == "support" else ["Organization", "WebSite", "MobileApplication", "MobileApplication"]):
+                if types != (["FAQPage"] if page == "faq" else ["Organization", "WebSite", "MobileApplication", "MobileApplication"]):
                     errs.append("%s: unexpected JSON-LD types %r" % (name, types))
             hre = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', s)
             want = [(_l, page_url(_l, page)) for _l in LANGS] + [("x-default", page_url("en", page))]

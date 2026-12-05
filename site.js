@@ -36,36 +36,77 @@
   var form = document.getElementById('contactForm');
   if (form) {
     var opened = Date.now();
+    var busy = false;
     var status = document.getElementById('cStatus');
+    var bar = document.getElementById('cBar');
+    var btn = document.getElementById('cSend');
+    var emailRe = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
     var msgs = {
-      en: { sending: 'Sending…', ok: 'Sent. Thank you.', short: 'Please write a little more.', email: 'That email looks wrong.', fast: 'Please wait a moment and send again.', limit: 'Too many messages. Try again later.', fail: 'Could not send. Try again later.' },
-      fa: { sending: 'در حال ارسال…', ok: 'ارسال شد. سپاس.', short: 'کمی بیشتر بنویسید.', email: 'ایمیل درست نیست.', fast: 'کمی صبر کنید و دوباره بفرستید.', limit: 'پیام‌های زیاد. بعداً دوباره تلاش کنید.', fail: 'ارسال نشد. بعداً دوباره تلاش کنید.' },
-      de: { sending: 'Wird gesendet…', ok: 'Gesendet. Danke dir.', short: 'Schreib bitte etwas mehr.', email: 'Die E-Mail-Adresse sieht falsch aus.', fast: 'Warte kurz und sende es dann noch einmal.', limit: 'Zu viele Nachrichten. Versuch es später noch einmal.', fail: 'Senden fehlgeschlagen. Versuch es später noch einmal.' },
-      fr: { sending: 'Envoi en cours…', ok: 'Envoyé. Merci.', short: 'Écris un peu plus, s\'il te plaît.', email: 'Cette adresse e-mail semble incorrecte.', fast: 'Attends un instant puis renvoie-le.', limit: 'Trop de messages. Réessaie plus tard.', fail: 'Envoi impossible. Réessaie plus tard.' },
-      es: { sending: 'Enviando…', ok: 'Enviado. Gracias.', short: 'Escribe un poco más, por favor.', email: 'Ese correo electrónico parece incorrecto.', fast: 'Espera un momento y vuelve a enviarlo.', limit: 'Demasiados mensajes. Inténtalo más tarde.', fail: 'No se pudo enviar. Inténtalo más tarde.' },
-      it: { sending: 'Invio in corso…', ok: 'Inviato. Grazie.', short: 'Scrivi un po\' di più, per favore.', email: 'Questo indirizzo email sembra sbagliato.', fast: 'Attendi un momento e invia di nuovo.', limit: 'Troppi messaggi. Riprova più tardi.', fail: 'Invio non riuscito. Riprova più tardi.' },
-      nl: { sending: 'Bezig met verzenden…', ok: 'Verzonden. Bedankt.', short: 'Schrijf wat meer, alsjeblieft.', email: 'Dat e-mailadres lijkt niet te kloppen.', fast: 'Wacht even en stuur het opnieuw.', limit: 'Te veel berichten. Probeer het later opnieuw.', fail: 'Verzenden mislukt. Probeer het later opnieuw.' },
-      tr: { sending: 'Gönderiliyor…', ok: 'Gönderildi. Teşekkürler.', short: 'Lütfen biraz daha uzun yazın.', email: 'E-posta adresi yanlış görünüyor.', fast: 'Lütfen biraz bekleyip yeniden gönderin.', limit: 'Çok fazla mesaj. Daha sonra tekrar deneyin.', fail: 'Gönderilemedi. Daha sonra tekrar deneyin.' }
+      en: { sending: 'Sending…', ok: 'Sent. Thank you.', needMessage: 'Write your message.', short: 'Please write a little more.', needEmail: 'Enter your email so we can reply.', email: 'That email looks wrong.', limit: 'Too many messages. Try again later.', fail: 'Something went wrong. Please try again.' },
+      fa: { sending: 'در حال ارسال…', ok: 'ارسال شد. سپاس.', needMessage: 'پیام‌تان را بنویسید.', short: 'کمی بیشتر بنویسید.', needEmail: 'ایمیل‌تان را وارد کنید تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌های زیاد. بعداً دوباره تلاش کنید.', fail: 'مشکلی پیش آمد. دوباره تلاش کنید.' },
+      de: { sending: 'Wird gesendet…', ok: 'Gesendet. Danke dir.', needMessage: 'Schreib deine Nachricht.', short: 'Schreib bitte etwas mehr.', needEmail: 'Gib deine E-Mail-Adresse an, damit wir antworten können.', email: 'Die E-Mail-Adresse sieht falsch aus.', limit: 'Zu viele Nachrichten. Versuch es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal.' },
+      fr: { sending: 'Envoi en cours…', ok: 'Envoyé. Merci.', needMessage: 'Écris ton message.', short: 'Écris un peu plus, s\'il te plaît.', needEmail: 'Indique ton e-mail pour que nous puissions répondre.', email: 'Cette adresse e-mail semble incorrecte.', limit: 'Trop de messages. Réessaie plus tard.', fail: 'Un problème est survenu. Réessaie, s\'il te plaît.' },
+      es: { sending: 'Enviando…', ok: 'Enviado. Gracias.', needMessage: 'Escribe tu mensaje.', short: 'Escribe un poco más, por favor.', needEmail: 'Indica tu correo para que podamos responderte.', email: 'Ese correo electrónico parece incorrecto.', limit: 'Demasiados mensajes. Inténtalo más tarde.', fail: 'Algo salió mal. Inténtalo de nuevo, por favor.' },
+      it: { sending: 'Invio in corso…', ok: 'Inviato. Grazie.', needMessage: 'Scrivi il tuo messaggio.', short: 'Scrivi un po\' di più, per favore.', needEmail: 'Inserisci la tua email così possiamo risponderti.', email: 'Questo indirizzo email sembra sbagliato.', limit: 'Troppi messaggi. Riprova più tardi.', fail: 'Qualcosa è andato storto. Riprova, per favore.' },
+      nl: { sending: 'Bezig met verzenden…', ok: 'Verzonden. Bedankt.', needMessage: 'Schrijf je bericht.', short: 'Schrijf wat meer, alsjeblieft.', needEmail: 'Vul je e-mailadres in, dan kunnen we antwoorden.', email: 'Dat e-mailadres lijkt niet te kloppen.', limit: 'Te veel berichten. Probeer het later opnieuw.', fail: 'Er ging iets mis. Probeer het opnieuw.' },
+      tr: { sending: 'Gönderiliyor…', ok: 'Gönderildi. Teşekkürler.', needMessage: 'Mesajınızı yazın.', short: 'Lütfen biraz daha uzun yazın.', needEmail: 'Size yanıt verebilmemiz için e-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', limit: 'Çok fazla mesaj. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.' }
     };
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var l = root.getAttribute('data-lang') || 'en';
-      if (!msgs[l]) l = 'en';
-      var btn = document.getElementById('cSend');
-      status.textContent = msgs[l].sending;
-      btn.disabled = true;
+    function say(kind, text) { status.textContent = text; status.className = 'cstatus' + (kind ? ' ' + kind : ''); }
+    function fieldError(el, text) {
+      document.getElementById(el.id + 'Err').textContent = text || '';
+      if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    }
+    function setBusy(on) {
+      busy = on;
+      btn.disabled = on;
+      bar.hidden = !on;
+      if (on) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
+    }
+    [form.email, form.message].forEach(function (el) {
+      el.addEventListener('input', function () { fieldError(el, ''); });
+    });
+    function send(m, body) {
+      var ctl = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
       fetch('/api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name: form.name.value, email: form.email.value, message: form.message.value, website: form.website.value, elapsed: Date.now() - opened })
-      }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); }).then(function (x) {
-        if (x.s === 200) { status.textContent = msgs[l].ok; form.reset(); opened = Date.now(); }
-        else if (x.j && x.j.error === 'message_short') status.textContent = msgs[l].short;
-        else if (x.j && x.j.error === 'email_invalid') status.textContent = msgs[l].email;
-        else if (x.j && x.j.error === 'too_fast') status.textContent = msgs[l].fast;
-        else if (x.s === 429) status.textContent = msgs[l].limit;
-        else status.textContent = msgs[l].fail;
-      }).catch(function () { status.textContent = msgs[l].fail; }).then(function () { btn.disabled = false; });
+        body: JSON.stringify(body),
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (j) { return { s: r.status, ok: !!(j && j.ok), code: j && j.error }; });
+      }).then(function (x) {
+        if (x.s === 200 && x.ok) { say('ok', m.ok); form.reset(); opened = Date.now(); return; }
+        say('', '');
+        if (x.code === 'email_required' || x.code === 'email_invalid') { fieldError(form.email, x.code === 'email_required' ? m.needEmail : m.email); form.email.focus(); }
+        else if (x.code === 'message_short') { fieldError(form.message, m.short); form.message.focus(); }
+        else if (x.s === 429) say('err', m.limit);
+        else say('err', m.fail);
+      }).catch(function () {
+        say('err', m.fail);
+      }).then(function () {
+        clearTimeout(timer);
+        setBusy(false);
+        if (document.activeElement === document.body) btn.focus();
+      });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var m = msgs[root.getAttribute('data-lang')] || msgs.en;
+      var email = form.email.value.trim();
+      var message = form.message.value.trim();
+      var emailErr = !email ? m.needEmail : !emailRe.test(email) ? m.email : '';
+      var messageErr = !message ? m.needMessage : message.length < 10 ? m.short : '';
+      fieldError(form.email, emailErr);
+      fieldError(form.message, messageErr);
+      if (emailErr || messageErr) { say('', ''); (emailErr ? form.email : form.message).focus(); return; }
+      setBusy(true);
+      say('', m.sending);
+      var wait = Math.max(0, 2600 - (Date.now() - opened));
+      setTimeout(function () {
+        send(m, { name: form.name.value, email: email, message: message, website: form.website.value, elapsed: Date.now() - opened });
+      }, wait);
     });
   }
 
