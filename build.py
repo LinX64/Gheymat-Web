@@ -102,6 +102,14 @@ META = {
         "en": {"title": "Gheymat FAQ: questions and answers", "desc": "Answers to common questions about Gheymat: where prices come from, Gheymat Pro and subscriptions, deleting your account, widgets and the Apple Watch app."},
         "fa": {"title": "قیمت: سوال‌های پرتکرار", "desc": "جواب سوال‌های پرتکرار درباره اپ «قیمت»: منبع قیمت‌ها، قیمت پرو و اشتراک، حذف حساب، ویجت و اپل واچ. اگه جوابت نبود، برامون بنویس."},
     },
+    "toman-vs-rial": {
+        "en": {"title": "Toman vs rial: what's the difference? | Gheymat", "desc": "Toman vs rial explained: 1 toman equals 10 rials. Learn how to convert in seconds, and switch between toman and rial in the free Gheymat app."},
+        "fa": {"title": "تومان و ریال چه فرقی دارن؟ | قیمت", "desc": "فرق تومان و ریال رو ساده بدون: ۱ تومان = ۱۰ ریال. یاد بگیر سریع تبدیل کنی و تو اپ رایگان «قیمت» بین تومان و ریال جابه‌جا شی."},
+    },
+    "dollar-rate-tehran": {
+        "en": {"title": "Dollar rate in Tehran: free market vs official | Gheymat", "desc": "What the free-market dollar rate in Tehran is, buy vs sell price, why it differs from the official rate, and how Gheymat shows it with its time."},
+        "fa": {"title": "قیمت دلار بازار آزاد تهران | قیمت", "desc": "نرخ دلار بازار آزاد تهران چیه؟ قیمت خرید و فروش، فرقش با نرخ رسمی و اینکه «قیمت» چطور دلار رو با ساعتش، نمودار و ویجت نشون می‌ده."},
+    },
 }
 TRANSLATED_META = {
     "de": {
@@ -114,6 +122,8 @@ TRANSLATED_META = {
         "terms": {"title": "Gheymat Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
         "support": {"title": "Gheymat Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
         "faq": {"title": "Gheymat FAQ: Fragen und Antworten", "desc": "Antworten auf häufige Fragen zu Gheymat: woher die Preise kommen, Gheymat Pro und Abos, Konto löschen, Widgets und die Apple-Watch-App."},
+        "toman-vs-rial": {"title": "Toman und Rial: Was ist der Unterschied? | Gheymat", "desc": "Toman und Rial erklärt: 1 Toman sind 10 Rial. So rechnest du in Sekunden um und wechselst in der kostenlosen Gheymat-App zwischen Toman und Rial."},
+        "dollar-rate-tehran": {"title": "Dollarkurs in Teheran: freier Markt und offiziell", "desc": "Was der Dollarkurs auf dem freien Markt in Teheran ist, Kauf- und Verkaufspreis, warum er vom offiziellen Kurs abweicht und wie Gheymat ihn mit Uhrzeit zeigt."},
     },
     "fr": {
         "index": {"title": "Gheymat : dollar, or et pièces à Téhéran aujourd'hui", "desc": "Taux du dollar à Téhéran, prix de l'or et des pièces en toman ou rial, avec l'heure de chaque prix. Gratuit sur iPhone et Android, utilisable hors ligne.", "ogt": "Gheymat", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
@@ -125,6 +135,8 @@ TRANSLATED_META = {
         "terms": {"title": "Gheymat : conditions d'utilisation", "desc": "Conditions de Gheymat et Gheymat Pro : utilisation de l'app et des prix, abonnements, limites de responsabilité et contact pour ces conditions."},
         "support": {"title": "Gheymat : assistance, FAQ et contact", "desc": "Aide pour Gheymat : réponses aux questions fréquentes sur les prix, les widgets, l'app Apple Watch et Gheymat Pro, et contact du support."},
         "faq": {"title": "Gheymat : FAQ, questions et réponses", "desc": "Réponses aux questions fréquentes sur Gheymat : d'où viennent les prix, Gheymat Pro et abonnements, suppression du compte, widgets et app Apple Watch."},
+        "toman-vs-rial": {"title": "Toman et rial : quelle différence ? | Gheymat", "desc": "Toman et rial expliqués : 1 toman = 10 rials. Apprends à convertir en quelques secondes et passe du toman au rial dans l'app gratuite Gheymat."},
+        "dollar-rate-tehran": {"title": "Cours du dollar à Téhéran : marché libre et officiel", "desc": "Ce qu'est le cours du dollar sur le marché libre à Téhéran, prix d'achat et de vente, écart avec le cours officiel, et comment Gheymat l'affiche avec l'heure."},
     },
     "es": {
         "index": {"title": "Gheymat: dólar, oro y monedas en Teherán hoy", "desc": "Cotización del dólar en Teherán, precios del oro y las monedas en tomán o rial, con la hora de cada precio. Gratis para iPhone y Android, sin conexión.", "ogt": "Gheymat", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
@@ -136,6 +148,8 @@ TRANSLATED_META = {
         "terms": {"title": "Gheymat: términos de uso", "desc": "Términos de uso de Gheymat y Gheymat Pro: cómo usar la app y sus precios, suscripciones, límites de responsabilidad y cómo contactarnos sobre estos términos."},
         "support": {"title": "Gheymat: soporte, preguntas frecuentes y contacto", "desc": "Ayuda para Gheymat: respuestas a preguntas comunes sobre precios, widgets, la app de Apple Watch y Gheymat Pro, y cómo contactar con soporte."},
         "faq": {"title": "Gheymat: preguntas frecuentes y respuestas", "desc": "Respuestas a preguntas comunes sobre Gheymat: de dónde salen los precios, Gheymat Pro y suscripciones, eliminar tu cuenta, widgets y la app de Apple Watch."},
+        "toman-vs-rial": {"title": "Toman y rial: ¿cuál es la diferencia? | Gheymat", "desc": "Toman y rial explicados: 1 toman son 10 rials. Aprende a convertir en segundos y cambia entre toman y rial en la app gratuita Gheymat."},
+        "dollar-rate-tehran": {"title": "Dólar en Teherán: mercado libre y oficial | Gheymat", "desc": "Qué es la cotización del dólar en el mercado libre de Teherán, precio de compra y venta, por qué difiere de la oficial y cómo Gheymat la muestra con su hora."},
     },
     "it": {
         "index": {"title": "Gheymat: dollaro, oro e monete a Teheran oggi", "desc": "Cambio del dollaro a Teheran, prezzi di oro e monete in toman o rial, con l'orario di ogni prezzo. Gratis per iPhone e Android, funziona anche offline.", "ogt": "Gheymat", "ogd": "Prezzi del dollaro, dell'oro e delle monete a Teheran. Sempre aggiornati, sempre con l'orario."},
@@ -147,6 +161,8 @@ TRANSLATED_META = {
         "terms": {"title": "Gheymat: termini di utilizzo", "desc": "Termini di utilizzo di Gheymat e Gheymat Pro: come usare l'app e i suoi prezzi, abbonamenti, limiti di responsabilità e come contattarci su questi termini."},
         "support": {"title": "Gheymat: assistenza, FAQ e contatti", "desc": "Aiuto per Gheymat: risposte alle domande più frequenti su prezzi, widget, app per Apple Watch e Gheymat Pro, e come contattare l'assistenza."},
         "faq": {"title": "Gheymat: FAQ, domande e risposte", "desc": "Risposte alle domande più frequenti su Gheymat: da dove vengono i prezzi, Gheymat Pro e abbonamenti, eliminare l'account, widget e app per Apple Watch."},
+        "toman-vs-rial": {"title": "Toman e rial: che differenza c'è? | Gheymat", "desc": "Toman e rial spiegati: 1 toman sono 10 rial. Scopri come convertire in pochi secondi e passa da toman a rial nell'app gratuita Gheymat."},
+        "dollar-rate-tehran": {"title": "Dollaro a Teheran: mercato libero e ufficiale | Gheymat", "desc": "Cos'è il cambio del dollaro sul mercato libero di Teheran, prezzo di acquisto e vendita, perché differisce dall'ufficiale e come Gheymat lo mostra con l'orario."},
     },
     "nl": {
         "index": {"title": "Gheymat: dollar-, goud- en muntprijzen in Teheran vandaag", "desc": "Dollarkoers in Teheran, goud- en muntprijzen in toman of rial, met het tijdstip bij elke prijs. Gratis voor iPhone en Android, ook offline te gebruiken.", "ogt": "Gheymat", "ogd": "Dollar-, goud- en muntprijzen in Teheran. Altijd actueel, altijd met het tijdstip."},
@@ -158,6 +174,8 @@ TRANSLATED_META = {
         "terms": {"title": "Gheymat: gebruiksvoorwaarden", "desc": "Gebruiksvoorwaarden van Gheymat en Gheymat Pro: gebruik van de app en prijzen, abonnementen, aansprakelijkheid en contact over deze voorwaarden."},
         "support": {"title": "Gheymat: hulp, veelgestelde vragen en contact", "desc": "Hulp voor Gheymat: antwoorden op veelgestelde vragen over prijzen, widgets, de Apple Watch-app en Gheymat Pro, en hoe je support bereikt."},
         "faq": {"title": "Gheymat: veelgestelde vragen en antwoorden", "desc": "Antwoorden op veelgestelde vragen over Gheymat: herkomst van de prijzen, Gheymat Pro en abonnementen, je account verwijderen, widgets en de Apple Watch-app."},
+        "toman-vs-rial": {"title": "Toman en rial: wat is het verschil? | Gheymat", "desc": "Toman en rial uitgelegd: 1 toman is 10 rial. Zo reken je in seconden om en wissel je in de gratis Gheymat-app tussen toman en rial."},
+        "dollar-rate-tehran": {"title": "Dollarkoers in Teheran: vrije markt en officieel", "desc": "Wat de dollarkoers op de vrije markt in Teheran is, koop- en verkoopprijs, waarom hij afwijkt van de officiële koers en hoe Gheymat hem met tijdstip toont."},
     },
     "tr": {
         "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
@@ -169,13 +187,15 @@ TRANSLATED_META = {
         "terms": {"title": "Gheymat Kullanım Koşulları", "desc": "Gheymat ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
         "support": {"title": "Gheymat destek: yardım, SSS ve iletişim", "desc": "Gheymat yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destekle nasıl iletişime geçeceğiniz."},
         "faq": {"title": "Gheymat SSS: sorular ve yanıtlar", "desc": "Gheymat hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
+        "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat uygulamasında toman ile rial arasında geçin."},
+        "dollar-rate-tehran": {"title": "Tahran'da dolar kuru: serbest piyasa ve resmi", "desc": "Tahran serbest piyasa dolar kuru nedir, alış ve satış fiyatı, resmi kurdan neden farklı olduğu ve Gheymat'in doları saatiyle nasıl gösterdiği."},
     },
 }
 for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "faq"):
+for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "faq", "toman-vs-rial", "dollar-rate-tehran"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -240,6 +260,8 @@ FA_ATTR = {
     "Home Screen widgets": "ویجت‌های صفحه اصلی",
     "Medium widget": "ویجت متوسط",
     "Lock Screen widgets": "ویجت‌های صفحه قفل",
+    "Lock Screen widget": "ویجت صفحه قفل",
+    "Gheymat price list": "فهرست قیمت‌ها در اپ قیمت",
     "Dollar detail screen": "جزئیات قیمت دلار",
     "Pro news screen": "صفحه خبر پرو",
     "Screenshots": "تصویرهایی از اپ",
@@ -267,6 +289,9 @@ ATTRS = {
         "Medium widget": "Mittleres Widget",
         "Home Screen widgets": "Widgets für den Startbildschirm",
         "Lock Screen widgets": "Widgets für den Sperrbildschirm",
+        "Lock Screen widget": "Widget für den Sperrbildschirm",
+        "Gheymat price list": "Preisliste in Gheymat",
+        "Dollar detail screen": "Dollar-Detailbildschirm",
     },
     "fr": {
         "Main": "Navigation principale",
@@ -288,6 +313,9 @@ ATTRS = {
         "Medium widget": "Widget moyen",
         "Home Screen widgets": "Widgets de l'écran d'accueil",
         "Lock Screen widgets": "Widgets de l'écran verrouillé",
+        "Lock Screen widget": "Widget de l'écran verrouillé",
+        "Gheymat price list": "Liste des prix dans Gheymat",
+        "Dollar detail screen": "Écran de détail du dollar",
     },
     "es": {
         "Main": "Navegación principal",
@@ -309,6 +337,9 @@ ATTRS = {
         "Medium widget": "Widget mediano",
         "Home Screen widgets": "Widgets de la pantalla de inicio",
         "Lock Screen widgets": "Widgets de la pantalla de bloqueo",
+        "Lock Screen widget": "Widget de la pantalla de bloqueo",
+        "Gheymat price list": "Lista de precios en Gheymat",
+        "Dollar detail screen": "Pantalla de detalle del dólar",
     },
     "it": {
         "Main": "Navigazione principale",
@@ -330,6 +361,9 @@ ATTRS = {
         "Medium widget": "Widget medio",
         "Home Screen widgets": "Widget della schermata Home",
         "Lock Screen widgets": "Widget della schermata di blocco",
+        "Lock Screen widget": "Widget della schermata di blocco",
+        "Gheymat price list": "Elenco dei prezzi in Gheymat",
+        "Dollar detail screen": "Schermata di dettaglio del dollaro",
     },
     "nl": {
         "Main": "Hoofdnavigatie",
@@ -351,6 +385,9 @@ ATTRS = {
         "Medium widget": "Middelgrote widget",
         "Home Screen widgets": "Widgets voor het beginscherm",
         "Lock Screen widgets": "Widgets voor het vergrendelscherm",
+        "Lock Screen widget": "Widget voor het vergrendelscherm",
+        "Gheymat price list": "Prijslijst in Gheymat",
+        "Dollar detail screen": "Detailscherm van de dollar",
     },
     "tr": {
         "Main": "Ana gezinme",
@@ -372,6 +409,9 @@ ATTRS = {
         "Medium widget": "Orta boy widget",
         "Home Screen widgets": "Ana Ekran widget'ları",
         "Lock Screen widgets": "Kilit Ekranı widget'ları",
+        "Lock Screen widget": "Kilit Ekranı widget'ı",
+        "Gheymat price list": "Gheymat fiyat listesi",
+        "Dollar detail screen": "Dolar detay ekranı",
     },
 }
 
@@ -421,7 +461,8 @@ def have_widgets():
     return all(os.path.exists(os.path.join(ROOT, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "faq"]
+PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "faq", "toman-vs-rial", "dollar-rate-tehran"]
+FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran")
 
 
 def build_tag(name, attrs, selfclose=False):
@@ -651,7 +692,7 @@ def ld_json(lang, page, faq):
     else:
         u = page_url(lang, page)
         m = META[page][lang]
-        if page == "faq":
+        if page in FAQ_PAGES:
             main = {"@type": "FAQPage", "@id": u + "#faq", "url": u, "name": m["title"], "inLanguage": lang,
                     "isPartOf": site, "publisher": org,
                     "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
@@ -728,7 +769,7 @@ def render(lang, page, widgets):
     p.close()
     if p.stack:
         raise ValueError("%s: unclosed %r" % (page, p.stack[-1][0]))
-    if page == "faq" and not p.faq:
+    if page in FAQ_PAGES and not p.faq:
         raise ValueError("no FAQ found")
     return "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
 
@@ -940,7 +981,7 @@ def check(out):
                 types = [g.get("@type") for g in j["@graph"]]
                 if page == "index":
                     want_t = ["Organization", "WebSite", "MobileApplication", "MobileApplication"]
-                elif page == "faq":
+                elif page in FAQ_PAGES:
                     want_t = ["FAQPage", "BreadcrumbList"]
                 else:
                     want_t = ["AboutPage" if page == "about" else "WebPage", "BreadcrumbList"]

@@ -31,4 +31,6 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - Apple Watch: https://gheymat.pl/watch
 - FAQ: https://gheymat.pl/faq
 - About: https://gheymat.pl/about
+- Toman vs rial: https://gheymat.pl/toman-vs-rial
+- Dollar rate in Tehran, free market vs official: https://gheymat.pl/dollar-rate-tehran
 - Support: https://gheymat.pl/support
