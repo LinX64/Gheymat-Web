@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://gheymat.pl"
 APPSTORE = "https://apps.apple.com/app/id6823214886"
 PLAY = "https://play.google.com/store/apps/details?id=com.gheymat.app"
-LANGS = ["en", "fa"]
+LANGS = ["en", "fa"] + ["de", "fr", "es", "it", "nl", "tr"]
 VOID = {"meta", "link", "img", "input", "br", "hr", "area", "base", "col", "embed", "source", "track", "wbr"}
 _IMG_HASH = {}
 
@@ -103,6 +103,78 @@ META = {
         "fa": {"title": "قیمت: سوال‌های پرتکرار", "desc": "جواب سوال‌های پرتکرار درباره اپ «قیمت»: منبع قیمت‌ها، قیمت پرو و اشتراک، حذف حساب، ویجت و اپل واچ. اگه جوابت نبود، برامون بنویس."},
     },
 }
+TRANSLATED_META = {
+    "de": {
+        "index": {"title": "Gheymat: Dollar-, Gold- und Münzpreise in Teheran heute", "desc": "Freie Marktkurse aus Teheran für 36 Währungen, Gold, Münzen und Bitcoin, jeweils mit Uhrzeit. Für iPhone und Android, offline, mit Widgets und Gheymat Pro.", "ogt": "Gheymat", "ogd": "Dollar-, Gold- und Münzpreise in Teheran. Immer aktuell, immer mit Uhrzeit."},
+        "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie My portfolio und Market map."},
+        "watch": {"title": "Gheymat für Apple Watch: Kurse am Handgelenk", "desc": "Deine Favoriten, Kurs und Diagramm für jeden Zeitraum bis zu einem Jahr und Komplikationen auf dem Ziffernblatt. Die Watch-App ist kostenlos."},
+        "widgets": {"title": "Gheymat: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit kurzer Anleitung zum Hinzufügen und zur Reparatur nicht aktualisierter Widgets."},
+        "about": {"title": "Über Gheymat: App für Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
+        "privacy": {"title": "Gheymat Datenschutzerklärung", "desc": "Wie Gheymat mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
+        "terms": {"title": "Gheymat Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
+        "support": {"title": "Gheymat Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
+        "faq": {"title": "Gheymat FAQ: Fragen und Antworten", "desc": "Antworten auf häufige Fragen zu Gheymat: woher die Preise kommen, Gheymat Pro und Abos, Konto löschen, Widgets und die Apple-Watch-App."},
+    },
+    "fr": {
+        "index": {"title": "Gheymat : prix du dollar, de l'or et des pièces à Téhéran aujourd'hui", "desc": "Cours du marché libre à Téhéran : 36 devises, or, pièces et Bitcoin, avec l'heure. Pour iPhone et Android, hors ligne, avec widgets et Gheymat Pro.", "ogt": "Gheymat", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
+        "pro": {"title": "Gheymat Pro : prévisions de prix, actualités et outils Pro", "desc": "Prévisions de la semaine suivante avec une fourchette probable, actualités qui font bouger les prix, Ask Gheymat et outils Pro comme Market map."},
+        "watch": {"title": "Gheymat pour Apple Watch : les cours au poignet", "desc": "Vos favoris, le cours et le graphique sur n'importe quelle période jusqu'à un an, et des complications sur le cadran. L'app Watch est gratuite."},
+        "widgets": {"title": "Gheymat : widgets pour l'écran d'accueil et l'écran verrouillé", "desc": "Prix d'un coup d'œil sur l'écran d'accueil, l'écran verrouillé et en StandBy, avec un guide pour ajouter un widget et réparer une mise à jour bloquée."},
+        "about": {"title": "À propos de Gheymat : l'app des prix du dollar, de l'or et des pièces à Téhéran", "desc": "Pourquoi Gheymat existe : les prix du dollar, de l'or et des pièces à Téhéran avec l'heure, par un développeur indépendant. Lire l'histoire."},
+        "privacy": {"title": "Gheymat : politique de confidentialité", "desc": "Comment Gheymat traite vos données : ce que l'app et ce site collectent, ce qui reste sur votre appareil, et comment nous contacter."},
+        "terms": {"title": "Gheymat : conditions d'utilisation", "desc": "Conditions de Gheymat et Gheymat Pro : utilisation de l'app et des prix, abonnements, limites de responsabilité et contact pour ces conditions."},
+        "support": {"title": "Gheymat : assistance, FAQ et contact", "desc": "Aide pour Gheymat : réponses aux questions fréquentes sur les prix, les widgets, l'app Apple Watch et Gheymat Pro, et contact du support."},
+        "faq": {"title": "Gheymat : FAQ, questions et réponses", "desc": "Réponses aux questions fréquentes sur Gheymat : d'où viennent les prix, Gheymat Pro et abonnements, suppression du compte, widgets et app Apple Watch."},
+    },
+    "es": {
+        "index": {"title": "Gheymat: precios del dólar, el oro y las monedas en Teherán hoy", "desc": "Cotizaciones del mercado libre de Teherán: 36 divisas, oro, monedas y Bitcoin, con su hora. Para iPhone y Android, sin conexión, con widgets y Pro.", "ogt": "Gheymat", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
+        "pro": {"title": "Gheymat Pro: estimaciones de precios, noticias y herramientas Pro", "desc": "Estimaciones para la semana siguiente con un rango probable, noticias que mueven los precios, Ask Gheymat y herramientas Pro como Market map."},
+        "watch": {"title": "Gheymat para Apple Watch: cotizaciones en tu muñeca", "desc": "Tus favoritos, la cotización y el gráfico de cualquier periodo hasta un año, y complicaciones en la esfera del reloj. La app para el reloj es gratis."},
+        "widgets": {"title": "Gheymat: widgets para la pantalla de inicio y la pantalla de bloqueo", "desc": "Precios de un vistazo en la pantalla de inicio, la pantalla de bloqueo y StandBy, con una guía breve para añadir un widget y arreglar uno que no se actualiza."},
+        "about": {"title": "Acerca de Gheymat: app de precios del dólar, el oro y las monedas en Teherán", "desc": "Por qué existe Gheymat: precios del dólar, el oro y las monedas en Teherán con la hora de cada precio, creada por un desarrollador independiente."},
+        "privacy": {"title": "Gheymat: política de privacidad", "desc": "Cómo gestiona Gheymat tus datos: qué recopilan la app y este sitio, qué se queda en tu dispositivo y cómo contactarnos por preguntas de privacidad."},
+        "terms": {"title": "Gheymat: términos de uso", "desc": "Términos de uso de Gheymat y Gheymat Pro: cómo usar la app y sus precios, suscripciones, límites de responsabilidad y cómo contactarnos sobre estos términos."},
+        "support": {"title": "Gheymat: soporte, preguntas frecuentes y contacto", "desc": "Ayuda para Gheymat: respuestas a preguntas comunes sobre precios, widgets, la app de Apple Watch y Gheymat Pro, y cómo contactar con soporte."},
+        "faq": {"title": "Gheymat: preguntas frecuentes y respuestas", "desc": "Respuestas a preguntas comunes sobre Gheymat: de dónde salen los precios, Gheymat Pro y suscripciones, eliminar tu cuenta, widgets y la app de Apple Watch."},
+    },
+    "it": {
+        "index": {"title": "Gheymat: prezzi del dollaro, dell'oro e delle monete a Teheran oggi", "desc": "Quotazioni del mercato libero di Teheran per 36 valute, oro, monete e Bitcoin, con orario. Per iPhone e Android, offline, con widget e Gheymat Pro.", "ogt": "Gheymat", "ogd": "Prezzi del dollaro, dell'oro e delle monete a Teheran. Sempre aggiornati, sempre con l'orario."},
+        "pro": {"title": "Gheymat Pro: previsioni di prezzo, notizie e strumenti Pro", "desc": "Previsioni per la settimana successiva con un intervallo probabile, notizie che muovono i prezzi, Ask Gheymat e strumenti Pro come Market map."},
+        "watch": {"title": "Gheymat per Apple Watch: le quotazioni al polso", "desc": "I tuoi preferiti, la quotazione e il grafico per qualsiasi intervallo fino a un anno, e complicazioni sul quadrante. L'app per l'orologio è gratuita."},
+        "widgets": {"title": "Gheymat: widget per schermata Home e schermata di blocco", "desc": "Prezzi a colpo d'occhio su schermata Home, schermata di blocco e StandBy, con una breve guida per aggiungere un widget e risolvere quello bloccato."},
+        "about": {"title": "Informazioni su Gheymat: app dei prezzi del dollaro, dell'oro e delle monete a Teheran", "desc": "Perché esiste Gheymat: prezzi del dollaro, dell'oro e delle monete a Teheran con l'orario di ogni prezzo, creata da uno sviluppatore indipendente."},
+        "privacy": {"title": "Gheymat: informativa sulla privacy", "desc": "Come Gheymat gestisce i tuoi dati: cosa raccolgono l'app e questo sito, cosa resta sul tuo dispositivo e come contattarci per domande sulla privacy."},
+        "terms": {"title": "Gheymat: termini di utilizzo", "desc": "Termini di utilizzo di Gheymat e Gheymat Pro: come usare l'app e i suoi prezzi, abbonamenti, limiti di responsabilità e come contattarci su questi termini."},
+        "support": {"title": "Gheymat: assistenza, FAQ e contatti", "desc": "Aiuto per Gheymat: risposte alle domande più frequenti su prezzi, widget, app per Apple Watch e Gheymat Pro, e come contattare l'assistenza."},
+        "faq": {"title": "Gheymat: FAQ, domande e risposte", "desc": "Risposte alle domande più frequenti su Gheymat: da dove vengono i prezzi, Gheymat Pro e abbonamenti, eliminare l'account, widget e app per Apple Watch."},
+    },
+    "nl": {
+        "index": {"title": "Gheymat: dollar-, goud- en muntprijzen in Teheran vandaag", "desc": "Vrijemarktkoersen uit Teheran voor 36 valuta's, goud, munten en Bitcoin, elk met het tijdstip. Voor iPhone en Android, offline, met widgets en Gheymat Pro.", "ogt": "Gheymat", "ogd": "Dollar-, goud- en muntprijzen in Teheran. Altijd actueel, altijd met het tijdstip."},
+        "pro": {"title": "Gheymat Pro: prijsverwachtingen, nieuws en Pro-tools", "desc": "Verwachtingen voor de komende week met een waarschijnlijke bandbreedte, nieuws dat prijzen beweegt, Ask Gheymat en Pro-tools zoals Market map."},
+        "watch": {"title": "Gheymat voor Apple Watch: koersen op je pols", "desc": "Je favorieten, de koers en de grafiek voor elke periode tot een jaar, en complicaties op de wijzerplaat. De watch-app is gratis."},
+        "widgets": {"title": "Gheymat: widgets voor beginscherm en vergrendelscherm", "desc": "Prijzen in één oogopslag op beginscherm, vergrendelscherm en StandBy, met een korte gids om een widget toe te voegen of te repareren."},
+        "about": {"title": "Over Gheymat: app voor dollar-, goud- en muntprijzen in Teheran", "desc": "Waarom Gheymat bestaat: prijzen van dollar, goud en munten in Teheran met het tijdstip bij elke prijs, gemaakt door een onafhankelijke ontwikkelaar."},
+        "privacy": {"title": "Gheymat: privacybeleid", "desc": "Hoe Gheymat met je gegevens omgaat: wat de app en deze website verzamelen, wat op je apparaat blijft en hoe je ons bereikt met privacyvragen."},
+        "terms": {"title": "Gheymat: gebruiksvoorwaarden", "desc": "Gebruiksvoorwaarden van Gheymat en Gheymat Pro: gebruik van de app en prijzen, abonnementen, aansprakelijkheid en contact over deze voorwaarden."},
+        "support": {"title": "Gheymat: hulp, veelgestelde vragen en contact", "desc": "Hulp voor Gheymat: antwoorden op veelgestelde vragen over prijzen, widgets, de Apple Watch-app en Gheymat Pro, en hoe je support bereikt."},
+        "faq": {"title": "Gheymat: veelgestelde vragen en antwoorden", "desc": "Antwoorden op veelgestelde vragen over Gheymat: herkomst van de prijzen, Gheymat Pro en abonnementen, je account verwijderen, widgets en de Apple Watch-app."},
+    },
+    "tr": {
+        "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran serbest piyasa kurları: 36 para birimi, altın, sikke ve Bitcoin, her biri saatiyle. iPhone ve Android için, çevrimdışı, widget ve Gheymat Pro ile.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
+        "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve My portfolio, Market map ve Coin bubble gibi Pro araçları."},
+        "watch": {"title": "Gheymat Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz."},
+        "widgets": {"title": "Gheymat: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
+        "about": {"title": "Gheymat hakkında: Tahran dolar, altın ve sikke fiyatları uygulaması", "desc": "Gheymat neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
+        "privacy": {"title": "Gheymat gizlilik politikası", "desc": "Gheymat verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
+        "terms": {"title": "Gheymat kullanım koşulları", "desc": "Gheymat ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
+        "support": {"title": "Gheymat destek: yardım, SSS ve iletişim", "desc": "Gheymat yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destekle nasıl iletişime geçeceğiniz."},
+        "faq": {"title": "Gheymat SSS: sorular ve yanıtlar", "desc": "Gheymat hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
+    },
+}
+for _code, _pages in TRANSLATED_META.items():
+    for _p, _m in _pages.items():
+        META[_p][_code] = _m
+
 for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "faq"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
@@ -111,12 +183,34 @@ for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "f
 OG_ALT = {
     "en": "Gheymat app showing Tehran dollar, gold and coin prices",
     "fa": "اپ قیمت با نرخ دلار، طلا و سکه در تهران",
+    "de": "Gheymat-App mit Dollar-, Gold- und Münzpreisen in Teheran",
+    "fr": "Application Gheymat affichant les prix du dollar, de l'or et des pièces à Téhéran",
+    "es": "App Gheymat con precios del dólar, el oro y las monedas en Teherán",
+    "it": "App Gheymat con i prezzi del dollaro, dell'oro e delle monete a Teheran",
+    "nl": "Gheymat-app met dollar-, goud- en muntprijzen in Teheran",
+    "tr": "Tahran dolar, altın ve sikke fiyatlarını gösteren Gheymat uygulaması",
 }
 APP_DESC = {
     "en": "Tehran free-market rates for currencies, gold, coins and Bitcoin, each with the time it is from.",
     "fa": "نرخ بازار آزاد تهران برای ارز، طلا، سکه و بیت‌کوین، کنار هرکدوم ساعتش.",
+    "de": "Freie Marktkurse aus Teheran für Währungen, Gold, Münzen und Bitcoin, jeweils mit der Uhrzeit des Kurses.",
+    "fr": "Cours du marché libre de Téhéran pour les devises, l'or, les pièces et le Bitcoin, chacun avec l'heure de son relevé.",
+    "es": "Cotizaciones del mercado libre de Teherán para divisas, oro, monedas y Bitcoin, cada una con la hora de su dato.",
+    "it": "Quotazioni del mercato libero di Teheran per valute, oro, monete e Bitcoin, ciascuna con l'orario del dato.",
+    "nl": "Koersen van de Teheraanse vrije markt voor valuta's, goud, munten en Bitcoin, elk met het tijdstip van de koers.",
+    "tr": "Tahran serbest piyasa kurları: para birimleri, altın, sikkeler ve Bitcoin, her birinde verinin saatiyle.",
 }
-LANG_NAME = {"en": "English", "fa": "فارسی"}
+SYSTEM_WORD = {"en": "System", "fa": "سیستم", "de": "System", "fr": "Système", "es": "Sistema", "it": "Sistema", "nl": "Systeem", "tr": "Sistem"}
+LANG_NAME = {
+    "en": "English",
+    "fa": "فارسی",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "nl": "Nederlands",
+    "tr": "Türkçe",
+}
 
 FA_ATTR = {
     "Main": "اصلی",
@@ -148,11 +242,140 @@ FA_ATTR = {
     "Screenshots": "تصویرهایی از اپ",
 }
 
+ATTRS = {
+    "fa": FA_ATTR,
+    "de": {
+        "Main": "Hauptnavigation",
+        "Theme": "Darstellung",
+        "Language": "Sprache",
+        "Footer": "Fußzeile",
+        "Gheymat prices screen": "Preisbildschirm von Gheymat",
+        "Gheymat on Apple Watch": "Gheymat auf der Apple Watch",
+        "Converter screen": "Umrechner-Bildschirm",
+        "Persian converter": "Persischer Umrechner",
+        "My portfolio screen": "Bildschirm Mein Portfolio",
+        "Trip budget screen": "Bildschirm Reisebudget",
+        "Market map screen": "Bildschirm Market map",
+        "Pro estimate screen": "Bildschirm Pro-Prognose",
+        "Favourites on Apple Watch": "Favoriten auf der Apple Watch",
+        "Dollar detail on Apple Watch": "Dollar-Details auf der Apple Watch",
+        "One-year range on Apple Watch": "Einjahresspanne auf der Apple Watch",
+        "Watch face complications": "Komplikationen des Ziffernblatts",
+        "Medium widget": "Mittleres Widget",
+        "Home Screen widgets": "Widgets für den Startbildschirm",
+        "Lock Screen widgets": "Widgets für den Sperrbildschirm",
+    },
+    "fr": {
+        "Main": "Navigation principale",
+        "Theme": "Apparence",
+        "Language": "Langue",
+        "Footer": "Pied de page",
+        "Gheymat prices screen": "Écran des prix de Gheymat",
+        "Gheymat on Apple Watch": "Gheymat sur Apple Watch",
+        "Converter screen": "Écran du convertisseur",
+        "Persian converter": "Convertisseur persan",
+        "My portfolio screen": "Écran Mon portefeuille",
+        "Trip budget screen": "Écran Budget voyage",
+        "Market map screen": "Écran Market map",
+        "Pro estimate screen": "Écran des prévisions Pro",
+        "Favourites on Apple Watch": "Favoris sur Apple Watch",
+        "Dollar detail on Apple Watch": "Détail du dollar sur Apple Watch",
+        "One-year range on Apple Watch": "Plage d'un an sur Apple Watch",
+        "Watch face complications": "Complications du cadran",
+        "Medium widget": "Widget moyen",
+        "Home Screen widgets": "Widgets de l'écran d'accueil",
+        "Lock Screen widgets": "Widgets de l'écran verrouillé",
+    },
+    "es": {
+        "Main": "Navegación principal",
+        "Theme": "Apariencia",
+        "Language": "Idioma",
+        "Footer": "Pie de página",
+        "Gheymat prices screen": "Pantalla de precios de Gheymat",
+        "Gheymat on Apple Watch": "Gheymat en Apple Watch",
+        "Converter screen": "Pantalla del convertidor",
+        "Persian converter": "Convertidor persa",
+        "My portfolio screen": "Pantalla Mi cartera",
+        "Trip budget screen": "Pantalla Presupuesto de viaje",
+        "Market map screen": "Pantalla Market map",
+        "Pro estimate screen": "Pantalla de estimación Pro",
+        "Favourites on Apple Watch": "Favoritos en Apple Watch",
+        "Dollar detail on Apple Watch": "Detalle del dólar en Apple Watch",
+        "One-year range on Apple Watch": "Rango de un año en Apple Watch",
+        "Watch face complications": "Complicaciones de la esfera",
+        "Medium widget": "Widget mediano",
+        "Home Screen widgets": "Widgets de la pantalla de inicio",
+        "Lock Screen widgets": "Widgets de la pantalla de bloqueo",
+    },
+    "it": {
+        "Main": "Navigazione principale",
+        "Theme": "Aspetto",
+        "Language": "Lingua",
+        "Footer": "Piè di pagina",
+        "Gheymat prices screen": "Schermata dei prezzi di Gheymat",
+        "Gheymat on Apple Watch": "Gheymat su Apple Watch",
+        "Converter screen": "Schermata del convertitore",
+        "Persian converter": "Convertitore persiano",
+        "My portfolio screen": "Schermata Il mio portafoglio",
+        "Trip budget screen": "Schermata Budget di viaggio",
+        "Market map screen": "Schermata Market map",
+        "Pro estimate screen": "Schermata delle previsioni Pro",
+        "Favourites on Apple Watch": "Preferiti su Apple Watch",
+        "Dollar detail on Apple Watch": "Dettaglio del dollaro su Apple Watch",
+        "One-year range on Apple Watch": "Intervallo di un anno su Apple Watch",
+        "Watch face complications": "Complicazioni del quadrante",
+        "Medium widget": "Widget medio",
+        "Home Screen widgets": "Widget della schermata Home",
+        "Lock Screen widgets": "Widget della schermata di blocco",
+    },
+    "nl": {
+        "Main": "Hoofdnavigatie",
+        "Theme": "Weergave",
+        "Language": "Taal",
+        "Footer": "Voettekst",
+        "Gheymat prices screen": "Prijsscherm van Gheymat",
+        "Gheymat on Apple Watch": "Gheymat op Apple Watch",
+        "Converter screen": "Scherm van de omrekenaar",
+        "Persian converter": "Perzische omrekenaar",
+        "My portfolio screen": "Scherm Mijn portfolio",
+        "Trip budget screen": "Scherm Reisbudget",
+        "Market map screen": "Scherm Market map",
+        "Pro estimate screen": "Scherm met Pro-verwachting",
+        "Favourites on Apple Watch": "Favorieten op Apple Watch",
+        "Dollar detail on Apple Watch": "Dollardetails op Apple Watch",
+        "One-year range on Apple Watch": "Bereik van één jaar op Apple Watch",
+        "Watch face complications": "Complicaties van de wijzerplaat",
+        "Medium widget": "Middelgrote widget",
+        "Home Screen widgets": "Widgets voor het beginscherm",
+        "Lock Screen widgets": "Widgets voor het vergrendelscherm",
+    },
+    "tr": {
+        "Main": "Ana gezinme",
+        "Theme": "Görünüm",
+        "Language": "Dil",
+        "Footer": "Alt bilgi",
+        "Gheymat prices screen": "Gheymat fiyatlar ekranı",
+        "Gheymat on Apple Watch": "Apple Watch'ta Gheymat",
+        "Converter screen": "Çevirici ekranı",
+        "Persian converter": "Farsça çevirici",
+        "My portfolio screen": "Portföyüm ekranı",
+        "Trip budget screen": "Seyahat bütçesi ekranı",
+        "Market map screen": "Market map ekranı",
+        "Pro estimate screen": "Pro tahmin ekranı",
+        "Favourites on Apple Watch": "Apple Watch'ta favoriler",
+        "Dollar detail on Apple Watch": "Apple Watch'ta dolar detayı",
+        "One-year range on Apple Watch": "Apple Watch'ta bir yıllık aralık",
+        "Watch face complications": "Saat yüzü komplikasyonları",
+        "Medium widget": "Orta boy widget",
+        "Home Screen widgets": "Ana Ekran widget'ları",
+        "Lock Screen widgets": "Kilit Ekranı widget'ları",
+    },
+}
 
 def page_path(lang, page):
     if lang == "en":
         return "/" if page == "index" else "/" + page
-    return "/fa/" if page == "index" else "/fa/" + page
+    return "/%s/" % lang if page == "index" else "/%s/%s" % (lang, page)
 
 
 def page_url(lang, page):
@@ -160,7 +383,7 @@ def page_url(lang, page):
 
 
 def out_file(lang, page):
-    return ("fa/" if lang == "fa" else "") + page + ".html"
+    return ("" if lang == "en" else lang + "/") + page + ".html"
 
 
 def read(path):
@@ -248,9 +471,9 @@ class Rewriter(HTMLParser):
             return v
         if v == "":
             return v
-        if v not in FA_ATTR:
+        if v not in ATTRS[self.lang]:
             raise KeyError("no Persian text for attribute value: " + v)
-        return FA_ATTR[v]
+        return ATTRS[self.lang][v]
 
     def rewrite(self, tag, attrs, raw, selfclose):
         d = dict(attrs)
@@ -335,7 +558,7 @@ class Rewriter(HTMLParser):
         if d.get("id") == "langCur" and not self.dropping():
             self.out.append(LANG_NAME[self.lang])
         if d.get("id") == "themeCur" and not self.dropping():
-            self.out.append("System" if self.lang == "en" else "سیستم")
+            self.out.append(SYSTEM_WORD[self.lang])
 
     def handle_starttag(self, tag, attrs):
         self._start(tag, attrs, False)
@@ -425,8 +648,7 @@ def head_html(lang, page, faq):
     m = META[page][lang]
     e = html.escape
     u = page_url(lang, page)
-    other = "fa" if lang == "en" else "en"
-    loc = {"en": "en_US", "fa": "fa_IR"}
+    loc = {"en": "en_US", "fa": "fa_IR", "de": "de_DE", "fr": "fr_FR", "es": "es_ES", "it": "it_IT", "nl": "nl_NL", "tr": "tr_TR"}
     L = []
     a = L.append
     a('<meta charset="utf-8">')
@@ -444,15 +666,17 @@ def head_html(lang, page, faq):
     a('<meta property="og:image:alt" content="%s">' % e(OG_ALT[lang], quote=True))
     a('<meta property="og:site_name" content="Gheymat">')
     a('<meta property="og:locale" content="%s">' % loc[lang])
-    a('<meta property="og:locale:alternate" content="%s">' % loc[other])
+    for _l in LANGS:
+        if _l != lang:
+            a('<meta property="og:locale:alternate" content="%s">' % loc[_l])
     a('<meta name="twitter:card" content="summary_large_image">')
     a('<meta name="twitter:title" content="%s">' % e(m["ogt"], quote=True))
     a('<meta name="twitter:description" content="%s">' % e(m["ogd"], quote=True))
     a('<meta name="twitter:image" content="%s%s">' % (SITE, img_url("img/og.jpg")))
     a('<meta name="twitter:image:alt" content="%s">' % e(OG_ALT[lang], quote=True))
     a('<link rel="canonical" href="%s">' % u)
-    a('<link rel="alternate" hreflang="en" href="%s">' % page_url("en", page))
-    a('<link rel="alternate" hreflang="fa" href="%s">' % page_url("fa", page))
+    for _l in LANGS:
+        a('<link rel="alternate" hreflang="%s" href="%s">' % (_l, page_url(_l, page)))
     a('<link rel="alternate" hreflang="x-default" href="%s">' % page_url("en", page))
     a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
     if page in ("index", "faq"):
@@ -504,8 +728,8 @@ def sitemap():
             L.append("  <url>")
             L.append("    <loc>%s</loc>" % page_url(lang, page))
             L.append("    <lastmod>%s</lastmod>" % lastmod(page + ".html"))
-            L.append('    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % page_url("en", page))
-            L.append('    <xhtml:link rel="alternate" hreflang="fa" href="%s"/>' % page_url("fa", page))
+            for _l in LANGS:
+                L.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (_l, page_url(_l, page)))
             L.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % page_url("en", page))
             L.append("  </url>")
     L.append("</urlset>")
@@ -518,7 +742,9 @@ def build(out):
         raise SystemExit("refusing to use %s as output" % out)
     if os.path.exists(out):
         shutil.rmtree(out)
-    os.makedirs(os.path.join(out, "fa"))
+    os.makedirs(out)
+    for _l in LANGS[1:]:
+        os.makedirs(os.path.join(out, _l))
     widgets = have_widgets()
     for lang in LANGS:
         for page in PAGES:
@@ -692,7 +918,7 @@ def check(out):
                 if types != (["FAQPage"] if page == "faq" else ["Organization", "WebSite", "MobileApplication", "MobileApplication"]):
                     errs.append("%s: unexpected JSON-LD types %r" % (name, types))
             hre = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', s)
-            want = [("en", page_url("en", page)), ("fa", page_url("fa", page)), ("x-default", page_url("en", page))]
+            want = [(_l, page_url(_l, page)) for _l in LANGS] + [("x-default", page_url("en", page))]
             if hre != want:
                 errs.append("%s: hreflang set %r != %r" % (name, hre, want))
             can = re.findall(r'<link rel="canonical" href="([^"]+)">', s)
@@ -706,9 +932,9 @@ def check(out):
                 i = next((i for i in range(min(len(a), len(b))) if a[i] != b[i]), min(len(a), len(b)))
                 errs.append("%s: visible text differs from source at %d: out=%r src=%r" % (name, i, a[i:i + 50], b[i:i + 50]))
             body_text = t.text() + " " + " ".join(t.attrs)
-            if lang == "en":
+            if lang != "fa":
                 if FA_RE.search(body_text.replace("قیمت", "").replace("فارسی", "")):
-                    errs.append(name + ": Persian letters in English page outside brand word")
+                    errs.append(name + ": Persian letters outside Persian pages")
             else:
                 for v in t.attrs:
                     if LATIN_RE.search(v):
@@ -716,8 +942,8 @@ def check(out):
     sm = os.path.join(out, "sitemap.xml")
     if os.path.isfile(sm):
         x = open(sm, encoding="utf-8").read()
-        if x.count("<loc>") != 2 * len(PAGES) or x.count("<xhtml:link") != 6 * len(PAGES):
-            errs.append("sitemap.xml: expected %d urls with 3 alternates each" % (2 * len(PAGES)))
+        if x.count("<loc>") != len(LANGS) * len(PAGES) or x.count("<xhtml:link") != len(LANGS) * (len(LANGS) + 1) * len(PAGES):
+            errs.append("sitemap.xml: expected %d urls with alternates" % (len(LANGS) * len(PAGES)))
         for lang in LANGS:
             for page in PAGES:
                 if "<loc>%s</loc>" % page_url(lang, page) not in x:

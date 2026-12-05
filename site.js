@@ -3,7 +3,7 @@
   root.classList.add('js');
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var themeNames = { en: { system: 'System', dark: 'Dark', light: 'Light' }, fa: { system: 'سیستم', dark: 'تیره', light: 'روشن' } };
+  var themeNames = { en: { system: 'System', dark: 'Dark', light: 'Light' }, fa: { system: 'سیستم', dark: 'تیره', light: 'روشن' }, de: { system: 'System', dark: 'Dunkel', light: 'Hell' }, fr: { system: 'Système', dark: 'Sombre', light: 'Clair' }, es: { system: 'Sistema', dark: 'Oscuro', light: 'Claro' }, it: { system: 'Sistema', dark: 'Scuro', light: 'Chiaro' }, nl: { system: 'Systeem', dark: 'Donker', light: 'Licht' }, tr: { system: 'Sistem', dark: 'Koyu', light: 'Açık' } };
 
   function mark(sel, attr, value) {
     document.querySelectorAll(sel).forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute(attr) === value ? 'true' : 'false'); });
@@ -43,7 +43,13 @@
     var emailRe = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
     var msgs = {
       en: { sending: 'Sending…', ok: 'Sent. Thank you.', needMessage: 'Write your message.', short: 'Please write a little more.', needEmail: 'Enter your email so we can reply.', email: 'That email looks wrong.', limit: 'Too many messages. Try again later.', fail: 'Something went wrong. Please try again.' },
-      fa: { sending: 'در حال ارسال…', ok: 'ارسال شد. سپاس.', needMessage: 'پیام‌تان را بنویسید.', short: 'کمی بیشتر بنویسید.', needEmail: 'ایمیل‌تان را وارد کنید تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌های زیاد. بعداً دوباره تلاش کنید.', fail: 'مشکلی پیش آمد. دوباره تلاش کنید.' }
+      fa: { sending: 'در حال ارسال…', ok: 'ارسال شد. سپاس.', needMessage: 'پیام‌تان را بنویسید.', short: 'کمی بیشتر بنویسید.', needEmail: 'ایمیل‌تان را وارد کنید تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌های زیاد. بعداً دوباره تلاش کنید.', fail: 'مشکلی پیش آمد. دوباره تلاش کنید.' },
+      de: { sending: 'Wird gesendet…', ok: 'Gesendet. Danke dir.', needMessage: 'Schreib deine Nachricht.', short: 'Schreib bitte etwas mehr.', needEmail: 'Gib deine E-Mail-Adresse an, damit wir antworten können.', email: 'Die E-Mail-Adresse sieht falsch aus.', limit: 'Zu viele Nachrichten. Versuch es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal.' },
+      fr: { sending: 'Envoi en cours…', ok: 'Envoyé. Merci.', needMessage: 'Écris ton message.', short: 'Écris un peu plus, s\'il te plaît.', needEmail: 'Indique ton e-mail pour que nous puissions répondre.', email: 'Cette adresse e-mail semble incorrecte.', limit: 'Trop de messages. Réessaie plus tard.', fail: 'Un problème est survenu. Réessaie, s\'il te plaît.' },
+      es: { sending: 'Enviando…', ok: 'Enviado. Gracias.', needMessage: 'Escribe tu mensaje.', short: 'Escribe un poco más, por favor.', needEmail: 'Indica tu correo para que podamos responderte.', email: 'Ese correo electrónico parece incorrecto.', limit: 'Demasiados mensajes. Inténtalo más tarde.', fail: 'Algo salió mal. Inténtalo de nuevo, por favor.' },
+      it: { sending: 'Invio in corso…', ok: 'Inviato. Grazie.', needMessage: 'Scrivi il tuo messaggio.', short: 'Scrivi un po\' di più, per favore.', needEmail: 'Inserisci la tua email così possiamo risponderti.', email: 'Questo indirizzo email sembra sbagliato.', limit: 'Troppi messaggi. Riprova più tardi.', fail: 'Qualcosa è andato storto. Riprova, per favore.' },
+      nl: { sending: 'Bezig met verzenden…', ok: 'Verzonden. Bedankt.', needMessage: 'Schrijf je bericht.', short: 'Schrijf wat meer, alsjeblieft.', needEmail: 'Vul je e-mailadres in, dan kunnen we antwoorden.', email: 'Dat e-mailadres lijkt niet te kloppen.', limit: 'Te veel berichten. Probeer het later opnieuw.', fail: 'Er ging iets mis. Probeer het opnieuw.' },
+      tr: { sending: 'Gönderiliyor…', ok: 'Gönderildi. Teşekkürler.', needMessage: 'Mesajınızı yazın.', short: 'Lütfen biraz daha uzun yazın.', needEmail: 'Size yanıt verebilmemiz için e-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', limit: 'Çok fazla mesaj. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.' }
     };
     function say(kind, text) { status.textContent = text; status.className = 'cstatus' + (kind ? ' ' + kind : ''); }
     function fieldError(el, text) {
