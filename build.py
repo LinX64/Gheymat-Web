@@ -551,6 +551,9 @@ class Rewriter(HTMLParser):
                 new.append(("fetchpriority", "high"))
                 self.hero_done = True
             changed = True
+            webp = os.path.splitext(src)[0] + ".webp"
+            if src.startswith("img/") and os.path.isfile(os.path.join(ROOT, webp)):
+                return '<picture><source type="image/webp" srcset="%s">%s</picture>' % (img_url(webp), build_tag(tag, new, selfclose))
         return build_tag(tag, new, selfclose) if changed else raw
 
     def _start(self, tag, attrs, selfclose):
@@ -750,14 +753,10 @@ def head_html(lang, page, faq):
     a('<link rel="icon" href="/img/icon.png" type="image/png">')
     a('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
     a('<link rel="manifest" href="/manifest.webmanifest">')
-    a('<link rel="preconnect" href="https://fonts.googleapis.com">')
-    a('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
+    a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
     if lang == "fa":
-        a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet">')
-    else:
-        a('<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">')
-        a('<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&text=%D9%82%DB%8C%D9%85%D8%AA%D9%81%D8%A7%D8%B1%D8%B3%DB%8C&display=swap" rel="stylesheet">')
-    a('<link rel="stylesheet" href="/styles.css?v=19">')
+        a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
+    a('<link rel="stylesheet" href="/styles.css?v=20">')
     return "\n".join(L) + "\n"
 
 
@@ -817,6 +816,7 @@ def build(out):
     for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest"):
         shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
     shutil.copytree(os.path.join(ROOT, "img"), os.path.join(out, "img"))
+    shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(out, "fonts"))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
         f.write(sitemap())
     print("built %d pages%s into %s" % (len(LANGS) * len(PAGES), " (with widgets)" if widgets else "", out))
@@ -937,6 +937,8 @@ def check(out):
             exp = '<html lang="%s" dir="%s" data-lang="%s">' % (lang, "rtl" if lang == "fa" else "ltr", lang)
             if exp not in s:
                 errs.append(name + ": wrong html attributes")
+            if "fonts.googleapis.com" in s or "fonts.gstatic.com" in s:
+                errs.append(name + ": references Google Fonts")
             t = parse(s)
             for mt in re.finditer(r"<([a-zA-Z][a-zA-Z0-9]*)((?:\s+[^\s<>=/\"']+(?:=(?:\"[^\"]*\"|'[^']*'|[^\s>\"']+))?)*)\s*/?>", s):
                 names = re.findall(r"\s([^\s<>=/\"']+)(?:=(?:\"[^\"]*\"|'[^']*'|[^\s>\"']+))?", mt.group(2))
