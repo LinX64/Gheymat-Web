@@ -34,14 +34,14 @@ LATIN_RE = re.compile(r"[A-Za-z]")
 META = {
     "index": {
         "en": {
-            "title": "Gheymat: Dollar, gold and coin prices in Tehran today",
-            "desc": "Tehran free-market rates for 36 currencies, gold, coins and Bitcoin, each with its time. For iPhone and Android, offline, with widgets and Gheymat Pro.",
+            "title": "Gheymat: Dollar rate in Tehran, gold and coin prices today",
+            "desc": "Iran exchange rate app: Tehran dollar, gold and coin prices in toman or rial, with the time on every price. Free for iPhone and Android, works offline.",
             "ogt": "Gheymat",
             "ogd": "Dollar, gold and coin prices in Tehran. Always fresh, always with the time.",
         },
         "fa": {
-            "title": "قیمت: قیمت دلار، طلا و سکه، نرخ روز ارز",
-            "desc": "اپ «قیمت» نرخ روز بازار آزاد تهران رو برای ۳۶ ارز، طلا، سکه و بیت‌کوین با ساعتش نشون می‌ده. برای آیفون و اندروید، آفلاین، با ویجت و قیمت پرو.",
+            "title": "قیمت دلار، طلا و سکه امروز | اپ قیمت",
+            "desc": "اپ قیمت، نرخ دلار، طلا و سکه تهران به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید و آفلاین هم کار می‌کنه.",
             "ogt": "قیمت",
             "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه جدید، با ساعت آپدیت.",
         },
@@ -53,7 +53,7 @@ META = {
         },
         "fa": {
             "title": "قیمت پرو: پیش‌بینی قیمت دلار و حباب سکه",
-            "desc": "برآورد هفته بعد با بازه محتمل، خبرهایی که روی قیمت اثر دارن، سبد دارایی، نقشه بازار و حباب سکه. همه‌ش تو قیمت پرو.",
+            "desc": "برآورد هفته بعد با بازه محتمل، خبرهایی که روی قیمت اثر دارن، سبد دارایی، نقشه بازار و حباب سکه. همه‌ش تو قیمت پرو، با اشتراک ماهانه یا سالانه.",
         },
     },
     "watch": {
@@ -63,7 +63,7 @@ META = {
         },
         "fa": {
             "title": "قیمت ارز روی اپل واچ: نرخ‌ها رو مچت",
-            "desc": "علاقه‌مندی‌هات، نرخ و نمودار هر بازه تا یک سال و کامپلیکیشن صفحه ساعت. اپ ساعت رایگانه.",
+            "desc": "علاقه‌مندی‌هات، نرخ و نمودار هر بازه تا یک سال و کامپلیکیشن صفحه ساعت، همه روی مچت. اپ ساعت قیمت رایگانه و ساعت هر نرخ رو هم نشون می‌ده.",
         },
     },
     "about": {
@@ -83,15 +83,15 @@ META = {
         },
         "fa": {
             "title": "قیمت: ویجت قیمت دلار برای آیفون",
-            "desc": "ویجت قیمت ارز آیفون برای صفحه اصلی، قفل و حالت استندبای. راهنمای اضافه کردن ویجت و رفع مشکل آپدیت هم هست.",
+            "desc": "ویجت قیمت ارز آیفون برای صفحه اصلی، قفل و حالت استندبای، با ساعت هر نرخ. راهنمای اضافه کردن ویجت و رفع مشکل آپدیت هم هست.",
         },
     },
     "privacy": {
-        "en": {"title": "Gheymat privacy policy", "desc": "How Gheymat handles your data: what the app and this website collect, what stays on your device, and how to contact us with privacy questions."},
+        "en": {"title": "Gheymat Privacy Policy", "desc": "How Gheymat handles your data: what the app and this website collect, what stays on your device, and how to contact us with privacy questions."},
         "fa": {"title": "قیمت: سیاست حریم خصوصی", "desc": "اپ «قیمت» با داده‌های شما چطور رفتار می‌کند: اپ و این سایت چه چیزی جمع می‌کنند، چه چیزی روی دستگاه شما می‌ماند و چطور با ما تماس بگیرید."},
     },
     "terms": {
-        "en": {"title": "Gheymat terms of use", "desc": "Terms of use for Gheymat and Gheymat Pro: how to use the app and its prices, subscriptions, limits of liability and how to contact us about the terms."},
+        "en": {"title": "Gheymat Terms of Use", "desc": "Terms of use for Gheymat and Gheymat Pro: how to use the app and its prices, subscriptions, limits of liability and how to contact us about the terms."},
         "fa": {"title": "قیمت: شرایط استفاده", "desc": "شرایط استفاده از اپ «قیمت» و قیمت پرو: نحوه استفاده از اپ و قیمت‌ها، اشتراک، محدودیت مسئولیت و راه تماس با ما درباره این شرایط."},
     },
     "support": {
@@ -105,68 +105,68 @@ META = {
 }
 TRANSLATED_META = {
     "de": {
-        "index": {"title": "Gheymat: Dollar-, Gold- und Münzpreise in Teheran heute", "desc": "Freie Marktkurse aus Teheran für 36 Währungen, Gold, Münzen und Bitcoin, jeweils mit Uhrzeit. Für iPhone und Android, offline, mit Widgets und Gheymat Pro.", "ogt": "Gheymat", "ogd": "Dollar-, Gold- und Münzpreise in Teheran. Immer aktuell, immer mit Uhrzeit."},
+        "index": {"title": "Gheymat: Dollar-, Gold- und Münzpreise in Teheran heute", "desc": "Dollarkurs in Teheran, Gold- und Münzpreise in Toman oder Rial, mit der Uhrzeit bei jedem Preis. Kostenlos für iPhone und Android, auch offline nutzbar.", "ogt": "Gheymat", "ogd": "Dollar-, Gold- und Münzpreise in Teheran. Immer aktuell, immer mit Uhrzeit."},
         "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie My portfolio und Market map."},
         "watch": {"title": "Gheymat für Apple Watch: Kurse am Handgelenk", "desc": "Deine Favoriten, Kurs und Diagramm für jeden Zeitraum bis zu einem Jahr und Komplikationen auf dem Ziffernblatt. Die Watch-App ist kostenlos."},
-        "widgets": {"title": "Gheymat: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit kurzer Anleitung zum Hinzufügen und zur Reparatur nicht aktualisierter Widgets."},
-        "about": {"title": "Über Gheymat: App für Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
+        "widgets": {"title": "Gheymat: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
+        "about": {"title": "Über Gheymat: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
         "privacy": {"title": "Gheymat Datenschutzerklärung", "desc": "Wie Gheymat mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
         "terms": {"title": "Gheymat Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
         "support": {"title": "Gheymat Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
         "faq": {"title": "Gheymat FAQ: Fragen und Antworten", "desc": "Antworten auf häufige Fragen zu Gheymat: woher die Preise kommen, Gheymat Pro und Abos, Konto löschen, Widgets und die Apple-Watch-App."},
     },
     "fr": {
-        "index": {"title": "Gheymat : prix du dollar, de l'or et des pièces à Téhéran aujourd'hui", "desc": "Cours du marché libre à Téhéran : 36 devises, or, pièces et Bitcoin, avec l'heure. Pour iPhone et Android, hors ligne, avec widgets et Gheymat Pro.", "ogt": "Gheymat", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
+        "index": {"title": "Gheymat : dollar, or et pièces à Téhéran aujourd'hui", "desc": "Taux du dollar à Téhéran, prix de l'or et des pièces en toman ou rial, avec l'heure de chaque prix. Gratuit sur iPhone et Android, utilisable hors ligne.", "ogt": "Gheymat", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
         "pro": {"title": "Gheymat Pro : prévisions de prix, actualités et outils Pro", "desc": "Prévisions de la semaine suivante avec une fourchette probable, actualités qui font bouger les prix, Ask Gheymat et outils Pro comme Market map."},
         "watch": {"title": "Gheymat pour Apple Watch : les cours au poignet", "desc": "Vos favoris, le cours et le graphique sur n'importe quelle période jusqu'à un an, et des complications sur le cadran. L'app Watch est gratuite."},
-        "widgets": {"title": "Gheymat : widgets pour l'écran d'accueil et l'écran verrouillé", "desc": "Prix d'un coup d'œil sur l'écran d'accueil, l'écran verrouillé et en StandBy, avec un guide pour ajouter un widget et réparer une mise à jour bloquée."},
-        "about": {"title": "À propos de Gheymat : l'app des prix du dollar, de l'or et des pièces à Téhéran", "desc": "Pourquoi Gheymat existe : les prix du dollar, de l'or et des pièces à Téhéran avec l'heure, par un développeur indépendant. Lire l'histoire."},
+        "widgets": {"title": "Gheymat : widgets écran d'accueil et écran verrouillé", "desc": "Prix d'un coup d'œil sur l'écran d'accueil, l'écran verrouillé et en StandBy, avec un guide pour ajouter un widget et réparer une mise à jour bloquée."},
+        "about": {"title": "À propos de Gheymat : prix du dollar et de l'or à Téhéran", "desc": "Pourquoi Gheymat existe : les prix du dollar, de l'or et des pièces à Téhéran avec l'heure, par un développeur indépendant. Lire l'histoire."},
         "privacy": {"title": "Gheymat : politique de confidentialité", "desc": "Comment Gheymat traite vos données : ce que l'app et ce site collectent, ce qui reste sur votre appareil, et comment nous contacter."},
         "terms": {"title": "Gheymat : conditions d'utilisation", "desc": "Conditions de Gheymat et Gheymat Pro : utilisation de l'app et des prix, abonnements, limites de responsabilité et contact pour ces conditions."},
         "support": {"title": "Gheymat : assistance, FAQ et contact", "desc": "Aide pour Gheymat : réponses aux questions fréquentes sur les prix, les widgets, l'app Apple Watch et Gheymat Pro, et contact du support."},
         "faq": {"title": "Gheymat : FAQ, questions et réponses", "desc": "Réponses aux questions fréquentes sur Gheymat : d'où viennent les prix, Gheymat Pro et abonnements, suppression du compte, widgets et app Apple Watch."},
     },
     "es": {
-        "index": {"title": "Gheymat: precios del dólar, el oro y las monedas en Teherán hoy", "desc": "Cotizaciones del mercado libre de Teherán: 36 divisas, oro, monedas y Bitcoin, con su hora. Para iPhone y Android, sin conexión, con widgets y Pro.", "ogt": "Gheymat", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
-        "pro": {"title": "Gheymat Pro: estimaciones de precios, noticias y herramientas Pro", "desc": "Estimaciones para la semana siguiente con un rango probable, noticias que mueven los precios, Ask Gheymat y herramientas Pro como Market map."},
+        "index": {"title": "Gheymat: dólar, oro y monedas en Teherán hoy", "desc": "Cotización del dólar en Teherán, precios del oro y las monedas en tomán o rial, con la hora de cada precio. Gratis para iPhone y Android, sin conexión.", "ogt": "Gheymat", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
+        "pro": {"title": "Gheymat Pro: estimaciones, noticias y herramientas Pro", "desc": "Estimaciones para la semana siguiente con un rango probable, noticias que mueven los precios, Ask Gheymat y herramientas Pro como Market map."},
         "watch": {"title": "Gheymat para Apple Watch: cotizaciones en tu muñeca", "desc": "Tus favoritos, la cotización y el gráfico de cualquier periodo hasta un año, y complicaciones en la esfera del reloj. La app para el reloj es gratis."},
-        "widgets": {"title": "Gheymat: widgets para la pantalla de inicio y la pantalla de bloqueo", "desc": "Precios de un vistazo en la pantalla de inicio, la pantalla de bloqueo y StandBy, con una guía breve para añadir un widget y arreglar uno que no se actualiza."},
-        "about": {"title": "Acerca de Gheymat: app de precios del dólar, el oro y las monedas en Teherán", "desc": "Por qué existe Gheymat: precios del dólar, el oro y las monedas en Teherán con la hora de cada precio, creada por un desarrollador independiente."},
+        "widgets": {"title": "Gheymat: widgets para pantalla de inicio y de bloqueo", "desc": "Precios de un vistazo en la pantalla de inicio, la pantalla de bloqueo y StandBy, con una guía breve para añadir un widget y arreglar uno que no se actualiza."},
+        "about": {"title": "Acerca de Gheymat: dólar, oro y monedas en Teherán", "desc": "Por qué existe Gheymat: precios del dólar, el oro y las monedas en Teherán con la hora de cada precio, creada por un desarrollador independiente."},
         "privacy": {"title": "Gheymat: política de privacidad", "desc": "Cómo gestiona Gheymat tus datos: qué recopilan la app y este sitio, qué se queda en tu dispositivo y cómo contactarnos por preguntas de privacidad."},
         "terms": {"title": "Gheymat: términos de uso", "desc": "Términos de uso de Gheymat y Gheymat Pro: cómo usar la app y sus precios, suscripciones, límites de responsabilidad y cómo contactarnos sobre estos términos."},
         "support": {"title": "Gheymat: soporte, preguntas frecuentes y contacto", "desc": "Ayuda para Gheymat: respuestas a preguntas comunes sobre precios, widgets, la app de Apple Watch y Gheymat Pro, y cómo contactar con soporte."},
         "faq": {"title": "Gheymat: preguntas frecuentes y respuestas", "desc": "Respuestas a preguntas comunes sobre Gheymat: de dónde salen los precios, Gheymat Pro y suscripciones, eliminar tu cuenta, widgets y la app de Apple Watch."},
     },
     "it": {
-        "index": {"title": "Gheymat: prezzi del dollaro, dell'oro e delle monete a Teheran oggi", "desc": "Quotazioni del mercato libero di Teheran per 36 valute, oro, monete e Bitcoin, con orario. Per iPhone e Android, offline, con widget e Gheymat Pro.", "ogt": "Gheymat", "ogd": "Prezzi del dollaro, dell'oro e delle monete a Teheran. Sempre aggiornati, sempre con l'orario."},
+        "index": {"title": "Gheymat: dollaro, oro e monete a Teheran oggi", "desc": "Cambio del dollaro a Teheran, prezzi di oro e monete in toman o rial, con l'orario di ogni prezzo. Gratis per iPhone e Android, funziona anche offline.", "ogt": "Gheymat", "ogd": "Prezzi del dollaro, dell'oro e delle monete a Teheran. Sempre aggiornati, sempre con l'orario."},
         "pro": {"title": "Gheymat Pro: previsioni di prezzo, notizie e strumenti Pro", "desc": "Previsioni per la settimana successiva con un intervallo probabile, notizie che muovono i prezzi, Ask Gheymat e strumenti Pro come Market map."},
         "watch": {"title": "Gheymat per Apple Watch: le quotazioni al polso", "desc": "I tuoi preferiti, la quotazione e il grafico per qualsiasi intervallo fino a un anno, e complicazioni sul quadrante. L'app per l'orologio è gratuita."},
         "widgets": {"title": "Gheymat: widget per schermata Home e schermata di blocco", "desc": "Prezzi a colpo d'occhio su schermata Home, schermata di blocco e StandBy, con una breve guida per aggiungere un widget e risolvere quello bloccato."},
-        "about": {"title": "Informazioni su Gheymat: app dei prezzi del dollaro, dell'oro e delle monete a Teheran", "desc": "Perché esiste Gheymat: prezzi del dollaro, dell'oro e delle monete a Teheran con l'orario di ogni prezzo, creata da uno sviluppatore indipendente."},
+        "about": {"title": "Informazioni su Gheymat: dollaro, oro e monete a Teheran", "desc": "Perché esiste Gheymat: prezzi del dollaro, dell'oro e delle monete a Teheran con l'orario di ogni prezzo, creata da uno sviluppatore indipendente."},
         "privacy": {"title": "Gheymat: informativa sulla privacy", "desc": "Come Gheymat gestisce i tuoi dati: cosa raccolgono l'app e questo sito, cosa resta sul tuo dispositivo e come contattarci per domande sulla privacy."},
         "terms": {"title": "Gheymat: termini di utilizzo", "desc": "Termini di utilizzo di Gheymat e Gheymat Pro: come usare l'app e i suoi prezzi, abbonamenti, limiti di responsabilità e come contattarci su questi termini."},
         "support": {"title": "Gheymat: assistenza, FAQ e contatti", "desc": "Aiuto per Gheymat: risposte alle domande più frequenti su prezzi, widget, app per Apple Watch e Gheymat Pro, e come contattare l'assistenza."},
         "faq": {"title": "Gheymat: FAQ, domande e risposte", "desc": "Risposte alle domande più frequenti su Gheymat: da dove vengono i prezzi, Gheymat Pro e abbonamenti, eliminare l'account, widget e app per Apple Watch."},
     },
     "nl": {
-        "index": {"title": "Gheymat: dollar-, goud- en muntprijzen in Teheran vandaag", "desc": "Vrijemarktkoersen uit Teheran voor 36 valuta's, goud, munten en Bitcoin, elk met het tijdstip. Voor iPhone en Android, offline, met widgets en Gheymat Pro.", "ogt": "Gheymat", "ogd": "Dollar-, goud- en muntprijzen in Teheran. Altijd actueel, altijd met het tijdstip."},
+        "index": {"title": "Gheymat: dollar-, goud- en muntprijzen in Teheran vandaag", "desc": "Dollarkoers in Teheran, goud- en muntprijzen in toman of rial, met het tijdstip bij elke prijs. Gratis voor iPhone en Android, ook offline te gebruiken.", "ogt": "Gheymat", "ogd": "Dollar-, goud- en muntprijzen in Teheran. Altijd actueel, altijd met het tijdstip."},
         "pro": {"title": "Gheymat Pro: prijsverwachtingen, nieuws en Pro-tools", "desc": "Verwachtingen voor de komende week met een waarschijnlijke bandbreedte, nieuws dat prijzen beweegt, Ask Gheymat en Pro-tools zoals Market map."},
         "watch": {"title": "Gheymat voor Apple Watch: koersen op je pols", "desc": "Je favorieten, de koers en de grafiek voor elke periode tot een jaar, en complicaties op de wijzerplaat. De watch-app is gratis."},
         "widgets": {"title": "Gheymat: widgets voor beginscherm en vergrendelscherm", "desc": "Prijzen in één oogopslag op beginscherm, vergrendelscherm en StandBy, met een korte gids om een widget toe te voegen of te repareren."},
-        "about": {"title": "Over Gheymat: app voor dollar-, goud- en muntprijzen in Teheran", "desc": "Waarom Gheymat bestaat: prijzen van dollar, goud en munten in Teheran met het tijdstip bij elke prijs, gemaakt door een onafhankelijke ontwikkelaar."},
+        "about": {"title": "Over Gheymat: dollar-, goud- en muntprijzen in Teheran", "desc": "Waarom Gheymat bestaat: prijzen van dollar, goud en munten in Teheran met het tijdstip bij elke prijs, gemaakt door een onafhankelijke ontwikkelaar."},
         "privacy": {"title": "Gheymat: privacybeleid", "desc": "Hoe Gheymat met je gegevens omgaat: wat de app en deze website verzamelen, wat op je apparaat blijft en hoe je ons bereikt met privacyvragen."},
         "terms": {"title": "Gheymat: gebruiksvoorwaarden", "desc": "Gebruiksvoorwaarden van Gheymat en Gheymat Pro: gebruik van de app en prijzen, abonnementen, aansprakelijkheid en contact over deze voorwaarden."},
         "support": {"title": "Gheymat: hulp, veelgestelde vragen en contact", "desc": "Hulp voor Gheymat: antwoorden op veelgestelde vragen over prijzen, widgets, de Apple Watch-app en Gheymat Pro, en hoe je support bereikt."},
         "faq": {"title": "Gheymat: veelgestelde vragen en antwoorden", "desc": "Antwoorden op veelgestelde vragen over Gheymat: herkomst van de prijzen, Gheymat Pro en abonnementen, je account verwijderen, widgets en de Apple Watch-app."},
     },
     "tr": {
-        "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran serbest piyasa kurları: 36 para birimi, altın, sikke ve Bitcoin, her biri saatiyle. iPhone ve Android için, çevrimdışı, widget ve Gheymat Pro ile.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
+        "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
         "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve My portfolio, Market map ve Coin bubble gibi Pro araçları."},
-        "watch": {"title": "Gheymat Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz."},
+        "watch": {"title": "Gheymat Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
         "widgets": {"title": "Gheymat: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
-        "about": {"title": "Gheymat hakkında: Tahran dolar, altın ve sikke fiyatları uygulaması", "desc": "Gheymat neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
-        "privacy": {"title": "Gheymat gizlilik politikası", "desc": "Gheymat verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
-        "terms": {"title": "Gheymat kullanım koşulları", "desc": "Gheymat ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
+        "about": {"title": "Gheymat hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
+        "privacy": {"title": "Gheymat Gizlilik Politikası", "desc": "Gheymat verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
+        "terms": {"title": "Gheymat Kullanım Koşulları", "desc": "Gheymat ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
         "support": {"title": "Gheymat destek: yardım, SSS ve iletişim", "desc": "Gheymat yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destekle nasıl iletişime geçeceğiniz."},
         "faq": {"title": "Gheymat SSS: sorular ve yanıtlar", "desc": "Gheymat hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
     },
@@ -179,6 +179,9 @@ for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "f
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
+
+for _l in LANGS:
+    META["index"][_l]["ogt"] = META["index"][_l]["title"]
 
 OG_ALT = {
     "en": "Gheymat app showing Tehran dollar, gold and coin prices",
@@ -619,27 +622,46 @@ class Rewriter(HTMLParser):
         self.out.append("<!%s>" % decl)
 
 
+APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; offline; widgets; Apple Watch"
+APP_SHOTS = ["img/demo-list-dark.jpg", "img/demo-detail-usd-dark.jpg", "img/demo-prices-light.jpg", "img/demo-convert-light.jpg"]
+
+
+def app_node(lang, os_name, store):
+    return {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": os_name,
+            "applicationCategory": "FinanceApplication", "applicationSubCategory": "Currency exchange rates",
+            "url": store, "downloadUrl": store, "image": SITE + "/img/icon.png",
+            "screenshot": [SITE + img_url(x) for x in APP_SHOTS],
+            "featureList": APP_FEATURES, "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}
+
+
 def ld_json(lang, page, faq):
-    if page == "faq":
-        u = page_url(lang, "faq")
-        graph = [{"@type": "FAQPage", "@id": u + "#faq", "inLanguage": lang,
-                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
-    else:
-        u = page_url(lang, "index")
+    org = {"@id": SITE + "/#org"}
+    site = {"@id": SITE + "/#site"}
+    if page == "index":
         graph = [
-            {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat", "url": SITE + "/",
-             "logo": SITE + "/img/icon.png", "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/"]},
-            {"@type": "WebSite", "@id": u + "#site", "url": u, "name": "Gheymat", "inLanguage": lang,
-             "publisher": {"@id": SITE + "/#org"}},
-            {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": "iOS, watchOS",
-             "applicationCategory": "FinanceApplication", "url": APPSTORE, "image": SITE + "/img/icon.png",
-             "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
-             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
-            {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": "Android",
-             "applicationCategory": "FinanceApplication", "url": PLAY, "image": SITE + "/img/icon.png",
-             "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
-             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+            {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat", "alternateName": ["قیمت", "Gheimat", "Gheymat app"],
+             "url": SITE + "/", "logo": SITE + "/img/icon.png",
+             "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_fresh"]},
+            {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Gheymat", "inLanguage": LANGS,
+             "publisher": org},
+            app_node(lang, "iOS 17, iPadOS, macOS, watchOS", APPSTORE),
+            app_node(lang, "Android", PLAY),
         ]
+    else:
+        u = page_url(lang, page)
+        m = META[page][lang]
+        if page == "faq":
+            main = {"@type": "FAQPage", "@id": u + "#faq", "url": u, "name": m["title"], "inLanguage": lang,
+                    "isPartOf": site, "publisher": org,
+                    "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+        else:
+            main = {"@type": "AboutPage" if page == "about" else "WebPage", "@id": u, "url": u, "name": m["title"],
+                    "description": m["desc"], "inLanguage": lang, "isPartOf": site}
+        crumbs = {"@type": "BreadcrumbList", "@id": u + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Gheymat", "item": page_url(lang, "index")},
+            {"@type": "ListItem", "position": 2, "name": m["title"], "item": u}]}
+        graph = [main, crumbs]
     s = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return s.replace("</", "<\\/")
 
@@ -679,13 +701,14 @@ def head_html(lang, page, faq):
         a('<link rel="alternate" hreflang="%s" href="%s">' % (_l, page_url(_l, page)))
     a('<link rel="alternate" hreflang="x-default" href="%s">' % page_url("en", page))
     a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
-    if page in ("index", "faq"):
-        a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
+    a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
     a('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">')
     a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">')
     a('<meta name="apple-itunes-app" content="app-id=6823214886">')
-    a('<link rel="icon" href="/img/icon.png">')
-    a('<link rel="apple-touch-icon" href="/img/icon.png">')
+    a('<link rel="icon" href="/favicon.ico" sizes="32x32">')
+    a('<link rel="icon" href="/img/icon.png" type="image/png">')
+    a('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
+    a('<link rel="manifest" href="/manifest.webmanifest">')
     a('<link rel="preconnect" href="https://fonts.googleapis.com">')
     a('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')
     if lang == "fa":
@@ -750,7 +773,7 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
-    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "404.html"):
+    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest"):
         shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
     shutil.copytree(os.path.join(ROOT, "img"), os.path.join(out, "img"))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
@@ -904,8 +927,8 @@ def check(out):
                     errs.append("%s: relative or odd %s=%r on <%s>" % (name, k, v, tag))
                 elif v.startswith("/") and not resolves(out, v):
                     errs.append("%s: %s=%r does not resolve to a file" % (name, k, v))
-            if len(t.lds) != (1 if page in ("index", "faq") else 0):
-                errs.append("%s: expected %d JSON-LD blocks, found %d" % (name, 1 if page in ("index", "faq") else 0, len(t.lds)))
+            if len(t.lds) != 1:
+                errs.append("%s: expected 1 JSON-LD block, found %d" % (name, len(t.lds)))
             for raw in t.lds:
                 try:
                     j = json.loads(raw)
@@ -915,7 +938,13 @@ def check(out):
                 if "aggregateRating" in raw or '"review"' in raw.lower() or "Review" in raw:
                     errs.append(name + ": JSON-LD has rating/review data")
                 types = [g.get("@type") for g in j["@graph"]]
-                if types != (["FAQPage"] if page == "faq" else ["Organization", "WebSite", "MobileApplication", "MobileApplication"]):
+                if page == "index":
+                    want_t = ["Organization", "WebSite", "MobileApplication", "MobileApplication"]
+                elif page == "faq":
+                    want_t = ["FAQPage", "BreadcrumbList"]
+                else:
+                    want_t = ["AboutPage" if page == "about" else "WebPage", "BreadcrumbList"]
+                if types != want_t:
                     errs.append("%s: unexpected JSON-LD types %r" % (name, types))
             hre = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', s)
             want = [(_l, page_url(_l, page)) for _l in LANGS] + [("x-default", page_url("en", page))]
@@ -950,7 +979,7 @@ def check(out):
                     errs.append("sitemap.xml: missing " + page_url(lang, page))
     else:
         errs.append("sitemap.xml missing")
-    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "404.html"):
+    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
     if errs:
