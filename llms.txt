@@ -19,7 +19,7 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 
 ## Download
 
-- App Store (iPhone, iPad, Mac, Apple Watch): https://apps.apple.com/app/id6823214886
+- App Store (iPhone, iPad, Mac, Apple Watch): https://apps.apple.com/app/apple-store/id6823214886?pt=129247156&ct=llms&mt=8
 - Google Play (Android): https://play.google.com/store/apps/details?id=com.gheymat.app
 
 ## Pages
