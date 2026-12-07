@@ -25,6 +25,9 @@
   Cache-Control: public, max-age=86400
 /apple-touch-icon.png
   Cache-Control: public, max-age=86400
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
 /robots.txt
   Cache-Control: public, max-age=3600
 /sitemap.xml
