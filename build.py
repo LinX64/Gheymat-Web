@@ -923,6 +923,13 @@ def check(out):
     errs = []
     widgets = have_widgets()
     n = 0
+    aasa = os.path.join(out, ".well-known", "apple-app-site-association")
+    try:
+        with open(aasa, encoding="utf-8") as fh:
+            if not json.load(fh).get("webcredentials", {}).get("apps"):
+                errs.append("apple-app-site-association: webcredentials.apps is empty")
+    except (OSError, ValueError) as e:
+        errs.append("apple-app-site-association: %s" % e)
     for lang in LANGS:
         for page in PAGES:
             name = "%s [%s]" % (page, lang)
