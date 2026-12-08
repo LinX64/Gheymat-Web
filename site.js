@@ -33,6 +33,13 @@
     });
   });
 
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 4); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   var form = document.getElementById('contactForm');
   if (form) {
     var opened = Date.now();
