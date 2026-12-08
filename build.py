@@ -678,7 +678,7 @@ class Rewriter(HTMLParser):
         if text is not None and not self.dropping():
             self.out.append(text)
         if d.get("id") == "langCur" and not self.dropping():
-            self.out.append(LANG_NAME[self.lang])
+            self.out.append(self.lang.upper())
         if d.get("id") == "themeCur" and not self.dropping():
             self.out.append(SYSTEM_WORD[self.lang])
 
@@ -832,7 +832,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
     if lang == "fa":
         a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=24">')
+    a('<link rel="stylesheet" href="/styles.css?v=25">')
     return "\n".join(L) + "\n"
 
 

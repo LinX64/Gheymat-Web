@@ -135,6 +135,18 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
 .dd .menu [aria-checked="true"]::after { content: ""; width: 6px; height: 11px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg) translateY(-2px); }
 .dd .cur { max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dd .menu button:focus-visible, .dd .menu a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; margin-inline-end: 6px; border-radius: var(--r-pill); background: var(--card); box-shadow: inset 0 0 0 1px var(--hair); }
+.seg button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: var(--r-pill); background: none; color: var(--sec); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-checked="true"] { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair); }
+.seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.seg svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+#ddLang .cur { font-size: 14px; letter-spacing: .02em; }
+#ddLang .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; min-width: 300px; }
+#ddLang .menu [aria-checked="true"] { background: var(--card); }
+@media (prefers-reduced-motion: no-preference) { .dd[open] .menu { animation: dd-in .16s ease-out; } }
+@keyframes dd-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
 @media (max-width: 520px) { .dd .cur { display: none; } }
 
 /* ---------- buttons ---------- */

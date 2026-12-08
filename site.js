@@ -29,7 +29,22 @@
   });
   document.querySelectorAll('details.dd').forEach(function (d) {
     d.addEventListener('toggle', function () {
-      if (d.open) document.querySelectorAll('details.dd[open]').forEach(function (o) { if (o !== d) o.open = false; });
+      if (!d.open) return;
+      document.querySelectorAll('details.dd[open]').forEach(function (o) { if (o !== d) o.open = false; });
+      var first = d.querySelector('.menu [aria-checked="true"]') || d.querySelector('.menu button, .menu a');
+      if (first) first.focus();
+    });
+    d.addEventListener('keydown', function (e) {
+      var items = Array.prototype.slice.call(d.querySelectorAll('.menu button, .menu a'));
+      var i = items.indexOf(document.activeElement);
+      if (i < 0) return;
+      var cols = d.id === 'ddLang' ? 2 : 1;
+      var step = { ArrowDown: cols, ArrowUp: -cols, ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (root.dir === 'rtl' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) step = -step;
+      var next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : step ? Math.min(items.length - 1, Math.max(0, i + step)) : -1;
+      if (next < 0) return;
+      e.preventDefault();
+      items[next].focus();
     });
   });
 
