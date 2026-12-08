@@ -220,6 +220,14 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .feat-card .scr picture, .feat-card .scr img { display: block; width: 100%; height: auto; }
 .feat-card .scr img { border-radius: calc(var(--scr) * .15 - 7px) calc(var(--scr) * .15 - 7px) 0 0; }
 .feats-cap { text-align: center; margin: 8px 0 0; }
+.feats-nav { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+.feats-nav button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px var(--hair); }
+.feats-nav button:hover { background: var(--raised); }
+.feats-nav button:disabled { opacity: .35; cursor: default; }
+.feats-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.feats-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html[dir="rtl"] .feats-nav svg { transform: scaleX(-1); }
+@media (hover: none) { .feats-nav { display: none; } }
 html[lang="fa"] .feat-card h3 { line-height: 36px; min-height: 72px; letter-spacing: 0; } html[lang="fa"] .feat-card p { line-height: 26px; min-height: 52px; }
 
 /* ---------- cards, grids, tiles ---------- */

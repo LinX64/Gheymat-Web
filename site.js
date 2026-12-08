@@ -48,6 +48,23 @@
     });
   });
 
+  var strip = document.querySelector('.feats');
+  if (strip) {
+    var navBtns = document.querySelectorAll('[data-feats]');
+    var sync = function () {
+      var max = strip.scrollWidth - strip.clientWidth - 2, x = Math.abs(strip.scrollLeft);
+      navBtns.forEach(function (b) { b.disabled = b.getAttribute('data-feats') === '-1' ? x <= 2 : x >= max; });
+    };
+    navBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = strip.querySelector('.feat-card');
+        var dir = Number(b.getAttribute('data-feats')) * (root.dir === 'rtl' ? -1 : 1);
+        strip.scrollBy({ left: dir * (card ? card.offsetWidth + 16 : 300) * 2, behavior: 'smooth' });
+      });
+    });
+    strip.addEventListener('scroll', sync, { passive: true });
+    sync();
+  }
   var nav = document.querySelector('.nav');
   if (nav) {
     var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 4); };
