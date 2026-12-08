@@ -117,21 +117,3 @@
   }, { threshold: 0.12 });
   items.forEach(function (e) { io.observe(e); });
 })();
-
-(function () {
-  var hero = document.querySelector(".hero");
-  if (!hero || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var tx = 0, ty = 0, x = 0, y = 0, raf = 0, started = false;
-  function step() {
-    x += (tx - x) * 0.12; y += (ty - y) * 0.12;
-    hero.style.setProperty("--gx", x.toFixed(1) + "px"); hero.style.setProperty("--gy", y.toFixed(1) + "px");
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
-  }
-  hero.addEventListener("pointermove", function (e) {
-    var b = hero.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top;
-    if (!started) { started = true; x = tx; y = ty; }
-    hero.style.setProperty("--go", "1");
-    if (!raf) raf = requestAnimationFrame(step);
-  });
-  hero.addEventListener("pointerleave", function () { hero.style.setProperty("--go", "0"); });
-})();

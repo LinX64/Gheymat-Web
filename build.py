@@ -49,11 +49,11 @@ META = {
     "pro": {
         "en": {
             "title": "Gheymat Pro: price estimates, news and Pro tools",
-            "desc": "Next-week estimates with a likely range, news that moves prices, Ask Gheymat and Pro tools like My portfolio, Market map and Coin bubble.",
+            "desc": "Next-week estimates with a likely range, news that moves prices, Ask Gheymat and Pro tools like Holdings, Market map and Coin bubble.",
         },
         "fa": {
             "title": "قیمت پرو: پیش‌بینی قیمت دلار و حباب سکه",
-            "desc": "برآورد هفته بعد با بازه محتمل، خبرهایی که روی قیمت اثر دارن، سبد دارایی، نقشه بازار و حباب سکه. همه‌ش تو قیمت پرو، با اشتراک ماهانه یا سالانه.",
+            "desc": "برآورد هفته بعد با بازه محتمل، خبرهایی که روی قیمت اثر دارن، دارایی‌ها، نقشه بازار و حباب سکه. همه‌ش تو قیمت پرو، با اشتراک ماهانه یا سالانه.",
         },
     },
     "watch": {
@@ -114,7 +114,7 @@ META = {
 TRANSLATED_META = {
     "de": {
         "index": {"title": "Gheymat: Dollar-, Gold- und Münzpreise in Teheran heute", "desc": "Dollarkurs in Teheran, Gold- und Münzpreise in Toman oder Rial, mit der Uhrzeit bei jedem Preis. Kostenlos für iPhone und Android, auch offline nutzbar.", "ogt": "Gheymat", "ogd": "Dollar-, Gold- und Münzpreise in Teheran. Immer aktuell, immer mit Uhrzeit."},
-        "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie My portfolio und Market map."},
+        "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie Bestände und Market map."},
         "watch": {"title": "Gheymat für Apple Watch: Kurse am Handgelenk", "desc": "Deine Favoriten, Kurs und Diagramm für jeden Zeitraum bis zu einem Jahr und Komplikationen auf dem Ziffernblatt. Die Watch-App ist kostenlos."},
         "widgets": {"title": "Gheymat: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
         "about": {"title": "Über Gheymat: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
@@ -179,7 +179,7 @@ TRANSLATED_META = {
     },
     "tr": {
         "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
-        "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve My portfolio, Market map ve Coin bubble gibi Pro araçları."},
+        "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Varlıklar, Market map ve Coin bubble gibi Pro araçları."},
         "watch": {"title": "Gheymat Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
         "widgets": {"title": "Gheymat: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
         "about": {"title": "Gheymat hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
@@ -248,7 +248,7 @@ FA_ATTR = {
     "Converter screen": "صفحه مبدل",
     "Gold gram detail": "جزئیات قیمت گرم طلا",
     "Persian converter": "مبدل فارسی",
-    "My portfolio screen": "صفحه سبد دارایی من",
+    "Holdings screen": "صفحه دارایی‌ها",
     "Trip budget screen": "صفحه بودجه سفر",
     "Market map screen": "صفحه نقشه بازار",
     "Prices on the unfolded iPhone Duo": "قیمت‌ها روی آیفون دوئو",
@@ -265,6 +265,12 @@ FA_ATTR = {
     "Dollar detail screen": "جزئیات قیمت دلار",
     "Pro news screen": "صفحه خبر پرو",
     "Screenshots": "تصویرهایی از اپ",
+    "Markets screen": "صفحه بازارها",
+    "Insights screen": "صفحه بینش",
+    "Price detail with chart": "جزئیات قیمت با نمودار",
+    "Convert screen": "صفحه تبدیل",
+    "Theme picker": "انتخاب تم",
+    "Help screen": "صفحه راهنما",
 }
 
 ATTRS = {
@@ -278,7 +284,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat auf der Apple Watch",
         "Converter screen": "Umrechner-Bildschirm",
         "Persian converter": "Persischer Umrechner",
-        "My portfolio screen": "Bildschirm Mein Portfolio",
+        "Holdings screen": "Bestände-Bildschirm",
         "Trip budget screen": "Bildschirm Reisebudget",
         "Market map screen": "Bildschirm Market map",
         "Pro estimate screen": "Bildschirm Pro-Prognose",
@@ -292,6 +298,14 @@ ATTRS = {
         "Lock Screen widget": "Widget für den Sperrbildschirm",
         "Gheymat price list": "Preisliste in Gheymat",
         "Dollar detail screen": "Dollar-Detailbildschirm",
+        "Prices screen": "Preisbildschirm",
+        "Markets screen": "Märkte-Bildschirm",
+        "Insights screen": "Insights-Bildschirm",
+        "Price detail with chart": "Preisdetails mit Diagramm",
+        "Convert screen": "Umrechnen-Bildschirm",
+        "Theme picker": "Theme-Auswahl",
+        "Help screen": "Hilfe-Bildschirm",
+        "Screenshots": "Bildschirmfotos aus der App",
     },
     "fr": {
         "Main": "Navigation principale",
@@ -302,7 +316,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat sur Apple Watch",
         "Converter screen": "Écran du convertisseur",
         "Persian converter": "Convertisseur persan",
-        "My portfolio screen": "Écran Mon portefeuille",
+        "Holdings screen": "Écran des avoirs",
         "Trip budget screen": "Écran Budget voyage",
         "Market map screen": "Écran Market map",
         "Pro estimate screen": "Écran des prévisions Pro",
@@ -316,6 +330,14 @@ ATTRS = {
         "Lock Screen widget": "Widget de l'écran verrouillé",
         "Gheymat price list": "Liste des prix dans Gheymat",
         "Dollar detail screen": "Écran de détail du dollar",
+        "Prices screen": "Écran des prix",
+        "Markets screen": "Écran des marchés",
+        "Insights screen": "Écran des analyses",
+        "Price detail with chart": "Détail du prix avec graphique",
+        "Convert screen": "Écran de conversion",
+        "Theme picker": "Choix du thème",
+        "Help screen": "Écran d'aide",
+        "Screenshots": "Captures d'écran de l'app",
     },
     "es": {
         "Main": "Navegación principal",
@@ -326,7 +348,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat en Apple Watch",
         "Converter screen": "Pantalla del convertidor",
         "Persian converter": "Convertidor persa",
-        "My portfolio screen": "Pantalla Mi cartera",
+        "Holdings screen": "Pantalla de posiciones",
         "Trip budget screen": "Pantalla Presupuesto de viaje",
         "Market map screen": "Pantalla Market map",
         "Pro estimate screen": "Pantalla de estimación Pro",
@@ -340,6 +362,14 @@ ATTRS = {
         "Lock Screen widget": "Widget de la pantalla de bloqueo",
         "Gheymat price list": "Lista de precios en Gheymat",
         "Dollar detail screen": "Pantalla de detalle del dólar",
+        "Prices screen": "Pantalla de precios",
+        "Markets screen": "Pantalla de mercados",
+        "Insights screen": "Pantalla de análisis",
+        "Price detail with chart": "Detalle del precio con gráfico",
+        "Convert screen": "Pantalla de conversión",
+        "Theme picker": "Selector de tema",
+        "Help screen": "Pantalla de ayuda",
+        "Screenshots": "Capturas de pantalla de la app",
     },
     "it": {
         "Main": "Navigazione principale",
@@ -350,7 +380,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat su Apple Watch",
         "Converter screen": "Schermata del convertitore",
         "Persian converter": "Convertitore persiano",
-        "My portfolio screen": "Schermata Il mio portafoglio",
+        "Holdings screen": "Schermata delle posizioni",
         "Trip budget screen": "Schermata Budget di viaggio",
         "Market map screen": "Schermata Market map",
         "Pro estimate screen": "Schermata delle previsioni Pro",
@@ -364,6 +394,14 @@ ATTRS = {
         "Lock Screen widget": "Widget della schermata di blocco",
         "Gheymat price list": "Elenco dei prezzi in Gheymat",
         "Dollar detail screen": "Schermata di dettaglio del dollaro",
+        "Prices screen": "Schermata dei prezzi",
+        "Markets screen": "Schermata dei mercati",
+        "Insights screen": "Schermata degli insight",
+        "Price detail with chart": "Dettaglio del prezzo con grafico",
+        "Convert screen": "Schermata di conversione",
+        "Theme picker": "Selettore del tema",
+        "Help screen": "Schermata di aiuto",
+        "Screenshots": "Schermate dell'app",
     },
     "nl": {
         "Main": "Hoofdnavigatie",
@@ -374,7 +412,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat op Apple Watch",
         "Converter screen": "Scherm van de omrekenaar",
         "Persian converter": "Perzische omrekenaar",
-        "My portfolio screen": "Scherm Mijn portfolio",
+        "Holdings screen": "Scherm Bezittingen",
         "Trip budget screen": "Scherm Reisbudget",
         "Market map screen": "Scherm Market map",
         "Pro estimate screen": "Scherm met Pro-verwachting",
@@ -388,6 +426,14 @@ ATTRS = {
         "Lock Screen widget": "Widget voor het vergrendelscherm",
         "Gheymat price list": "Prijslijst in Gheymat",
         "Dollar detail screen": "Detailscherm van de dollar",
+        "Prices screen": "Prijzenscherm",
+        "Markets screen": "Marktenscherm",
+        "Insights screen": "Inzichtenscherm",
+        "Price detail with chart": "Prijsdetails met grafiek",
+        "Convert screen": "Omrekenscherm",
+        "Theme picker": "Themakiezer",
+        "Help screen": "Hulpscherm",
+        "Screenshots": "Schermafbeeldingen van de app",
     },
     "tr": {
         "Main": "Ana gezinme",
@@ -398,7 +444,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Apple Watch'ta Gheymat",
         "Converter screen": "Çevirici ekranı",
         "Persian converter": "Farsça çevirici",
-        "My portfolio screen": "Portföyüm ekranı",
+        "Holdings screen": "Varlıklar ekranı",
         "Trip budget screen": "Seyahat bütçesi ekranı",
         "Market map screen": "Market map ekranı",
         "Pro estimate screen": "Pro tahmin ekranı",
@@ -412,6 +458,14 @@ ATTRS = {
         "Lock Screen widget": "Kilit Ekranı widget'ı",
         "Gheymat price list": "Gheymat fiyat listesi",
         "Dollar detail screen": "Dolar detay ekranı",
+        "Prices screen": "Fiyatlar ekranı",
+        "Markets screen": "Piyasalar ekranı",
+        "Insights screen": "Analizler ekranı",
+        "Price detail with chart": "Grafikli fiyat ayrıntısı",
+        "Convert screen": "Çevirme ekranı",
+        "Theme picker": "Tema seçici",
+        "Help screen": "Yardım ekranı",
+        "Screenshots": "Uygulamadan ekran görüntüleri",
     },
 }
 
@@ -667,14 +721,15 @@ class Rewriter(HTMLParser):
 
 
 APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; offline; widgets; Apple Watch"
+APP_SHOTS_IOS = ["img/v2-prices-dark.jpg", "img/v2-markets-dark.jpg", "img/v2-detail-dark.jpg", "img/v2-convert-dark.jpg"]
 APP_SHOTS = ["img/demo-list-dark.jpg", "img/demo-detail-usd-dark.jpg", "img/demo-prices-light.jpg", "img/demo-convert-light.jpg"]
 
 
-def app_node(lang, os_name, store):
+def app_node(lang, os_name, store, shots=APP_SHOTS):
     return {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": os_name,
             "applicationCategory": "FinanceApplication", "applicationSubCategory": "Currency exchange rates",
             "url": store, "downloadUrl": store, "image": SITE + "/img/icon.png",
-            "screenshot": [SITE + img_url(x) for x in APP_SHOTS],
+            "screenshot": [SITE + img_url(x) for x in shots],
             "featureList": APP_FEATURES, "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}
 
@@ -689,7 +744,7 @@ def ld_json(lang, page, faq):
              "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_fresh"]},
             {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Gheymat", "inLanguage": LANGS,
              "publisher": org},
-            app_node(lang, "iOS 17, iPadOS, macOS, watchOS", APPSTORE),
+            app_node(lang, "iOS 17, iPadOS, macOS, watchOS", APPSTORE, APP_SHOTS_IOS),
             app_node(lang, "Android", PLAY),
         ]
     else:
@@ -756,7 +811,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
     if lang == "fa":
         a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=20">')
+    a('<link rel="stylesheet" href="/styles.css?v=22">')
     return "\n".join(L) + "\n"
 
 
