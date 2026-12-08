@@ -666,7 +666,7 @@ class Rewriter(HTMLParser):
         self.out.append("<!%s>" % decl)
 
 
-APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; offline; widgets; Apple Watch"
+APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; interactive charts; Markets; offline; widgets; Apple Watch; themes and app icons"
 APP_SHOTS = ["img/demo-list-dark.jpg", "img/demo-detail-usd-dark.jpg", "img/demo-prices-light.jpg", "img/demo-convert-light.jpg"]
 
 
