@@ -49,11 +49,11 @@ META = {
     "pro": {
         "en": {
             "title": "Gheymat Pro: price estimates, news and Pro tools",
-            "desc": "Next-week estimates with a likely range, news that moves prices, Ask Gheymat and Pro tools like My portfolio, Market map and Coin bubble.",
+            "desc": "Next-week estimates with a likely range, news that moves prices, Ask Gheymat and Pro tools like Holdings, Market map and Coin bubble.",
         },
         "fa": {
             "title": "قیمت پرو: پیش‌بینی قیمت دلار و حباب سکه",
-            "desc": "برآورد هفته بعد با بازه محتمل، خبرهایی که روی قیمت اثر دارن، سبد دارایی، نقشه بازار و حباب سکه. همه‌ش تو قیمت پرو، با اشتراک ماهانه یا سالانه.",
+            "desc": "برآورد هفته بعد با بازه محتمل، خبرهایی که روی قیمت اثر دارن، دارایی‌ها، نقشه بازار و حباب سکه. همه‌ش تو قیمت پرو، با اشتراک ماهانه یا سالانه.",
         },
     },
     "watch": {
@@ -114,7 +114,7 @@ META = {
 TRANSLATED_META = {
     "de": {
         "index": {"title": "Gheymat: Dollar-, Gold- und Münzpreise in Teheran heute", "desc": "Dollarkurs in Teheran, Gold- und Münzpreise in Toman oder Rial, mit der Uhrzeit bei jedem Preis. Kostenlos für iPhone und Android, auch offline nutzbar.", "ogt": "Gheymat", "ogd": "Dollar-, Gold- und Münzpreise in Teheran. Immer aktuell, immer mit Uhrzeit."},
-        "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie My portfolio und Market map."},
+        "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie Bestände und Market map."},
         "watch": {"title": "Gheymat für Apple Watch: Kurse am Handgelenk", "desc": "Deine Favoriten, Kurs und Diagramm für jeden Zeitraum bis zu einem Jahr und Komplikationen auf dem Ziffernblatt. Die Watch-App ist kostenlos."},
         "widgets": {"title": "Gheymat: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
         "about": {"title": "Über Gheymat: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
@@ -179,7 +179,7 @@ TRANSLATED_META = {
     },
     "tr": {
         "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
-        "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve My portfolio, Market map ve Coin bubble gibi Pro araçları."},
+        "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Varlıklar, Market map ve Coin bubble gibi Pro araçları."},
         "watch": {"title": "Gheymat Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
         "widgets": {"title": "Gheymat: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
         "about": {"title": "Gheymat hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
@@ -223,7 +223,6 @@ APP_DESC = {
     "nl": "Koersen van de Teheraanse vrije markt voor valuta's, goud, munten en Bitcoin, elk met het tijdstip van de koers.",
     "tr": "Tahran serbest piyasa kurları: para birimleri, altın, sikkeler ve Bitcoin, her birinde verinin saatiyle.",
 }
-SYSTEM_WORD = {"en": "System", "fa": "سیستم", "de": "System", "fr": "Système", "es": "Sistema", "it": "Sistema", "nl": "Systeem", "tr": "Sistem"}
 LANG_NAME = {
     "en": "English",
     "fa": "فارسی",
@@ -241,6 +240,7 @@ FA_ATTR = {
     "Theme": "ظاهر",
     "Language": "زبان",
     "Prices screen": "صفحه قیمت‌ها",
+    "Gheymat on Mac": "قیمت روی مک",
     "Price app on Apple Watch": "اپ قیمت روی اپل واچ",
     "Gheymat on Apple Watch": "قیمت روی اپل واچ",
     "Gheymat prices screen": "صفحه قیمت‌ها در اپ قیمت",
@@ -248,7 +248,7 @@ FA_ATTR = {
     "Converter screen": "صفحه مبدل",
     "Gold gram detail": "جزئیات قیمت گرم طلا",
     "Persian converter": "مبدل فارسی",
-    "My portfolio screen": "صفحه سبد دارایی من",
+    "Holdings screen": "صفحه دارایی‌ها",
     "Trip budget screen": "صفحه بودجه سفر",
     "Market map screen": "صفحه نقشه بازار",
     "Prices on the unfolded iPhone Duo": "قیمت‌ها روی آیفون دوئو",
@@ -265,6 +265,15 @@ FA_ATTR = {
     "Dollar detail screen": "جزئیات قیمت دلار",
     "Pro news screen": "صفحه خبر پرو",
     "Screenshots": "تصویرهایی از اپ",
+    "Markets list with dollar, euro and dirham rates in toman": "فهرست بازارها با نرخ دلار، یورو و درهم به تومان",
+    "Insights with a daily brief, news mood and a next-week estimate range": "بینش‌ها با خلاصهٔ امروز، حال‌وهوای خبرها و بازهٔ برآورد هفتهٔ بعد",
+    "US dollar price with an interactive chart": "قیمت دلار آمریکا با نمودار تعاملی",
+    "Converter turning 100 US dollars into toman": "تبدیل ۱۰۰ دلار آمریکا به تومان",
+    "Theme picker previewing the Lines theme": "انتخاب تم با پیش‌نمایش تم خطوط",
+    "Help with suggested questions such as how fresh the prices are": "راهنما با سؤال‌های پیشنهادی مثل تازگی قیمت‌ها",
+    "Features": "ویژگی‌ها",
+    "Picker for followed rates: dollar, euro, gold, coins, Bitcoin": "انتخاب نرخ‌های دنبال‌شده: دلار، یورو، طلا، سکه و بیت‌کوین",
+    "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "جواب «از قیمت بپرس» به این سؤال که دلار این هفته بالا می‌ره یا نه، با بازهٔ هفتهٔ بعد",
 }
 
 ATTRS = {
@@ -278,7 +287,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat auf der Apple Watch",
         "Converter screen": "Umrechner-Bildschirm",
         "Persian converter": "Persischer Umrechner",
-        "My portfolio screen": "Bildschirm Mein Portfolio",
+        "Holdings screen": "Bestände-Bildschirm",
         "Trip budget screen": "Bildschirm Reisebudget",
         "Market map screen": "Bildschirm Market map",
         "Pro estimate screen": "Bildschirm Pro-Prognose",
@@ -292,6 +301,18 @@ ATTRS = {
         "Lock Screen widget": "Widget für den Sperrbildschirm",
         "Gheymat price list": "Preisliste in Gheymat",
         "Dollar detail screen": "Dollar-Detailbildschirm",
+        "Prices screen": "Preisbildschirm",
+        "Gheymat on Mac": "Gheymat auf dem Mac",
+        "Markets list with dollar, euro and dirham rates in toman": "Märkteliste mit Dollar-, Euro- und Dirham-Kursen in Toman",
+        "Insights with a daily brief, news mood and a next-week estimate range": "Insights mit Tagesbrief, Nachrichtenstimmung und Spanne für nächste Woche",
+        "US dollar price with an interactive chart": "US-Dollar-Preis mit interaktivem Diagramm",
+        "Converter turning 100 US dollars into toman": "Umrechner, der 100 US-Dollar in Toman umrechnet",
+        "Theme picker previewing the Lines theme": "Theme-Auswahl mit Vorschau des Themes Lines",
+        "Help with suggested questions such as how fresh the prices are": "Hilfe mit Fragevorschlägen wie: Wie aktuell sind die Preise?",
+        "Features": "Funktionen",
+        "Picker for followed rates: dollar, euro, gold, coins, Bitcoin": "Auswahl der verfolgten Kurse: Dollar, Euro, Gold, Münzen, Bitcoin",
+        "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "Ask Gheymat beantwortet, ob der Dollar diese Woche steigt, mit Spanne für nächste Woche",
+        "Screenshots": "Bildschirmfotos aus der App",
     },
     "fr": {
         "Main": "Navigation principale",
@@ -302,7 +323,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat sur Apple Watch",
         "Converter screen": "Écran du convertisseur",
         "Persian converter": "Convertisseur persan",
-        "My portfolio screen": "Écran Mon portefeuille",
+        "Holdings screen": "Écran des avoirs",
         "Trip budget screen": "Écran Budget voyage",
         "Market map screen": "Écran Market map",
         "Pro estimate screen": "Écran des prévisions Pro",
@@ -316,6 +337,18 @@ ATTRS = {
         "Lock Screen widget": "Widget de l'écran verrouillé",
         "Gheymat price list": "Liste des prix dans Gheymat",
         "Dollar detail screen": "Écran de détail du dollar",
+        "Prices screen": "Écran des prix",
+        "Gheymat on Mac": "Gheymat sur Mac",
+        "Markets list with dollar, euro and dirham rates in toman": "Liste des marchés avec les cours du dollar, de l'euro et du dirham en toman",
+        "Insights with a daily brief, news mood and a next-week estimate range": "Analyses avec résumé du jour, climat des actualités et fourchette de la semaine prochaine",
+        "US dollar price with an interactive chart": "Prix du dollar américain avec un graphique interactif",
+        "Converter turning 100 US dollars into toman": "Convertisseur qui change 100 dollars américains en toman",
+        "Theme picker previewing the Lines theme": "Choix du thème avec l'aperçu du thème Lines",
+        "Help with suggested questions such as how fresh the prices are": "Aide avec des questions suggérées, comme la fraîcheur des prix",
+        "Features": "Fonctionnalités",
+        "Picker for followed rates: dollar, euro, gold, coins, Bitcoin": "Sélection des cours suivis : dollar, euro, or, pièces, Bitcoin",
+        "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "Ask Gheymat répond si le dollar va monter cette semaine, avec une fourchette pour la semaine prochaine",
+        "Screenshots": "Captures d'écran de l'app",
     },
     "es": {
         "Main": "Navegación principal",
@@ -326,7 +359,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat en Apple Watch",
         "Converter screen": "Pantalla del convertidor",
         "Persian converter": "Convertidor persa",
-        "My portfolio screen": "Pantalla Mi cartera",
+        "Holdings screen": "Pantalla de posiciones",
         "Trip budget screen": "Pantalla Presupuesto de viaje",
         "Market map screen": "Pantalla Market map",
         "Pro estimate screen": "Pantalla de estimación Pro",
@@ -340,6 +373,18 @@ ATTRS = {
         "Lock Screen widget": "Widget de la pantalla de bloqueo",
         "Gheymat price list": "Lista de precios en Gheymat",
         "Dollar detail screen": "Pantalla de detalle del dólar",
+        "Prices screen": "Pantalla de precios",
+        "Gheymat on Mac": "Gheymat en Mac",
+        "Markets list with dollar, euro and dirham rates in toman": "Lista de mercados con cotizaciones del dólar, el euro y el dírham en tomanes",
+        "Insights with a daily brief, news mood and a next-week estimate range": "Análisis con resumen del día, ánimo de las noticias y rango de la próxima semana",
+        "US dollar price with an interactive chart": "Precio del dólar estadounidense con un gráfico interactivo",
+        "Converter turning 100 US dollars into toman": "Conversor que cambia 100 dólares estadounidenses a tomanes",
+        "Theme picker previewing the Lines theme": "Selector de tema con vista previa del tema Lines",
+        "Help with suggested questions such as how fresh the prices are": "Ayuda con preguntas sugeridas, como qué tan actuales son los precios",
+        "Features": "Funciones",
+        "Picker for followed rates: dollar, euro, gold, coins, Bitcoin": "Selector de cotizaciones seguidas: dólar, euro, oro, monedas, Bitcoin",
+        "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "Ask Gheymat responde si el dólar subirá esta semana, con un rango para la próxima semana",
+        "Screenshots": "Capturas de pantalla de la app",
     },
     "it": {
         "Main": "Navigazione principale",
@@ -350,7 +395,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat su Apple Watch",
         "Converter screen": "Schermata del convertitore",
         "Persian converter": "Convertitore persiano",
-        "My portfolio screen": "Schermata Il mio portafoglio",
+        "Holdings screen": "Schermata delle posizioni",
         "Trip budget screen": "Schermata Budget di viaggio",
         "Market map screen": "Schermata Market map",
         "Pro estimate screen": "Schermata delle previsioni Pro",
@@ -364,6 +409,18 @@ ATTRS = {
         "Lock Screen widget": "Widget della schermata di blocco",
         "Gheymat price list": "Elenco dei prezzi in Gheymat",
         "Dollar detail screen": "Schermata di dettaglio del dollaro",
+        "Prices screen": "Schermata dei prezzi",
+        "Gheymat on Mac": "Gheymat su Mac",
+        "Markets list with dollar, euro and dirham rates in toman": "Elenco dei mercati con i cambi di dollaro, euro e dirham in toman",
+        "Insights with a daily brief, news mood and a next-week estimate range": "Insight con riepilogo del giorno, clima delle notizie e intervallo della prossima settimana",
+        "US dollar price with an interactive chart": "Prezzo del dollaro USA con un grafico interattivo",
+        "Converter turning 100 US dollars into toman": "Convertitore che trasforma 100 dollari USA in toman",
+        "Theme picker previewing the Lines theme": "Selezione del tema con anteprima del tema Lines",
+        "Help with suggested questions such as how fresh the prices are": "Aiuto con domande suggerite, come quanto sono aggiornati i prezzi",
+        "Features": "Funzioni",
+        "Picker for followed rates: dollar, euro, gold, coins, Bitcoin": "Selezione dei tassi seguiti: dollaro, euro, oro, monete, Bitcoin",
+        "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "Ask Gheymat risponde se il dollaro salirà questa settimana, con l'intervallo della prossima",
+        "Screenshots": "Schermate dell'app",
     },
     "nl": {
         "Main": "Hoofdnavigatie",
@@ -374,7 +431,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Gheymat op Apple Watch",
         "Converter screen": "Scherm van de omrekenaar",
         "Persian converter": "Perzische omrekenaar",
-        "My portfolio screen": "Scherm Mijn portfolio",
+        "Holdings screen": "Scherm Bezittingen",
         "Trip budget screen": "Scherm Reisbudget",
         "Market map screen": "Scherm Market map",
         "Pro estimate screen": "Scherm met Pro-verwachting",
@@ -388,6 +445,18 @@ ATTRS = {
         "Lock Screen widget": "Widget voor het vergrendelscherm",
         "Gheymat price list": "Prijslijst in Gheymat",
         "Dollar detail screen": "Detailscherm van de dollar",
+        "Prices screen": "Prijzenscherm",
+        "Gheymat on Mac": "Gheymat op de Mac",
+        "Markets list with dollar, euro and dirham rates in toman": "Marktenlijst met koersen van dollar, euro en dirham in toman",
+        "Insights with a daily brief, news mood and a next-week estimate range": "Inzichten met dagoverzicht, nieuwsstemming en bandbreedte voor volgende week",
+        "US dollar price with an interactive chart": "Prijs van de Amerikaanse dollar met een interactieve grafiek",
+        "Converter turning 100 US dollars into toman": "Omrekenaar die 100 Amerikaanse dollar omzet in toman",
+        "Theme picker previewing the Lines theme": "Themakiezer met voorbeeld van het thema Lines",
+        "Help with suggested questions such as how fresh the prices are": "Hulp met voorgestelde vragen, zoals hoe actueel de prijzen zijn",
+        "Features": "Functies",
+        "Picker for followed rates: dollar, euro, gold, coins, Bitcoin": "Keuze van gevolgde koersen: dollar, euro, goud, munten, Bitcoin",
+        "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "Ask Gheymat beantwoordt of de dollar deze week stijgt, met bandbreedte voor volgende week",
+        "Screenshots": "Schermafbeeldingen van de app",
     },
     "tr": {
         "Main": "Ana gezinme",
@@ -398,7 +467,7 @@ ATTRS = {
         "Gheymat on Apple Watch": "Apple Watch'ta Gheymat",
         "Converter screen": "Çevirici ekranı",
         "Persian converter": "Farsça çevirici",
-        "My portfolio screen": "Portföyüm ekranı",
+        "Holdings screen": "Varlıklar ekranı",
         "Trip budget screen": "Seyahat bütçesi ekranı",
         "Market map screen": "Market map ekranı",
         "Pro estimate screen": "Pro tahmin ekranı",
@@ -412,6 +481,18 @@ ATTRS = {
         "Lock Screen widget": "Kilit Ekranı widget'ı",
         "Gheymat price list": "Gheymat fiyat listesi",
         "Dollar detail screen": "Dolar detay ekranı",
+        "Prices screen": "Fiyatlar ekranı",
+        "Gheymat on Mac": "Mac'te Gheymat",
+        "Markets list with dollar, euro and dirham rates in toman": "Dolar, euro ve dirhem kurlarını toman olarak gösteren piyasa listesi",
+        "Insights with a daily brief, news mood and a next-week estimate range": "Günlük özet, haber havası ve gelecek hafta aralığı olan analizler",
+        "US dollar price with an interactive chart": "Etkileşimli grafikle ABD doları fiyatı",
+        "Converter turning 100 US dollars into toman": "100 ABD dolarını tomana çeviren dönüştürücü",
+        "Theme picker previewing the Lines theme": "Lines temasının önizlemesiyle tema seçici",
+        "Help with suggested questions such as how fresh the prices are": "Fiyatlar ne kadar güncel gibi önerilen sorularla yardım",
+        "Features": "Özellikler",
+        "Picker for followed rates: dollar, euro, gold, coins, Bitcoin": "Takip edilen kurların seçimi: dolar, euro, altın, sikke, Bitcoin",
+        "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "Ask Gheymat, doların bu hafta yükselip yükselmeyeceğini gelecek hafta aralığıyla yanıtlıyor",
+        "Screenshots": "Uygulamadan ekran görüntüleri",
     },
 }
 
@@ -579,13 +660,14 @@ class Rewriter(HTMLParser):
         elif tag == "button" and "data-lang-set" in d:
             target = d["data-lang-set"]
             mode = "swap"
-            text = build_tag("a", [
-                ("role", d["role"]),
+            link = [
                 ("href", page_path(target, self.page)),
                 ("hreflang", target),
                 ("lang", target),
-                ("aria-checked", "true" if target == self.lang else "false"),
-            ])
+            ]
+            if target == self.lang:
+                link.append(("aria-current", "true"))
+            text = build_tag("a", link)
         else:
             if tag == "div" and "faq" in class_tokens(d):
                 role = "faq"
@@ -603,9 +685,7 @@ class Rewriter(HTMLParser):
         if text is not None and not self.dropping():
             self.out.append(text)
         if d.get("id") == "langCur" and not self.dropping():
-            self.out.append(LANG_NAME[self.lang])
-        if d.get("id") == "themeCur" and not self.dropping():
-            self.out.append(SYSTEM_WORD[self.lang])
+            self.out.append(self.lang.upper())
 
     def handle_starttag(self, tag, attrs):
         self._start(tag, attrs, False)
@@ -666,15 +746,16 @@ class Rewriter(HTMLParser):
         self.out.append("<!%s>" % decl)
 
 
-APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; offline; widgets; Apple Watch"
-APP_SHOTS = ["img/demo-list-dark.jpg", "img/demo-detail-usd-dark.jpg", "img/demo-prices-light.jpg", "img/demo-convert-light.jpg"]
+APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; interactive charts; Markets; offline; widgets; Apple Watch; themes and app icons"
+APP_SHOTS_IOS = ["img/v2-prices-dark.jpg", "img/v2-markets-dark.jpg", "img/v2-detail-dark.jpg", "img/v2-convert-dark.jpg"]
+APP_SHOTS = ["img/v2-prices-dark.jpg", "img/v2-detail-dark.jpg", "img/v2-markets-dark.jpg", "img/v2-convert-dark.jpg"]
 
 
-def app_node(lang, os_name, store):
+def app_node(lang, os_name, store, shots=APP_SHOTS):
     return {"@type": "MobileApplication", "name": "Gheymat", "operatingSystem": os_name,
             "applicationCategory": "FinanceApplication", "applicationSubCategory": "Currency exchange rates",
             "url": store, "downloadUrl": store, "image": SITE + "/img/icon.png",
-            "screenshot": [SITE + img_url(x) for x in APP_SHOTS],
+            "screenshot": [SITE + img_url(x) for x in shots],
             "featureList": APP_FEATURES, "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}
 
@@ -689,7 +770,7 @@ def ld_json(lang, page, faq):
              "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_fresh"]},
             {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Gheymat", "inLanguage": LANGS,
              "publisher": org},
-            app_node(lang, "iOS 17, iPadOS, macOS, watchOS", APPSTORE),
+            app_node(lang, "iOS 17, iPadOS, macOS, watchOS", APPSTORE, APP_SHOTS_IOS),
             app_node(lang, "Android", PLAY),
         ]
     else:
@@ -747,7 +828,7 @@ def head_html(lang, page, faq):
     a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
     a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
     a('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">')
-    a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">')
+    a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b">')
     a('<meta name="apple-itunes-app" content="app-id=6823214886">')
     a('<link rel="icon" href="/favicon.ico" sizes="32x32">')
     a('<link rel="icon" href="/img/icon.png" type="image/png">')
@@ -756,7 +837,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
     if lang == "fa":
         a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=20">')
+    a('<link rel="stylesheet" href="/styles.css?v=54">')
     return "\n".join(L) + "\n"
 
 
@@ -817,6 +898,7 @@ def build(out):
         shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
     shutil.copytree(os.path.join(ROOT, "img"), os.path.join(out, "img"))
     shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(out, "fonts"))
+    shutil.copytree(os.path.join(ROOT, ".well-known"), os.path.join(out, ".well-known"))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
         f.write(sitemap())
     print("built %d pages%s into %s" % (len(LANGS) * len(PAGES), " (with widgets)" if widgets else "", out))
@@ -857,7 +939,7 @@ class Text(HTMLParser):
         ignore = (
             tag in ("script", "style", "title")
             or (self.lang is not None and d.get("data-l") not in (None, self.lang))
-            or d.get("id") in ("langCur", "themeCur")
+            or d.get("id") in ("langCur",)
             or "data-lang-set" in d
             or "hreflang" in d
         )
@@ -922,6 +1004,13 @@ def check(out):
     errs = []
     widgets = have_widgets()
     n = 0
+    aasa = os.path.join(out, ".well-known", "apple-app-site-association")
+    try:
+        with open(aasa, encoding="utf-8") as fh:
+            if not json.load(fh).get("webcredentials", {}).get("apps"):
+                errs.append("apple-app-site-association: webcredentials.apps is empty")
+    except (OSError, ValueError) as e:
+        errs.append("apple-app-site-association: %s" % e)
     for lang in LANGS:
         for page in PAGES:
             name = "%s [%s]" % (page, lang)

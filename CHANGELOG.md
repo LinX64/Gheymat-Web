@@ -1,0 +1,21 @@
+# Changelog
+
+Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
+
+## 2.0.0 — 2026-12-09
+
+### Added
+- v2 look for gheymat.pl, matching the app's Revolut-style design system: #0A0A0B dark ground, Lexend/Vazirmatn type scale, 56px green primary and 52px raised secondary buttons, card radius 24, spacing on the 4 grid.
+- Hero: a fan of three iPhone Pro Max frames and an Apple Watch Ultra beside the headline; static hero lines.
+- CSS device frames on every screenshot (iPhone Pro Max, Apple Watch Ultra, Mac), with theme-matched screenshots (light page, light app).
+- "On your wrist / On your Mac" band on the home page.
+- One language and appearance panel (System / Light / Dark and eight languages), a bottom sheet on phones; Liquid Glass toolbar once the page scrolls.
+- Previous/next buttons for the feature strip.
+- Lock Screen widgets drawn in HTML on the widgets page, in all eight languages.
+- apple-app-site-association webcredentials for iOS Password AutoFill.
+
+### Changed
+- Gheymat Pro on the site is neutral (gold only on the small Pro mark); App Store button on Pro is the standard green primary.
+- Persian pages use Persian digits for the footer year and Pro prices; the 404 page keeps one language.
+- Privacy: v2.0.0 push notifications, profile photo, Firebase processors and the free Help assistant; the delete-account path is Profile > Personal info (privacy and FAQ).
+- New share (og) image; structured-data screenshots from the v2 captures; 2.0.0 facts in llms.txt.
