@@ -185,7 +185,7 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
 section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .hero { position: relative; isolation: isolate; overflow-x: clip; padding: clamp(40px, 7vw, 88px) 0 clamp(8px, 3vw, 32px); }
 .hero > .wrap { position: relative; z-index: 1; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: clamp(24px, 4vw, 48px); align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: clamp(24px, 4vw, 48px); align-items: center; }
 .hero .lead { margin-top: 20px; }
 @media (max-width: 899px) {
   .hero-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
@@ -205,7 +205,6 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .rl-c, .rl-g { display: none; }
 
 /* ---------- phone frame + feature strip ---------- */
-.phones { display: flex; justify-content: center; align-items: flex-start; gap: 20px; }
 /* Device frame: titanium rim, bezel, continuous-radius screen, island, side buttons. All sizes in cqw of .phone / .scr so proportions hold at any width. */
 .phone, .feat-card .scr { position: relative; isolation: isolate; container-type: inline-size; margin: 0; background: linear-gradient(135deg, var(--frameA), var(--frameB) 38%, var(--frameA) 62%, var(--frameB)); box-shadow: 0 0 0 1px var(--rim); }
 .phone { width: min(100%, 280px); margin-inline: auto; border-radius: 16.6% / 8%; }
@@ -215,8 +214,16 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .phone::before, .feat-card .scr::before { content: ""; position: absolute; z-index: -1; inset: 0 -1.4cqw; pointer-events: none;
   --b: linear-gradient(var(--frameB), var(--frameB)) no-repeat;
   background: var(--b) 0 30cqw / 1.7cqw 7cqw, var(--b) 0 44cqw / 1.7cqw 13cqw, var(--b) 0 60cqw / 1.7cqw 13cqw, var(--b) 100% 52cqw / 1.7cqw 20cqw, var(--b) 100% 140cqw / 1.7cqw 14cqw; }
-.phones.one .phone { width: min(260px, calc(100vw - 48px)); }
-.phones.crop { max-height: 540px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+/* hero fan: three Pro Max frames (centre upright, sides smaller and tilted behind) and a watch; sized in % of .fan, faded top and bottom */
+.fan { position: relative; container-type: inline-size; width: min(100%, 400px); aspect-ratio: 400 / 520; justify-self: center;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 14%, #000 70%, transparent 96%); mask-image: linear-gradient(transparent 0, #000 14%, #000 70%, transparent 96%); }
+.fan .phone { position: absolute; margin: 0; width: 46%; }
+.fan .phone.c { z-index: 3; width: 58%; left: 50%; top: 2%; transform: translateX(-50%); }
+.fan .phone.a { z-index: 1; inset-inline-start: 3%; top: 17%; transform: rotate(-8deg); }
+.fan .phone.b { z-index: 1; inset-inline-end: 3%; top: 17%; transform: rotate(8deg); }
+html[lang="fa"] .fan .phone.a { transform: rotate(8deg); } html[lang="fa"] .fan .phone.b { transform: rotate(-8deg); }
+.fan .wpiece { position: absolute; z-index: 4; inset-inline-start: 0; bottom: 16%; width: 30%; height: auto; }
+@media (max-width: 899px) { .fan { width: min(100%, 340px); } .fan .phone.a { inset-inline-start: 5%; } .fan .phone.b { inset-inline-end: 5%; } }
 .feats { display: flex; gap: 16px; margin: clamp(20px, 3vw, 32px) 0 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory;
   --edge: max(20px, calc((100% - var(--wrap)) / 2)); padding: 4px var(--edge) 16px; scroll-padding-inline: var(--edge);
   justify-content: flex-start; scrollbar-width: thin; scrollbar-color: var(--ter) transparent; -webkit-overflow-scrolling: touch; }
@@ -260,7 +267,7 @@ html[lang="fa"] .feat-card h3 { line-height: 36px; min-height: 72px; letter-spac
 .ico.gold, .tico.gold { background: var(--goldTile); color: var(--gold); box-shadow: inset 0 0 0 1px var(--goldRim); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
 .tile { position: relative; display: flex; align-items: center; gap: 14px; padding: 18px 20px; min-height: 84px; border-radius: var(--r-card); background: var(--card); text-decoration: none; transition: transform .1s ease, background .15s, box-shadow .15s; }
-.tile:hover { background: var(--raised); } .tile.gold:hover { background: var(--goldTile); box-shadow: inset 0 0 0 1px var(--goldRim); } .tile:active { transform: scale(.97); }
+.tile:hover { background: var(--raised); } .tile:active { transform: scale(.97); }
 .tile .ttx { display: grid; gap: 2px; min-width: 0; flex: 1; }
 .tile b { font-size: 17px; line-height: 22px; font-weight: 500; }
 .tile .ttx > span { font-size: 15px; line-height: 1.4; color: var(--sec); }
@@ -272,7 +279,7 @@ html[lang="fa"] .feat-card h3 { line-height: 36px; min-height: 72px; letter-spac
 
 /* ---------- pro (gold only here) ---------- */
 .pro.pg { padding: clamp(24px, 4vw, 40px) 0 clamp(32px, 5vw, 56px); }
-.pro-card, .tools-card { position: relative; overflow: hidden; border-radius: 32px; padding: clamp(24px, 4vw, 48px); background: var(--card); box-shadow: inset 0 0 0 1px var(--goldRim); }
+.pro-card, .tools-card { position: relative; overflow: hidden; border-radius: 32px; padding: clamp(24px, 4vw, 48px); background: var(--card); }
 .badge { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 12px; border-radius: var(--r-pill); font-size: 15px; line-height: 20px; font-weight: 500; background: var(--goldTile); color: var(--goldText); box-shadow: inset 0 0 0 1px var(--goldRim); margin-bottom: 18px; }
 .badge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .pro-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
@@ -313,6 +320,28 @@ html[lang="fa"] .feat-card h3 { line-height: 36px; min-height: 72px; letter-spac
 .wg { margin: 0; text-align: center; min-width: 0; } .wg img { display: block; width: 100%; height: auto; }
 .wg .wrow { display: flex; gap: 10px; } .wg .wrow .c { flex: 308 1 0; min-width: 0; } .wg .wrow .r { flex: 697 1 0; min-width: 0; }
 @media (max-width: 760px) { .wstage { grid-template-columns: 1fr; justify-items: center; } .wg { width: 100%; max-width: 340px; } .wg.small { max-width: 190px; } }
+
+/* ---------- home band: Apple Watch and Mac (two cards, above the Pro/Widgets tiles) ---------- */
+.wm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wm-card { display: grid; grid-template-columns: minmax(0, 1fr) 40%; grid-template-rows: auto 1fr; column-gap: 16px; align-items: center; padding: 20px; border-radius: var(--r-card); background: var(--card); color: inherit; text-decoration: none; transition: background .15s; }
+.wm-card:hover { background: var(--raised); }
+.wm-card h3 { grid-column: 1; grid-row: 1; align-self: end; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
+.wm-card p { grid-column: 1; grid-row: 2; align-self: start; margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--sec); }
+.wm-shots { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; align-items: end; }
+.wm-shots img { display: block; width: 100%; height: auto; }
+.mac { grid-column: 2; grid-row: 1 / span 2; margin: 0; container-type: inline-size; }
+.mac-lid { position: relative; padding: 2.4cqw 2.4cqw 1.6cqw; border-radius: 3.6cqw 3.6cqw 1cqw 1cqw; background: linear-gradient(135deg, var(--frameA), var(--frameB) 38%, var(--frameA) 62%, var(--frameB)); box-shadow: 0 0 0 1px var(--rim); }
+.mac-lid::before { content: ""; position: absolute; top: 1cqw; left: 50%; width: 1cqw; height: 1cqw; margin-left: -.5cqw; border-radius: 50%; background: var(--bezel); }
+.mac-lid img { display: block; width: 100%; height: auto; border-radius: 1cqw; }
+.mac-base { position: relative; width: 108%; margin: 0 -4%; height: 3cqw; border-radius: 0 0 2cqw 2cqw / 0 0 1cqw 1cqw; background: linear-gradient(var(--frameA), var(--frameB)); box-shadow: 0 1px 0 var(--rim); }
+.mac-base::before { content: ""; position: absolute; top: 0; left: 50%; width: 14%; height: 1cqw; margin-left: -7%; border-radius: 0 0 1cqw 1cqw; background: var(--frameB); }
+.wm-grid + .tiles { margin-top: 16px; }
+@media (max-width: 760px) {
+  .wm-grid { grid-template-columns: 1fr; gap: 12px; }
+  .wm-card { padding: 16px; column-gap: 14px; }
+  .wm-card h3 { font-size: 17px; }
+  .wm-card p { font-size: 14px; }
+}
 
 /* ---------- faq ---------- */
 .faq { display: grid; gap: 10px; margin-top: 24px; }
@@ -393,4 +422,29 @@ footer a.tgl { gap: 8px; color: var(--ink); font-weight: 500; }
 :root[data-theme="dark"] .phone .on-dark { display: block; }
 :root[data-theme="dark"] .phone .on-light { display: none; }
 
+/* Mac screenshot in a CSS-drawn MacBook-style frame (home band) */
+.mac-lid .on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mac-lid .on-dark { display: block; }
+  :root:not([data-theme="light"]) .mac-lid .on-light { display: none; }
+}
+:root[data-theme="dark"] .mac-lid .on-dark { display: block; }
+:root[data-theme="dark"] .mac-lid .on-light { display: none; }
+
 html[lang="fa"] ol { list-style-type: persian; }
+
+/* Apple Watch Ultra-style case (CSS only). .ultra is the size container; picture = titanium case with flat lip;
+   img = bare screen on a black display margin so content never touches the bezel. Crown + guard and side button on the right. */
+.ultra { container-type: inline-size; position: relative; width: min(100%, 220px); margin-inline: auto; padding-inline-end: 3%; }
+.ultra picture { display: block; padding: 6.5cqw; border-radius: 26cqw; background: linear-gradient(140deg, var(--frameA), var(--frameB) 55%, var(--frameA));
+  box-shadow: 0 0 0 1px var(--rim), inset 0 0 0 1.4cqw var(--frameB); }
+.ultra img { display: block; width: 100%; height: auto; box-sizing: border-box; padding: 6.5cqw 5.5cqw; border-radius: 20cqw; background: #000; }
+.ultra::before { content: ""; position: absolute; right: 0; top: 27%; width: 4.5%; height: 17%; border-radius: 3px; background: linear-gradient(90deg, var(--frameB), var(--frameA)); box-shadow: 0 0 0 1px var(--rim); }
+.ultra::after { content: ""; position: absolute; right: 1%; top: 55%; width: 3%; height: 21%; border-radius: 3px; background: var(--frameB); box-shadow: 0 0 0 1px var(--rim); }
+html[dir="rtl"] .ultra { padding-inline-end: 0; padding-right: 3%; }
+
+/* strip scrolls by swipe and the prev/next buttons; no native scrollbar */
+.feats { scrollbar-width: none; } .feats::-webkit-scrollbar { display: none; }
+/* Watch card: bigger watches (media column 56%) so the Ultra cases read */
+.wm-card:first-child { grid-template-columns: minmax(0, 1fr) 56%; }
+.wm-shots { gap: 8px; }
