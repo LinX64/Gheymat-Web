@@ -30,11 +30,17 @@ function b64(text) {
   return raw.replace(/.{1,76}/g, "$&\r\n");
 }
 
-function encodeWord(text) {
-  const bytes = new TextEncoder().encode(text);
+export function encodeWord(text) {
+  const enc = new TextEncoder();
+  const words = [];
   let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return "=?UTF-8?B?" + btoa(bin) + "?=";
+  for (const ch of text) {
+    const bytes = enc.encode(ch);
+    if (bin.length + bytes.length > (words.length ? 45 : 39)) { words.push(bin); bin = ""; }
+    for (const b of bytes) bin += String.fromCharCode(b);
+  }
+  if (bin || !words.length) words.push(bin);
+  return words.map((w) => "=?UTF-8?B?" + btoa(w) + "?=").join("\r\n ");
 }
 
 function limited(ip, now) {
