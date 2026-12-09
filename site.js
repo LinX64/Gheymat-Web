@@ -32,6 +32,7 @@
     });
     dd.querySelector('.scrim').addEventListener('click', function () { close(true); });
     document.addEventListener('click', function (e) { if (dd.open && !dd.contains(e.target)) close(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.open) { e.preventDefault(); close(true); } });
     dd.addEventListener('focusout', function (e) { if (dd.open && e.relatedTarget && !dd.contains(e.relatedTarget)) close(false); });
     dd.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && dd.open) { e.preventDefault(); close(true); return; }
