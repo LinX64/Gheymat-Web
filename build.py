@@ -823,7 +823,7 @@ def head_html(lang, page, faq):
     a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
     a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
     a('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">')
-    a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">')
+    a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b">')
     a('<meta name="apple-itunes-app" content="app-id=6823214886">')
     a('<link rel="icon" href="/favicon.ico" sizes="32x32">')
     a('<link rel="icon" href="/img/icon.png" type="image/png">')
@@ -832,7 +832,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
     if lang == "fa":
         a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=29">')
+    a('<link rel="stylesheet" href="/styles.css?v=30">')
     return "\n".join(L) + "\n"
 
 
