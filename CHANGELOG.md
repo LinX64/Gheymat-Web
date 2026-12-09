@@ -2,6 +2,13 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.1 — 2026-12-09
+
+### Fixed
+- The browser bar colour follows the site's System / Light / Dark switch, not only the device setting.
+- Favicon, 404 and web-app manifest icons use content-hashed URLs, so a changed icon reaches browsers that cached the old one.
+- Contact-form emails with long sender names have a Subject header that stays within mail line limits.
+
 ## 2.0.0 — 2026-12-09
 
 ### Added
