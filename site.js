@@ -172,6 +172,94 @@
     });
   }
 
+  document.querySelectorAll('.langs a').forEach(function (a) {
+    a.addEventListener('click', function () { put('langHint', 'off'); });
+  });
+  var COUNTRY_LANG = {
+    IR: 'fa', AF: 'fa', TJ: 'fa',
+    DE: 'de', AT: 'de', CH: 'de', LI: 'de',
+    FR: 'fr', LU: 'fr', MC: 'fr', SN: 'fr', CI: 'fr', ML: 'fr', BF: 'fr', NE: 'fr', TG: 'fr', BJ: 'fr', GA: 'fr', CG: 'fr', CD: 'fr', CM: 'fr', MG: 'fr', HT: 'fr',
+    ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es', HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es', AD: 'es',
+    IT: 'it', SM: 'it', VA: 'it',
+    NL: 'nl', BE: 'nl', SR: 'nl', CW: 'nl', AW: 'nl', SX: 'nl',
+    TR: 'tr', CY: 'tr', AZ: 'tr', TM: 'tr'
+  };
+  var HINT = {
+    en: ['This page is also in English.', 'View in English', 'Close'],
+    fa: ['این صفحه به فارسی هم هست.', 'نمایش به فارسی', 'بستن'],
+    de: ['Diese Seite gibt es auch auf Deutsch.', 'Auf Deutsch ansehen', 'Schließen'],
+    fr: ['Cette page existe aussi en français.', 'Voir en français', 'Fermer'],
+    es: ['Esta página también está en español.', 'Ver en español', 'Cerrar'],
+    it: ['Questa pagina è disponibile anche in italiano.', 'Vedi in italiano', 'Chiudi'],
+    nl: ['Deze pagina is er ook in het Nederlands.', 'Bekijk in het Nederlands', 'Sluiten'],
+    tr: ['Bu sayfa Türkçe olarak da var.', 'Türkçe görüntüle', 'Kapat']
+  };
+  var IP_LABEL = { en: 'Your IP', fa: 'آی‌پی شما', de: 'Deine IP', fr: 'Ton IP', es: 'Tu IP', it: 'Il tuo IP', nl: 'Je IP', tr: 'IP adresiniz' };
+  function twin(lang) {
+    var l = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+    if (!l) return null;
+    try { var u = new URL(l.href); return u.pathname + location.search + location.hash; } catch (e) { return null; }
+  }
+  function nearLang(country) {
+    var l = COUNTRY_LANG[country];
+    if (l) return l;
+    var prefs = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < prefs.length; i++) {
+      var p = String(prefs[i]).toLowerCase().split('-')[0];
+      if (HINT[p]) return p;
+    }
+    return 'en';
+  }
+  function showIp(ip, country) {
+    var host = document.querySelector('footer .fstart');
+    if (!host || !ip) return;
+    var lang = root.getAttribute('data-lang') || 'en';
+    var s = document.createElement('span');
+    s.className = 'ipline';
+    s.appendChild(document.createTextNode((IP_LABEL[lang] || IP_LABEL.en) + ': '));
+    var b = document.createElement('bdi');
+    b.dir = 'ltr';
+    b.textContent = ip + (country ? ' · ' + country : '');
+    s.appendChild(b);
+    host.appendChild(s);
+  }
+  function showHint(want) {
+    var cur = root.getAttribute('data-lang') || 'en';
+    if (want === cur || get('langHint') === 'off' || !HINT[want]) return;
+    var href = twin(want);
+    if (!href) return;
+    var t = HINT[want];
+    var bar = document.createElement('aside');
+    bar.className = 'langhint';
+    bar.lang = want;
+    bar.dir = want === 'fa' ? 'rtl' : 'ltr';
+    bar.setAttribute('aria-label', t[1]);
+    var p = document.createElement('p');
+    p.textContent = t[0];
+    var a = document.createElement('a');
+    a.href = href;
+    a.hreflang = want;
+    a.textContent = t[1];
+    a.addEventListener('click', function () { put('langHint', 'off'); });
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.setAttribute('aria-label', t[2]);
+    x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.addEventListener('click', function () { put('langHint', 'off'); bar.remove(); root.classList.remove('langhint-on'); });
+    bar.appendChild(p); bar.appendChild(a); bar.appendChild(x);
+    document.body.appendChild(bar);
+    root.classList.add('langhint-on');
+  }
+  if (window.fetch) {
+    fetch('/cdn-cgi/trace', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (txt) {
+      var kv = {};
+      txt.split('\n').forEach(function (line) { var i = line.indexOf('='); if (i > 0) kv[line.slice(0, i)] = line.slice(i + 1).trim(); });
+      var country = /^[A-Z]{2}$/.test(kv.loc || '') && kv.loc !== 'XX' && kv.loc !== 'T1' ? kv.loc : '';
+      showIp(kv.ip, country);
+      if (country) showHint(nearLang(country));
+    }).catch(function () {});
+  }
+
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach(function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (es) {
