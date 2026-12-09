@@ -902,6 +902,10 @@ def build(out):
         manifest = manifest.replace('"/%s"' % rel, '"%s"' % img_url(rel))
     with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="") as f:
         f.write(manifest)
+    with open(os.path.join(ROOT, "404.html"), encoding="utf-8") as f:
+        notfound = f.read().replace('href="/img/icon.png"', 'href="%s"' % img_url("img/icon.png"))
+    with open(os.path.join(out, "404.html"), "w", encoding="utf-8", newline="") as f:
+        f.write(notfound)
     shutil.copytree(os.path.join(ROOT, "img"), os.path.join(out, "img"))
     shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(out, "fonts"))
     shutil.copytree(os.path.join(ROOT, ".well-known"), os.path.join(out, ".well-known"))

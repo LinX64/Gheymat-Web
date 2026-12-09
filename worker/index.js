@@ -36,7 +36,7 @@ export function encodeWord(text) {
   let bin = "";
   for (const ch of text) {
     const bytes = enc.encode(ch);
-    if (bin.length + bytes.length > 45) { words.push(bin); bin = ""; }
+    if (bin.length + bytes.length > (words.length ? 45 : 39)) { words.push(bin); bin = ""; }
     for (const b of bytes) bin += String.fromCharCode(b);
   }
   if (bin || !words.length) words.push(bin);
