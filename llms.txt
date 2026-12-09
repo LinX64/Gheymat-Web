@@ -13,8 +13,9 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - History: daily charts for the 28 directly quoted currencies, back to March 2018.
 - Converter: converts between any listed currency, toman and rial.
 - Widgets: home screen and lock screen widgets on iPhone; Apple Watch app with complications.
-- Price: the app and the watch app are free. Gheymat Pro is an optional subscription with next-week price estimates, price-moving news, Ask Gheymat and tools such as My portfolio, Market map and Coin bubble.
+- Price: the app and the watch app are free. Gheymat Pro is an optional subscription with next-week price estimates, price-moving news, Ask Gheymat and tools such as Holdings, Market map and Coin bubble.
 - Accounts: no account is needed for prices, widgets, the watch app or the converter. An account (Apple, Google or email) is only needed to buy Gheymat Pro.
+- Version 2.0.0 (iOS): a new design with a live Prices home and interactive charts, a Markets tab with search and filters, customisable favourites, a profile with name and photo, themes and app icons (Appearance), and a free Help assistant that answers from the FAQ.
 - Platforms: iOS 17+, iPadOS, macOS (Mac Catalyst), watchOS, Android.
 
 ## Download
