@@ -831,7 +831,7 @@ def head_html(lang, page, faq):
     a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b">')
     a('<meta name="apple-itunes-app" content="app-id=6823214886">')
     a('<link rel="icon" href="/favicon.ico" sizes="32x32">')
-    a('<link rel="icon" href="/img/icon.png" type="image/png">')
+    a('<link rel="icon" href="%s" type="image/png">' % img_url("img/icon.png"))
     a('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
     a('<link rel="manifest" href="/manifest.webmanifest">')
     a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
@@ -896,6 +896,12 @@ def build(out):
                 f.write(render(lang, page, widgets))
     for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest"):
         shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
+    with open(os.path.join(ROOT, "manifest.webmanifest"), encoding="utf-8") as f:
+        manifest = f.read()
+    for rel in ("img/icon-192.png", "img/icon-512.png"):
+        manifest = manifest.replace('"/%s"' % rel, '"%s"' % img_url(rel))
+    with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="") as f:
+        f.write(manifest)
     shutil.copytree(os.path.join(ROOT, "img"), os.path.join(out, "img"))
     shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(out, "fonts"))
     shutil.copytree(os.path.join(ROOT, ".well-known"), os.path.join(out, ".well-known"))
