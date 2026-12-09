@@ -2,7 +2,7 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
-## Unreleased
+## 2.0.3 — 2026-12-09
 
 ### Added
 - Gold "AI insights in Pro" badge with the sparkle icon above the home hero title, in all eight languages; styled like the Pro page badge.
