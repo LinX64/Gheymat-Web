@@ -5,7 +5,10 @@ Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same num
 ## Unreleased
 
 ### Added
-- Gold "Explained by AI" badge with the sparkle icon above the home hero title, in all eight languages (reuses the Pro page badge).
+- Gold "AI insights in Pro" badge with the sparkle icon above the home hero title, in all eight languages; styled like the Pro page badge.
+
+### Changed
+- Make it yours, Help and the dark favourites screenshots are fresh 2.0.0 captures (Appearance with live preview, the current Help questions, the new favourites picker); the themes alt text follows the new screen in all eight languages.
 
 ## 2.0.2 — 2026-12-09
 
