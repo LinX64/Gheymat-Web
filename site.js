@@ -97,11 +97,14 @@
       document.getElementById(el.id + 'Err').textContent = text || '';
       if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
     }
-    function setBusy(on) {
+    var btnHtml = btn.innerHTML;
+    var btnIcon = btn.querySelector('svg') ? btn.querySelector('svg').outerHTML : '';
+    function setBusy(on, label) {
       busy = on;
       btn.disabled = on;
       bar.hidden = !on;
       if (on) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
+      btn.innerHTML = on && label ? btnIcon + '<span>' + label + '</span>' : btnHtml;
     }
     [form.email, form.message].forEach(function (el) {
       el.addEventListener('input', function () { fieldError(el, ''); });
@@ -142,7 +145,7 @@
       fieldError(form.email, emailErr);
       fieldError(form.message, messageErr);
       if (emailErr || messageErr) { say('', ''); (emailErr ? form.email : form.message).focus(); return; }
-      setBusy(true);
+      setBusy(true, m.sending);
       say('', m.sending);
       var wait = Math.max(0, 2600 - (Date.now() - opened));
       setTimeout(function () {
