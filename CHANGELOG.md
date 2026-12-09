@@ -2,6 +2,11 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## Unreleased
+
+### Added
+- Gold "Explained by AI" badge with the sparkle icon above the home hero title, in all eight languages (reuses the Pro page badge).
+
 ## 2.0.2 — 2026-12-09
 
 ### Changed
