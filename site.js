@@ -182,8 +182,9 @@
     ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es', HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es', AD: 'es',
     IT: 'it', SM: 'it', VA: 'it',
     NL: 'nl', BE: 'nl', SR: 'nl', CW: 'nl', AW: 'nl', SX: 'nl',
-    TR: 'tr', CY: 'tr', AZ: 'tr', TM: 'tr'
+    TR: 'tr', AZ: 'tr', TM: 'tr'
   };
+  var MULTI = { BE: ['nl', 'fr', 'de'], CH: ['de', 'fr', 'it'], LU: ['fr', 'de'] };
   var HINT = {
     en: ['This page is also in English.', 'View in English', 'Close'],
     fa: ['این صفحه به فارسی هم هست.', 'نمایش به فارسی', 'بستن'],
@@ -194,20 +195,18 @@
     nl: ['Deze pagina is er ook in het Nederlands.', 'Bekijk in het Nederlands', 'Sluiten'],
     tr: ['Bu sayfa Türkçe olarak da var.', 'Türkçe görüntüle', 'Kapat']
   };
-  var IP_LABEL = { en: 'Your IP', fa: 'آی‌پی شما', de: 'Deine IP', fr: 'Ton IP', es: 'Tu IP', it: 'Il tuo IP', nl: 'Je IP', tr: 'IP adresiniz' };
+  var IP_LABEL = { en: 'Your IP', fa: 'آی‌پی شما', de: 'Deine IP', fr: 'Votre IP', es: 'Tu IP', it: 'Il tuo IP', nl: 'Je IP', tr: 'IP adresiniz' };
   function twin(lang) {
     var l = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
     if (!l) return null;
     try { var u = new URL(l.href); return u.pathname + location.search + location.hash; } catch (e) { return null; }
   }
   function nearLang(country) {
-    var l = COUNTRY_LANG[country];
-    if (l) return l;
-    var prefs = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < prefs.length; i++) {
-      var p = String(prefs[i]).toLowerCase().split('-')[0];
-      if (HINT[p]) return p;
-    }
+    var prefs = (navigator.languages || [navigator.language || '']).map(function (x) { return String(x).toLowerCase().split('-')[0]; });
+    var multi = MULTI[country];
+    if (multi) for (var i = 0; i < prefs.length; i++) if (multi.indexOf(prefs[i]) >= 0) return prefs[i];
+    if (COUNTRY_LANG[country]) return COUNTRY_LANG[country];
+    for (var j = 0; j < prefs.length; j++) if (HINT[prefs[j]]) return prefs[j];
     return 'en';
   }
   function showIp(ip, country) {
@@ -245,10 +244,13 @@
     x.type = 'button';
     x.setAttribute('aria-label', t[2]);
     x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    x.addEventListener('click', function () { put('langHint', 'off'); bar.remove(); root.classList.remove('langhint-on'); });
+    x.addEventListener('click', function () { put('langHint', 'off'); bar.remove(); root.classList.remove('langhint-on'); root.style.removeProperty('--hintH'); });
     bar.appendChild(p); bar.appendChild(a); bar.appendChild(x);
     document.body.appendChild(bar);
     root.classList.add('langhint-on');
+    var size = function () { root.style.setProperty('--hintH', bar.offsetHeight + 'px'); };
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(bar);
   }
   if (window.fetch) {
     fetch('/cdn-cgi/trace', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (txt) {
@@ -256,7 +258,7 @@
       txt.split('\n').forEach(function (line) { var i = line.indexOf('='); if (i > 0) kv[line.slice(0, i)] = line.slice(i + 1).trim(); });
       var country = /^[A-Z]{2}$/.test(kv.loc || '') && kv.loc !== 'XX' && kv.loc !== 'T1' ? kv.loc : '';
       showIp(kv.ip, country);
-      if (country) showHint(nearLang(country));
+      showHint(nearLang(country));
     }).catch(function () {});
   }
 
