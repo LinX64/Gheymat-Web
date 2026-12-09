@@ -3,7 +3,6 @@
   root.classList.add('js');
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var themeNames = { en: { system: 'System', dark: 'Dark', light: 'Light' }, fa: { system: 'سیستم', dark: 'تیره', light: 'روشن' }, de: { system: 'System', dark: 'Dunkel', light: 'Hell' }, fr: { system: 'Système', dark: 'Sombre', light: 'Clair' }, es: { system: 'Sistema', dark: 'Oscuro', light: 'Claro' }, it: { system: 'Sistema', dark: 'Scuro', light: 'Chiaro' }, nl: { system: 'Systeem', dark: 'Donker', light: 'Licht' }, tr: { system: 'Sistem', dark: 'Koyu', light: 'Açık' } };
 
   function mark(sel, attr, value) {
     document.querySelectorAll(sel).forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute(attr) === value ? 'true' : 'false'); });
@@ -12,27 +11,62 @@
     if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t); else { root.removeAttribute('data-theme'); t = 'system'; }
     put('theme', t);
     mark('[data-theme-set]', 'data-theme-set', t);
-    var l = root.getAttribute('data-lang') || 'en';
-    var cur = document.getElementById('themeCur');
-    if (cur) cur.textContent = themeNames[l][t];
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.tabIndex = b.getAttribute('data-theme-set') === t ? 0 : -1; });
   }
   setTheme(get('theme') || 'system');
 
   document.querySelectorAll('[data-theme-set]').forEach(function (b) {
-    b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set')); var d = b.closest('details'); if (d) d.open = false; });
+    b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set')); });
   });
-  document.addEventListener('click', function (e) {
-    document.querySelectorAll('details.dd[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('details.dd[open]').forEach(function (d) { d.open = false; var m = d.querySelector('summary'); if (m) m.focus(); });
-  });
-  document.querySelectorAll('details.dd').forEach(function (d) {
-    d.addEventListener('toggle', function () {
-      if (d.open) document.querySelectorAll('details.dd[open]').forEach(function (o) { if (o !== d) o.open = false; });
+  var dd = document.getElementById('ddTools');
+  if (dd) {
+    var sum = dd.querySelector('summary');
+    var close = function (back) { dd.open = false; if (back) sum.focus(); };
+    sum.setAttribute('aria-expanded', 'false');
+    dd.addEventListener('toggle', function () {
+      sum.setAttribute('aria-expanded', dd.open ? 'true' : 'false');
+      if (dd.open) {
+        var first = dd.querySelector('[data-theme-set][aria-checked="true"]') || dd.querySelector('.panel button, .panel a');
+        if (first) first.focus();
+      }
     });
-  });
+    dd.querySelector('.scrim').addEventListener('click', function () { close(true); });
+    document.addEventListener('click', function (e) { if (dd.open && !dd.contains(e.target)) close(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.open) { e.preventDefault(); close(true); } });
+    dd.addEventListener('focusout', function (e) { if (dd.open && e.relatedTarget && !dd.contains(e.relatedTarget)) close(false); });
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.open) { e.preventDefault(); close(true); return; }
+      var cur = document.activeElement;
+      var radio = cur && cur.hasAttribute('data-theme-set');
+      var items = Array.prototype.slice.call(dd.querySelectorAll(radio ? '[data-theme-set]' : '.langs a'));
+      var i = items.indexOf(cur);
+      if (i < 0) return;
+      var fwd = radio ? { ArrowRight: root.dir === 'rtl' ? -1 : 1, ArrowLeft: root.dir === 'rtl' ? 1 : -1, ArrowDown: 1, ArrowUp: -1 } : { ArrowDown: 1, ArrowUp: -1 };
+      var next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : fwd[e.key] ? (i + fwd[e.key] + items.length) % items.length : -1;
+      if (next < 0) return;
+      e.preventDefault();
+      items[next].focus();
+      if (radio) setTheme(items[next].getAttribute('data-theme-set'));
+    });
+  }
 
+  var strip = document.querySelector('.feats');
+  if (strip) {
+    var navBtns = document.querySelectorAll('[data-feats]');
+    var sync = function () {
+      var max = strip.scrollWidth - strip.clientWidth - 2, x = Math.abs(strip.scrollLeft);
+      navBtns.forEach(function (b) { b.disabled = b.getAttribute('data-feats') === '-1' ? x <= 2 : x >= max; });
+    };
+    navBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = strip.querySelector('.feat-card');
+        var dir = Number(b.getAttribute('data-feats')) * (root.dir === 'rtl' ? -1 : 1);
+        strip.scrollBy({ left: dir * (card ? card.offsetWidth + 16 : 300) * 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    });
+    strip.addEventListener('scroll', sync, { passive: true });
+    sync();
+  }
   var nav = document.querySelector('.nav');
   if (nav) {
     var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 4); };
@@ -63,11 +97,14 @@
       document.getElementById(el.id + 'Err').textContent = text || '';
       if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
     }
-    function setBusy(on) {
+    var btnHtml = btn.innerHTML;
+    var btnIcon = btn.querySelector('svg') ? btn.querySelector('svg').outerHTML : '';
+    function setBusy(on, label) {
       busy = on;
       btn.disabled = on;
       bar.hidden = !on;
       if (on) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
+      btn.innerHTML = on && label ? btnIcon + '<span>' + label + '</span>' : btnHtml;
     }
     [form.email, form.message].forEach(function (el) {
       el.addEventListener('input', function () { fieldError(el, ''); });
@@ -108,7 +145,7 @@
       fieldError(form.email, emailErr);
       fieldError(form.message, messageErr);
       if (emailErr || messageErr) { say('', ''); (emailErr ? form.email : form.message).focus(); return; }
-      setBusy(true);
+      setBusy(true, m.sending);
       say('', m.sending);
       var wait = Math.max(0, 2600 - (Date.now() - opened));
       setTimeout(function () {
