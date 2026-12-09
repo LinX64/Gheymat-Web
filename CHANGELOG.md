@@ -2,6 +2,11 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.4 — 2026-12-09
+
+### Changed
+- The top bar hides while you scroll down and comes back when you scroll up, near the top, while you use the keyboard in it, or with the menu open; it switches instantly with reduced motion.
+
 ## 2.0.3 — 2026-12-09
 
 ### Added
