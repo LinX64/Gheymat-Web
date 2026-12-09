@@ -2,7 +2,7 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
-## Unreleased
+## 2.0.2 — 2026-12-09
 
 ### Changed
 - Home hero line says Pro adds an AI estimate for next week and a daily AI brief, in all eight languages.
