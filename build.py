@@ -837,7 +837,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
     if lang == "fa":
         a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=54">')
+    a('<link rel="stylesheet" href="/styles.css?v=55">')
     return "\n".join(L) + "\n"
 
 
