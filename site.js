@@ -73,9 +73,23 @@
   }
   var nav = document.querySelector('.nav');
   if (nav) {
-    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 4); };
+    var lastY = window.scrollY, ticking = false, step = 8;
+    var setHidden = function (hide) { nav.classList.toggle('nav-hidden', hide); };
+    var update = function () {
+      ticking = false;
+      var y = Math.max(0, window.scrollY), dy = y - lastY, h = nav.offsetHeight;
+      var locked = !!nav.querySelector(':focus-visible') || (dd && dd.open);
+      nav.classList.toggle('scrolled', y > 4);
+      if (locked || y <= h) { setHidden(false); lastY = y; return; }
+      if (Math.abs(dy) < step) return;
+      setHidden(dy > 0);
+      lastY = y;
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    nav.addEventListener('focusin', function () { setHidden(false); });
+    window.addEventListener('hashchange', function () { setHidden(false); });
+    update();
   }
 
   var form = document.getElementById('contactForm');
