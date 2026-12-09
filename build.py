@@ -223,7 +223,6 @@ APP_DESC = {
     "nl": "Koersen van de Teheraanse vrije markt voor valuta's, goud, munten en Bitcoin, elk met het tijdstip van de koers.",
     "tr": "Tahran serbest piyasa kurları: para birimleri, altın, sikkeler ve Bitcoin, her birinde verinin saatiyle.",
 }
-SYSTEM_WORD = {"en": "System", "fa": "سیستم", "de": "System", "fr": "Système", "es": "Sistema", "it": "Sistema", "nl": "Systeem", "tr": "Sistem"}
 LANG_NAME = {
     "en": "English",
     "fa": "فارسی",
@@ -654,13 +653,14 @@ class Rewriter(HTMLParser):
         elif tag == "button" and "data-lang-set" in d:
             target = d["data-lang-set"]
             mode = "swap"
-            text = build_tag("a", [
-                ("role", d["role"]),
+            link = [
                 ("href", page_path(target, self.page)),
                 ("hreflang", target),
                 ("lang", target),
-                ("aria-checked", "true" if target == self.lang else "false"),
-            ])
+            ]
+            if target == self.lang:
+                link.append(("aria-current", "true"))
+            text = build_tag("a", link)
         else:
             if tag == "div" and "faq" in class_tokens(d):
                 role = "faq"
@@ -679,8 +679,6 @@ class Rewriter(HTMLParser):
             self.out.append(text)
         if d.get("id") == "langCur" and not self.dropping():
             self.out.append(self.lang.upper())
-        if d.get("id") == "themeCur" and not self.dropping():
-            self.out.append(SYSTEM_WORD[self.lang])
 
     def handle_starttag(self, tag, attrs):
         self._start(tag, attrs, False)
@@ -832,7 +830,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
     if lang == "fa":
         a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=30">')
+    a('<link rel="stylesheet" href="/styles.css?v=31">')
     return "\n".join(L) + "\n"
 
 
@@ -934,7 +932,7 @@ class Text(HTMLParser):
         ignore = (
             tag in ("script", "style", "title")
             or (self.lang is not None and d.get("data-l") not in (None, self.lang))
-            or d.get("id") in ("langCur", "themeCur")
+            or d.get("id") in ("langCur",)
             or "data-lang-set" in d
             or "hreflang" in d
         )
