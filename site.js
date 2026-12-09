@@ -61,7 +61,7 @@
       b.addEventListener('click', function () {
         var card = strip.querySelector('.feat-card');
         var dir = Number(b.getAttribute('data-feats')) * (root.dir === 'rtl' ? -1 : 1);
-        strip.scrollBy({ left: dir * (card ? card.offsetWidth + 16 : 300) * 2, behavior: 'smooth' });
+        strip.scrollBy({ left: dir * (card ? card.offsetWidth + 16 : 300) * 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       });
     });
     strip.addEventListener('scroll', sync, { passive: true });
