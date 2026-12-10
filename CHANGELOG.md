@@ -1,6 +1,6 @@
 # Changelog
 
-Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
+Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
 ## 2.0.12 — 2026-12-10
 
