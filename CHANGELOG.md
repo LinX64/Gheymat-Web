@@ -2,6 +2,12 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.7 — 2026-12-10
+
+### Changed
+- The footer IP line shows the country's flag next to its code and sits at the end of the footer (the flag is skipped on Windows, which draws it as letters).
+- The "Get Pro on Google Play" button on the Pro page shows the Google Play icon.
+
 ## 2.0.6 — 2026-12-10
 
 ### Added

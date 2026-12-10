@@ -210,7 +210,7 @@
     return 'en';
   }
   function showIp(ip, country) {
-    var host = document.querySelector('footer .fstart');
+    var host = document.querySelector('footer .wrap');
     if (!host || !ip) return;
     var lang = root.getAttribute('data-lang') || 'en';
     var s = document.createElement('span');
@@ -218,7 +218,16 @@
     s.appendChild(document.createTextNode((IP_LABEL[lang] || IP_LABEL.en) + ': '));
     var b = document.createElement('bdi');
     b.dir = 'ltr';
-    b.textContent = ip + (country ? ' · ' + country : '');
+    b.textContent = ip + (country ? ' · ' : '');
+    if (country && !/Windows/.test(navigator.userAgent)) {
+      var f = document.createElement('span');
+      f.className = 'ipflag';
+      f.setAttribute('aria-hidden', 'true');
+      f.textContent = String.fromCodePoint(0x1F1E6 + country.charCodeAt(0) - 65, 0x1F1E6 + country.charCodeAt(1) - 65);
+      b.appendChild(f);
+      b.appendChild(document.createTextNode(' '));
+    }
+    if (country) b.appendChild(document.createTextNode(country));
     s.appendChild(b);
     host.appendChild(s);
   }
