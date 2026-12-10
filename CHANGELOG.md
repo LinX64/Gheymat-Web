@@ -2,6 +2,11 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.10 — 2026-12-10
+
+### Changed
+- The footer fits on one row on wide screens: ©, Telegram, Instagram, the menu links and the IP with its flag. The Telegram link reads "Telegram", and the "Your IP" label is kept for screen readers only.
+
 ## 2.0.9 — 2026-12-10
 
 ### Fixed
