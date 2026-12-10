@@ -12,7 +12,7 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://gheymat.pl"
+SITE = "https://gheymatapp.com"
 APPSTORE = "https://apps.apple.com/app/id6823214886"
 PLAY = "https://play.google.com/store/apps/details?id=com.gheymat.app"
 LANGS = ["en", "fa"] + ["de", "fr", "es", "it", "nl", "tr"]

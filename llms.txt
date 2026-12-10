@@ -25,17 +25,17 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 
 ## Pages
 
-- Home: https://gheymat.pl/
-- Persian home: https://gheymat.pl/fa/
-- Gheymat Pro: https://gheymat.pl/pro
-- Widgets: https://gheymat.pl/widgets
-- Apple Watch: https://gheymat.pl/watch
-- FAQ: https://gheymat.pl/faq
-- About: https://gheymat.pl/about
-- Toman vs rial: https://gheymat.pl/toman-vs-rial
-- Dollar rate in Tehran, free market vs official: https://gheymat.pl/dollar-rate-tehran
-- Free-market vs official rate in Iran: https://gheymat.pl/free-market-vs-official-rate
-- Toman and rial to UAE dirham (Dubai): https://gheymat.pl/rial-to-aed
-- Toman and rial to Turkish lira (Istanbul): https://gheymat.pl/rial-to-try
-- Support: https://gheymat.pl/support
-- Delete your account: https://gheymat.pl/delete-account
+- Home: https://gheymatapp.com/
+- Persian home: https://gheymatapp.com/fa/
+- Gheymat Pro: https://gheymatapp.com/pro
+- Widgets: https://gheymatapp.com/widgets
+- Apple Watch: https://gheymatapp.com/watch
+- FAQ: https://gheymatapp.com/faq
+- About: https://gheymatapp.com/about
+- Toman vs rial: https://gheymatapp.com/toman-vs-rial
+- Dollar rate in Tehran, free market vs official: https://gheymatapp.com/dollar-rate-tehran
+- Free-market vs official rate in Iran: https://gheymatapp.com/free-market-vs-official-rate
+- Toman and rial to UAE dirham (Dubai): https://gheymatapp.com/rial-to-aed
+- Toman and rial to Turkish lira (Istanbul): https://gheymatapp.com/rial-to-try
+- Support: https://gheymatapp.com/support
+- Delete your account: https://gheymatapp.com/delete-account

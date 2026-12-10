@@ -9,7 +9,7 @@ const MIN_FILL_MS = 2500;
 const WINDOW_MS = 3_600_000;
 const PER_WINDOW = 5;
 const FROM = "contact@gheymat.pl";
-const ORIGINS = ["https://gheymat.pl", "https://www.gheymat.pl"];
+const ORIGINS = ["https://gheymatapp.com", "https://www.gheymatapp.com", "https://gheymat.pl", "https://www.gheymat.pl"];
 const hits = new Map();
 
 function reply(status, body, origin) {

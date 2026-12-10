@@ -25,4 +25,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://gheymat.pl/sitemap.xml
+Sitemap: https://gheymatapp.com/sitemap.xml
