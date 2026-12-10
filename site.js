@@ -219,14 +219,15 @@
     var b = document.createElement('bdi');
     b.dir = 'ltr';
     b.textContent = ip + (country ? ' · ' : '');
-    if (country) {
+    if (country && !/Windows/.test(navigator.userAgent)) {
       var f = document.createElement('span');
       f.className = 'ipflag';
       f.setAttribute('aria-hidden', 'true');
       f.textContent = String.fromCodePoint(0x1F1E6 + country.charCodeAt(0) - 65, 0x1F1E6 + country.charCodeAt(1) - 65);
       b.appendChild(f);
-      b.appendChild(document.createTextNode(' ' + country));
+      b.appendChild(document.createTextNode(' '));
     }
+    if (country) b.appendChild(document.createTextNode(country));
     s.appendChild(b);
     host.appendChild(s);
   }
