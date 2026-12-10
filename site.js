@@ -215,7 +215,11 @@
     var lang = root.getAttribute('data-lang') || 'en';
     var s = document.createElement('span');
     s.className = 'ipline';
-    s.appendChild(document.createTextNode((IP_LABEL[lang] || IP_LABEL.en) + ': '));
+    var lbl = document.createElement('span');
+    lbl.className = 'vh';
+    lbl.textContent = (IP_LABEL[lang] || IP_LABEL.en) + ': ';
+    s.appendChild(lbl);
+    s.title = IP_LABEL[lang] || IP_LABEL.en;
     var b = document.createElement('bdi');
     b.dir = 'ltr';
     b.textContent = ip + (country ? ' · ' : '');
