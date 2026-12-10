@@ -2,6 +2,11 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.8 — 2026-12-10
+
+### Changed
+- The footer IP line sits in the menu row, after the links, which align to the end of the footer on wide screens.
+
 ## 2.0.7 — 2026-12-10
 
 ### Changed

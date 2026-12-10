@@ -210,7 +210,7 @@
     return 'en';
   }
   function showIp(ip, country) {
-    var host = document.querySelector('footer .wrap');
+    var host = document.querySelector('footer nav') || document.querySelector('footer .wrap');
     if (!host || !ip) return;
     var lang = root.getAttribute('data-lang') || 'en';
     var s = document.createElement('span');
