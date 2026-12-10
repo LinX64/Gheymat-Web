@@ -2,6 +2,14 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.5 — 2026-12-10
+
+### Added
+- Delete account page (/delete-account) in all eight languages: in-app steps, a web request, what is deleted and what is kept.
+
+### Changed
+- Privacy policy covers the Android app's optional sign-in, notifications and account-linked Pro, how help requests are kept, and account deletion.
+
 ## 2.0.4 — 2026-12-09
 
 ### Changed
