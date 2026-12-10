@@ -3,8 +3,6 @@ main = "index.js"
 compatibility_date = "2025-01-01"
 workers_dev = false
 routes = [
-  { pattern = "gheymat.pl/api/contact*", zone_name = "gheymat.pl" },
-  { pattern = "www.gheymat.pl/api/contact*", zone_name = "gheymat.pl" },
   { pattern = "gheymatapp.com/api/contact*", zone_name = "gheymatapp.com" },
   { pattern = "www.gheymatapp.com/api/contact*", zone_name = "gheymatapp.com" }
 ]
