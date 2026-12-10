@@ -2,6 +2,11 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.9 — 2026-12-10
+
+### Fixed
+- Pages load site.js?v=24 so every visitor gets the 2.0.8 footer script; a cached older copy sat under ?v=23.
+
 ## 2.0.8 — 2026-12-10
 
 ### Changed
