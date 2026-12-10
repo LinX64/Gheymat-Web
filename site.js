@@ -219,7 +219,6 @@
     lbl.className = 'vh';
     lbl.textContent = (IP_LABEL[lang] || IP_LABEL.en) + ': ';
     s.appendChild(lbl);
-    s.title = IP_LABEL[lang] || IP_LABEL.en;
     var b = document.createElement('bdi');
     b.dir = 'ltr';
     b.textContent = ip + (country ? ' · ' : '');
