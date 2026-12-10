@@ -1,0 +1,8 @@
+name = "gheymat-pl-redirect"
+main = "index.js"
+compatibility_date = "2025-01-01"
+workers_dev = false
+routes = [
+  { pattern = "gheymat.pl/*", zone_name = "gheymat.pl" },
+  { pattern = "www.gheymat.pl/*", zone_name = "gheymat.pl" }
+]
