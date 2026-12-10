@@ -142,7 +142,7 @@ TRANSLATED_META = {
         "toman-vs-rial": {"title": "Toman und Rial: Was ist der Unterschied? | Gheymat", "desc": "Toman und Rial erklärt: 1 Toman sind 10 Rial. So rechnest du in Sekunden um und wechselst in der kostenlosen Gheymat-App zwischen Toman und Rial."},
         "dollar-rate-tehran": {"title": "Dollarkurs in Teheran: freier Markt und offiziell", "desc": "Was der Dollarkurs auf dem freien Markt in Teheran ist, Kauf- und Verkaufspreis, warum er vom offiziellen Kurs abweicht und wie Gheymat ihn mit Uhrzeit zeigt."},
         "free-market-vs-official-rate": {"title": "Freier Markt und offizieller Kurs im Iran | Gheymat", "desc": "Warum der Iran einen freien Marktkurs und einen offiziellen Kurs hat, welchen Familien und Händler im Ausland nutzen und woher Gheymats Zahlen kommen."},
-        "rial-to-aed": {"title": "Toman und Rial in Dirham (VAE) (AED) | Gheymat", "desc": "So liest du Toman und Rial und rechnest sie für Menschen und Firmen in Dubai in Dirham (VAE) (AED) um, auch in der kostenlosen Gheymat-App."},
+        "rial-to-aed": {"title": "Toman und Rial in VAE-Dirham (AED) | Gheymat", "desc": "So liest du Toman und Rial und rechnest sie für Menschen und Firmen in Dubai in VAE-Dirham (AED) um, auch in der kostenlosen Gheymat-App."},
         "rial-to-try": {"title": "Toman und Rial in türkische Lira (TRY) | Gheymat", "desc": "So liest du Toman und Rial und rechnest sie für Menschen und Firmen in Istanbul in türkische Lira (TRY) um, auch in der kostenlosen Gheymat-App."},
     },
     "fr": {
@@ -160,7 +160,7 @@ TRANSLATED_META = {
         "dollar-rate-tehran": {"title": "Cours du dollar à Téhéran : marché libre et officiel", "desc": "Ce qu'est le cours du dollar sur le marché libre à Téhéran, prix d'achat et de vente, écart avec le cours officiel, et comment Gheymat l'affiche avec l'heure."},
         "free-market-vs-official-rate": {"title": "Marché libre et taux officiel en Iran | Gheymat", "desc": "Pourquoi l'Iran a un taux libre et un taux officiel, lequel utilisent familles et commerçants à l'étranger, et d'où viennent les chiffres de Gheymat."},
         "rial-to-aed": {"title": "Toman et rial en dirham des EAU (AED) | Gheymat", "desc": "Comment lire toman et rial et les convertir en dirham des EAU (AED) pour les particuliers et entreprises de Dubaï, et le faire dans l'app gratuite Gheymat."},
-        "rial-to-try": {"title": "Toman et rial en livre turque (TRY) | Gheymat", "desc": "Comment lire toman et rial et les convertir en livre turque (TRY) pour les particuliers et entreprises de Istanbul, et le faire dans l'app gratuite Gheymat."},
+        "rial-to-try": {"title": "Toman et rial en livre turque (TRY) | Gheymat", "desc": "Comment lire toman et rial et les convertir en livre turque (TRY) pour les particuliers et entreprises d'Istanbul, et le faire dans l'app gratuite Gheymat."},
     },
     "es": {
         "index": {"title": "Gheymat: dólar, oro y monedas en Teherán hoy", "desc": "Cotización del dólar en Teherán, precios del oro y las monedas en tomán o rial, con la hora de cada precio. Gratis para iPhone y Android, sin conexión.", "ogt": "Gheymat", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
@@ -227,7 +227,7 @@ TRANSLATED_META = {
         "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat uygulamasında toman ile rial arasında geçin."},
         "dollar-rate-tehran": {"title": "Tahran'da dolar kuru: serbest piyasa ve resmi", "desc": "Tahran serbest piyasa dolar kuru nedir, alış ve satış fiyatı, resmi kurdan neden farklı olduğu ve Gheymat'in doları saatiyle nasıl gösterdiği."},
         "free-market-vs-official-rate": {"title": "İran'da serbest piyasa ve resmi kur | Gheymat", "desc": "İran'ın neden hem serbest piyasa hem resmi kuru olduğu, yurt dışındaki aileler ve tüccarların hangisini kullandığı ve Gheymat rakamlarının nereden geldiği."},
-        "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat", "desc": "Dubai'daki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; ücretsiz Gheymat uygulamasında nasıl yapılır."},
+        "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat", "desc": "Dubai'deki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; ücretsiz Gheymat uygulamasında nasıl yapılır."},
         "rial-to-try": {"title": "Toman ve rial'den Türk lirası (TRY) | Gheymat", "desc": "İstanbul'daki kişi ve firmalar için toman ve rial nasıl okunur, Türk lirası (TRY) karşılığına nasıl çevrilir; ücretsiz Gheymat uygulamasında nasıl yapılır."},
     },
 }
