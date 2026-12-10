@@ -114,6 +114,18 @@ META = {
         "en": {"title": "Dollar rate in Tehran: free market vs official | Gheymat", "desc": "What the free-market dollar rate in Tehran is, buy vs sell price, why it differs from the official rate, and how Gheymat shows it with its time."},
         "fa": {"title": "قیمت دلار بازار آزاد تهران | قیمت", "desc": "نرخ دلار بازار آزاد تهران چیه؟ قیمت خرید و فروش، فرقش با نرخ رسمی و اینکه «قیمت» چطور دلار رو با ساعتش، نمودار و ویجت نشون می‌ده."},
     },
+    "free-market-vs-official-rate": {
+        "en": {"title": "Free-market vs official rate in Iran | Gheymat", "desc": "Why Iran has a free-market rate and an official rate, which one families and traders abroad use, and where Gheymat's numbers come from."},
+        "fa": {"title": "نرخ بازار آزاد و نرخ رسمی ایران | قیمت", "desc": "چرا ایران هم نرخ بازار آزاد داره هم نرخ رسمی، خانواده‌ها و تاجرهای خارج از ایران کدوم رو استفاده می‌کنن و عددهای «قیمت» از کجا میان."},
+    },
+    "rial-to-aed": {
+        "en": {"title": "Toman and rial to UAE dirham (AED) | Gheymat", "desc": "How to read toman and rial and convert to the UAE dirham (AED) for people and firms in Dubai, and how to do it in the free Gheymat app."},
+        "fa": {"title": "تبدیل تومان و ریال به درهم امارات (AED) | قیمت", "desc": "چطور تومان و ریال رو بخونیم و به درهم امارات (AED) تبدیل کنیم، مخصوص آدم‌ها و شرکت‌های دبی، و چطور تو اپ رایگان «قیمت» انجامش بدیم."},
+    },
+    "rial-to-try": {
+        "en": {"title": "Toman and rial to Turkish lira (TRY) | Gheymat", "desc": "How to read toman and rial and convert to the Turkish lira (TRY) for people and firms in Istanbul, and how to do it in the free Gheymat app."},
+        "fa": {"title": "تبدیل تومان و ریال به لیر ترکیه (TRY) | قیمت", "desc": "چطور تومان و ریال رو بخونیم و به لیر ترکیه (TRY) تبدیل کنیم، مخصوص آدم‌ها و شرکت‌های استانبول، و چطور تو اپ رایگان «قیمت» انجامش بدیم."},
+    },
 }
 TRANSLATED_META = {
     "de": {
@@ -129,6 +141,9 @@ TRANSLATED_META = {
         "faq": {"title": "Gheymat FAQ: Fragen und Antworten", "desc": "Antworten auf häufige Fragen zu Gheymat: woher die Preise kommen, Gheymat Pro und Abos, Konto löschen, Widgets und die Apple-Watch-App."},
         "toman-vs-rial": {"title": "Toman und Rial: Was ist der Unterschied? | Gheymat", "desc": "Toman und Rial erklärt: 1 Toman sind 10 Rial. So rechnest du in Sekunden um und wechselst in der kostenlosen Gheymat-App zwischen Toman und Rial."},
         "dollar-rate-tehran": {"title": "Dollarkurs in Teheran: freier Markt und offiziell", "desc": "Was der Dollarkurs auf dem freien Markt in Teheran ist, Kauf- und Verkaufspreis, warum er vom offiziellen Kurs abweicht und wie Gheymat ihn mit Uhrzeit zeigt."},
+        "free-market-vs-official-rate": {"title": "Freier Markt und offizieller Kurs im Iran | Gheymat", "desc": "Warum der Iran einen freien Marktkurs und einen offiziellen Kurs hat, welchen Familien und Händler im Ausland nutzen und woher Gheymats Zahlen kommen."},
+        "rial-to-aed": {"title": "Toman und Rial in Dirham (VAE) (AED) | Gheymat", "desc": "So liest du Toman und Rial und rechnest sie für Menschen und Firmen in Dubai in Dirham (VAE) (AED) um, auch in der kostenlosen Gheymat-App."},
+        "rial-to-try": {"title": "Toman und Rial in türkische Lira (TRY) | Gheymat", "desc": "So liest du Toman und Rial und rechnest sie für Menschen und Firmen in Istanbul in türkische Lira (TRY) um, auch in der kostenlosen Gheymat-App."},
     },
     "fr": {
         "index": {"title": "Gheymat : dollar, or et pièces à Téhéran aujourd'hui", "desc": "Taux du dollar à Téhéran, prix de l'or et des pièces en toman ou rial, avec l'heure de chaque prix. Gratuit sur iPhone et Android, utilisable hors ligne.", "ogt": "Gheymat", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
@@ -143,6 +158,9 @@ TRANSLATED_META = {
         "faq": {"title": "Gheymat : FAQ, questions et réponses", "desc": "Réponses aux questions fréquentes sur Gheymat : d'où viennent les prix, Gheymat Pro et abonnements, suppression du compte, widgets et app Apple Watch."},
         "toman-vs-rial": {"title": "Toman et rial : quelle différence ? | Gheymat", "desc": "Toman et rial expliqués : 1 toman = 10 rials. Apprends à convertir en quelques secondes et passe du toman au rial dans l'app gratuite Gheymat."},
         "dollar-rate-tehran": {"title": "Cours du dollar à Téhéran : marché libre et officiel", "desc": "Ce qu'est le cours du dollar sur le marché libre à Téhéran, prix d'achat et de vente, écart avec le cours officiel, et comment Gheymat l'affiche avec l'heure."},
+        "free-market-vs-official-rate": {"title": "Marché libre et taux officiel en Iran | Gheymat", "desc": "Pourquoi l'Iran a un taux libre et un taux officiel, lequel utilisent familles et commerçants à l'étranger, et d'où viennent les chiffres de Gheymat."},
+        "rial-to-aed": {"title": "Toman et rial en dirham des EAU (AED) | Gheymat", "desc": "Comment lire toman et rial et les convertir en dirham des EAU (AED) pour les particuliers et entreprises de Dubaï, et le faire dans l'app gratuite Gheymat."},
+        "rial-to-try": {"title": "Toman et rial en livre turque (TRY) | Gheymat", "desc": "Comment lire toman et rial et les convertir en livre turque (TRY) pour les particuliers et entreprises de Istanbul, et le faire dans l'app gratuite Gheymat."},
     },
     "es": {
         "index": {"title": "Gheymat: dólar, oro y monedas en Teherán hoy", "desc": "Cotización del dólar en Teherán, precios del oro y las monedas en tomán o rial, con la hora de cada precio. Gratis para iPhone y Android, sin conexión.", "ogt": "Gheymat", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
@@ -157,6 +175,9 @@ TRANSLATED_META = {
         "faq": {"title": "Gheymat: preguntas frecuentes y respuestas", "desc": "Respuestas a preguntas comunes sobre Gheymat: de dónde salen los precios, Gheymat Pro y suscripciones, eliminar tu cuenta, widgets y la app de Apple Watch."},
         "toman-vs-rial": {"title": "Toman y rial: ¿cuál es la diferencia? | Gheymat", "desc": "Toman y rial explicados: 1 toman son 10 rials. Aprende a convertir en segundos y cambia entre toman y rial en la app gratuita Gheymat."},
         "dollar-rate-tehran": {"title": "Dólar en Teherán: mercado libre y oficial | Gheymat", "desc": "Qué es la cotización del dólar en el mercado libre de Teherán, precio de compra y venta, por qué difiere de la oficial y cómo Gheymat la muestra con su hora."},
+        "free-market-vs-official-rate": {"title": "Mercado libre y tasa oficial en Irán | Gheymat", "desc": "Por qué Irán tiene una tasa de mercado libre y una oficial, cuál usan familias y comerciantes en el extranjero y de dónde salen los números de Gheymat."},
+        "rial-to-aed": {"title": "Toman y rial a dírham de los EAU (AED) | Gheymat", "desc": "Cómo leer toman y rial y convertirlos a dírham de los EAU (AED) para personas y empresas en Dubái, y hacerlo en la app gratuita Gheymat."},
+        "rial-to-try": {"title": "Toman y rial a lira turca (TRY) | Gheymat", "desc": "Cómo leer toman y rial y convertirlos a lira turca (TRY) para personas y empresas en Estambul, y hacerlo en la app gratuita Gheymat."},
     },
     "it": {
         "index": {"title": "Gheymat: dollaro, oro e monete a Teheran oggi", "desc": "Cambio del dollaro a Teheran, prezzi di oro e monete in toman o rial, con l'orario di ogni prezzo. Gratis per iPhone e Android, funziona anche offline.", "ogt": "Gheymat", "ogd": "Prezzi del dollaro, dell'oro e delle monete a Teheran. Sempre aggiornati, sempre con l'orario."},
@@ -171,6 +192,9 @@ TRANSLATED_META = {
         "faq": {"title": "Gheymat: FAQ, domande e risposte", "desc": "Risposte alle domande più frequenti su Gheymat: da dove vengono i prezzi, Gheymat Pro e abbonamenti, eliminare l'account, widget e app per Apple Watch."},
         "toman-vs-rial": {"title": "Toman e rial: che differenza c'è? | Gheymat", "desc": "Toman e rial spiegati: 1 toman sono 10 rial. Scopri come convertire in pochi secondi e passa da toman a rial nell'app gratuita Gheymat."},
         "dollar-rate-tehran": {"title": "Dollaro a Teheran: mercato libero e ufficiale | Gheymat", "desc": "Cos'è il cambio del dollaro sul mercato libero di Teheran, prezzo di acquisto e vendita, perché differisce dall'ufficiale e come Gheymat lo mostra con l'orario."},
+        "free-market-vs-official-rate": {"title": "Mercato libero e cambio ufficiale in Iran | Gheymat", "desc": "Perché l'Iran ha un cambio del mercato libero e uno ufficiale, quale usano famiglie e commercianti all'estero e da dove vengono i numeri di Gheymat."},
+        "rial-to-aed": {"title": "Toman e rial in dirham degli EAU (AED) | Gheymat", "desc": "Come leggere toman e rial e convertirli in dirham degli EAU (AED) per persone e aziende a Dubai, anche nell'app gratuita Gheymat."},
+        "rial-to-try": {"title": "Toman e rial in lira turca (TRY) | Gheymat", "desc": "Come leggere toman e rial e convertirli in lira turca (TRY) per persone e aziende a Istanbul, anche nell'app gratuita Gheymat."},
     },
     "nl": {
         "index": {"title": "Gheymat: dollar-, goud- en muntprijzen in Teheran vandaag", "desc": "Dollarkoers in Teheran, goud- en muntprijzen in toman of rial, met het tijdstip bij elke prijs. Gratis voor iPhone en Android, ook offline te gebruiken.", "ogt": "Gheymat", "ogd": "Dollar-, goud- en muntprijzen in Teheran. Altijd actueel, altijd met het tijdstip."},
@@ -185,6 +209,9 @@ TRANSLATED_META = {
         "faq": {"title": "Gheymat: veelgestelde vragen en antwoorden", "desc": "Antwoorden op veelgestelde vragen over Gheymat: herkomst van de prijzen, Gheymat Pro en abonnementen, je account verwijderen, widgets en de Apple Watch-app."},
         "toman-vs-rial": {"title": "Toman en rial: wat is het verschil? | Gheymat", "desc": "Toman en rial uitgelegd: 1 toman is 10 rial. Zo reken je in seconden om en wissel je in de gratis Gheymat-app tussen toman en rial."},
         "dollar-rate-tehran": {"title": "Dollarkoers in Teheran: vrije markt en officieel", "desc": "Wat de dollarkoers op de vrije markt in Teheran is, koop- en verkoopprijs, waarom hij afwijkt van de officiële koers en hoe Gheymat hem met tijdstip toont."},
+        "free-market-vs-official-rate": {"title": "Vrije markt en officiële koers in Iran | Gheymat", "desc": "Waarom Iran een vrijemarktkoers en een officiële koers heeft, welke gezinnen en handelaren in het buitenland gebruiken en waar Gheymats cijfers vandaan komen."},
+        "rial-to-aed": {"title": "Toman en rial naar VAE-dirham (AED) | Gheymat", "desc": "Zo lees je toman en rial en reken je om naar VAE-dirham (AED) voor mensen en bedrijven in Dubai, ook in de gratis Gheymat-app."},
+        "rial-to-try": {"title": "Toman en rial naar Turkse lira (TRY) | Gheymat", "desc": "Zo lees je toman en rial en reken je om naar Turkse lira (TRY) voor mensen en bedrijven in Istanbul, ook in de gratis Gheymat-app."},
     },
     "tr": {
         "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
@@ -199,13 +226,16 @@ TRANSLATED_META = {
         "faq": {"title": "Gheymat SSS: sorular ve yanıtlar", "desc": "Gheymat hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
         "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat uygulamasında toman ile rial arasında geçin."},
         "dollar-rate-tehran": {"title": "Tahran'da dolar kuru: serbest piyasa ve resmi", "desc": "Tahran serbest piyasa dolar kuru nedir, alış ve satış fiyatı, resmi kurdan neden farklı olduğu ve Gheymat'in doları saatiyle nasıl gösterdiği."},
+        "free-market-vs-official-rate": {"title": "İran'da serbest piyasa ve resmi kur | Gheymat", "desc": "İran'ın neden hem serbest piyasa hem resmi kuru olduğu, yurt dışındaki aileler ve tüccarların hangisini kullandığı ve Gheymat rakamlarının nereden geldiği."},
+        "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat", "desc": "Dubai'daki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; ücretsiz Gheymat uygulamasında nasıl yapılır."},
+        "rial-to-try": {"title": "Toman ve rial'den Türk lirası (TRY) | Gheymat", "desc": "İstanbul'daki kişi ve firmalar için toman ve rial nasıl okunur, Türk lirası (TRY) karşılığına nasıl çevrilir; ücretsiz Gheymat uygulamasında nasıl yapılır."},
     },
 }
 for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran"):
+for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -552,8 +582,8 @@ def have_widgets():
     return all(os.path.exists(os.path.join(ROOT, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran"]
-FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran")
+PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try"]
+FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try")
 
 
 def build_tag(name, attrs, selfclose=False):
