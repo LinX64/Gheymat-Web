@@ -2,6 +2,15 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.6 — 2026-12-10
+
+### Added
+- The footer shows the visitor's IP address and country, read from Cloudflare's same-origin trace; nothing is stored on the server.
+- A bottom bar suggests the page in the language of the visitor's country (nearby countries map to the closest of the eight languages, others fall back to the browser's languages), with a link to the same page in that language. No automatic redirect; closing it or picking a language stops it.
+
+### Changed
+- Privacy policy mentions the IP line and the language suggestion in all eight languages.
+
 ## 2.0.5 — 2026-12-10
 
 ### Added
