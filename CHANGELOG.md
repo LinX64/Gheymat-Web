@@ -2,6 +2,13 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.13 — 2026-12-11
+
+### Changed
+- The site lives at gheymatapp.com: canonical links, hreflang, sitemap, robots, llms.txt, Open Graph and the legal pages use the new domain.
+- gheymat.pl is retired: every path 301s to the same path on gheymatapp.com, except /.well-known/ (kept for app AutoFill). api.gheymat.pl is unchanged.
+- The contact form posts only on gheymatapp.com.
+
 ## 2.0.12 — 2026-12-10
 
 ### Added
