@@ -98,6 +98,10 @@ META = {
         "en": {"title": "Gheymat support: write to us", "desc": "Contact Gheymat support: send a question, feedback or a bug report about the app, widgets, the Apple Watch app or Gheymat Pro, and get a reply by email."},
         "fa": {"title": "قیمت: پشتیبانی و تماس", "desc": "تماس با پشتیبانی اپ «قیمت»: سوال، پیشنهاد یا گزارش مشکل درباره اپ، ویجت، اپل واچ یا قیمت پرو رو بفرست و جوابش رو با ایمیل بگیر."},
     },
+    "delete-account": {
+        "en": {"title": "Delete your Gheymat account", "desc": "How to delete your Gheymat account and its data: in the app under Profile, or by a request on the web. What is deleted, what is kept and how long it takes."},
+        "fa": {"title": "قیمت: حذف حساب کاربری", "desc": "راه حذف حساب «قیمت» و داده‌هایش: از داخل اپ در بخش پروفایل یا با درخواست در وب. چه چیزی پاک می‌شود، چه چیزی می‌ماند و چقدر طول می‌کشد."},
+    },
     "faq": {
         "en": {"title": "Gheymat FAQ: questions and answers", "desc": "Answers to common questions about Gheymat: where prices come from, Gheymat Pro and subscriptions, deleting your account, widgets and the Apple Watch app."},
         "fa": {"title": "قیمت: سوال‌های پرتکرار", "desc": "جواب سوال‌های پرتکرار درباره اپ «قیمت»: منبع قیمت‌ها، قیمت پرو و اشتراک، حذف حساب، ویجت و اپل واچ. اگه جوابت نبود، برامون بنویس."},
@@ -121,6 +125,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat Datenschutzerklärung", "desc": "Wie Gheymat mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
         "terms": {"title": "Gheymat Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
         "support": {"title": "Gheymat Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
+        "delete-account": {"title": "Gheymat-Konto löschen", "desc": "So löschen Sie Ihr Gheymat-Konto und seine Daten: in der App unter Profile oder per Anfrage im Web. Was gelöscht wird, was bleibt und wie lange es dauert."},
         "faq": {"title": "Gheymat FAQ: Fragen und Antworten", "desc": "Antworten auf häufige Fragen zu Gheymat: woher die Preise kommen, Gheymat Pro und Abos, Konto löschen, Widgets und die Apple-Watch-App."},
         "toman-vs-rial": {"title": "Toman und Rial: Was ist der Unterschied? | Gheymat", "desc": "Toman und Rial erklärt: 1 Toman sind 10 Rial. So rechnest du in Sekunden um und wechselst in der kostenlosen Gheymat-App zwischen Toman und Rial."},
         "dollar-rate-tehran": {"title": "Dollarkurs in Teheran: freier Markt und offiziell", "desc": "Was der Dollarkurs auf dem freien Markt in Teheran ist, Kauf- und Verkaufspreis, warum er vom offiziellen Kurs abweicht und wie Gheymat ihn mit Uhrzeit zeigt."},
@@ -134,6 +139,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat : politique de confidentialité", "desc": "Comment Gheymat traite vos données : ce que l'app et ce site collectent, ce qui reste sur votre appareil, et comment nous contacter."},
         "terms": {"title": "Gheymat : conditions d'utilisation", "desc": "Conditions de Gheymat et Gheymat Pro : utilisation de l'app et des prix, abonnements, limites de responsabilité et contact pour ces conditions."},
         "support": {"title": "Gheymat : assistance, FAQ et contact", "desc": "Aide pour Gheymat : réponses aux questions fréquentes sur les prix, les widgets, l'app Apple Watch et Gheymat Pro, et contact du support."},
+        "delete-account": {"title": "Supprimer votre compte Gheymat", "desc": "Comment supprimer votre compte Gheymat et ses données : dans l'app sous Profile, ou par demande sur le web. Ce qui est supprimé, conservé, et le délai."},
         "faq": {"title": "Gheymat : FAQ, questions et réponses", "desc": "Réponses aux questions fréquentes sur Gheymat : d'où viennent les prix, Gheymat Pro et abonnements, suppression du compte, widgets et app Apple Watch."},
         "toman-vs-rial": {"title": "Toman et rial : quelle différence ? | Gheymat", "desc": "Toman et rial expliqués : 1 toman = 10 rials. Apprends à convertir en quelques secondes et passe du toman au rial dans l'app gratuite Gheymat."},
         "dollar-rate-tehran": {"title": "Cours du dollar à Téhéran : marché libre et officiel", "desc": "Ce qu'est le cours du dollar sur le marché libre à Téhéran, prix d'achat et de vente, écart avec le cours officiel, et comment Gheymat l'affiche avec l'heure."},
@@ -147,6 +153,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat: política de privacidad", "desc": "Cómo gestiona Gheymat tus datos: qué recopilan la app y este sitio, qué se queda en tu dispositivo y cómo contactarnos por preguntas de privacidad."},
         "terms": {"title": "Gheymat: términos de uso", "desc": "Términos de uso de Gheymat y Gheymat Pro: cómo usar la app y sus precios, suscripciones, límites de responsabilidad y cómo contactarnos sobre estos términos."},
         "support": {"title": "Gheymat: soporte, preguntas frecuentes y contacto", "desc": "Ayuda para Gheymat: respuestas a preguntas comunes sobre precios, widgets, la app de Apple Watch y Gheymat Pro, y cómo contactar con soporte."},
+        "delete-account": {"title": "Eliminar tu cuenta de Gheymat", "desc": "Cómo eliminar tu cuenta de Gheymat y sus datos: en la app, en Profile, o con una solicitud en la web. Qué se borra, qué se conserva y cuánto tarda."},
         "faq": {"title": "Gheymat: preguntas frecuentes y respuestas", "desc": "Respuestas a preguntas comunes sobre Gheymat: de dónde salen los precios, Gheymat Pro y suscripciones, eliminar tu cuenta, widgets y la app de Apple Watch."},
         "toman-vs-rial": {"title": "Toman y rial: ¿cuál es la diferencia? | Gheymat", "desc": "Toman y rial explicados: 1 toman son 10 rials. Aprende a convertir en segundos y cambia entre toman y rial en la app gratuita Gheymat."},
         "dollar-rate-tehran": {"title": "Dólar en Teherán: mercado libre y oficial | Gheymat", "desc": "Qué es la cotización del dólar en el mercado libre de Teherán, precio de compra y venta, por qué difiere de la oficial y cómo Gheymat la muestra con su hora."},
@@ -160,6 +167,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat: informativa sulla privacy", "desc": "Come Gheymat gestisce i tuoi dati: cosa raccolgono l'app e questo sito, cosa resta sul tuo dispositivo e come contattarci per domande sulla privacy."},
         "terms": {"title": "Gheymat: termini di utilizzo", "desc": "Termini di utilizzo di Gheymat e Gheymat Pro: come usare l'app e i suoi prezzi, abbonamenti, limiti di responsabilità e come contattarci su questi termini."},
         "support": {"title": "Gheymat: assistenza, FAQ e contatti", "desc": "Aiuto per Gheymat: risposte alle domande più frequenti su prezzi, widget, app per Apple Watch e Gheymat Pro, e come contattare l'assistenza."},
+        "delete-account": {"title": "Elimina il tuo account Gheymat", "desc": "Come eliminare il tuo account Gheymat e i suoi dati: nell'app, in Profile, o con una richiesta sul web. Cosa viene eliminato, cosa resta e quanto ci vuole."},
         "faq": {"title": "Gheymat: FAQ, domande e risposte", "desc": "Risposte alle domande più frequenti su Gheymat: da dove vengono i prezzi, Gheymat Pro e abbonamenti, eliminare l'account, widget e app per Apple Watch."},
         "toman-vs-rial": {"title": "Toman e rial: che differenza c'è? | Gheymat", "desc": "Toman e rial spiegati: 1 toman sono 10 rial. Scopri come convertire in pochi secondi e passa da toman a rial nell'app gratuita Gheymat."},
         "dollar-rate-tehran": {"title": "Dollaro a Teheran: mercato libero e ufficiale | Gheymat", "desc": "Cos'è il cambio del dollaro sul mercato libero di Teheran, prezzo di acquisto e vendita, perché differisce dall'ufficiale e come Gheymat lo mostra con l'orario."},
@@ -173,6 +181,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat: privacybeleid", "desc": "Hoe Gheymat met je gegevens omgaat: wat de app en deze website verzamelen, wat op je apparaat blijft en hoe je ons bereikt met privacyvragen."},
         "terms": {"title": "Gheymat: gebruiksvoorwaarden", "desc": "Gebruiksvoorwaarden van Gheymat en Gheymat Pro: gebruik van de app en prijzen, abonnementen, aansprakelijkheid en contact over deze voorwaarden."},
         "support": {"title": "Gheymat: hulp, veelgestelde vragen en contact", "desc": "Hulp voor Gheymat: antwoorden op veelgestelde vragen over prijzen, widgets, de Apple Watch-app en Gheymat Pro, en hoe je support bereikt."},
+        "delete-account": {"title": "Je Gheymat-account verwijderen", "desc": "Zo verwijder je je Gheymat-account en de gegevens: in de app onder Profile of met een verzoek op het web. Wat wordt verwijderd, wat blijft en de duur."},
         "faq": {"title": "Gheymat: veelgestelde vragen en antwoorden", "desc": "Antwoorden op veelgestelde vragen over Gheymat: herkomst van de prijzen, Gheymat Pro en abonnementen, je account verwijderen, widgets en de Apple Watch-app."},
         "toman-vs-rial": {"title": "Toman en rial: wat is het verschil? | Gheymat", "desc": "Toman en rial uitgelegd: 1 toman is 10 rial. Zo reken je in seconden om en wissel je in de gratis Gheymat-app tussen toman en rial."},
         "dollar-rate-tehran": {"title": "Dollarkoers in Teheran: vrije markt en officieel", "desc": "Wat de dollarkoers op de vrije markt in Teheran is, koop- en verkoopprijs, waarom hij afwijkt van de officiële koers en hoe Gheymat hem met tijdstip toont."},
@@ -186,6 +195,7 @@ TRANSLATED_META = {
         "privacy": {"title": "Gheymat Gizlilik Politikası", "desc": "Gheymat verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
         "terms": {"title": "Gheymat Kullanım Koşulları", "desc": "Gheymat ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
         "support": {"title": "Gheymat destek: yardım, SSS ve iletişim", "desc": "Gheymat yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destekle nasıl iletişime geçeceğiniz."},
+        "delete-account": {"title": "Gheymat hesabınızı silin", "desc": "Gheymat hesabınızı ve verilerini silme: uygulamada Profile bölümünden ya da web üzerinden talep ederek. Nelerin silindiği, nelerin kaldığı ve süre."},
         "faq": {"title": "Gheymat SSS: sorular ve yanıtlar", "desc": "Gheymat hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
         "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat uygulamasında toman ile rial arasında geçin."},
         "dollar-rate-tehran": {"title": "Tahran'da dolar kuru: serbest piyasa ve resmi", "desc": "Tahran serbest piyasa dolar kuru nedir, alış ve satış fiyatı, resmi kurdan neden farklı olduğu ve Gheymat'in doları saatiyle nasıl gösterdiği."},
@@ -195,7 +205,7 @@ for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "faq", "toman-vs-rial", "dollar-rate-tehran"):
+for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -542,7 +552,7 @@ def have_widgets():
     return all(os.path.exists(os.path.join(ROOT, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "faq", "toman-vs-rial", "dollar-rate-tehran"]
+PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran"]
 FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran")
 
 
