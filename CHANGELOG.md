@@ -2,6 +2,11 @@
 
 Site releases of gheymat.pl. The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.12 — 2026-12-10
+
+### Added
+- Trader guides for Iranians abroad and businesses trading with Iran: toman and rial to UAE dirham, to Turkish lira, and free-market vs official rate, in all 8 languages, with FAQ structured data.
+
 ## 2.0.11 — 2026-12-10
 
 ### Fixed

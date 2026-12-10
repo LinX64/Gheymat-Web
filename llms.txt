@@ -34,5 +34,8 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - About: https://gheymat.pl/about
 - Toman vs rial: https://gheymat.pl/toman-vs-rial
 - Dollar rate in Tehran, free market vs official: https://gheymat.pl/dollar-rate-tehran
+- Free-market vs official rate in Iran: https://gheymat.pl/free-market-vs-official-rate
+- Toman and rial to UAE dirham (Dubai): https://gheymat.pl/rial-to-aed
+- Toman and rial to Turkish lira (Istanbul): https://gheymat.pl/rial-to-try
 - Support: https://gheymat.pl/support
 - Delete your account: https://gheymat.pl/delete-account
