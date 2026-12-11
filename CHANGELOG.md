@@ -8,6 +8,7 @@ Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follo
 - The site lives at gheymatapp.com: canonical links, hreflang, sitemap, robots, llms.txt, Open Graph and the legal pages use the new domain.
 - gheymat.pl is retired: every path 301s to the same path on gheymatapp.com, except /.well-known/ (kept for app AutoFill). api.gheymat.pl is unchanged.
 - The contact form posts only on gheymatapp.com.
+- SEO audit of the new domain: canonical, og:url, og:image, twitter tags, hreflang, sitemap, robots, JSON-LD (Organization, WebSite, MobileApplication for both stores), apple-itunes-app and manifest all point at gheymatapp.com; no change needed in code.
 
 ## 2.0.12 — 2026-12-10
 
