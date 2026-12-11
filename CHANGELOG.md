@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.14 — 2026-12-11
+
+### Added
+- IndexNow key file at the site root, so Bing, Yandex, Seznam and Naver are told about new and changed pages at once.
+
 ## 2.0.13 — 2026-12-11
 
 ### Changed
