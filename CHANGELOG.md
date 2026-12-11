@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.15 — 2026-12-11
+
+### Changed
+- Home "Everything, in one app" cards show the new design screens (Market map, Prices, Detail, Convert, Insights, Ask, Appearance) in dark and light, Revolut style: a bigger phone running off the bottom of each card.
+- Removed the "Shown on iPhone. The new design reaches Android soon." line: both apps ship the new design.
+
 ## 2.0.14 — 2026-12-11
 
 ### Added
