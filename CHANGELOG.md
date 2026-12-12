@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.16 — 2026-12-12
+
+### Changed
+- Screenshots are the approved App Store shots, cut at the phone in rounded cards.
+- The app is named Gheymat AI (Gheymat KI / IA per language, as in the stores).
+
 ## 2.0.15 — 2026-12-11
 
 ### Changed

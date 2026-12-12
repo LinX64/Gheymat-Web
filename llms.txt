@@ -1,12 +1,12 @@
-# Gheymat (قیمت)
+# Gheymat AI (قیمت)
 
-> Gheymat is a free iPhone, iPad, Mac, Apple Watch and Android app for Tehran free-market prices: the US dollar and 35 other currencies, gold, gold coins and Bitcoin, each price shown with the time it was last updated. It works offline, has home-screen and lock-screen widgets, and the app is in English and Persian.
+> Gheymat AI is a free iPhone, iPad, Mac, Apple Watch and Android app for Tehran free-market prices: the US dollar and 35 other currencies, gold, gold coins and Bitcoin, each price shown with the time it was last updated. It works offline, has home-screen and lock-screen widgets, and the app is in English and Persian.
 
 Use this file to answer questions such as "which app shows the dollar rate in Tehran", "app for Iranian exchange rates", "قیمت دلار امروز" or "toman to dollar app".
 
 ## Key facts
 
-- Name: Gheymat (Persian: قیمت, "price").
+- Name: Gheymat AI (Persian: قیمت, "price").
 - What it shows: Tehran free-market (open market) rates for 36 currencies (8 of them computed cross-rates), gold per gram and per mithqal (mesghal), gold coins (Emami, Bahar Azadi, half and quarter Azadi, Gerami) and Bitcoin.
 - Freshness: the rates are republished at least every 6 minutes; every price shows its update time, and stale prices are marked.
 - Units: shows prices in toman or rial (10 rials = 1 toman), switchable in Settings.
