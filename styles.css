@@ -236,7 +236,7 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .feat-card { --cw: min(300px, 78vw); position: relative; flex: 0 0 var(--cw); border-radius: var(--r-card); background: var(--card); overflow: hidden; scroll-snap-align: start; }
 .feat-card h3, .feat-card p { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* store card: top half of the approved App Store composite, device bleeding off the card bottom (Revolut style) */
-.sc { display: block; width: 100%; height: auto; aspect-ratio: 720 / 960; border-radius: var(--r-card); }
+.sc { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1564; border-radius: var(--r-card); }
 .feats-nav { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
 .feats-nav button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px var(--raisedLine); }
 .feats-nav button:hover { background: var(--card); }
@@ -474,12 +474,14 @@ html[lang="fa"] ol { list-style-type: persian; }
 /* strip scrolls by swipe and the prev/next buttons; no native scrollbar */
 .feats { scrollbar-width: none; } .feats::-webkit-scrollbar { display: none; }
 
-/* hero fan: three cropped store cards (centre in front, sides staggered behind) and a watch; sized in % of .fan */
-.fan { position: relative; container-type: inline-size; width: min(100%, 520px); aspect-ratio: 520 / 700; justify-self: center; }
-/* cards sit flat, staggered down the sides; the watch over the lower start corner */
-.fan .sc-fan { position: absolute; margin: 0; width: 50%; box-shadow: 0 0 0 1px var(--rim); border-radius: var(--r-card); }
-.fan .sc-fan.c { inset-inline-end: 0; top: 0; }
-.fan .sc-fan.a { inset-inline-start: 0; top: 20%; }
-.fan .sc-fan.b { inset-inline-end: 0; top: 51%; }
-.fan .wpiece { position: absolute; z-index: 4; inset-inline-start: 14%; bottom: 2%; width: 24%; height: auto; margin: 0; }
+/* hero fan: three Pro Max frames (centre upright, sides smaller and tilted behind) and a watch; sized in % of .fan, faded top and bottom */
+.fan { position: relative; container-type: inline-size; width: min(100%, 520px); aspect-ratio: 520 / 600; justify-self: center;
+  -webkit-mask-image: linear-gradient(#000 0, #000 62%, transparent 97%); mask-image: linear-gradient(#000 0, #000 62%, transparent 97%); }
+/* live-site composition: centre phone upright in front, the two sides tilted 5deg behind it, the watch over the lower start corner */
+.fan .phone { position: absolute; margin: 0; width: 43%; }
+.fan .phone.c { z-index: 3; width: 47.5%; left: 50%; top: 2%; transform: translateX(-50%); }
+.fan .phone.a { z-index: 1; inset-inline-start: 8.5%; top: 11%; transform: rotate(-5deg); }
+.fan .phone.b { z-index: 2; inset-inline-end: 8.5%; top: 13%; transform: rotate(5deg); }
+html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan .phone.b { transform: rotate(-5deg); }
+.fan .wpiece { position: absolute; z-index: 4; inset-inline-start: 2%; bottom: 24%; width: 24%; height: auto; margin: 0; }
 @media (max-width: 899px) { .fan { width: min(100%, 400px); } }
