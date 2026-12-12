@@ -219,13 +219,13 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .rl-c, .rl-g { display: none; }
 
 /* ---------- phone frame + feature strip ---------- */
-/* Device frame: titanium rim, bezel, continuous-radius screen, island, side buttons. All sizes in cqw of .phone / .scr so proportions hold at any width. */
-.phone, .feat-card .scr { position: relative; isolation: isolate; container-type: inline-size; margin: 0; background: linear-gradient(135deg, var(--frameA), var(--frameB) 38%, var(--frameA) 62%, var(--frameB)); box-shadow: 0 0 0 1px var(--rim); }
+/* Device frame: titanium rim, bezel, continuous-radius screen, island, side buttons. All sizes in cqw of .phone so proportions hold at any width. */
+.phone { position: relative; isolation: isolate; container-type: inline-size; margin: 0; background: linear-gradient(135deg, var(--frameA), var(--frameB) 38%, var(--frameA) 62%, var(--frameB)); box-shadow: 0 0 0 1px var(--rim); }
 .phone { width: min(100%, 280px); margin-inline: auto; border-radius: 16.6% / 8%; }
-.phone img, .feat-card .scr img { display: block; width: calc(100cqw - 7.2cqw); height: auto; margin: 3.6cqw; border-radius: 13cqw; box-shadow: 0 0 0 2.4cqw var(--bezel); }
+.phone img { display: block; width: calc(100cqw - 7.2cqw); height: auto; margin: 3.6cqw; border-radius: 13cqw; box-shadow: 0 0 0 2.4cqw var(--bezel); }
 .phone picture { display: block; }
-.phone::after, .feat-card .scr::after { content: ""; position: absolute; top: 7.2cqw; left: 50%; width: 26.9cqw; height: 7.2cqw; border-radius: 99px; background: #000; transform: translateX(-50%); pointer-events: none; }
-.phone::before, .feat-card .scr::before { content: ""; position: absolute; z-index: -1; inset: 0 -1.4cqw; pointer-events: none;
+.phone::after { content: ""; position: absolute; top: 7.2cqw; left: 50%; width: 26.9cqw; height: 7.2cqw; border-radius: 99px; background: #000; transform: translateX(-50%); pointer-events: none; }
+.phone::before { content: ""; position: absolute; z-index: -1; inset: 0 -1.4cqw; pointer-events: none;
   --b: linear-gradient(var(--frameB), var(--frameB)) no-repeat;
   background: var(--b) 0 30cqw / 1.7cqw 7cqw, var(--b) 0 44cqw / 1.7cqw 13cqw, var(--b) 0 60cqw / 1.7cqw 13cqw, var(--b) 100% 52cqw / 1.7cqw 20cqw, var(--b) 100% 140cqw / 1.7cqw 14cqw; }
 .feats { display: flex; gap: 16px; margin: clamp(20px, 3vw, 32px) 0 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -233,14 +233,10 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
   justify-content: flex-start; scrollbar-width: thin; scrollbar-color: var(--ter) transparent; -webkit-overflow-scrolling: touch; }
 .feats:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 .band { text-align: center; }
-.feat-card { --cw: min(300px, 78vw); --scr: calc(var(--cw) * .84); position: relative; flex: 0 0 var(--cw); height: calc(var(--cw) * 1.62); display: flex; flex-direction: column; align-items: center; padding: 32px 20px 0; border-radius: var(--r-card); background: var(--card); overflow: hidden; scroll-snap-align: start; text-align: center; }
-.feat-card > * { flex-shrink: 0; }
-.feat-card .pm { position: absolute; top: 10px; inset-inline: 0; display: flex; justify-content: center; align-items: center; gap: 6px; height: 24px; font-size: 15px; line-height: 24px; font-weight: 500; letter-spacing: 0; color: var(--goldText); }
-.feat-card .pm svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.feat-card h3 { font-size: 28px; line-height: 34px; min-height: 68px; letter-spacing: 0; text-wrap: balance; }
-.feat-card p { margin: 8px 0 0; font-size: 15px; line-height: 20px; min-height: 44px; color: var(--sec); text-wrap: balance; }
-.feat-card .scr { display: block; width: var(--scr); margin: 22px 0 0; border-radius: 16.6% / 8%; } /* Revolut style: big phone, cut by the card bottom */
-.feat-card .scr picture { display: block; }
+.feat-card { --cw: min(300px, 78vw); position: relative; flex: 0 0 var(--cw); border-radius: var(--r-card); background: var(--card); overflow: hidden; scroll-snap-align: start; }
+.feat-card h3, .feat-card p { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* store card: top half of the approved App Store composite, device bleeding off the card bottom (Revolut style) */
+.sc { display: block; width: 100%; height: auto; aspect-ratio: 720 / 960; border-radius: var(--r-card); }
 .feats-nav { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
 .feats-nav button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px var(--raisedLine); }
 .feats-nav button:hover { background: var(--card); }
@@ -251,7 +247,6 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .feats-nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 html[dir="rtl"] .feats-nav svg { transform: scaleX(-1); }
 @media (hover: none) { .feats-nav { display: none; } }
-html[lang="fa"] .feat-card h3 { line-height: 36px; min-height: 72px; letter-spacing: 0; } html[lang="fa"] .feat-card p { line-height: 26px; min-height: 52px; }
 
 /* ---------- cards, grids, tiles ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
@@ -295,7 +290,7 @@ html[lang="fa"] .feat-card h3 { line-height: 36px; min-height: 72px; letter-spac
 .points li svg { width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .points b { display: block; color: var(--ink); font-weight: 500; }
 .pro-phones { display: flex; justify-content: center; align-items: flex-start; gap: 16px; }
-.pro-phones .shot { width: min(46%, 220px); }
+.pro-phones .shot { width: min(229px, calc(50% - 8px)); }
 .pro-tools { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--hair); }
 .tools-card { margin-top: 16px; } .tools-card .pro-tools { margin-top: 0; padding-top: 0; border-top: 0; }
 .tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 20px; }
@@ -306,7 +301,7 @@ html[lang="fa"] .feat-card h3 { line-height: 36px; min-height: 72px; letter-spac
 .tool-group li:first-child { border-top: 0; padding-top: 0; } .tool-group li:last-child { padding-bottom: 0; }
 .tool-group li b { display: block; color: var(--ink); font-weight: 500; }
 .tool-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px auto 0; max-width: 720px; }
-.shot { text-align: center; } .shot .phone { width: 100%; } .shot figcaption { margin-top: 10px; color: var(--sec); font-size: 14px; }
+.shot { position: relative; text-align: center; } .shot figcaption { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .prices { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .plan { flex: 1 1 200px; padding: 18px 22px; border-radius: var(--r-card); background: var(--raised); display: grid; gap: 2px; }
 .plan b { font-size: 20px; font-weight: 600; } .plan em { font-style: normal; font-size: 14px; color: var(--sec); }
@@ -479,14 +474,12 @@ html[lang="fa"] ol { list-style-type: persian; }
 /* strip scrolls by swipe and the prev/next buttons; no native scrollbar */
 .feats { scrollbar-width: none; } .feats::-webkit-scrollbar { display: none; }
 
-/* hero fan: three Pro Max frames (centre upright, sides smaller and tilted behind) and a watch; sized in % of .fan, faded top and bottom */
-.fan { position: relative; container-type: inline-size; width: min(100%, 520px); aspect-ratio: 520 / 600; justify-self: center;
-  -webkit-mask-image: linear-gradient(#000 0, #000 62%, transparent 97%); mask-image: linear-gradient(#000 0, #000 62%, transparent 97%); }
-/* live-site composition: centre phone upright in front, the two sides tilted 5deg behind it, the watch over the lower start corner */
-.fan .phone { position: absolute; margin: 0; width: 43%; }
-.fan .phone.c { z-index: 3; width: 47.5%; left: 50%; top: 2%; transform: translateX(-50%); }
-.fan .phone.a { z-index: 1; inset-inline-start: 8.5%; top: 11%; transform: rotate(-5deg); }
-.fan .phone.b { z-index: 2; inset-inline-end: 8.5%; top: 13%; transform: rotate(5deg); }
-html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan .phone.b { transform: rotate(-5deg); }
-.fan .wpiece { position: absolute; z-index: 4; inset-inline-start: 2%; bottom: 24%; width: 24%; height: auto; margin: 0; }
+/* hero fan: three cropped store cards (centre in front, sides staggered behind) and a watch; sized in % of .fan */
+.fan { position: relative; container-type: inline-size; width: min(100%, 520px); aspect-ratio: 520 / 700; justify-self: center; }
+/* cards sit flat, staggered down the sides; the watch over the lower start corner */
+.fan .sc-fan { position: absolute; margin: 0; width: 50%; box-shadow: 0 0 0 1px var(--rim); border-radius: var(--r-card); }
+.fan .sc-fan.c { inset-inline-end: 0; top: 0; }
+.fan .sc-fan.a { inset-inline-start: 0; top: 20%; }
+.fan .sc-fan.b { inset-inline-end: 0; top: 51%; }
+.fan .wpiece { position: absolute; z-index: 4; inset-inline-start: 14%; bottom: 2%; width: 24%; height: auto; margin: 0; }
 @media (max-width: 899px) { .fan { width: min(100%, 400px); } }
