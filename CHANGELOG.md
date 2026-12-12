@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.17 — 2026-12-12
+
+### Changed
+- Feature cards show the full App Store shots, with white versions in light theme.
+- The top screenshots are back to the 2.0.15 set.
+
 ## 2.0.16 — 2026-12-12
 
 ### Changed
