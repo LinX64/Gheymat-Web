@@ -8,7 +8,7 @@ const MAX_EMAIL = 120;
 const MIN_FILL_MS = 2500;
 const WINDOW_MS = 3_600_000;
 const PER_WINDOW = 5;
-const FROM = "contact@gheymat.pl";
+const FROM = "contact@gheymatapp.com";
 const ORIGINS = ["https://gheymatapp.com", "https://www.gheymatapp.com"];
 const hits = new Map();
 
@@ -73,7 +73,7 @@ export function buildMime(to, form, now, id) {
     `Reply-To: <${form.email}>`,
     `Subject: ${encodeWord(subject)}`,
     `Date: ${new Date(now).toUTCString()}`,
-    `Message-ID: <${id}@gheymat.pl>`,
+    `Message-ID: <${id}@gheymatapp.com>`,
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=utf-8",
     "Content-Transfer-Encoding: base64",
