@@ -12,6 +12,8 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+PAGES_DIR = os.path.join(ROOT, "pages")
+PUBLIC = os.path.join(ROOT, "public")
 SITE = "https://gheymatapp.com"
 APPSTORE = "https://apps.apple.com/app/id6823214886"
 PLAY = "https://play.google.com/store/apps/details?id=com.gheymat.app"
@@ -22,7 +24,7 @@ _IMG_HASH = {}
 
 def img_url(rel):
     if rel not in _IMG_HASH:
-        with open(os.path.join(ROOT, rel), "rb") as f:
+        with open(os.path.join(PUBLIC, rel), "rb") as f:
             _IMG_HASH[rel] = hashlib.sha256(f.read()).hexdigest()[:10]
     return "/%s?h=%s" % (rel, _IMG_HASH[rel])
 
@@ -551,12 +553,12 @@ def out_file(lang, page):
 
 
 def read(path):
-    with open(os.path.join(ROOT, path), encoding="utf-8", newline="") as f:
+    with open(os.path.join(PAGES_DIR, path), encoding="utf-8", newline="") as f:
         return f.read()
 
 
 def image_size(path):
-    with open(os.path.join(ROOT, path), "rb") as f:
+    with open(os.path.join(PUBLIC, path), "rb") as f:
         b = f.read()
     if b[:8] == b"\x89PNG\r\n\x1a\n":
         return struct.unpack(">II", b[16:24])
@@ -579,7 +581,7 @@ def image_size(path):
 
 
 def have_widgets():
-    return all(os.path.exists(os.path.join(ROOT, p)) for p in WIDGET_IMAGES)
+    return all(os.path.exists(os.path.join(PUBLIC, p)) for p in WIDGET_IMAGES)
 
 
 PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try"]
@@ -673,7 +675,7 @@ class Rewriter(HTMLParser):
                 self.hero_done = True
             changed = True
             webp = os.path.splitext(src)[0] + ".webp"
-            if src.startswith("img/") and os.path.isfile(os.path.join(ROOT, webp)):
+            if src.startswith("img/") and os.path.isfile(os.path.join(PUBLIC, webp)):
                 return '<picture><source type="image/webp" srcset="%s">%s</picture>' % (img_url(webp), build_tag(tag, new, selfclose))
         return build_tag(tag, new, selfclose) if changed else raw
 
@@ -898,7 +900,7 @@ def render(lang, page, widgets):
 
 def lastmod(path):
     try:
-        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run(["git", "log", "-1", "--follow", "--diff-filter=AM", "--format=%cs", "--", path], cwd=ROOT, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout.strip()
     except OSError:
@@ -913,7 +915,7 @@ def sitemap():
         for page in PAGES:
             L.append("  <url>")
             L.append("    <loc>%s</loc>" % page_url(lang, page))
-            L.append("    <lastmod>%s</lastmod>" % lastmod(page + ".html"))
+            L.append("    <lastmod>%s</lastmod>" % lastmod("pages/" + page + ".html"))
             for _l in LANGS:
                 L.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (_l, page_url(_l, page)))
             L.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % page_url("en", page))
@@ -936,21 +938,21 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
-    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
-        shutil.copy(os.path.join(ROOT, name), os.path.join(out, name))
-    with open(os.path.join(ROOT, "manifest.webmanifest"), encoding="utf-8") as f:
+    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+        shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
+    with open(os.path.join(PUBLIC, "manifest.webmanifest"), encoding="utf-8") as f:
         manifest = f.read()
     for rel in ("img/icon-192.png", "img/icon-512.png"):
         manifest = manifest.replace('"/%s"' % rel, '"%s"' % img_url(rel))
     with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="") as f:
         f.write(manifest)
-    with open(os.path.join(ROOT, "404.html"), encoding="utf-8") as f:
+    with open(os.path.join(PAGES_DIR, "404.html"), encoding="utf-8") as f:
         notfound = f.read().replace('href="/img/icon.png"', 'href="%s"' % img_url("img/icon.png"))
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8", newline="") as f:
         f.write(notfound)
-    shutil.copytree(os.path.join(ROOT, "img"), os.path.join(out, "img"))
-    shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(out, "fonts"))
-    shutil.copytree(os.path.join(ROOT, ".well-known"), os.path.join(out, ".well-known"))
+    shutil.copytree(os.path.join(PUBLIC, "img"), os.path.join(out, "img"))
+    shutil.copytree(os.path.join(PUBLIC, "fonts"), os.path.join(out, "fonts"))
+    shutil.copytree(os.path.join(PUBLIC, ".well-known"), os.path.join(out, ".well-known"))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
         f.write(sitemap())
     print("built %d pages%s into %s" % (len(LANGS) * len(PAGES), " (with widgets)" if widgets else "", out))
