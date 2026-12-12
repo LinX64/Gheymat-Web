@@ -8,4 +8,4 @@ Static site for gheymatapp.com (home, pro, watch, widgets, about, privacy, terms
 - The Widgets section (`<!--widgets-->` markers in `index.html`) appears only when `img/wg-small.png`, `img/wg-medium.png`, `img/wg-lock-circle.png` and `img/wg-lock-rect.png` all exist.
 - Bump `?v=` in `build.py` (head), the sources and `404.html` when `styles.css` or `site.js` change.
 - Image URLs carry a content hash (`?h=`), added by `build.py`, so a replaced image is fetched fresh despite `immutable` caching. Never bump a manual `?v=` on images.
-- Site screenshots are the iOS v2 captures (`img/v2-*-dark` and `-light`, jpg + webp, 560 wide) from `scripts/appstore_raw.sh` in Gheymat-iOS; replace the images and keep the file names.
+- Site screenshots are the top half of the approved App Store composites (`Gheymat/fastlane/screenshots/en-US/appstore-01 … 10`), cropped to 1320x1434 and exported at 720 wide as `img/store-NN-<slug>.{jpg,webp}`, one image for light and dark. Replace the images and keep the file names.
