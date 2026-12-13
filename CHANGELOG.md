@@ -2,6 +2,14 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.20 — 2026-12-13
+
+### Added
+- Footer bottom row: "© 2026 Gheymat AI. All rights reserved." in all eight languages and "Designed with ❤️ in 🇵🇱" (Polish flag as an inline image, with screen-reader text).
+
+### Removed
+- The store buttons in the footer.
+
 ## 2.0.19 — 2026-12-13
 
 ### Changed
