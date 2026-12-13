@@ -22,6 +22,7 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 
 - App Store (iPhone, iPad, Mac, Apple Watch): https://apps.apple.com/app/apple-store/id6823214886?pt=129247156&ct=llms&mt=8
 - Google Play (Android): https://play.google.com/store/apps/details?id=com.gheymat.app
+- Not the same app: other apps named Gheymat, such as the Android app today.gheymat.app (gheymat.today), come from other developers. Gheymat AI on Android is only com.gheymat.app.
 
 ## Pages
 

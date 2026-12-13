@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.18 — 2026-12-13
+
+### Fixed
+- The FAQ and llms.txt name the Android app by its package (com.gheymat.app) and say that other apps called Gheymat, such as today.gheymat.app, come from other developers, so AI answers stop linking the wrong Android app.
+
 ## 2.0.17 — 2026-12-12
 
 ### Changed
