@@ -842,7 +842,7 @@ def head_html(lang, page, faq):
     a = L.append
     a('<meta charset="utf-8">')
     a('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
-    a('<script src="/theme.js?v=9"></script>')
+    a('<script src="/theme.js?v=10"></script>')
     a("<title>%s</title>" % e(m["title"]))
     a('<meta name="description" content="%s">' % e(m["desc"], quote=True))
     a('<meta property="og:title" content="%s">' % e(m["ogt"], quote=True))
@@ -881,7 +881,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
     if lang == "fa":
         a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=65">')
+    a('<link rel="stylesheet" href="/styles.css?v=66">')
     return "\n".join(L) + "\n"
 
 
