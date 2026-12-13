@@ -78,7 +78,7 @@
     var update = function () {
       ticking = false;
       var y = Math.max(0, window.scrollY), dy = y - lastY, h = nav.offsetHeight;
-      var locked = !!nav.querySelector(':focus-visible') || (dd && dd.open);
+      var locked = !!nav.querySelector(':focus-visible') || (dd && dd.open) || nav.classList.contains('menu-open');
       nav.classList.toggle('scrolled', y > 4);
       if (locked || y <= h) { setHidden(false); lastY = y; return; }
       if (Math.abs(dy) < step) return;
@@ -258,7 +258,9 @@
     btn.addEventListener('click', function () { set(!nav.classList.contains('menu-open')); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('menu-open')) { set(false); btn.focus(); } });
     document.addEventListener('click', function (e) { if (nav.classList.contains('menu-open') && !nav.contains(e.target)) set(false); });
-    window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+    var wide = window.matchMedia('(min-width: 961px)');
+    var onWide = function (m) { if (m.matches) set(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
   })();
 
   var items = document.querySelectorAll('.reveal');
