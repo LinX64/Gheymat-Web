@@ -195,7 +195,6 @@
     nl: ['Deze pagina is er ook in het Nederlands.', 'Bekijk in het Nederlands', 'Sluiten'],
     tr: ['Bu sayfa Türkçe olarak da var.', 'Türkçe görüntüle', 'Kapat']
   };
-  var IP_LABEL = { en: 'Your IP', fa: 'آی‌پی شما', de: 'Deine IP', fr: 'Votre IP', es: 'Tu IP', it: 'Il tuo IP', nl: 'Je IP', tr: 'IP adresiniz' };
   function twin(lang) {
     var l = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
     if (!l) return null;
@@ -208,31 +207,6 @@
     if (COUNTRY_LANG[country]) return COUNTRY_LANG[country];
     for (var j = 0; j < prefs.length; j++) if (HINT[prefs[j]]) return prefs[j];
     return 'en';
-  }
-  function showIp(ip, country) {
-    var host = document.querySelector('footer nav') || document.querySelector('footer .wrap');
-    if (!host || !ip) return;
-    var lang = root.getAttribute('data-lang') || 'en';
-    var s = document.createElement('span');
-    s.className = 'ipline';
-    var lbl = document.createElement('span');
-    lbl.className = 'vh';
-    lbl.textContent = (IP_LABEL[lang] || IP_LABEL.en) + ': ';
-    s.appendChild(lbl);
-    var b = document.createElement('bdi');
-    b.dir = 'ltr';
-    b.textContent = ip + (country ? ' · ' : '');
-    if (country && !/Windows/.test(navigator.userAgent)) {
-      var f = document.createElement('span');
-      f.className = 'ipflag';
-      f.setAttribute('aria-hidden', 'true');
-      f.textContent = String.fromCodePoint(0x1F1E6 + country.charCodeAt(0) - 65, 0x1F1E6 + country.charCodeAt(1) - 65);
-      b.appendChild(f);
-      b.appendChild(document.createTextNode(' '));
-    }
-    if (country) b.appendChild(document.createTextNode(country));
-    s.appendChild(b);
-    host.appendChild(s);
   }
   function showHint(want) {
     var cur = root.getAttribute('data-lang') || 'en';
@@ -269,10 +243,23 @@
       var kv = {};
       txt.split('\n').forEach(function (line) { var i = line.indexOf('='); if (i > 0) kv[line.slice(0, i)] = line.slice(i + 1).trim(); });
       var country = /^[A-Z]{2}$/.test(kv.loc || '') && kv.loc !== 'XX' && kv.loc !== 'T1' ? kv.loc : '';
-      showIp(kv.ip, country);
       showHint(nearLang(country));
     }).catch(function () {});
   }
+
+  (function () {
+    var nav = document.querySelector('.nav');
+    var btn = nav && nav.querySelector('.menu-btn');
+    if (!btn) return;
+    var set = function (open) {
+      nav.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    btn.addEventListener('click', function () { set(!nav.classList.contains('menu-open')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('menu-open')) { set(false); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (nav.classList.contains('menu-open') && !nav.contains(e.target)) set(false); });
+    window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+  })();
 
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach(function (e) { e.classList.add('in'); }); return; }
