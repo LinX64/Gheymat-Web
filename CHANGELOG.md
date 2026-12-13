@@ -2,6 +2,20 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.19 — 2026-12-13
+
+### Changed
+- On phones the header is the logo and a menu button; the menu lists every page and both store buttons.
+- The footer is laid out in columns (Product, Guides, Company) with Telegram, Instagram, X and the store buttons.
+
+### Removed
+- The visitor IP and country line in the footer.
+
+## 2.0.18 — 2026-12-13
+
+### Fixed
+- The FAQ and llms.txt name the Android app by its package (com.gheymat.app) and say that other apps called Gheymat, such as today.gheymat.app, come from other developers, so AI answers stop linking the wrong Android app.
+
 ## 2.0.17 — 2026-12-12
 
 ### Changed
