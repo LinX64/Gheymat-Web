@@ -21,40 +21,40 @@
 :root {
   color-scheme: light;
   --ground: #ffffff; --card: #f2f2f7; --raised: #ececef; --raisedLine: rgba(0,0,0,.06); --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73;
-  --hair: rgba(0,0,0,.08); --up: #06704a; --down: #d93a2b; --errTx: #cc3322; --gold: #b45309; --goldInk: #ffffff; --goldTile: #fdf3e2; --goldRim: #f1d7ae; --glassBorder: rgba(0,0,0,.08); --raisedCircle: #f2f2f7; --dialogSurface: #ffffff; --dialogDim: rgba(0,0,0,.28); --tileNeutral: rgba(0,0,0,.06); --hCur: #0369a1; --hGold: #b45309; --hCoin: #c2410c; --hCry: #6d28d9; --warn: #c2410c; --sheetHairline: rgba(0,0,0,.08);
+  --hair: rgba(0,0,0,.08); --up: #06704a; --down: #d93a2b; --errTx: #cc3322; --gold: #b45309; --goldInk: #ffffff; --goldTile: #fdf3e2; --goldRim: #f1d7ae; --glassBorder: rgba(0,0,0,.08); --raisedCircle: #f2f2f7; --dialogSurface: #ffffff; --dialogDim: rgba(0,0,0,.28); --tileNeutral: rgba(0,0,0,.06); --hCur: #0369a1; --hGold: #b45309; --hCoin: #c2410c; --hCry: #6d28d9; --warn: #c2410c; --sheetHairline: rgba(0,0,0,.08); --ha: 9%; --hb: 6%; --fa: 8%; --fb: 6%; --bCur: #e0f2fe; --bCurInk: #0c3a5a; --bGold: #fef3c7; --bGoldInk: #5a3405; --bCry: #ede9fe; --bCryInk: #3b1f7a;
   --upBg: rgba(6,112,74,.10); --downBg: rgba(217,58,43,.10); --sel: #0a0a0b; --selInk: #ffffff;
   --ctaBg: #06704a; --ctaFg: #ffffff; --disabledFill: #e5e5ea; --disabledFg: #8e8e93;
   --lineInk: #0a0a0b; --artOp: .45; --blend: normal; --rlwC: .7; --rlwG: .18;
-  --bezel: #0a0a0b; --rim: rgba(0,0,0,.14); --frameA: #e4e1db; --frameB: #aeaaa2; --goldText: #a84d08; --field: rgba(10,10,11,.5); --glow: #06704a;
+  --bezel: #0a0a0b; --rim: rgba(0,0,0,.14); --frameA: #e4e1db; --frameB: #aeaaa2; --goldText: #a84d08; --field: rgba(10,10,11,.5); --glow: #0a0a0b;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --ground: #0a0a0b; --card: #0f0f11; --raised: #1a1a1d; --raisedLine: rgba(255,255,255,.10); --ink: #f5f5f7; --sec: #a1a1a6; --ter: #8e8e93;
-    --hair: rgba(255,255,255,.08); --up: #34d399; --down: #ff6b5e; --errTx: #ff6b5e; --gold: #f2b33d; --goldInk: #0a0a0b; --goldTile: #302814; --goldRim: #614c18; --glassBorder: rgba(255,255,255,.10); --raisedCircle: #1a1a1d; --dialogSurface: #1a1a1d; --dialogDim: rgba(0,0,0,.55); --tileNeutral: rgba(255,255,255,.06); --hCur: #38bdf8; --hGold: #fbbf24; --hCoin: #fb923c; --hCry: #a78bfa; --warn: #ff9f0a; --sheetHairline: rgba(255,255,255,.10);
+    --hair: rgba(255,255,255,.08); --up: #34d399; --down: #ff6b5e; --errTx: #ff6b5e; --gold: #f2b33d; --goldInk: #0a0a0b; --goldTile: #302814; --goldRim: #614c18; --glassBorder: rgba(255,255,255,.10); --raisedCircle: #1a1a1d; --dialogSurface: #1a1a1d; --dialogDim: rgba(0,0,0,.55); --tileNeutral: rgba(255,255,255,.06); --hCur: #38bdf8; --hGold: #fbbf24; --hCoin: #fb923c; --hCry: #a78bfa; --warn: #ff9f0a; --sheetHairline: rgba(255,255,255,.10); --bCur: #0b1f2e; --bCurInk: #d6efff; --bGold: #2a1f08; --bGoldInk: #fde9b4; --bCry: #1c1530; --bCryInk: #e4dcff;
     --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --sel: #f5f5f7; --selInk: #0a0a0b;
     --disabledFill: #2a2a2d; --disabledFg: #6e6e73;
     --lineInk: #ffffff; --artOp: .55; --blend: plus-lighter; --rlwC: .9; --rlwG: .32;
-    --bezel: #1a1a1d; --rim: rgba(255,255,255,.16); --frameA: #55555b; --frameB: #2c2c30; --goldText: #f2b33d; --field: rgba(245,245,247,.42); --ha: 24%; --hb: 16%; --fa: 22%; --fb: 16%; --glow: #34d399;
+    --bezel: #1a1a1d; --rim: rgba(255,255,255,.16); --frameA: #55555b; --frameB: #2c2c30; --goldText: #f2b33d; --field: rgba(245,245,247,.42); --ha: 9%; --hb: 6%; --fa: 8%; --fb: 6%; --glow: #f5f5f7;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --ground: #0a0a0b; --card: #0f0f11; --raised: #1a1a1d; --raisedLine: rgba(255,255,255,.10); --ink: #f5f5f7; --sec: #a1a1a6; --ter: #8e8e93;
-  --hair: rgba(255,255,255,.08); --up: #34d399; --down: #ff6b5e; --errTx: #ff6b5e; --gold: #f2b33d; --goldInk: #0a0a0b; --goldTile: #302814; --goldRim: #614c18; --glassBorder: rgba(255,255,255,.10); --raisedCircle: #1a1a1d; --dialogSurface: #1a1a1d; --dialogDim: rgba(0,0,0,.55); --tileNeutral: rgba(255,255,255,.06); --hCur: #38bdf8; --hGold: #fbbf24; --hCoin: #fb923c; --hCry: #a78bfa; --warn: #ff9f0a; --sheetHairline: rgba(255,255,255,.10);
+  --hair: rgba(255,255,255,.08); --up: #34d399; --down: #ff6b5e; --errTx: #ff6b5e; --gold: #f2b33d; --goldInk: #0a0a0b; --goldTile: #302814; --goldRim: #614c18; --glassBorder: rgba(255,255,255,.10); --raisedCircle: #1a1a1d; --dialogSurface: #1a1a1d; --dialogDim: rgba(0,0,0,.55); --tileNeutral: rgba(255,255,255,.06); --hCur: #38bdf8; --hGold: #fbbf24; --hCoin: #fb923c; --hCry: #a78bfa; --warn: #ff9f0a; --sheetHairline: rgba(255,255,255,.10); --bCur: #0b1f2e; --bCurInk: #d6efff; --bGold: #2a1f08; --bGoldInk: #fde9b4; --bCry: #1c1530; --bCryInk: #e4dcff;
   --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --sel: #f5f5f7; --selInk: #0a0a0b;
   --disabledFill: #2a2a2d; --disabledFg: #6e6e73;
   --lineInk: #ffffff; --artOp: .55; --blend: plus-lighter; --rlwC: .9; --rlwG: .32;
-  --bezel: #1a1a1d; --rim: rgba(255,255,255,.16); --frameA: #55555b; --frameB: #2c2c30; --goldText: #f2b33d; --field: rgba(245,245,247,.42); --ha: 24%; --hb: 16%; --fa: 22%; --fb: 16%; --glow: #34d399;
+  --bezel: #1a1a1d; --rim: rgba(255,255,255,.16); --frameA: #55555b; --frameB: #2c2c30; --goldText: #f2b33d; --field: rgba(245,245,247,.42); --ha: 9%; --hb: 6%; --fa: 8%; --fb: 6%; --glow: #f5f5f7;
 }
 :root[data-theme="light"] {
   color-scheme: light;
   --ground: #ffffff; --card: #f2f2f7; --raised: #ececef; --raisedLine: rgba(0,0,0,.06); --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73;
-  --hair: rgba(0,0,0,.08); --up: #06704a; --down: #d93a2b; --errTx: #cc3322; --gold: #b45309; --goldInk: #ffffff; --goldTile: #fdf3e2; --goldRim: #f1d7ae; --glassBorder: rgba(0,0,0,.08); --raisedCircle: #f2f2f7; --dialogSurface: #ffffff; --dialogDim: rgba(0,0,0,.28); --tileNeutral: rgba(0,0,0,.06); --hCur: #0369a1; --hGold: #b45309; --hCoin: #c2410c; --hCry: #6d28d9; --warn: #c2410c; --sheetHairline: rgba(0,0,0,.08);
+  --hair: rgba(0,0,0,.08); --up: #06704a; --down: #d93a2b; --errTx: #cc3322; --gold: #b45309; --goldInk: #ffffff; --goldTile: #fdf3e2; --goldRim: #f1d7ae; --glassBorder: rgba(0,0,0,.08); --raisedCircle: #f2f2f7; --dialogSurface: #ffffff; --dialogDim: rgba(0,0,0,.28); --tileNeutral: rgba(0,0,0,.06); --hCur: #0369a1; --hGold: #b45309; --hCoin: #c2410c; --hCry: #6d28d9; --warn: #c2410c; --sheetHairline: rgba(0,0,0,.08); --ha: 9%; --hb: 6%; --fa: 8%; --fb: 6%; --bCur: #e0f2fe; --bCurInk: #0c3a5a; --bGold: #fef3c7; --bGoldInk: #5a3405; --bCry: #ede9fe; --bCryInk: #3b1f7a;
   --upBg: rgba(6,112,74,.10); --downBg: rgba(217,58,43,.10); --sel: #0a0a0b; --selInk: #ffffff;
   --disabledFill: #e5e5ea; --disabledFg: #8e8e93;
   --lineInk: #0a0a0b; --artOp: .45; --blend: normal; --rlwC: .7; --rlwG: .18;
-  --bezel: #0a0a0b; --rim: rgba(0,0,0,.14); --frameA: #e4e1db; --frameB: #aeaaa2; --goldText: #a84d08; --field: rgba(10,10,11,.5); --glow: #06704a;
+  --bezel: #0a0a0b; --rim: rgba(0,0,0,.14); --frameA: #e4e1db; --frameB: #aeaaa2; --goldText: #a84d08; --field: rgba(10,10,11,.5); --glow: #0a0a0b;
 }
 :root {
   /* shared, theme independent */
@@ -111,12 +111,11 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
 /* Liquid Glass toolbar (owner 9 Dec): tinted translucent ground, blur + saturation, light top sheen. On a pseudo-element so the
    filter does not make .nav the containing block of the fixed mobile sheet and scrim inside it. */
 .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity var(--t-std) var(--e-std);
-  background: color-mix(in srgb, var(--ground) 62%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8);
+  background: color-mix(in srgb, var(--ground) 50%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav::before { background: var(--ground); } }
 @media (prefers-reduced-transparency: reduce) { .nav::before { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-.js .nav:not(.scrolled) { border-bottom-color: transparent; } .js .nav:not(.scrolled)::before { opacity: 0; }
 .nav .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; }
 @media (min-width: 961px) { .nav .wrap { min-height: 72px; } }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.01em; white-space: nowrap; }
@@ -125,7 +124,7 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
 .nav-links a.l { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; padding: 0 14px; border-radius: var(--r-pill); color: var(--sec); font-size: 16px; font-weight: 500; transition: color var(--t-std) var(--e-std), background var(--t-std) var(--e-std), transform .42s var(--ease); }
 .nav-links a.l:active { transform: scale(.92); }
 .nav-links > a.l > .lu { display: none; }
-.nav-links a.l:hover { color: var(--ink); background: var(--card); }
+.nav-links a.l:hover { color: var(--ink); }
 .nav-links a.l[aria-current="page"] { color: var(--ink); background: var(--raised); }
 .nav-links a.l.dl { margin-inline-start: auto; background: var(--ctaBg); color: var(--ctaFg); font-weight: 600; }
 .nav-links a.l.dl:hover, .nav-links a.l.dl[aria-current="page"] { background: var(--ctaBg); color: var(--ctaFg); filter: brightness(1.12); }
@@ -637,7 +636,7 @@ html[lang="fa"] .hc-bc { transform: scaleX(-1); }
 .tbl tbody th { font-weight: 500; }
 .tbl td { color: var(--sec); }
 .tbl .us { color: var(--ink); font-weight: 500; }
-.tbl thead .us { color: var(--up); }
+.tbl thead .us { color: var(--ink); }
 .card > .kicker:first-child { margin: 0; }
 .card h3 a { text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
 .tips { margin: 12px 0 0; padding-inline-start: 22px; }
@@ -646,7 +645,7 @@ html[lang="fa"] .hc-bc { transform: scaleX(-1); }
 .tbl .appi { display: block; width: 40px; height: 40px; border-radius: 10px; margin-bottom: 8px; }
 .tbl td.y::before, .tbl td.n::before { font-weight: 600; }
 .tbl td.y::before, .tbl td.n::before { display: inline-block; margin-inline-end: 6px; }
-.tbl td.y::before { content: "✓"; content: "✓" / ""; color: var(--up); }
+.tbl td.y::before { content: "✓"; content: "✓" / ""; color: var(--ink); }
 .tbl td.n::before { color: var(--down); }
 .tbl td.n::before { content: "✕"; content: "✕" / ""; }
 .pg.cmp { padding-bottom: clamp(24px, 4vw, 40px); }
@@ -656,7 +655,7 @@ html[lang="fa"] .hc-bc { transform: scaleX(-1); }
 .cmp .tbl { margin-top: 16px; }
 .cmp .tnote { margin-top: 12px; }
 .pg.cmp ~ .final { padding: clamp(32px, 5vw, 52px) 0 clamp(36px, 5vw, 56px); }
-.cmp .tbl .us { background: var(--upBg); background: color-mix(in srgb, var(--up) 12%, transparent); }
+.cmp .tbl .us { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .cmp .tbl thead th:first-child, .cmp .tbl tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--card); box-shadow: inset -1px 0 var(--hair); }
 .cmp .tbl thead th:first-child, .cmp .tbl tbody th { box-shadow: inset -1px 0 var(--hair), inset 0 -1px var(--hair); }
 .cmp .tbl tbody tr:last-child th { box-shadow: inset -1px 0 var(--hair); }
@@ -716,7 +715,12 @@ html[dir="rtl"] .hero::before, html[dir="rtl"] .atmo::before { scale: -1 1; }
 .grain::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/img/grain.png); opacity: .6; mask-image: linear-gradient(#000 70%, transparent); }
 :root[data-theme="dark"] .grain::after, .final.dk.grain::after { filter: invert(1); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grain::after { filter: invert(1); } }
-.tint { background: linear-gradient(180deg, var(--ground), var(--card) 60%, var(--ground)); }
+.tone { --card: var(--ground); --ink: var(--tInk); --sec: color-mix(in srgb, var(--tInk) 78%, var(--tBg)); background: var(--tBg); color: var(--tInk); }
+.tone.tone-cur { --tBg: var(--bCur); --tInk: var(--bCurInk); }
+.tone.tone-gold { --tBg: var(--bGold); --tInk: var(--bGoldInk); }
+.tone.tone-cry { --tBg: var(--bCry); --tInk: var(--bCryInk); }
+.tone-card { background: var(--card); }
+.tone-card .card, .tone-card .tile { background: var(--ground); }
 .hero::before { background: radial-gradient(50% 60% at 80% 40%, color-mix(in srgb, var(--glow) var(--ha, 18%), transparent), transparent 70%),
     radial-gradient(40% 50% at 8% 4%, color-mix(in srgb, var(--glow) var(--hb, 10%), transparent), transparent 70%);
   mask-image: linear-gradient(#000 70%, transparent); }
@@ -731,7 +735,7 @@ html[dir="rtl"] .hero::before, html[dir="rtl"] .atmo::before { scale: -1 1; }
 .proof .pl { font-size: 14px; line-height: 18px; color: var(--sec); }
 .proof b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .proof .cnt { display: inline-block; }
-.final.dk { --fa: 24%; --fb: 16%; --ground: #0f1412; --card: #0f0f11; --raised: #1a1a1d; --raisedLine: rgba(255,255,255,.10); --ink: #f5f5f7; --sec: #a1a1a6; --ter: #8e8e93; --hair: rgba(255,255,255,.08); --ctaBg: #34d399; --ctaFg: #0a0a0b; --glow: #34d399; color-scheme: dark; background: var(--ground); color: var(--ink); overflow: clip; }
+.final.dk { --fa: 8%; --fb: 6%; --ground: #0a0a0b; --card: #0f0f11; --raised: #1a1a1d; --raisedLine: rgba(255,255,255,.10); --ink: #f5f5f7; --sec: #a1a1a6; --ter: #8e8e93; --hair: rgba(255,255,255,.08); --ctaBg: #06704a; --ctaFg: #ffffff; --glow: #f5f5f7; color-scheme: dark; background: var(--ground); color: var(--ink); overflow: clip; }
 .final.dk .btn.ghost { background: var(--raised); color: var(--ink); }
 .qr { display: grid; justify-items: center; gap: 10px; margin: 0; }
 .qr img { display: block; width: 164px; height: 164px; border-radius: 12px; }
@@ -743,18 +747,18 @@ html[dir="rtl"] .hero::before, html[dir="rtl"] .atmo::before { scale: -1 1; }
 @media (hover: hover) and (pointer: fine) {
   a.card:not(.wm-card):not(.dl):hover { background: var(--raised); }
 }
-.glass, .dd > summary.glass { background: color-mix(in srgb, var(--ground) 62%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), 0 0 0 1px var(--glassBorder); }
+.glass, .dd > summary.glass { background: color-mix(in srgb, var(--ground) 62%, transparent); -webkit-backdrop-filter: blur(8px) saturate(1.4); backdrop-filter: blur(8px) saturate(1.4); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), 0 0 0 1px var(--glassBorder); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass, .dd > summary.glass { background: var(--raisedCircle); } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .glass, .dd > summary.glass { background: var(--raisedCircle); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (min-width: 961px) {
-  .dd .panel.glass, .ndd .panel.glass { background: color-mix(in srgb, var(--ground) 62%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), 0 0 0 1px var(--glassBorder), 0 16px 48px rgba(0,0,0,.16); }
+  .dd .panel.glass, .ndd .panel.glass { background: color-mix(in srgb, var(--ground) 62%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), 0 0 0 1px var(--glassBorder), 0 16px 48px rgba(0,0,0,.16); }
   .ndd .panel.pw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: min(660px, calc(100vw - 48px)); padding: 12px; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .dd .panel.glass, .ndd .panel.glass { background: var(--card); } }
 @media (min-width: 961px) and ((prefers-reduced-transparency: reduce), (prefers-contrast: more)) { .dd .panel.glass, .ndd .panel.glass { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 dialog.mdlg { width: min(440px, calc(100vw - 48px)); margin: auto; padding: 0; border: 0; border-radius: 32px; background: var(--dialogSurface); color: var(--ink); overflow: visible; }
 dialog.mdlg:focus { outline: none; }
-dialog.mdlg::backdrop { background: var(--dialogDim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+dialog.mdlg::backdrop { background: var(--dialogDim); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 :root[data-theme="light"] dialog.mdlg, :root:not([data-theme="dark"]) dialog.mdlg { box-shadow: 0 16px 48px rgba(0,0,0,.16); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog.mdlg { box-shadow: none; } }
 @media (prefers-reduced-motion: no-preference) { dialog.mdlg[open] { animation: mdlg-in .32s cubic-bezier(.2,.8,.2,1); } }
@@ -768,3 +772,6 @@ dialog.mdlg::backdrop { background: var(--dialogDim); -webkit-backdrop-filter: b
 .mdlg-qr figcaption { display: flex; align-items: center; justify-content: center; gap: 6px; }
 .mdlg-qr figcaption svg { width: 16px; height: 16px; flex: none; }
 .mdlg-b > .btn { width: 100%; margin-top: 20px; }
+@media (min-width: 961px) { .nav-links a.l:hover, .nav-links a.l[aria-current="page"] { background: none; } }
+.nav .tools .dd > summary.glass { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.nav .tools .dd[open] > summary.glass { background: var(--raised); }
