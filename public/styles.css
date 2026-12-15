@@ -510,7 +510,9 @@ html[lang="fa"] ol { list-style-type: persian; }
 html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan .phone.b { transform: rotate(-5deg); }
 .fan .wpiece { position: absolute; z-index: 4; inset-inline-start: 2%; bottom: 24%; width: 24%; height: auto; margin: 0; }
 @media (max-width: 899px) { .fan { width: min(100%, 400px); } }
-.card > h3:first-child { margin-top: 0; }
+.card.pl > h3:first-child, .nf .card > h3:first-child { margin-top: 0; }
+.nf a.card { display: block; text-decoration: none; transition: transform .42s var(--ease); } .nf a.card:active { transform: scale(.98); } .nf a.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.nf .sub + .sub { margin-top: 8px; } .nf .cta { margin-top: 28px; }
 .tbl { margin-top: 24px; overflow-x: auto; border-radius: var(--r-card); background: var(--card); }
 .tbl:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .tbl table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; line-height: 20px; }

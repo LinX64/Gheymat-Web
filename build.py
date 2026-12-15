@@ -130,7 +130,7 @@ META = {
     },
     "compare": {
         "en": {"title": "Gheymat AI vs Mesghal, Alanchand and Chand | Compare", "desc": "Compare Iran price apps: Gheymat AI, Mesghal, Alanchand and Chand. AI estimates, ads, widgets, Apple Watch, history and price, side by side."},
-        "fa": {"title": "مقایسه قیمت با مثقال، الان‌چند و چند | قیمت", "desc": "مقایسه اپ‌های قیمت ارز و طلا: قیمت، مثقال، الان‌چند و چند. برآورد هوش مصنوعی، تبلیغ، ویجت، اپل واچ، تاریخچه و قیمت، کنار هم."},
+        "fa": {"title": "مقایسه اپ «قیمت» با مثقال، الان‌چند و چند", "desc": "مقایسه اپ‌های قیمت ارز و طلا: قیمت، مثقال، الان‌چند و چند. برآورد هوش مصنوعی، تبلیغ، ویجت، اپل واچ، تاریخچه و قیمت، کنار هم."},
     },
     "mesghal-alternative": {
         "en": {"title": "Mesghal alternative with AI and no ads | Gheymat AI", "desc": "Looking for a Mesghal alternative? Gheymat AI adds AI price estimates, AI news and Ask Gheymat, with no ads. Compare the features side by side."},
