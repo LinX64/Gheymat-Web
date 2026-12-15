@@ -43,7 +43,7 @@ META = {
         },
         "fa": {
             "title": "قیمت دلار، طلا و سکه امروز | اپ قیمت",
-            "desc": "اپ قیمت، نرخ دلار، طلا و سکه تهران به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید و آفلاین هم کار می‌کنه.",
+            "desc": "اپ قیمت: نرخ ارز و دلار آزاد تهران، طلا و سکه به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید، آفلاین هم کار می‌کنه.",
             "ogt": "قیمت",
             "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه جدید، با ساعت آپدیت.",
         },
@@ -924,10 +924,10 @@ def head_html(lang, page, faq):
     a('<link rel="icon" href="%s" type="image/png">' % img_url("img/icon.png"))
     a('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
     a('<link rel="manifest" href="/manifest.webmanifest">')
-    a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
+    a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
-        a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=73">')
+        a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
+    a('<link rel="stylesheet" href="/styles.css?v=74">')
     return "\n".join(L) + "\n"
 
 
@@ -946,7 +946,7 @@ def render(lang, page, widgets):
 
 def lastmod(path):
     try:
-        r = subprocess.run(["git", "log", "-1", "--follow", "--diff-filter=AM", "--format=%cs", "--", path], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run(["git", "log", "-1", "-L", "/<main/,/<\\/main>/:" + path, "--format=%cs", "-s"], cwd=ROOT, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout.strip()
     except OSError:
@@ -984,8 +984,12 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
-    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
+    with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
+        css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
+    with open(os.path.join(out, "styles.css"), "w", encoding="utf-8", newline="") as f:
+        f.write(css)
     with open(os.path.join(PUBLIC, "manifest.webmanifest"), encoding="utf-8") as f:
         manifest = f.read()
     for rel in ("img/icon-192.png", "img/icon-512.png"):
@@ -993,7 +997,7 @@ def build(out):
     with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="") as f:
         f.write(manifest)
     with open(os.path.join(PAGES_DIR, "404.html"), encoding="utf-8") as f:
-        notfound = f.read().replace('="/img/icon.png"', '="%s"' % img_url("img/icon.png"))
+        notfound = f.read().replace('="/img/icon.png"', '="%s"' % img_url("img/icon.png")).replace('="/img/icon-96.png"', '="%s"' % img_url("img/icon-96.png"))
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8", newline="") as f:
         f.write(notfound)
     shutil.copytree(os.path.join(PUBLIC, "img"), os.path.join(out, "img"))
