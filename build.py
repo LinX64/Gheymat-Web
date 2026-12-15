@@ -891,8 +891,8 @@ class Rewriter(HTMLParser):
 
 
 APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; interactive charts; Markets; offline; widgets; Apple Watch; themes and app icons"
-APP_SHOTS_IOS = ["img/store-01-hero.jpg", "img/store-02-markets.jpg", "img/store-03-detail.jpg", "img/store-04-convert.jpg"]
-APP_SHOTS = ["img/store-01-hero.jpg", "img/store-03-detail.jpg", "img/store-02-markets.jpg", "img/store-04-convert.jpg"]
+APP_SHOTS_IOS = ["img/feat/09-favourites.png", "img/feat/02-markets.png", "img/feat/03-detail.png", "img/feat/04-convert.png"]
+APP_SHOTS = ["img/feat/09-favourites.png", "img/feat/03-detail.png", "img/feat/02-markets.png", "img/feat/04-convert.png"]
 
 
 def app_node(lang, os_name, store, shots=APP_SHOTS):
@@ -990,7 +990,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=80">')
+    a('<link rel="stylesheet" href="/styles.css?v=81">')
     return "\n".join(L) + "\n"
 
 
