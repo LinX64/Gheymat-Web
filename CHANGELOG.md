@@ -2,6 +2,31 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.24 — 2026-12-15
+
+### Added
+- Download page (/download) with one device frame per platform (iPhone, Apple Watch, Mac, Android), and a green Download button in the top menu that opens it.
+- Interactive home hero: the Prices screen in the phone works with sample data. Period chips redraw the chart, the chart can be scrubbed, and the screen scrolls to show favourites and the market list (currencies, gold, coins, crypto).
+- Compare pages:
+  - a fuller intro and an explanation with an icon row between the table and the features;
+  - feature-by-feature sections for Gheymat AI, each with a framed close-up and two sentences;
+  - "Why Gheymat AI" (design, Ask, estimate and news, price time, no ads or tracking, Persian first on every device) and "Switching takes a minute".
+- Home: "Everything, in one app" shows device frames joined by dotted lines.
+
+### Changed
+- Screenshots are device frames only: no background, card fill or glow behind a frame, so the page background shows.
+- Top menu: Blog is its own item after Features; the Features and Download dropdowns are gone.
+- Compare tables: Crypto row ticked for every app ("7 coins, incl. Tether" for Gheymat AI); Ads row: No / In the free version / Yes / Yes; Mac row: "iPad app on Mac" for Mesghal and Alanchand; App languages, Tehran Stock Exchange and the source note removed.
+- Price history is described accurately: currencies daily since 2018; gold, coins and crypto since Gheymat AI began tracking them.
+- New error-text colour token for light and dark.
+
+### Fixed
+- SEO: BlogPosting structured data on the blog post, per-page sitemap dates, titles within 60 characters, hashed font URLs, high fetch priority for hero images.
+- Download page buttons no longer overlap the phone frames.
+
+### Removed
+- The Questions section on the compare and Mesghal alternative pages, and the "When another app may suit you better" section.
+
 ## 2.0.23 — 2026-12-15
 
 ### Changed
