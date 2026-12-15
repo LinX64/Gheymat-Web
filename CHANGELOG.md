@@ -2,6 +2,16 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.22 — 2026-12-15
+
+### Added
+- Blog in all eight languages: /blog and the first post, /how-to-read-the-ai-brief (the brief, AI news lines, next-week range and hit rate, forecast verdict and alerts), with a footer Guides link.
+- /social/ media for the Instagram autopost queue (noindex, not in the sitemap).
+- CodeRabbit config on master.
+
+### Changed
+- The intro paragraph on the compare, Mesghal alternative and blog pages is regular weight and grey.
+
 ## 2.0.21 — 2026-12-15
 
 ### Added
