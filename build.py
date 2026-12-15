@@ -128,6 +128,14 @@ META = {
         "en": {"title": "Toman and rial to Turkish lira (TRY) | Gheymat AI", "desc": "How to read toman and rial and convert to the Turkish lira (TRY) for people and firms in Istanbul, and how to do it in the free Gheymat AI app."},
         "fa": {"title": "تبدیل تومان و ریال به لیر ترکیه (TRY) | قیمت", "desc": "چطور تومان و ریال رو بخونیم و به لیر ترکیه (TRY) تبدیل کنیم، مخصوص آدم‌ها و شرکت‌های استانبول، و چطور تو اپ رایگان «قیمت» انجامش بدیم."},
     },
+    "compare": {
+        "en": {"title": "Gheymat AI vs Mesghal, Alanchand and Chand | Compare", "desc": "Compare Iran price apps: Gheymat AI, Mesghal, Alanchand and Chand. AI estimates, ads, widgets, Apple Watch, history and price, side by side."},
+        "fa": {"title": "مقایسه اپ «قیمت» با مثقال، الان‌چند و چند", "desc": "مقایسه اپ‌های قیمت ارز و طلا: قیمت، مثقال، الان‌چند و چند. برآورد هوش مصنوعی، تبلیغ، ویجت، اپل واچ، تاریخچه و قیمت، کنار هم."},
+    },
+    "mesghal-alternative": {
+        "en": {"title": "Mesghal alternative with AI and no ads | Gheymat AI", "desc": "Looking for a Mesghal alternative? Gheymat AI adds AI price estimates, AI news and Ask Gheymat, with no ads. Compare the features side by side."},
+        "fa": {"title": "جایگزین مثقال با هوش مصنوعی و بدون تبلیغ | قیمت", "desc": "دنبال جایگزین مثقالی؟ «قیمت» برآورد قیمت با هوش مصنوعی، خلاصه خبر و «از قیمت بپرس» رو داره، بدون تبلیغ. امکانات رو کنار هم ببین."},
+    },
 }
 TRANSLATED_META = {
     "de": {
@@ -146,6 +154,8 @@ TRANSLATED_META = {
         "free-market-vs-official-rate": {"title": "Freier Markt und offizieller Kurs im Iran | Gheymat KI", "desc": "Warum der Iran einen freien Marktkurs und einen offiziellen Kurs hat, welchen Familien und Händler im Ausland nutzen und woher die Zahlen von Gheymat KI kommen."},
         "rial-to-aed": {"title": "Toman und Rial in VAE-Dirham (AED) | Gheymat KI", "desc": "So liest du Toman und Rial und rechnest sie für Menschen und Firmen in Dubai in VAE-Dirham (AED) um, auch in der kostenlosen Gheymat KI-App."},
         "rial-to-try": {"title": "Toman und Rial in türkische Lira (TRY) | Gheymat KI", "desc": "So liest du Toman und Rial und rechnest sie für Menschen und Firmen in Istanbul in türkische Lira (TRY) um, auch in der kostenlosen Gheymat KI-App."},
+        "compare": {"title": "Gheymat KI vs Mesghal, Alanchand, Chand | Vergleich", "desc": "Iran-Preis-Apps im Vergleich: Gheymat KI, Mesghal, Alanchand und Chand. KI-Prognosen, Werbung, Widgets, Apple Watch, Verlauf und Preis."},
+        "mesghal-alternative": {"title": "Mesghal-Alternative mit KI und ohne Werbung | Gheymat KI", "desc": "Du suchst eine Mesghal-Alternative? Gheymat KI bietet KI-Prognosen, KI-Nachrichten und Ask Gheymat, ohne Werbung. Direkt im Vergleich."},
     },
     "fr": {
         "index": {"title": "Gheymat IA : dollar, or et pièces à Téhéran aujourd'hui", "desc": "Taux du dollar à Téhéran, prix de l'or et des pièces en toman ou rial, avec l'heure de chaque prix. Gratuit sur iPhone et Android, utilisable hors ligne.", "ogt": "Gheymat IA", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
@@ -163,6 +173,8 @@ TRANSLATED_META = {
         "free-market-vs-official-rate": {"title": "Marché libre et taux officiel en Iran | Gheymat IA", "desc": "Pourquoi l'Iran a un taux libre et un taux officiel, lequel utilisent familles et commerçants à l'étranger, et d'où viennent les chiffres de Gheymat IA."},
         "rial-to-aed": {"title": "Toman et rial en dirham des EAU (AED) | Gheymat IA", "desc": "Comment lire toman et rial et les convertir en dirham des EAU (AED) pour les particuliers et entreprises de Dubaï, et le faire dans l'app gratuite Gheymat IA."},
         "rial-to-try": {"title": "Toman et rial en livre turque (TRY) | Gheymat IA", "desc": "Comment lire toman et rial et les convertir en livre turque (TRY) pour les particuliers et entreprises d'Istanbul, et le faire dans l'app gratuite Gheymat IA."},
+        "compare": {"title": "Gheymat IA vs Mesghal, Alanchand, Chand | Comparer", "desc": "Comparez les apps de prix iraniens : Gheymat IA, Mesghal, Alanchand et Chand. Prévisions IA, pubs, widgets, Apple Watch, historique et prix."},
+        "mesghal-alternative": {"title": "Alternative à Mesghal avec IA et sans pub | Gheymat IA", "desc": "Vous cherchez une alternative à Mesghal ? Gheymat IA ajoute prévisions IA, actualités IA et Ask Gheymat, sans pub. Comparez les fonctions."},
     },
     "es": {
         "index": {"title": "Gheymat IA: dólar, oro y monedas en Teherán hoy", "desc": "Cotización del dólar en Teherán, precios del oro y las monedas en tomán o rial, con la hora de cada precio. Gratis para iPhone y Android, sin conexión.", "ogt": "Gheymat IA", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
@@ -180,6 +192,8 @@ TRANSLATED_META = {
         "free-market-vs-official-rate": {"title": "Mercado libre y tasa oficial en Irán | Gheymat IA", "desc": "Por qué Irán tiene una tasa de mercado libre y una oficial, cuál usan familias y comerciantes en el extranjero y de dónde salen los números de Gheymat IA."},
         "rial-to-aed": {"title": "Toman y rial a dírham de los EAU (AED) | Gheymat IA", "desc": "Cómo leer toman y rial y convertirlos a dírham de los EAU (AED) para personas y empresas en Dubái, y hacerlo en la app gratuita Gheymat IA."},
         "rial-to-try": {"title": "Toman y rial a lira turca (TRY) | Gheymat IA", "desc": "Cómo leer toman y rial y convertirlos a lira turca (TRY) para personas y empresas en Estambul, y hacerlo en la app gratuita Gheymat IA."},
+        "compare": {"title": "Gheymat IA vs Mesghal, Alanchand, Chand | Comparar", "desc": "Compara apps de precios de Irán: Gheymat IA, Mesghal, Alanchand y Chand. Estimaciones IA, anuncios, widgets, Apple Watch, historial y precio."},
+        "mesghal-alternative": {"title": "Alternativa a Mesghal con IA y sin anuncios | Gheymat IA", "desc": "¿Buscas una alternativa a Mesghal? Gheymat IA suma estimaciones IA, noticias IA y Ask Gheymat, sin anuncios. Compara las funciones."},
     },
     "it": {
         "index": {"title": "Gheymat IA: dollaro, oro e monete a Teheran oggi", "desc": "Cambio del dollaro a Teheran, prezzi di oro e monete in toman o rial, con l'orario di ogni prezzo. Gratis per iPhone e Android, funziona anche offline.", "ogt": "Gheymat IA", "ogd": "Prezzi del dollaro, dell'oro e delle monete a Teheran. Sempre aggiornati, sempre con l'orario."},
@@ -197,6 +211,8 @@ TRANSLATED_META = {
         "free-market-vs-official-rate": {"title": "Mercato libero e cambio ufficiale in Iran | Gheymat IA", "desc": "Perché l'Iran ha un cambio del mercato libero e uno ufficiale, quale usano famiglie e commercianti all'estero e da dove vengono i numeri di Gheymat IA."},
         "rial-to-aed": {"title": "Toman e rial in dirham degli EAU (AED) | Gheymat IA", "desc": "Come leggere toman e rial e convertirli in dirham degli EAU (AED) per persone e aziende a Dubai, anche nell'app gratuita Gheymat IA."},
         "rial-to-try": {"title": "Toman e rial in lira turca (TRY) | Gheymat IA", "desc": "Come leggere toman e rial e convertirli in lira turca (TRY) per persone e aziende a Istanbul, anche nell'app gratuita Gheymat IA."},
+        "compare": {"title": "Gheymat IA, Mesghal, Alanchand e Chand a confronto", "desc": "Confronta le app di prezzi per l'Iran: Gheymat IA, Mesghal, Alanchand e Chand. Previsioni IA, pubblicità, widget, Apple Watch, storico e prezzo."},
+        "mesghal-alternative": {"title": "Alternativa a Mesghal con IA e senza pubblicità | Gheymat IA", "desc": "Cerchi un'alternativa a Mesghal? Gheymat IA aggiunge previsioni IA, notizie IA e Ask Gheymat, senza pubblicità. Confronta le funzioni."},
     },
     "nl": {
         "index": {"title": "Gheymat AI: dollar-, goud- en muntprijzen in Teheran vandaag", "desc": "Dollarkoers in Teheran, goud- en muntprijzen in toman of rial, met het tijdstip bij elke prijs. Gratis voor iPhone en Android, ook offline te gebruiken.", "ogt": "Gheymat AI", "ogd": "Dollar-, goud- en muntprijzen in Teheran. Altijd actueel, altijd met het tijdstip."},
@@ -214,6 +230,8 @@ TRANSLATED_META = {
         "free-market-vs-official-rate": {"title": "Vrije markt en officiële koers in Iran | Gheymat AI", "desc": "Waarom Iran een vrijemarktkoers en een officiële koers heeft, welke gezinnen en handelaren in het buitenland gebruiken en waar Gheymat AI ze haalt."},
         "rial-to-aed": {"title": "Toman en rial naar VAE-dirham (AED) | Gheymat AI", "desc": "Zo lees je toman en rial en reken je om naar VAE-dirham (AED) voor mensen en bedrijven in Dubai, ook in de gratis Gheymat AI-app."},
         "rial-to-try": {"title": "Toman en rial naar Turkse lira (TRY) | Gheymat AI", "desc": "Zo lees je toman en rial en reken je om naar Turkse lira (TRY) voor mensen en bedrijven in Istanbul, ook in de gratis Gheymat AI-app."},
+        "compare": {"title": "Gheymat AI vs Mesghal, Alanchand en Chand | Vergelijk", "desc": "Vergelijk Iraanse prijs-apps: Gheymat AI, Mesghal, Alanchand en Chand. AI-verwachtingen, advertenties, widgets, Apple Watch, geschiedenis en prijs."},
+        "mesghal-alternative": {"title": "Mesghal-alternatief met AI en zonder advertenties | Gheymat AI", "desc": "Een alternatief voor Mesghal? Gheymat AI voegt AI-verwachtingen, AI-nieuws en Ask Gheymat toe, zonder advertenties. Vergelijk de functies."},
     },
     "tr": {
         "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
@@ -231,13 +249,15 @@ TRANSLATED_META = {
         "free-market-vs-official-rate": {"title": "İran'da serbest piyasa ve resmi kur | Gheymat", "desc": "İran'ın neden hem serbest piyasa hem resmi kuru olduğu, yurt dışındaki aileler ve tüccarların hangisini kullandığı ve Gheymat rakamlarının nereden geldiği."},
         "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat", "desc": "Dubai'deki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; ücretsiz Gheymat uygulamasında nasıl yapılır."},
         "rial-to-try": {"title": "Toman ve rial'den Türk lirası (TRY) | Gheymat", "desc": "İstanbul'daki kişi ve firmalar için toman ve rial nasıl okunur, Türk lirası (TRY) karşılığına nasıl çevrilir; ücretsiz Gheymat uygulamasında nasıl yapılır."},
+        "compare": {"title": "Gheymat, Mesghal, Alanchand ve Chand karşılaştırması", "desc": "İran fiyat uygulamalarını karşılaştırın: Gheymat, Mesghal, Alanchand ve Chand. Yapay zeka tahmini, reklam, widget, Apple Watch, geçmiş ve fiyat."},
+        "mesghal-alternative": {"title": "Yapay zekalı, reklamsız Mesghal alternatifi | Gheymat", "desc": "Mesghal alternatifi mi arıyorsunuz? Gheymat; yapay zeka tahmini, yapay zeka haberleri ve Ask Gheymat sunar, reklamsızdır. Özellikleri karşılaştırın."},
     },
 }
 for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try"):
+for _p in ("pro", "watch", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -584,8 +604,8 @@ def have_widgets():
     return all(os.path.exists(os.path.join(PUBLIC, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try"]
-FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try")
+PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative"]
+FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative")
 
 
 def build_tag(name, attrs, selfclose=False):
@@ -881,7 +901,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
     if lang == "fa":
         a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=67">')
+    a('<link rel="stylesheet" href="/styles.css?v=68">')
     return "\n".join(L) + "\n"
 
 
@@ -947,7 +967,7 @@ def build(out):
     with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="") as f:
         f.write(manifest)
     with open(os.path.join(PAGES_DIR, "404.html"), encoding="utf-8") as f:
-        notfound = f.read().replace('href="/img/icon.png"', 'href="%s"' % img_url("img/icon.png"))
+        notfound = f.read().replace('="/img/icon.png"', '="%s"' % img_url("img/icon.png"))
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8", newline="") as f:
         f.write(notfound)
     shutil.copytree(os.path.join(PUBLIC, "img"), os.path.join(out, "img"))

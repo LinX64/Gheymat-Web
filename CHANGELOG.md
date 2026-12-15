@@ -2,6 +2,15 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.21 — 2026-12-15
+
+### Added
+- Compare pages in all eight languages: /compare (Gheymat AI vs Mesghal, Alanchand and Chand) and /mesghal-alternative, with what sets Gheymat AI apart, app screenshots, a side-by-side table from public store listings (checked 2026-12-15) and an FAQ.
+- "Compare apps" link in the footer Guides column; both pages in llms.txt and the sitemap.
+
+### Changed
+- The 404 page has a brand header, short help text in English and Persian, a centred layout, a home button and a grid of popular pages.
+
 ## 2.0.20 — 2026-12-13
 
 ### Added
