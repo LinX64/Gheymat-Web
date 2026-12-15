@@ -27,7 +27,6 @@ EN = {
     "07-alerts": "v2-alerts-dark",
     "08-holdings": "v2-holdings-dark",
     "09-favourites": "v2-prices-dark",
-    "10-themes": "theme-persian-dark",
 }
 FA = {
     "02-markets": "02_markets",
@@ -173,11 +172,34 @@ def android():
     save(band(fa, *ANDROID_BAND), "10-android-band", OUT / "fa")
 
 
+FX_RADIUS = 96
+FX = {
+    "themes": ("theme-persian-dark", (0, 340, 1320, 860)),
+    "favourites": ("theme-persian-dark", (0, 2110, 1320, 2600)),
+    "history": ("v2-detail-usd-dark", (0, 790, 1320, 2280)),
+}
+
+
+def fx(raw_path, box):
+    im = Image.open(raw_path).convert("RGBA").crop(box)
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=FX_RADIUS, fill=255)
+    im.putalpha(mask)
+    return im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS)
+
+
+def fxs():
+    for stem, (name, box) in FX.items():
+        save(fx(EN_RAW / (name + ".png"), box), stem, REPO / "public/img/fx")
+
+
 def main():
     if sys.argv[1:] == ["band"]:
         return bands()
     if sys.argv[1:] == ["android"]:
         return android()
+    if sys.argv[1:] == ["fx"]:
+        return fxs()
     frame, screen = bezel()
     size = None
     for stem, name in EN.items():
