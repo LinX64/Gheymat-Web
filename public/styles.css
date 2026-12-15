@@ -573,3 +573,15 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 html[dir="rtl"] .cmp .tbl thead th:first-child, html[dir="rtl"] .cmp .tbl tbody th { box-shadow: inset 1px 0 var(--hair), inset 0 -1px var(--hair); }
 html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(--hair); }
 @media (max-width: 600px) { .cmp .tbl thead th:first-child, .cmp .tbl tbody th { width: 120px; min-width: 120px; padding-inline: 12px; font-size: 14px; } }
+
+/* feature sections (compare pages): one short section per feature; shots sit on the page ground, no card */
+.cmp .fgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 32px); max-width: 760px; margin: clamp(12px, 2vw, 20px) auto 0; }
+.cmp .fsec { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) 240px; align-items: center; gap: 32px; }
+.cmp .fsec h3 { margin: 0 0 8px; }
+.cmp .fsec .pm { display: flex; align-items: center; gap: 6px; width: max-content; margin-bottom: 6px; font-size: 13px; color: var(--sec); }
+.cmp .fsec .pm svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cmp .fsec p { margin: 0; color: var(--sec); line-height: 1.5; }
+.cmp .fimg { width: 240px; }
+.cmp .fsec .sc { width: 100%; height: auto; aspect-ratio: auto; border-radius: 0; }
+@media (min-width: 641px) { .cmp .fsec:nth-child(even) { grid-template-columns: 240px minmax(0, 1fr); } .cmp .fsec:nth-child(even) > .fimg { order: -1; } }
+@media (max-width: 640px) { .cmp .fsec { grid-template-columns: minmax(0, 1fr); gap: 16px; } .cmp .fimg { width: 200px; justify-self: center; } }
