@@ -143,7 +143,7 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
   .js .nav.menu-open::before { opacity: 1; background: var(--ground); }
   .js .nav.menu-open .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; top: 100%; inset-inline: 0; margin: 0; padding: 8px 20px 24px; background: var(--ground); border-bottom: 1px solid var(--hair); max-height: calc(100dvh - 64px); overflow-y: auto; box-shadow: 0 24px 40px -24px rgba(0,0,0,.45); }
   .nav.menu-open .nav-links a.l { min-height: 52px; padding: 0 14px; font-size: 18px; }
-  .nav.menu-open .nav-grp { display: grid; gap: 2px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--hair); }
+  .nav.menu-open .nav-grp { display: grid; gap: 2px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--hair); padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--hair); }
   .nav-grp .ngl { margin: 4px 14px; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--sec); }
   .nav.menu-open .nav-stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--hair); }
   .nav-stores .btn { flex: 1 1 140px; min-height: 52px; padding: 0 10px; font-size: 16px; white-space: nowrap; }
