@@ -197,7 +197,7 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
   .dd[open] .scrim { display: block; position: fixed; inset: 0; z-index: 49; background: rgba(0,0,0,.4); }
   .dd[open] .scrim { animation-name: dd-fade; }
   .dd[open] .panel { animation-name: dd-up; }
-  .dd .panel { position: fixed; inset: auto 0 0 0; top: auto; width: auto; max-width: none; max-height: 80vh; overflow-y: auto; overscroll-behavior: contain; border-radius: 38px 38px 0 0; background: var(--ground); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .dd .panel { position: fixed; inset: auto 0 0 0; top: auto; width: auto; max-width: none; max-height: 80vh; overflow-y: auto; overscroll-behavior-x: contain; border-radius: 38px 38px 0 0; background: var(--ground); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
 /* top-menu dropdowns (Features, Download): details.dd reusing the panel language; one open at a time via site.js */
 .ndd > summary { height: 44px; padding-inline: 14px 10px; background: none; color: var(--sec); transition: color var(--t-std) var(--e-std), background var(--t-std) var(--e-std), transform .42s var(--ease); }
@@ -534,7 +534,7 @@ html[lang="fa"] ol { list-style-type: persian; }
 .fan .phone.b { z-index: 2; inset-inline-end: 8.5%; top: 13%; transform: rotate(5deg); }
 html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan .phone.b { transform: rotate(-5deg); }
 .fan .wpiece { position: absolute; z-index: 4; inset-inline-start: 2%; bottom: 24%; width: 24%; height: auto; margin: 0; }
-.live { position: absolute; inset: 3.6cqw; z-index: 1; border-radius: 13cqw; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; visibility: hidden; display: flex; flex-direction: column; align-items: center; background: var(--ground); color: var(--ink); --u: .1657cqw; font-size: calc(20 * var(--u)); line-height: 1.2; text-align: start; }
+.live { position: absolute; inset: 3.6cqw; z-index: 1; border-radius: 13cqw; overflow-x: hidden; overflow-y: auto; overscroll-behavior-x: contain; scrollbar-width: none; visibility: hidden; display: flex; flex-direction: column; align-items: center; background: var(--ground); color: var(--ink); --u: .1657cqw; font-size: calc(20 * var(--u)); line-height: 1.2; text-align: start; }
 .live::-webkit-scrollbar { display: none; }
 .live:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 .live > * { flex: none; }
