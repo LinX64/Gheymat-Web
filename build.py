@@ -34,6 +34,10 @@ FA_RE = re.compile(r"[؀-ۿ]")
 LATIN_RE = re.compile(r"[A-Za-z]")
 
 META = {
+    "features": {
+        "en": {"title": "Gheymat AI features: prices, charts and Pro AI", "desc": "Gheymat AI features: 36 currencies, gold and coins with the time of each rate, history since 2018, a converter and Pro AI. Free on iPhone and Android."},
+        "fa": {"title": "امکانات «قیمت»: نرخ، نمودار و هوش مصنوعی پرو", "desc": "امکانات «قیمت»: ۳۶ ارز، طلا و سکه با ساعت هر نرخ، تاریخچه از ۲۰۱۸، مبدل و هوش مصنوعی پرو. رایگان برای آیفون و اندروید."},
+    },
     "index": {
         "en": {
             "title": "Gheymat AI: Tehran dollar rate, gold and coin prices today",
@@ -157,6 +161,7 @@ META = {
 }
 TRANSLATED_META = {
     "de": {
+        "features": {"title": "Gheymat KI Funktionen: Preise, Diagramme und Pro-KI", "desc": "Funktionen von Gheymat KI: 36 Währungen, Gold und Münzen mit Uhrzeit jedes Kurses, Verlauf seit 2018, Umrechner und Pro-KI. Kostenlos auf iPhone und Android."},
         "index": {"title": "Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran heute", "desc": "Dollarkurs in Teheran, Gold- und Münzpreise in Toman oder Rial, mit der Uhrzeit bei jedem Preis. Kostenlos für iPhone und Android, auch offline nutzbar.", "ogt": "Gheymat KI", "ogd": "Dollar-, Gold- und Münzpreise in Teheran. Immer aktuell, immer mit Uhrzeit."},
         "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie Bestände und Market map."},
         "download": {"title": "Gheymat KI herunterladen: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat KI im App Store oder bei Google Play laden: iPhone, iPad, Apple Watch, Mac und Android. Dollar-, Gold- und Münzpreise in Teheran, ohne Werbung."},
@@ -179,6 +184,7 @@ TRANSLATED_META = {
         "how-to-read-the-ai-brief": {"title": "KI-Brief und Wochenprognose lesen | Gheymat KI", "desc": "Was Brief, KI-Nachrichtenzeilen, Spanne für nächste Woche und Trefferquote von Gheymat KI bedeuten, wie du Prognosen prüfst und sie richtig nutzt."},
     },
     "fr": {
+        "features": {"title": "Fonctions de Gheymat IA : prix, graphiques, IA Pro", "desc": "Fonctions de Gheymat IA : 36 devises, or et pièces avec l'heure de chaque cours, historique depuis 2018, convertisseur et IA Pro. Gratuit sur iPhone et Android."},
         "index": {"title": "Gheymat IA : dollar, or et pièces à Téhéran aujourd'hui", "desc": "Taux du dollar à Téhéran, prix de l'or et des pièces en toman ou rial, avec l'heure de chaque prix. Gratuit sur iPhone et Android, utilisable hors ligne.", "ogt": "Gheymat IA", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
         "pro": {"title": "Gheymat Pro : prévisions de prix, actualités et outils Pro", "desc": "Prévisions de la semaine suivante avec une fourchette probable, actualités qui font bouger les prix, Ask Gheymat et outils Pro comme Market map."},
         "download": {"title": "Télécharger Gheymat IA : iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat IA sur l'App Store ou Google Play : iPhone, iPad, Apple Watch, Mac et Android. Prix du dollar, de l'or et des pièces à Téhéran, sans pub."},
@@ -201,6 +207,7 @@ TRANSLATED_META = {
         "how-to-read-the-ai-brief": {"title": "Lire le résumé IA et la prévision de la semaine | Gheymat IA", "desc": "Ce que signifient le résumé, les lignes d'actualité IA, la fourchette de la semaine et le taux de réussite de Gheymat IA, et comment les utiliser."},
     },
     "es": {
+        "features": {"title": "Funciones de Gheymat IA: precios, gráficos e IA Pro", "desc": "Funciones de Gheymat IA: 36 divisas, oro y monedas con la hora de cada cotización, historial desde 2018, conversor e IA Pro. Gratis en iPhone y Android."},
         "index": {"title": "Gheymat IA: dólar, oro y monedas en Teherán hoy", "desc": "Cotización del dólar en Teherán, precios del oro y las monedas en tomán o rial, con la hora de cada precio. Gratis para iPhone y Android, sin conexión.", "ogt": "Gheymat IA", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
         "pro": {"title": "Gheymat Pro: estimaciones, noticias y herramientas Pro", "desc": "Estimaciones para la semana siguiente con un rango probable, noticias que mueven los precios, Ask Gheymat y herramientas Pro como Market map."},
         "download": {"title": "Descargar Gheymat IA: iPhone, iPad, Watch, Mac y Android", "desc": "Gheymat IA en la App Store o Google Play: iPhone, iPad, Apple Watch, Mac y Android. Precios del dólar, el oro y las monedas en Teherán, sin anuncios."},
@@ -223,6 +230,7 @@ TRANSLATED_META = {
         "how-to-read-the-ai-brief": {"title": "Cómo leer el resumen IA y la estimación semanal | Gheymat IA", "desc": "Qué significan el resumen, las líneas de noticias IA, el rango de la próxima semana y la tasa de acierto de Gheymat IA, y cómo usarlos."},
     },
     "it": {
+        "features": {"title": "Funzioni di Gheymat IA: prezzi, grafici e IA Pro", "desc": "Funzioni di Gheymat IA: 36 valute, oro e monete con l'ora di ogni quotazione, storico dal 2018, convertitore e IA Pro. Gratis su iPhone e Android."},
         "index": {"title": "Gheymat IA: dollaro, oro e monete a Teheran oggi", "desc": "Cambio del dollaro a Teheran, prezzi di oro e monete in toman o rial, con l'orario di ogni prezzo. Gratis per iPhone e Android, funziona anche offline.", "ogt": "Gheymat IA", "ogd": "Prezzi del dollaro, dell'oro e delle monete a Teheran. Sempre aggiornati, sempre con l'orario."},
         "pro": {"title": "Gheymat Pro: previsioni di prezzo, notizie e strumenti Pro", "desc": "Previsioni per la settimana successiva con un intervallo probabile, notizie che muovono i prezzi, Ask Gheymat e strumenti Pro come Market map."},
         "download": {"title": "Scarica Gheymat IA: iPhone, iPad, Watch, Mac e Android", "desc": "Gheymat IA su App Store o Google Play: iPhone, iPad, Apple Watch, Mac e Android. Prezzi di dollaro, oro e monete a Teheran, senza pubblicità."},
@@ -245,6 +253,7 @@ TRANSLATED_META = {
         "how-to-read-the-ai-brief": {"title": "Come leggere la sintesi IA e la previsione | Gheymat IA", "desc": "Cosa significano sintesi, notizie IA, intervallo della prossima settimana e tasso di riuscita di Gheymat IA, e come usarli senza esagerare."},
     },
     "nl": {
+        "features": {"title": "Gheymat AI-functies: prijzen, grafieken en Pro-AI", "desc": "Gheymat AI-functies: 36 valuta's, goud en munten met de tijd van elke koers, geschiedenis sinds 2018, omrekenen en Pro-AI. Gratis op iPhone en Android."},
         "index": {"title": "Gheymat AI: dollar-, goud- en muntprijzen in Teheran vandaag", "desc": "Dollarkoers in Teheran, goud- en muntprijzen in toman of rial, met het tijdstip bij elke prijs. Gratis voor iPhone en Android, ook offline te gebruiken.", "ogt": "Gheymat AI", "ogd": "Dollar-, goud- en muntprijzen in Teheran. Altijd actueel, altijd met het tijdstip."},
         "pro": {"title": "Gheymat Pro: prijsverwachtingen, nieuws en Pro-tools", "desc": "Verwachtingen voor de komende week met een waarschijnlijke bandbreedte, nieuws dat prijzen beweegt, Ask Gheymat en Pro-tools zoals Market map."},
         "download": {"title": "Gheymat AI downloaden: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat AI uit de App Store of Google Play: iPhone, iPad, Apple Watch, Mac en Android. Dollar-, goud- en muntprijzen in Teheran, zonder advertenties."},
@@ -267,6 +276,7 @@ TRANSLATED_META = {
         "how-to-read-the-ai-brief": {"title": "Zo lees je het AI-overzicht en de verwachting | Gheymat AI", "desc": "Wat het overzicht, de AI-nieuwsregels, de bandbreedte voor volgende week en het slagingspercentage van Gheymat AI betekenen en hoe je ze gebruikt."},
     },
     "tr": {
+        "features": {"title": "Gheymat AI özellikleri: fiyat, grafik ve Pro AI", "desc": "Gheymat AI özellikleri: 36 para birimi, altın ve sikke, her kurun saatiyle; 2018'den beri geçmiş, çevirici ve Pro AI. iPhone ve Android'de ücretsiz."},
         "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
         "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Varlıklar, Market map ve Coin bubble gibi Pro araçları."},
         "download": {"title": "Gheymat'i indirin: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat'i App Store veya Google Play'den edinin: iPhone, iPad, Apple Watch, Mac ve Android. Tahran dolar, altın ve sikke fiyatları, reklamsız."},
@@ -293,7 +303,7 @@ for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
+for _p in ("features", "pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -333,6 +343,13 @@ LANG_NAME = {
 }
 
 FA_ATTR = {
+    "Today around the world card with a world map and market stats": "کارت «امروز در جهان» با نقشهٔ جهان و آمار بازار",
+    "Favourites list with EUR and AED rates and sparklines": "فهرست علاقه‌مندی‌ها با نرخ یورو و درهم و نمودارهای کوچک",
+    "US dollar chart with range tabs from 1D to All": "نمودار دلار با برگه‌های بازه از ۱ روز تا همه",
+    "Converter card turning US dollars into toman": "مبدلی که دلار آمریکا را به تومان تبدیل می‌کند",
+    "Today's brief card with an AI badge": "کارت خلاصهٔ امروز با نشان هوش مصنوعی",
+    "Ask about any rate input bar with a send button": "نوار ورودی «از هر نرخ بپرس» با دکمهٔ ارسال",
+    "Persian theme price block over the pattern background": "بلوک قیمت با تم فارسی روی پس‌زمینهٔ نقش‌دار",
     "Close": "بستن",
     "Main": "اصلی",
     "Footer": "پایین صفحه",
@@ -391,6 +408,13 @@ FA_ATTR = {
 ATTRS = {
     "fa": FA_ATTR,
     "de": {
+        "Today around the world card with a world map and market stats": "Karte „Heute weltweit“ mit Weltkarte und Marktwerten",
+        "Favourites list with EUR and AED rates and sparklines": "Favoriten-Liste mit EUR- und AED-Kursen und Minikurven",
+        "US dollar chart with range tabs from 1D to All": "Dollar-Diagramm mit Zeitraumtabs von 1T bis Alle",
+        "Converter card turning US dollars into toman": "Umrechner, der US-Dollar in Toman umrechnet",
+        "Today's brief card with an AI badge": "Heutiges Briefing mit KI-Kennzeichnung",
+        "Ask about any rate input bar with a send button": "Eingabezeile „Zu jedem Kurs fragen“ mit Senden-Taste",
+        "Persian theme price block over the pattern background": "Preisblock im persischen Thema über dem Musterhintergrund",
         "Close": "Schließen",
         "Main": "Hauptnavigation",
         "Theme": "Darstellung",
@@ -441,6 +465,13 @@ ATTRS = {
         "Screenshots": "Bildschirmfotos aus der App",
     },
     "fr": {
+        "Today around the world card with a world map and market stats": "Carte « Aujourd'hui dans le monde » avec carte du monde et chiffres",
+        "Favourites list with EUR and AED rates and sparklines": "Liste des favoris avec les cours EUR et AED et les mini-graphiques",
+        "US dollar chart with range tabs from 1D to All": "Graphique du dollar avec onglets de période de 1J à Tout",
+        "Converter card turning US dollars into toman": "Convertisseur qui transforme des dollars US en toman",
+        "Today's brief card with an AI badge": "Carte du brief du jour avec badge IA",
+        "Ask about any rate input bar with a send button": "Champ « Poser une question sur un cours » avec bouton d'envoi",
+        "Persian theme price block over the pattern background": "Bloc de prix du thème persan sur le motif de fond",
         "Close": "Fermer",
         "Main": "Navigation principale",
         "Theme": "Apparence",
@@ -491,6 +522,13 @@ ATTRS = {
         "Screenshots": "Captures d'écran de l'app",
     },
     "es": {
+        "Today around the world card with a world map and market stats": "Tarjeta «Hoy en el mundo» con mapa mundial y cifras del mercado",
+        "Favourites list with EUR and AED rates and sparklines": "Lista de favoritos con tipos EUR y AED y minigráficos",
+        "US dollar chart with range tabs from 1D to All": "Gráfico del dólar con pestañas de rango de 1D a Todo",
+        "Converter card turning US dollars into toman": "Conversor de dólares estadounidenses a toman",
+        "Today's brief card with an AI badge": "Tarjeta del resumen de hoy con distintivo de IA",
+        "Ask about any rate input bar with a send button": "Campo «Pregunta por cualquier tipo» con botón de enviar",
+        "Persian theme price block over the pattern background": "Bloque de precio del tema persa sobre el fondo de patrón",
         "Close": "Cerrar",
         "Main": "Navegación principal",
         "Theme": "Apariencia",
@@ -541,6 +579,13 @@ ATTRS = {
         "Screenshots": "Capturas de pantalla de la app",
     },
     "it": {
+        "Today around the world card with a world map and market stats": "Scheda «Oggi nel mondo» con mappa mondiale e dati di mercato",
+        "Favourites list with EUR and AED rates and sparklines": "Elenco dei preferiti con cambi EUR e AED e minigrafici",
+        "US dollar chart with range tabs from 1D to All": "Grafico del dollaro con schede di periodo da 1G a Tutto",
+        "Converter card turning US dollars into toman": "Convertitore da dollari USA a toman",
+        "Today's brief card with an AI badge": "Scheda del brief di oggi con badge IA",
+        "Ask about any rate input bar with a send button": "Campo «Chiedi di qualsiasi cambio» con pulsante invio",
+        "Persian theme price block over the pattern background": "Blocco prezzo del tema persiano sopra lo sfondo a motivi",
         "Close": "Chiudi",
         "Main": "Navigazione principale",
         "Theme": "Aspetto",
@@ -591,6 +636,13 @@ ATTRS = {
         "Screenshots": "Schermate dell'app",
     },
     "nl": {
+        "Today around the world card with a world map and market stats": "Kaart 'Vandaag in de wereld' met wereldkaart en marktcijfers",
+        "Favourites list with EUR and AED rates and sparklines": "Favorietenlijst met EUR- en AED-koersen en minigrafieken",
+        "US dollar chart with range tabs from 1D to All": "Dollargrafiek met periodetabs van 1D tot Alles",
+        "Converter card turning US dollars into toman": "Omrekenen van Amerikaanse dollars naar toman",
+        "Today's brief card with an AI badge": "Kaart van de dagelijkse brief met AI-label",
+        "Ask about any rate input bar with a send button": "Invoerveld 'Vraag naar elke koers' met verzendknop",
+        "Persian theme price block over the pattern background": "Prijsblok van het Perzische thema over het patroon",
         "Close": "Sluiten",
         "Main": "Hoofdnavigatie",
         "Theme": "Weergave",
@@ -641,6 +693,13 @@ ATTRS = {
         "Screenshots": "Schermafbeeldingen van de app",
     },
     "tr": {
+        "Today around the world card with a world map and market stats": "Dünya genelinde bugün kartı, dünya haritası ve piyasa verileriyle",
+        "Favourites list with EUR and AED rates and sparklines": "EUR ve AED kurlu favoriler listesi ve mini grafikler",
+        "US dollar chart with range tabs from 1D to All": "1G'den Tümü'ne dönem sekmeli dolar grafiği",
+        "Converter card turning US dollars into toman": "ABD dolarını tomana çeviren çevirici",
+        "Today's brief card with an AI badge": "Yapay zeka rozetli günün özeti kartı",
+        "Ask about any rate input bar with a send button": "Herhangi bir kur hakkında sorma alanı ve gönder düğmesi",
+        "Persian theme price block over the pattern background": "Desen arka planının üzerinde Pers temalı fiyat bloğu",
         "Close": "Kapat",
         "Main": "Ana gezinme",
         "Theme": "Görünüm",
@@ -738,7 +797,7 @@ def have_widgets():
     return all(os.path.exists(os.path.join(PUBLIC, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
+PAGES = ["index", "pro", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
 POST = "how-to-read-the-ai-brief"
 FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
 
@@ -1048,7 +1107,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=117">')
+    a('<link rel="stylesheet" href="/styles.css?v=118">')
     return "\n".join(L) + "\n"
 
 
