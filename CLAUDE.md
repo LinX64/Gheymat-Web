@@ -1,0 +1,61 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudflare Pages. README.md has the full conventions; this file is the working summary.
+
+## Commands
+
+- Build and self-check: `python3 build.py <outdir>`. It needs only the python3 stdlib. Build to a scratch dir, not `out/`, when you only need to verify. It must print `check ok: N pages, widgets section on|off`; any other ending is a failure to fix.
+- Re-check an existing build: `python3 build.py <outdir> --check`.
+- Extra perf/SEO/a11y audit of a build: `python3 tools/web_audit.py <outdir>`. See `.claude/skills/web-quality`.
+- Preview: `cd <outdir> && python3 -m http.server <port>`. Pages are `*.html` locally and extensionless in production. Check at desktop width and in a 375px iframe, in light and dark (`document.documentElement.dataset.theme`), en and fa (RTL).
+- There are no unit tests. The gate is the build self-check, plus a browser check of the pages the change touched.
+- `worker/` is the separate contact-form Worker (`/api/contact*` route, `wrangler.toml`). It is deployed on its own, not by the site build.
+
+## Architecture
+
+- `pages/*.html` holds one source file per page that contains all 8 languages (en fa de fr es it nl tr). Every visible text is a run of sibling `<span data-l="xx">` spans. `build.py` keeps only the target language's span and writes one page per language: English at `/`, the others under `/<lang>/`. A new or edited text needs all 8 spans. fa uses the brand «قیمت»; the other languages use "Gheymat AI", with localized forms such as "Gheymat KI" and "Gheymat IA".
+- Per-language head data lives in `build.py`, not in the pages:
+  - `META` / `TRANSLATED_META`: title ≤60 and description ≤160;
+  - `ATTRS` / `FA_ATTR`: translated alt and aria-label values;
+  - `OG_ALT`, `APP_DESC`, `LANG_NAME`.
+  - `PAGES` lists every page, `FAQ_PAGES` decides which pages emit FAQPage JSON-LD from their `div.faq`, and `POST` marks the BlogPosting page.
+- `ld_json()` builds the single JSON-LD block per page. `check()` rejects unexpected types and any rating or review data (no aggregateRating).
+- `public/` is copied to the site root: `styles.css`, `site.js`, `theme.js`, `img/`, `fonts/`, `robots.txt`, `llms.txt`, and the IndexNow key `fe45005bf86cd602f4d2011ae7089699.txt` (keep it).
+- Image `src` must be relative (`img/...`). `img_url()` rewrites it to `/img/...?h=<content hash>`. Never add `?v=` to images.
+- Asset versions are bumped by hand when a file changes: `styles.css?v=` and `theme.js?v=` in `build.py` `head_html()` plus `pages/404.html`; `site.js?v=` in the `<script>` near the end of each `pages/*.html` (not 404). Page `<head>`s are replaced at build time, so `?v=` there does nothing. Parallel branches each bump them: resolve merge conflicts to one new number above all of them.
+- `check()` enforces a lot. Read it before fighting a failure:
+  - one h1 and no skipped heading levels;
+  - meta description ≤160;
+  - img width and height;
+  - every link and asset resolves;
+  - hreflang and canonical sets;
+  - sitemap count = languages × pages;
+  - no Persian letters on non-fa pages except «قیمت» and «فارسی»;
+  - no Latin letters in fa alt or aria-label;
+  - no Google Fonts.
+- The sitemap `lastmod` is the last commit touching each page's `<main>`, so CI checks out the full history.
+- The Widgets section (the `<!--widgets-->` markers) builds only when all four `public/img/wg-*.png` exist.
+- Page-specific CSS is scoped by a class on `section.pg`; for example, `.cmp` scopes the compare pages. Use logical properties so fa (RTL) mirrors.
+
+## Deploy and branches
+
+- `.github/workflows/deploy.yml` builds and runs `wrangler pages deploy` on every push to `develop` and `master`.
+  - `master` is production, gheymatapp.com.
+  - `develop` deploys as the Pages branch preview (the `develop` alias of the `gheymat-site` project).
+- Work goes in a feature branch from `develop`, then a PR to `develop`.
+- Releases follow the owner's release flow: `release/vX.Y.Z` from `develop` with a CHANGELOG.md section; PR to `master`; tag; GitHub Release; merge-back PR. The site version tracks the app's MAJOR.MINOR.
+- Verify live only after the deploy run for that commit finishes. Fetching a versioned asset early caches the old file.
+
+## Content rules
+
+- No code comments in any file (Python, JS, CSS, HTML). Build markers such as `<!--widgets-->` are functional and stay.
+
+- Claims about the app must match the live product: Gheymat-API `origin/master` and the app repos. Facts that keep coming up:
+  - 36 currencies, gold, coins and 7 cryptocurrencies;
+  - daily history since 2018, the dollar since 1978;
+  - AI news one-liners; the brief headline is a template;
+  - no ads, no analytics or tracking SDKs, as `pages/privacy.html` says.
+- Competitor cells on `compare` and `mesghal-alternative` must come from the store listings.
+- Site screenshots in `public/img/store-NN-*` are App Store composites, one pair per light and dark theme. The `.phone` CSS frame is for raw screens.
