@@ -719,7 +719,7 @@ def have_widgets():
 
 PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
 POST = "how-to-read-the-ai-brief"
-FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "how-to-read-the-ai-brief")
+FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
 
 
 def build_tag(name, attrs, selfclose=False):
