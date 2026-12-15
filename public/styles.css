@@ -588,9 +588,9 @@ html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(-
 .dls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
 .card.dl { display: flex; flex-direction: column; gap: 20px; }
 .dlv { display: grid; place-items: center; height: 300px; }
-.dlv .sc { width: auto; height: 100%; aspect-ratio: 600 / 1243; }
+.dlv .sc { width: auto; height: 300px; max-width: 100%; object-fit: contain; }
 .dlv .ultra { width: 170px; }
-.dlv picture { display: block; height: 100%; }
+.dlv picture { display: block; }
 .dlv .mac { grid-column: auto; grid-row: auto; width: 100%; }
 .card.dl { background: none; }
 .dl .btn { width: 100%; white-space: nowrap; }
