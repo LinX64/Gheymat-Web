@@ -119,7 +119,7 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
 .js .nav:not(.scrolled) { border-bottom-color: transparent; } .js .nav:not(.scrolled)::before { opacity: 0; }
 .nav .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; }
 @media (min-width: 961px) { .nav .wrap { min-height: 72px; } }
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.01em; white-space: nowrap; }
 .brand img { width: 34px; height: 34px; border-radius: 10px; display: block; }
 .nav-links { display: flex; align-items: center; gap: 2px; margin-inline-start: 12px; flex: 1; }
 .nav-links a.l { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; padding: 0 14px; border-radius: var(--r-pill); color: var(--sec); font-size: 16px; font-weight: 500; transition: color var(--t-std) var(--e-std), background var(--t-std) var(--e-std), transform .42s var(--ease); }
