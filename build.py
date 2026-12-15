@@ -36,14 +36,14 @@ LATIN_RE = re.compile(r"[A-Za-z]")
 META = {
     "index": {
         "en": {
-            "title": "Gheymat AI: Dollar rate in Tehran, gold and coin prices today",
+            "title": "Gheymat AI: Tehran dollar rate, gold and coin prices today",
             "desc": "Iran exchange rate app: Tehran dollar, gold and coin prices in toman or rial, with the time on every price. Free for iPhone and Android, works offline.",
             "ogt": "Gheymat AI",
             "ogd": "Dollar, gold and coin prices in Tehran. Always fresh, always with the time.",
         },
         "fa": {
             "title": "قیمت دلار، طلا و سکه امروز | اپ قیمت",
-            "desc": "اپ قیمت، نرخ دلار، طلا و سکه تهران به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید و آفلاین هم کار می‌کنه.",
+            "desc": "اپ قیمت: نرخ ارز و دلار آزاد تهران، طلا و سکه به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید، آفلاین هم کار می‌کنه.",
             "ogt": "قیمت",
             "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه جدید، با ساعت آپدیت.",
         },
@@ -165,7 +165,7 @@ TRANSLATED_META = {
         "compare": {"title": "Gheymat KI vs Mesghal, Alanchand, Chand | Vergleich", "desc": "Iran-Preis-Apps im Vergleich: Gheymat KI, Mesghal, Alanchand und Chand. KI-Prognosen, Werbung, Widgets, Apple Watch, Verlauf und Preis."},
         "mesghal-alternative": {"title": "Mesghal-Alternative mit KI und ohne Werbung | Gheymat KI", "desc": "Du suchst eine Mesghal-Alternative? Gheymat KI bietet KI-Prognosen, KI-Nachrichten und Ask Gheymat, ohne Werbung. Direkt im Vergleich."},
         "blog": {"title": "Gheymat KI Blog: Irans Preise lesen", "desc": "Ratgeber und Notizen von Gheymat KI: den KI-Tagesbrief, die Prognose für die nächste Woche und Teherans freie Marktkurse lesen."},
-        "how-to-read-the-ai-brief": {"title": "KI-Brief und Prognose für die nächste Woche lesen | Gheymat KI", "desc": "Was Brief, KI-Nachrichtenzeilen, Spanne für nächste Woche und Trefferquote von Gheymat KI bedeuten, wie du Prognosen prüfst und sie richtig nutzt."},
+        "how-to-read-the-ai-brief": {"title": "KI-Brief und Wochenprognose lesen | Gheymat KI", "desc": "Was Brief, KI-Nachrichtenzeilen, Spanne für nächste Woche und Trefferquote von Gheymat KI bedeuten, wie du Prognosen prüfst und sie richtig nutzt."},
     },
     "fr": {
         "index": {"title": "Gheymat IA : dollar, or et pièces à Téhéran aujourd'hui", "desc": "Taux du dollar à Téhéran, prix de l'or et des pièces en toman ou rial, avec l'heure de chaque prix. Gratuit sur iPhone et Android, utilisable hors ligne.", "ogt": "Gheymat IA", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
@@ -247,7 +247,7 @@ TRANSLATED_META = {
         "rial-to-aed": {"title": "Toman en rial naar VAE-dirham (AED) | Gheymat AI", "desc": "Zo lees je toman en rial en reken je om naar VAE-dirham (AED) voor mensen en bedrijven in Dubai, ook in de gratis Gheymat AI-app."},
         "rial-to-try": {"title": "Toman en rial naar Turkse lira (TRY) | Gheymat AI", "desc": "Zo lees je toman en rial en reken je om naar Turkse lira (TRY) voor mensen en bedrijven in Istanbul, ook in de gratis Gheymat AI-app."},
         "compare": {"title": "Gheymat AI vs Mesghal, Alanchand en Chand | Vergelijk", "desc": "Vergelijk Iraanse prijs-apps: Gheymat AI, Mesghal, Alanchand en Chand. AI-verwachtingen, advertenties, widgets, Apple Watch, geschiedenis en prijs."},
-        "mesghal-alternative": {"title": "Mesghal-alternatief met AI en zonder advertenties | Gheymat AI", "desc": "Een alternatief voor Mesghal? Gheymat AI voegt AI-verwachtingen, AI-nieuws en Ask Gheymat toe, zonder advertenties. Vergelijk de functies."},
+        "mesghal-alternative": {"title": "Mesghal-alternatief met AI zonder reclame | Gheymat AI", "desc": "Een alternatief voor Mesghal? Gheymat AI voegt AI-verwachtingen, AI-nieuws en Ask Gheymat toe, zonder advertenties. Vergelijk de functies."},
         "blog": {"title": "Gheymat AI-blog: de prijzen van Iran lezen", "desc": "Gidsen en notities van Gheymat AI: zo lees je het AI-overzicht, de verwachting voor volgende week en de vrije-marktprijzen van Teheran."},
         "how-to-read-the-ai-brief": {"title": "Zo lees je het AI-overzicht en de verwachting | Gheymat AI", "desc": "Wat het overzicht, de AI-nieuwsregels, de bandbreedte voor volgende week en het slagingspercentage van Gheymat AI betekenen en hoe je ze gebruikt."},
     },
@@ -625,6 +625,7 @@ def have_widgets():
 
 
 PAGES = ["index", "pro", "watch"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
+POST = "how-to-read-the-ai-brief"
 FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "how-to-read-the-ai-brief")
 
 
@@ -869,6 +870,13 @@ def ld_json(lang, page, faq):
             {"@type": "ListItem", "position": 1, "name": "Gheymat AI", "item": page_url(lang, "index")},
             {"@type": "ListItem", "position": 2, "name": m["title"], "item": u}]}
         graph = [main, crumbs]
+        if page == POST:
+            graph.insert(1, {"@type": "BlogPosting", "@id": u + "#post", "headline": m["title"].split(" | ")[0], "datePublished": "2026-12-15",
+                             "dateModified": lastmod("pages/" + page + ".html"), "inLanguage": lang,
+                             "author": {"@type": "Organization", "name": "Gheymat AI", "url": SITE + "/"},
+                             "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat AI",
+                                           "logo": {"@type": "ImageObject", "url": SITE + "/img/icon.png"}},
+                             "image": SITE + img_url("img/og.jpg"), "mainEntityOfPage": u})
     s = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return s.replace("</", "<\\/")
 
@@ -887,7 +895,7 @@ def head_html(lang, page, faq):
     a('<meta name="description" content="%s">' % e(m["desc"], quote=True))
     a('<meta property="og:title" content="%s">' % e(m["ogt"], quote=True))
     a('<meta property="og:description" content="%s">' % e(m["ogd"], quote=True))
-    a('<meta property="og:type" content="website">')
+    a('<meta property="og:type" content="%s">' % ("article" if page == POST else "website"))
     a('<meta property="og:url" content="%s">' % u)
     a('<meta property="og:image" content="%s%s">' % (SITE, img_url("img/og.jpg")))
     a('<meta property="og:image:width" content="1200">')
@@ -918,10 +926,10 @@ def head_html(lang, page, faq):
     a('<link rel="icon" href="%s" type="image/png">' % img_url("img/icon.png"))
     a('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
     a('<link rel="manifest" href="/manifest.webmanifest">')
-    a('<link rel="preload" href="/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>')
+    a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
-        a('<link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>')
-    a('<link rel="stylesheet" href="/styles.css?v=73">')
+        a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
+    a('<link rel="stylesheet" href="/styles.css?v=74">')
     return "\n".join(L) + "\n"
 
 
@@ -940,7 +948,7 @@ def render(lang, page, widgets):
 
 def lastmod(path):
     try:
-        r = subprocess.run(["git", "log", "-1", "--follow", "--diff-filter=AM", "--format=%cs", "--", path], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run(["git", "log", "-1", "-L", "/<main/,/<\\/main>/:" + path, "--format=%cs", "-s"], cwd=ROOT, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout.strip()
     except OSError:
@@ -978,8 +986,12 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
-    for name in ("styles.css", "site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("site.js", "theme.js", "_headers", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
+    with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
+        css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
+    with open(os.path.join(out, "styles.css"), "w", encoding="utf-8", newline="") as f:
+        f.write(css)
     with open(os.path.join(PUBLIC, "manifest.webmanifest"), encoding="utf-8") as f:
         manifest = f.read()
     for rel in ("img/icon-192.png", "img/icon-512.png"):
@@ -987,7 +999,7 @@ def build(out):
     with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="") as f:
         f.write(manifest)
     with open(os.path.join(PAGES_DIR, "404.html"), encoding="utf-8") as f:
-        notfound = f.read().replace('="/img/icon.png"', '="%s"' % img_url("img/icon.png"))
+        notfound = f.read().replace('="/img/icon.png"', '="%s"' % img_url("img/icon.png")).replace('="/img/icon-96.png"', '="%s"' % img_url("img/icon-96.png"))
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8", newline="") as f:
         f.write(notfound)
     shutil.copytree(os.path.join(PUBLIC, "img"), os.path.join(out, "img"))
@@ -1169,6 +1181,8 @@ def check(out):
                     want_t = ["Organization", "WebSite", "MobileApplication", "MobileApplication"]
                 elif page in FAQ_PAGES:
                     want_t = ["FAQPage", "BreadcrumbList"]
+                    if page == POST:
+                        want_t.insert(1, "BlogPosting")
                 else:
                     want_t = ["AboutPage" if page == "about" else "WebPage", "BreadcrumbList"]
                 if types != want_t:
