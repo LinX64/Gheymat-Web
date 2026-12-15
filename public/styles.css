@@ -512,7 +512,8 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 @media (max-width: 899px) { .fan { width: min(100%, 400px); } }
 .card.pl > h3:first-child, .nf .card > h3:first-child { margin-top: 0; }
 .nf a.card { display: block; text-decoration: none; transition: transform .42s var(--ease); } .nf a.card:active { transform: scale(.98); } .nf a.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.nf .sub + .sub { margin-top: 8px; } .nf .cta { margin-top: 28px; }
+.nf { text-align: center; } .nf .sub { margin-inline: auto; } .nf .sub + .sub { margin-top: 8px; } .nf .cta { margin-top: 28px; justify-content: center; }
+.nf .grid { max-width: 960px; margin-inline: auto; text-align: start; } .nf .grid [dir="rtl"] { text-align: right; }
 .tbl { margin-top: 24px; overflow-x: auto; border-radius: var(--r-card); background: var(--card); }
 .tbl:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .tbl table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; line-height: 20px; }

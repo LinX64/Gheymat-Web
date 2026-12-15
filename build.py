@@ -987,12 +987,13 @@ def build(out):
     with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="") as f:
         f.write(manifest)
     with open(os.path.join(PAGES_DIR, "404.html"), encoding="utf-8") as f:
-        notfound = f.read().replace('href="/img/icon.png"', 'href="%s"' % img_url("img/icon.png"))
+        notfound = f.read().replace('="/img/icon.png"', '="%s"' % img_url("img/icon.png"))
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8", newline="") as f:
         f.write(notfound)
     shutil.copytree(os.path.join(PUBLIC, "img"), os.path.join(out, "img"))
     shutil.copytree(os.path.join(PUBLIC, "fonts"), os.path.join(out, "fonts"))
     shutil.copytree(os.path.join(PUBLIC, ".well-known"), os.path.join(out, ".well-known"))
+    shutil.copytree(os.path.join(PUBLIC, "social"), os.path.join(out, "social"))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
         f.write(sitemap())
     print("built %d pages%s into %s" % (len(LANGS) * len(PAGES), " (with widgets)" if widgets else "", out))
