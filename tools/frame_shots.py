@@ -53,7 +53,6 @@ BANDS = {
 }
 BANDS_FA = {
     "05-news": ("05-insights", 0.13, 0.58),
-    "05-estimate": ("05-insights", 0.13, 0.285),
     "06-ask": ("06-ask", 0.12, 0.56),
     "07-alerts": ("07-alerts", 0.13, 0.52),
     "08-holdings": ("08-holdings", 0.13, 0.52),
