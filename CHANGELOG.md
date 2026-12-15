@@ -2,6 +2,16 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.25 — 2026-12-15
+
+### Changed
+- Wider layout on every page: the content area is 1200px; intros, paragraphs, guides and the FAQ, Support, Privacy, Terms and Delete account pages use the full width. Page titles are at most 46px so they fit on one line.
+- Card grids are centred with the icon on top (Pro, Apple Watch, Widgets, About, Blog, 404). The Widgets "Add and fix" cards gain icons.
+- Compare pages: the four highlights under "Feature by feature" are cards; "Why Gheymat AI" and "Switching takes a minute" are padded cards with an icon on top, centred, with more space above each section.
+
+### Fixed
+- Contact forms on Support and Delete account keep their 560px width.
+
 ## 2.0.24 — 2026-12-15
 
 ### Added
