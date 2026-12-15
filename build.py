@@ -871,9 +871,11 @@ def ld_json(lang, page, faq):
             {"@type": "ListItem", "position": 2, "name": m["title"], "item": u}]}
         graph = [main, crumbs]
         if page == POST:
-            graph.insert(1, {"@type": "BlogPosting", "@id": u + "#post", "headline": m["title"], "datePublished": "2026-12-15",
+            graph.insert(1, {"@type": "BlogPosting", "@id": u + "#post", "headline": m["title"].split(" | ")[0], "datePublished": "2026-12-15",
                              "dateModified": lastmod("pages/" + page + ".html"), "inLanguage": lang,
-                             "author": {"@type": "Organization", "name": "Gheymat AI"}, "publisher": org,
+                             "author": {"@type": "Organization", "name": "Gheymat AI", "url": SITE + "/"},
+                             "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat AI",
+                                           "logo": {"@type": "ImageObject", "url": SITE + "/img/icon.png"}},
                              "image": SITE + img_url("img/og.jpg"), "mainEntityOfPage": u})
     s = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return s.replace("</", "<\\/")
