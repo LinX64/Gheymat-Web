@@ -537,7 +537,7 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .live { position: absolute; inset: 3.6cqw; z-index: 1; border-radius: 13cqw; overflow: hidden; visibility: hidden; display: flex; flex-direction: column; align-items: center; background: var(--ground); color: var(--ink); --u: .1657cqw; font-size: calc(20 * var(--u)); line-height: 1.2; text-align: start; }
 .live > * { flex: none; }
 .live [hidden] { display: none; }
-.live svg:not(.hc-fl):not(.hc-tri):not(.hc-pr i svg) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.live :where(svg:not(.hc-fl, .hc-tri, .hc-pr i svg)) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .phone.live-on .live { visibility: visible; }
 .phone.live-on > img { visibility: hidden; }
 .hc-hd { margin-top: calc(76 * var(--u)); width: 100%; height: calc(64 * var(--u)); padding-inline: calc(20 * var(--u)); display: flex; align-items: center; justify-content: space-between; }
