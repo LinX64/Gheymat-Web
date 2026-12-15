@@ -534,6 +534,6 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .tbl .appi { display: block; width: 40px; height: 40px; border-radius: 10px; margin-bottom: 8px; }
 .tbl td.y::before, .tbl td.n::before, .note .xn { font-weight: 700; }
 .tbl td.y::before, .tbl td.n::before { display: inline-block; margin-inline-end: 6px; }
-.tbl td.y::before { content: "✓" / ""; color: var(--up); }
+.tbl td.y::before { content: "✓"; content: "✓" / ""; color: var(--up); }
 .tbl td.n::before, .note .xn { color: var(--down); }
-.tbl td.n::before { content: "✕" / ""; }
+.tbl td.n::before { content: "✕"; content: "✕" / ""; }
