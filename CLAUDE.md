@@ -50,6 +50,8 @@ Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudfl
 
 ## Content rules
 
+- No code comments in any file (Python, JS, CSS, HTML). Build markers such as `<!--widgets-->` are functional and stay.
+
 - Claims about the app must match the live product: Gheymat-API `origin/master` and the app repos. Facts that keep coming up:
   - 36 currencies, gold, coins and 7 cryptocurrencies;
   - daily history since 2018, the dollar since 1978;

@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Audit a built out/ for performance, SEO and a11y issues that build.py check() does not cover.
-
-Usage: python3 tools/web_audit.py out [--pages compare,index] [--lang fa]
-Exit 0 if no FAIL, 1 otherwise. Python 3 stdlib only.
-"""
 import argparse
 import html
 import os
@@ -166,7 +161,6 @@ def main():
             add("WARN", where, "%d stylesheets in head (max %d)" % (len(sheets), MAX_STYLESHEETS))
         if not any(l.get("rel") == "preload" and l.get("as") == "font" and ".woff2" in l.get("href", "") for l in p.links):
             add("WARN", where, "no woff2 font preload")
-        # images: alt, weight, LCP, above the fold
         big = [i for i in p.imgs if i.get("width", "0").isdigit() and int(i["width"]) >= LARGE_IMG_W]
         if big:
             first = big[0]
@@ -206,7 +200,6 @@ def main():
 
     assets = {f: size(os.path.join(out, f)) for f in os.listdir(out) if f.endswith((".css", ".js"))}
     rows.sort(key=lambda r: (r[0] != "FAIL", r[2].split(":")[0], r[1]))
-    # collapse identical messages across language twins
     grouped = {}
     for lv, w, m in rows:
         key = (lv, re.sub(r"^[a-z]{2}/", "", w), m)
