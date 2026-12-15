@@ -15,9 +15,9 @@ Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follo
 
 ### Changed
 - Screenshots are device frames only: no background, card fill or glow behind a frame, so the page background shows.
-- Top menu: Blog is its own item after Features; the Features and Download dropdowns are gone.
+- Top menu: Features opens a menu (Apple Watch, Widgets, Compare apps); Blog is its own item after Features; Download is a green button that opens /download. Home and About left the top menu; Watch and Widgets moved into Features. The store buttons include Apple Watch and Mac links.
 - Compare tables: Crypto row ticked for every app ("7 coins, incl. Tether" for Gheymat AI); Ads row: No / In the free version / Yes / Yes; Mac row: "iPad app on Mac" for Mesghal and Alanchand; App languages, Tehran Stock Exchange and the source note removed.
-- Price history is described accurately: currencies daily since 2018; gold, coins and crypto since Gheymat AI began tracking them.
+- Compare feature text says daily history since 2018 applies to currencies.
 - New error-text colour token for light and dark.
 
 ### Fixed
