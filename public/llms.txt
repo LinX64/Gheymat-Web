@@ -40,5 +40,7 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - Toman and rial to Turkish lira (Istanbul): https://gheymatapp.com/rial-to-try
 - Gheymat AI compared with Mesghal, Alanchand and Chand: https://gheymatapp.com/compare
 - Gheymat AI as a Mesghal alternative: https://gheymatapp.com/mesghal-alternative
+- Blog: https://gheymatapp.com/blog
+- How to read the AI brief and the next-week estimate: https://gheymatapp.com/how-to-read-the-ai-brief
 - Support: https://gheymatapp.com/support
 - Delete your account: https://gheymatapp.com/delete-account
