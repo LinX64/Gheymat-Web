@@ -537,7 +537,7 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .live { position: absolute; inset: 3.6cqw; z-index: 1; border-radius: 13cqw; overflow: hidden; visibility: hidden; display: flex; flex-direction: column; align-items: center; background: var(--ground); color: var(--ink); --u: .1657cqw; font-size: calc(20 * var(--u)); line-height: 1.2; text-align: start; }
 .live > * { flex: none; }
 .live [hidden] { display: none; }
-.live svg:not(.hc-fl) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.live svg:not(.hc-fl):not(.hc-tri):not(.hc-pr i svg) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .phone.live-on .live { visibility: visible; }
 .phone.live-on > img { visibility: hidden; }
 .hc-hd { margin-top: calc(76 * var(--u)); width: 100%; height: calc(64 * var(--u)); padding-inline: calc(20 * var(--u)); display: flex; align-items: center; justify-content: space-between; }
@@ -572,7 +572,7 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .hc-ax span:nth-child(1) { left: 28%; } .hc-ax span:nth-child(2) { left: 64%; } .hc-ax span:nth-child(3) { left: 93%; }
 .hc-chips { margin-top: calc(21 * var(--u)); width: 100%; padding-inline: calc(20 * var(--u)); display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(6 * var(--u)); }
 .hc-chips button { position: relative; height: calc(46 * var(--u)); padding: 0; border: 0; border-radius: 99px; background: none; color: var(--sec); font: inherit; font-size: calc(22 * var(--u)); font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s; }
-.hc-chips button::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+.hc-chips button::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(100% + 6 * var(--u)); height: 44px; transform: translate(-50%, -50%); }
 .hc-chips button[aria-pressed="true"] { background: var(--sel); color: var(--selInk); }
 .hc-chips button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .hc-brief { margin: calc(20 * var(--u)) calc(20 * var(--u)) 0; width: calc(100% - calc(40 * var(--u))); height: calc(97 * var(--u)); padding-inline: calc(22 * var(--u)); border-radius: calc(26 * var(--u)); background: #f2b33d; color: #0a0a0b; display: flex; align-items: center; gap: calc(14 * var(--u)); }
@@ -671,3 +671,4 @@ html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(-
 .dlv .mac { grid-column: auto; grid-row: auto; width: 100%; }
 .card.dl { background: none; }
 .dl .btn { width: 100%; white-space: nowrap; }
+html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; }
