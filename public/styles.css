@@ -677,3 +677,6 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .cmp .wy p { margin: 0; color: var(--sec); line-height: 1.5; }
 .cmp .fimg .ultra { width: 170px; margin-inline: auto; }
 .cmp .fimg .mac { grid-column: auto; grid-row: auto; width: 100%; }
+.cmp .chl { list-style: none; padding: 0; margin: clamp(16px, 2.5vw, 24px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px 24px; }
+.cmp .chl li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.cmp .chl svg { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--ctaBg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
