@@ -526,3 +526,7 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .tbl thead .us { color: var(--up); }
 .note { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--ter); max-width: 72ch; }
 .note a { text-decoration: underline; }
+.card > .kicker:first-child { margin: 0; }
+.card h3 a { text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
+.tips { margin: 12px 0 0; padding-inline-start: 22px; }
+.story.lede { color: var(--sec); font-weight: 400; }
