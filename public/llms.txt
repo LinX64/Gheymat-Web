@@ -38,5 +38,7 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - Free-market vs official rate in Iran: https://gheymatapp.com/free-market-vs-official-rate
 - Toman and rial to UAE dirham (Dubai): https://gheymatapp.com/rial-to-aed
 - Toman and rial to Turkish lira (Istanbul): https://gheymatapp.com/rial-to-try
+- Gheymat AI compared with Mesghal, Alanchand and Chand: https://gheymatapp.com/compare
+- Gheymat AI as a Mesghal alternative: https://gheymatapp.com/mesghal-alternative
 - Support: https://gheymatapp.com/support
 - Delete your account: https://gheymatapp.com/delete-account
