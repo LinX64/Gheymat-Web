@@ -532,7 +532,6 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .story.lede { color: var(--sec); font-weight: 400; }
 .feats.c { --edge: 20px; } .feats.c > :first-child { margin-inline-start: auto; } .feats.c > :last-child { margin-inline-end: auto; }
 .tbl .appi { display: block; width: 40px; height: 40px; border-radius: 10px; margin-bottom: 8px; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tbl td.y::before, .tbl td.n::before, .note .xn { font-weight: 700; }
 .tbl td.y::before, .tbl td.n::before { display: inline-block; margin-inline-end: 6px; }
 .tbl td.y::before { content: "✓" / ""; color: var(--up); }
