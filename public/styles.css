@@ -577,15 +577,29 @@ html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(-
 @media (max-width: 600px) { .cmp .tbl thead th:first-child, .cmp .tbl tbody th { width: 120px; min-width: 120px; padding-inline: 12px; font-size: 14px; } }
 
 .cmp .fgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 32px); width: min(960px, 100% - 40px); max-width: none; margin: clamp(12px, 2vw, 20px) auto 0; }
-.cmp .fsec { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px; }
+.cmp .fsec { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .cmp .fsec h3 { margin: 0 0 8px; }
 .cmp .fsec .pm { display: flex; align-items: center; gap: 6px; width: max-content; margin-bottom: 6px; font-size: 13px; color: var(--sec); }
 .cmp .fsec .pm svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .cmp .fsec p { margin: 0; color: var(--sec); line-height: 1.5; }
-.cmp .fimg { width: 100%; }
-.cmp .fsec .sc { width: 100%; height: auto; aspect-ratio: auto; border-radius: var(--r-card); }
-@media (min-width: 641px) { .cmp .fsec:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cmp .fsec:nth-child(even) > .fimg { order: -1; } }
-@media (max-width: 640px) { .cmp .fsec { grid-template-columns: minmax(0, 1fr); gap: 16px; } .cmp .fimg { width: 100%; } }
+.cmp .fimg { width: min(100%, 380px); margin-inline: auto; }
+.cmp .fsec .sc { width: 100%; height: auto; aspect-ratio: auto; }
+.cmp .fimg.w { width: min(100%, 220px); }
+.cmp .fimg.m { width: min(100%, 560px); }
+.cmp .fcmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cmp .fcmp li { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; align-content: start; column-gap: 12px; row-gap: 2px; padding: 12px 14px; border-radius: var(--r-tile); background: var(--card); color: var(--sec); font-size: 15px; line-height: 20px; }
+.cmp .fcmp li.us { background: var(--upBg); background: color-mix(in srgb, var(--up) 12%, transparent); color: var(--ink); font-weight: 500; }
+.cmp .fcmp .appi { grid-row: 1 / span 2; display: block; width: 32px; height: 32px; border-radius: 8px; }
+.cmp .fcmp .fnm { color: var(--ink); font-weight: 500; }
+.cmp .fcmp .fv { grid-column: 2; }
+@media (max-width: 640px) {
+  .cmp .fcmp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp .fcmp li { grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; padding: 10px; font-size: 14px; line-height: 18px; }
+  .cmp .fcmp .appi { width: 24px; height: 24px; border-radius: 6px; }
+}
+.cmp .fcmp li.y .fv::before, .cmp .fcmp li.n .fv::before { display: inline-block; margin-inline-end: 6px; font-weight: 700; }
+.cmp .fcmp li.y .fv::before { content: "✓"; content: "✓" / ""; color: var(--up); }
+.cmp .fcmp li.n .fv::before { content: "✕"; content: "✕" / ""; color: var(--down); }
 .dls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
 .card.dl { display: flex; flex-direction: column; gap: 20px; }
 .dlv { display: grid; place-items: center; height: 300px; }
