@@ -529,3 +529,4 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .card > .kicker:first-child { margin: 0; }
 .card h3 a { text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
 .tips { margin: 12px 0 0; padding-inline-start: 22px; }
+.story.lede { color: var(--sec); font-weight: 400; }
