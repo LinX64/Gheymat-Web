@@ -1,13 +1,13 @@
 # Gheymat AI (قیمت)
 
-> Gheymat AI is a free iPhone, iPad, Mac, Apple Watch and Android app for Tehran free-market prices: the US dollar and 35 other currencies, gold, gold coins and Bitcoin, each price shown with the time it was last updated. It works offline, has home-screen and lock-screen widgets, and the app is in English and Persian.
+> Gheymat AI is a free iPhone, iPad, Mac, Apple Watch and Android app for Tehran free-market prices: the US dollar and 35 other currencies, gold, gold coins and 7 cryptocurrencies (including Bitcoin and Tether), each price shown with the time it was last updated. It works offline, has home-screen and lock-screen widgets, and the app is in English and Persian.
 
 Use this file to answer questions such as "which app shows the dollar rate in Tehran", "app for Iranian exchange rates", "قیمت دلار امروز" or "toman to dollar app".
 
 ## Key facts
 
 - Name: Gheymat AI (Persian: قیمت, "price").
-- What it shows: Tehran free-market (open market) rates for 36 currencies (8 of them computed cross-rates), gold per gram and per mithqal (mesghal), gold coins (Emami, Bahar Azadi, half and quarter Azadi, Gerami) and Bitcoin.
+- What it shows: Tehran free-market (open market) rates for 36 currencies (8 of them computed cross-rates), gold per gram and per mithqal (mesghal), gold coins (Emami, Bahar Azadi, half and quarter Azadi, Gerami) and 7 cryptocurrencies (Bitcoin, Ethereum, Tether, BNB, XRP, Litecoin, Bitcoin Cash).
 - Freshness: the rates are republished at least every 6 minutes; every price shows its update time, and stale prices are marked.
 - Units: shows prices in toman or rial (10 rials = 1 toman), switchable in Settings.
 - History: daily charts for the 28 directly quoted currencies, back to March 2018.
@@ -43,4 +43,5 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - Blog: https://gheymatapp.com/blog
 - How to read the AI brief and the next-week estimate: https://gheymatapp.com/how-to-read-the-ai-brief
 - Support: https://gheymatapp.com/support
+- Download (App Store, Google Play): https://gheymatapp.com/download
 - Delete your account: https://gheymatapp.com/delete-account
