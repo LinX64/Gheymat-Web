@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.23 — 2026-12-15
+
+### Changed
+- Screenshot strips on the compare, Mesghal alternative and blog post pages are centred (they still scroll on phones).
+- The compare tables show each app's icon above its name.
+
 ## 2.0.22 — 2026-12-15
 
 ### Added
