@@ -953,6 +953,7 @@ def build(out):
     shutil.copytree(os.path.join(PUBLIC, "img"), os.path.join(out, "img"))
     shutil.copytree(os.path.join(PUBLIC, "fonts"), os.path.join(out, "fonts"))
     shutil.copytree(os.path.join(PUBLIC, ".well-known"), os.path.join(out, ".well-known"))
+    shutil.copytree(os.path.join(PUBLIC, "social"), os.path.join(out, "social"))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
         f.write(sitemap())
     print("built %d pages%s into %s" % (len(LANGS) * len(PAGES), " (with widgets)" if widgets else "", out))
