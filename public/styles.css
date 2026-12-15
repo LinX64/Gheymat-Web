@@ -530,3 +530,4 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .card h3 a { text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
 .tips { margin: 12px 0 0; padding-inline-start: 22px; }
 .story.lede { color: var(--sec); font-weight: 400; }
+.feats.c { --edge: 20px; } .feats.c > :first-child { margin-inline-start: auto; } .feats.c > :last-child { margin-inline-end: auto; }
