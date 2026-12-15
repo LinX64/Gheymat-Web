@@ -543,8 +543,7 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .cmp .tbl { margin-top: 16px; }
 .cmp .tnote { margin-top: 12px; }
 .pg.cmp ~ .final { padding: clamp(32px, 5vw, 52px) 0 clamp(36px, 5vw, 56px); }
-.cmp .tbl .us { background: color-mix(in srgb, var(--up) 9%, transparent); }
-.cmp .tbl thead .us { background: color-mix(in srgb, var(--up) 15%, transparent); border-start-start-radius: 14px; border-start-end-radius: 14px; }
-.cmp .tbl tbody tr:last-child .us { border-end-start-radius: 14px; border-end-end-radius: 14px; }
+.cmp .tbl .us { background: var(--upBg); background: color-mix(in srgb, var(--up) 12%, transparent); }
+.cmp .tbl thead .us { background: var(--upBg); background: color-mix(in srgb, var(--up) 18%, transparent); }
 .cmp .tbl thead th:first-child, .cmp .tbl tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--card); box-shadow: inset -1px 0 var(--hair); }
 html[dir="rtl"] .cmp .tbl thead th:first-child, html[dir="rtl"] .cmp .tbl tbody th { box-shadow: inset 1px 0 var(--hair); }
