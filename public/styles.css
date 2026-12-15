@@ -570,4 +570,8 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .cmp .tbl .us { background: var(--upBg); background: color-mix(in srgb, var(--up) 12%, transparent); }
 .cmp .tbl thead .us { background: var(--upBg); background: color-mix(in srgb, var(--up) 18%, transparent); }
 .cmp .tbl thead th:first-child, .cmp .tbl tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--card); box-shadow: inset -1px 0 var(--hair); }
-html[dir="rtl"] .cmp .tbl thead th:first-child, html[dir="rtl"] .cmp .tbl tbody th { box-shadow: inset 1px 0 var(--hair); }
+.cmp .tbl thead th:first-child, .cmp .tbl tbody th { box-shadow: inset -1px 0 var(--hair), inset 0 -1px var(--hair); }
+.cmp .tbl tbody tr:last-child th { box-shadow: inset -1px 0 var(--hair); }
+html[dir="rtl"] .cmp .tbl thead th:first-child, html[dir="rtl"] .cmp .tbl tbody th { box-shadow: inset 1px 0 var(--hair), inset 0 -1px var(--hair); }
+html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(--hair); }
+@media (max-width: 600px) { .cmp .tbl thead th:first-child, .cmp .tbl tbody th { width: 120px; min-width: 120px; padding-inline: 12px; font-size: 14px; } }
