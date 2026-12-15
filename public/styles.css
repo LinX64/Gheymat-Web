@@ -252,9 +252,9 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 
 /* faded price lines, static (home hero only); markup in contract.md */
 .art { position: absolute; inset-inline: 0; top: 0; height: 480px; z-index: 0; pointer-events: none; overflow: hidden;
-  -webkit-mask-image: linear-gradient(#000 52%, transparent); mask-image: linear-gradient(#000 52%, transparent); }
+  -webkit-mask-image: linear-gradient(transparent 64px, #000 150px, #000 56%, transparent); mask-image: linear-gradient(transparent 64px, #000 150px, #000 56%, transparent); }
 .art svg { display: block; width: 100%; height: 480px; opacity: var(--artOp);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28%, #000 72%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 28%, #000 72%, transparent 100%); }
 .art stop { stop-color: var(--lineInk); }
 .rlb { stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
 .rlw-c { opacity: var(--rlwC); } .rlw-g { opacity: var(--rlwG); }
@@ -716,8 +716,6 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .qr { display: grid; justify-items: center; gap: 10px; margin: 0; }
 .qr img { display: block; width: 164px; height: 164px; border-radius: 12px; }
 .qr figcaption { max-width: 22em; font-size: 14px; line-height: 18px; color: var(--sec); text-align: center; }
-.qrs { display: none; }
-@media (min-width: 900px) { .qrs { display: flex; justify-content: center; gap: 40px; margin-top: 40px; } .qrs .qr img { width: 132px; height: 132px; } }
 @media (max-width: 899px) { .dls .qr { display: none; } }
 .pro-card { isolation: isolate; }
 @media (hover: hover) and (pointer: fine) {
