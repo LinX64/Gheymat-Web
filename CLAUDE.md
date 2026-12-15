@@ -6,7 +6,7 @@ Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudfl
 
 ## Commands
 
-- Build and self-check: `python3 build.py <outdir>`. It needs only the python3 stdlib. Build to a scratch dir, not `out/`, when you only need to verify. It must end with `check ok: N pages`; any other ending is a failure to fix.
+- Build and self-check: `python3 build.py <outdir>`. It needs only the python3 stdlib. Build to a scratch dir, not `out/`, when you only need to verify. It must print `check ok: N pages, widgets section on|off`; any other ending is a failure to fix.
 - Re-check an existing build: `python3 build.py <outdir> --check`.
 - Extra perf/SEO/a11y audit of a build: `python3 tools/web_audit.py <outdir>`. See `.claude/skills/web-quality`.
 - Preview: `cd <outdir> && python3 -m http.server <port>`. Pages are `*.html` locally and extensionless in production. Check at desktop width and in a 375px iframe, in light and dark (`document.documentElement.dataset.theme`), en and fa (RTL).
@@ -24,7 +24,7 @@ Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudfl
 - `ld_json()` builds the single JSON-LD block per page. `check()` rejects unexpected types and any rating or review data (no aggregateRating).
 - `public/` is copied to the site root: `styles.css`, `site.js`, `theme.js`, `img/`, `fonts/`, `robots.txt`, `llms.txt`, and the IndexNow key `fe45005bf86cd602f4d2011ae7089699.txt` (keep it).
 - Image `src` must be relative (`img/...`). `img_url()` rewrites it to `/img/...?h=<content hash>`. Never add `?v=` to images.
-- `styles.css?v=N` and `site.js?v=N` are versioned by hand. Bump them in `build.py` and in `pages/*.html`, including `404.html`, whenever those files change. Parallel branches each bump them: resolve merge conflicts to one new number above all of them.
+- Asset versions are bumped by hand when a file changes: `styles.css?v=` and `theme.js?v=` in `build.py` `head_html()` plus `pages/404.html`; `site.js?v=` in the `<script>` near the end of each `pages/*.html` (not 404). Page `<head>`s are replaced at build time, so `?v=` there does nothing. Parallel branches each bump them: resolve merge conflicts to one new number above all of them.
 - `check()` enforces a lot. Read it before fighting a failure:
   - one h1 and no skipped heading levels;
   - meta description ≤160;

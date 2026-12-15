@@ -16,7 +16,7 @@ Static site, 8 languages (en fa de fr es it nl tr), built by `build.py`, served 
 ## Performance
 - Targets (mobile, 75th percentile): LCP under 2.5s, INP under 200ms, CLS under 0.1. Keep JS and CSS small; today `styles.css` ~57 KB (11 KB gz), `site.js` ~17 KB.
 - Images: under 200 KB each (audit warns at 200, fails at 400), webp with a jpg fallback in `<picture>`, numeric `width`/`height` on every `<img>` (CLS), `loading="lazy"` below the fold, `fetchpriority="high"` plus `loading="eager"` on the LCP image only. Never lazy and fetchpriority together (`check()` fails it).
-- `build.py` adds content hashes (`?h=`) to image URLs; never hand-bump images. Bump `?v=` for `styles.css` and `site.js` in `build.py` `head_html()` and in `pages/*.html` including `404.html` whenever those files change (`theme.js?v=` likewise).
+- `build.py` adds content hashes (`?h=`) to image URLs; never hand-bump images. Bump `styles.css?v=` and `theme.js?v=` in `build.py` `head_html()` plus `pages/404.html`, and `site.js?v=` in the closing `<script>` of each `pages/*.html` (not 404), whenever those files change.
 - No third-party scripts, no Google Fonts, no CDN CSS. Fonts are self-hosted woff2 in `public/fonts/` (Lexend, Vazirmatn), `font-display: swap`, the latin subset is preloaded in `head_html()`.
 - `theme.js` is the only blocking script on purpose (sets the theme before paint). Anything else in `<head>` needs `defer`.
 - Paired `on-light`/`on-dark` images both ship in the HTML; mark only the visible hero pair eager, the rest lazy.
@@ -41,7 +41,7 @@ Static site, 8 languages (en fa de fr es it nl tr), built by `build.py`, served 
 ## Best practices
 - Persian alt text and aria-labels contain no Latin letters; Persian letters never appear on non-fa pages (`check()`; brand name goes through `قیمت`). Alt text per language lives in `ATTRS` in `build.py`.
 - Every user-visible string has all 8 `data-l` spans in `pages/*.html`; `data-l` never survives into `out/`.
-- CSS is scoped per page class (for example `.compare ...`) so one page's rules do not leak into another. Reuse existing tokens; no hard-coded colours.
+- CSS is scoped per page class (for example `.cmp ...`) so one page's rules do not leak into another. Reuse existing tokens; no hard-coded colours.
 - Internal links are root-relative; external are `https://`. No inline event handlers.
 - Do not add dependencies or build steps; `build.py` and the tools are Python 3 stdlib.
 - Commit message and PR notes: say what the audit and `check()` reported (counts), and which browser widths and themes you looked at.

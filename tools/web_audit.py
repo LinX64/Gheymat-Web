@@ -8,12 +8,12 @@ import zlib
 from html.parser import HTMLParser
 
 IMG_WARN, IMG_FAIL = 200 * 1024, 400 * 1024
-TRANSFER_WARN = 600 * 1024      # gzipped html+css+js plus above-the-fold images
-ABOVE_FOLD_IMGS = 3             # first N non-icon images count as above the fold
-LARGE_IMG_W = 200               # width attr at/above which an img is a content image, not an icon
+TRANSFER_WARN = 600 * 1024
+ABOVE_FOLD_IMGS = 3
+LARGE_IMG_W = 200
 TITLE_MAX = 60
 MAX_STYLESHEETS = 2
-BLOCKING_OK = ("/theme.js",)    # intentionally blocking: sets the theme before paint
+BLOCKING_OK = ("/theme.js",)
 VOID = {"img", "meta", "link", "br", "hr", "input", "source", "area", "base", "col", "embed", "track", "wbr"}
 LANGS = ["en", "fa", "de", "fr", "es", "it", "nl", "tr"]
 
@@ -24,7 +24,7 @@ class Page(HTMLParser):
         self.stack, self.head, self.metas, self.links = [], True, [], []
         self.head_scripts, self.imgs, self.issues = [], [], []
         self.title, self._in_title = "", False
-        self.names = []  # [tag, attrs, text, has_named_child] for a/button
+        self.names = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -42,10 +42,12 @@ class Page(HTMLParser):
             hidden = any(t[1].get("aria-hidden") == "true" or t[1].get("role") == "presentation" for t in self.stack)
             in_named = any(t[0] in ("a", "button") for t in self.stack)
             a["_decor_ctx"] = hidden or in_named
-            a["_parent"] = self.stack[-1][1] if self.stack else {}
+            parents = [t[1] for t in self.stack if t[0] != "picture"]
+            a["_parent"] = parents[-1] if parents else {}
             self.imgs.append(a)
-            for n in self.names:  # an img with alt names its link/button
-                n[3] = n[3] or bool(a.get("alt"))
+            for n in self.names:
+                if any(t[1] is n[1] for t in self.stack):
+                    n[3] = n[3] or bool(a.get("alt"))
         elif tag in ("a", "button"):
             rec = [tag, a, "", bool(a.get("aria-label") or a.get("aria-labelledby") or a.get("title"))]
             self.names.append(rec)
@@ -166,7 +168,7 @@ def main():
             first = big[0]
             if first.get("loading") == "lazy" and p.imgs.index(first) < 2:
                 add("WARN", where, "first large image is lazy (ok only if below the fold): " + first.get("src", ""))
-            elif first.get("fetchpriority") != "high":
+            elif first.get("loading") != "lazy" and first.get("fetchpriority") != "high":
                 add("WARN", where, "LCP candidate lacks fetchpriority=high: " + first.get("src", ""))
         for i in p.imgs:
             alt = i.get("alt")
