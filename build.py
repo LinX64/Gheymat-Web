@@ -141,8 +141,8 @@ META = {
         "fa": {"title": "وبلاگ قیمت: خوندن قیمت‌های ایران", "desc": "راهنماها و یادداشت‌های «قیمت»: چطور خلاصه هوش مصنوعی، برآورد هفته بعد و قیمت‌های بازار آزاد تهران رو بخونیم."},
     },
     "how-to-read-the-ai-brief": {
-        "en": {"title": "How to read the AI brief and next-week estimate | Gheymat AI", "desc": "What Gheymat AI's daily brief, news mood, next-week range and hit rate mean, how to check past estimates, and how to use them without over-reading."},
-        "fa": {"title": "خلاصه هوش مصنوعی و برآورد هفته بعد رو چطور بخونیم | قیمت", "desc": "خلاصه روزانه، حال‌وهوای خبرها، بازه هفته بعد و نرخ موفقیت تو «قیمت» یعنی چی، چطور برآوردهای قبلی رو چک کنیم و چطور زیادی بهشون تکیه نکنیم."},
+        "en": {"title": "How to read the AI brief and next-week estimate | Gheymat AI", "desc": "What Gheymat AI's brief, AI news lines, next-week range and hit rate mean, how to check past estimates, and how to use them without over-reading."},
+        "fa": {"title": "خلاصه هوش مصنوعی و برآورد هفته بعد رو چطور بخونیم | قیمت", "desc": "خلاصه، خبرهای یک‌خطی با هوش مصنوعی، بازه هفته بعد و نرخ موفقیت تو «قیمت» یعنی چی، چطور برآوردهای قبلی رو چک کنیم و زیادی بهشون تکیه نکنیم."},
     },
 }
 TRANSLATED_META = {
@@ -165,7 +165,7 @@ TRANSLATED_META = {
         "compare": {"title": "Gheymat KI vs Mesghal, Alanchand, Chand | Vergleich", "desc": "Iran-Preis-Apps im Vergleich: Gheymat KI, Mesghal, Alanchand und Chand. KI-Prognosen, Werbung, Widgets, Apple Watch, Verlauf und Preis."},
         "mesghal-alternative": {"title": "Mesghal-Alternative mit KI und ohne Werbung | Gheymat KI", "desc": "Du suchst eine Mesghal-Alternative? Gheymat KI bietet KI-Prognosen, KI-Nachrichten und Ask Gheymat, ohne Werbung. Direkt im Vergleich."},
         "blog": {"title": "Gheymat KI Blog: Irans Preise lesen", "desc": "Ratgeber und Notizen von Gheymat KI: den KI-Tagesbrief, die Prognose für die nächste Woche und Teherans freie Marktkurse lesen."},
-        "how-to-read-the-ai-brief": {"title": "KI-Brief und Prognose für die nächste Woche lesen | Gheymat KI", "desc": "Was Tagesbrief, Nachrichtenstimmung, Spanne für nächste Woche und Trefferquote von Gheymat KI bedeuten, wie du frühere Prognosen prüfst und sie nutzt."},
+        "how-to-read-the-ai-brief": {"title": "KI-Brief und Prognose für die nächste Woche lesen | Gheymat KI", "desc": "Was Brief, KI-Nachrichtenzeilen, Spanne für nächste Woche und Trefferquote von Gheymat KI bedeuten, wie du Prognosen prüfst und sie richtig nutzt."},
     },
     "fr": {
         "index": {"title": "Gheymat IA : dollar, or et pièces à Téhéran aujourd'hui", "desc": "Taux du dollar à Téhéran, prix de l'or et des pièces en toman ou rial, avec l'heure de chaque prix. Gratuit sur iPhone et Android, utilisable hors ligne.", "ogt": "Gheymat IA", "ogd": "Prix du dollar, de l'or et des pièces à Téhéran. Toujours à jour, toujours avec l'heure."},
@@ -186,7 +186,7 @@ TRANSLATED_META = {
         "compare": {"title": "Gheymat IA vs Mesghal, Alanchand, Chand | Comparer", "desc": "Comparez les apps de prix iraniens : Gheymat IA, Mesghal, Alanchand et Chand. Prévisions IA, pubs, widgets, Apple Watch, historique et prix."},
         "mesghal-alternative": {"title": "Alternative à Mesghal avec IA et sans pub | Gheymat IA", "desc": "Vous cherchez une alternative à Mesghal ? Gheymat IA ajoute prévisions IA, actualités IA et Ask Gheymat, sans pub. Comparez les fonctions."},
         "blog": {"title": "Blog Gheymat IA : lire les prix de l'Iran", "desc": "Guides et notes de Gheymat IA : lire le résumé IA, la prévision de la semaine prochaine et les prix du marché libre de Téhéran."},
-        "how-to-read-the-ai-brief": {"title": "Lire le résumé IA et la prévision de la semaine | Gheymat IA", "desc": "Ce que signifient le résumé du jour, le climat des actualités, la fourchette de la semaine et le taux de réussite de Gheymat IA, et comment les utiliser."},
+        "how-to-read-the-ai-brief": {"title": "Lire le résumé IA et la prévision de la semaine | Gheymat IA", "desc": "Ce que signifient le résumé, les lignes d'actualité IA, la fourchette de la semaine et le taux de réussite de Gheymat IA, et comment les utiliser."},
     },
     "es": {
         "index": {"title": "Gheymat IA: dólar, oro y monedas en Teherán hoy", "desc": "Cotización del dólar en Teherán, precios del oro y las monedas en tomán o rial, con la hora de cada precio. Gratis para iPhone y Android, sin conexión.", "ogt": "Gheymat IA", "ogd": "Precios del dólar, el oro y las monedas en Teherán. Siempre actualizados, siempre con la hora."},
@@ -207,7 +207,7 @@ TRANSLATED_META = {
         "compare": {"title": "Gheymat IA vs Mesghal, Alanchand, Chand | Comparar", "desc": "Compara apps de precios de Irán: Gheymat IA, Mesghal, Alanchand y Chand. Estimaciones IA, anuncios, widgets, Apple Watch, historial y precio."},
         "mesghal-alternative": {"title": "Alternativa a Mesghal con IA y sin anuncios | Gheymat IA", "desc": "¿Buscas una alternativa a Mesghal? Gheymat IA suma estimaciones IA, noticias IA y Ask Gheymat, sin anuncios. Compara las funciones."},
         "blog": {"title": "Blog de Gheymat IA: cómo leer los precios de Irán", "desc": "Guías y notas de Gheymat IA: cómo leer el resumen con IA, la estimación de la próxima semana y los precios del mercado libre de Teherán."},
-        "how-to-read-the-ai-brief": {"title": "Cómo leer el resumen IA y la estimación semanal | Gheymat IA", "desc": "Qué significan el resumen del día, el ánimo de las noticias, el rango de la próxima semana y la tasa de acierto de Gheymat IA, y cómo usarlos."},
+        "how-to-read-the-ai-brief": {"title": "Cómo leer el resumen IA y la estimación semanal | Gheymat IA", "desc": "Qué significan el resumen, las líneas de noticias IA, el rango de la próxima semana y la tasa de acierto de Gheymat IA, y cómo usarlos."},
     },
     "it": {
         "index": {"title": "Gheymat IA: dollaro, oro e monete a Teheran oggi", "desc": "Cambio del dollaro a Teheran, prezzi di oro e monete in toman o rial, con l'orario di ogni prezzo. Gratis per iPhone e Android, funziona anche offline.", "ogt": "Gheymat IA", "ogd": "Prezzi del dollaro, dell'oro e delle monete a Teheran. Sempre aggiornati, sempre con l'orario."},
@@ -228,7 +228,7 @@ TRANSLATED_META = {
         "compare": {"title": "Gheymat IA, Mesghal, Alanchand e Chand a confronto", "desc": "Confronta le app di prezzi per l'Iran: Gheymat IA, Mesghal, Alanchand e Chand. Previsioni IA, pubblicità, widget, Apple Watch, storico e prezzo."},
         "mesghal-alternative": {"title": "Alternativa a Mesghal con IA e senza pubblicità | Gheymat IA", "desc": "Cerchi un'alternativa a Mesghal? Gheymat IA aggiunge previsioni IA, notizie IA e Ask Gheymat, senza pubblicità. Confronta le funzioni."},
         "blog": {"title": "Blog di Gheymat IA: leggere i prezzi dell'Iran", "desc": "Guide e note di Gheymat IA: come leggere la sintesi IA, la previsione per la prossima settimana e i prezzi del mercato libero di Teheran."},
-        "how-to-read-the-ai-brief": {"title": "Come leggere la sintesi IA e la previsione | Gheymat IA", "desc": "Cosa significano sintesi, clima delle notizie, intervallo della prossima settimana e tasso di riuscita di Gheymat IA, e come usarli senza esagerare."},
+        "how-to-read-the-ai-brief": {"title": "Come leggere la sintesi IA e la previsione | Gheymat IA", "desc": "Cosa significano sintesi, notizie IA, intervallo della prossima settimana e tasso di riuscita di Gheymat IA, e come usarli senza esagerare."},
     },
     "nl": {
         "index": {"title": "Gheymat AI: dollar-, goud- en muntprijzen in Teheran vandaag", "desc": "Dollarkoers in Teheran, goud- en muntprijzen in toman of rial, met het tijdstip bij elke prijs. Gratis voor iPhone en Android, ook offline te gebruiken.", "ogt": "Gheymat AI", "ogd": "Dollar-, goud- en muntprijzen in Teheran. Altijd actueel, altijd met het tijdstip."},
@@ -249,7 +249,7 @@ TRANSLATED_META = {
         "compare": {"title": "Gheymat AI vs Mesghal, Alanchand en Chand | Vergelijk", "desc": "Vergelijk Iraanse prijs-apps: Gheymat AI, Mesghal, Alanchand en Chand. AI-verwachtingen, advertenties, widgets, Apple Watch, geschiedenis en prijs."},
         "mesghal-alternative": {"title": "Mesghal-alternatief met AI en zonder advertenties | Gheymat AI", "desc": "Een alternatief voor Mesghal? Gheymat AI voegt AI-verwachtingen, AI-nieuws en Ask Gheymat toe, zonder advertenties. Vergelijk de functies."},
         "blog": {"title": "Gheymat AI-blog: de prijzen van Iran lezen", "desc": "Gidsen en notities van Gheymat AI: zo lees je het AI-overzicht, de verwachting voor volgende week en de vrije-marktprijzen van Teheran."},
-        "how-to-read-the-ai-brief": {"title": "Zo lees je het AI-overzicht en de verwachting | Gheymat AI", "desc": "Wat het dagoverzicht, de nieuwsstemming, de bandbreedte voor volgende week en het slagingspercentage van Gheymat AI betekenen en hoe je ze gebruikt."},
+        "how-to-read-the-ai-brief": {"title": "Zo lees je het AI-overzicht en de verwachting | Gheymat AI", "desc": "Wat het overzicht, de AI-nieuwsregels, de bandbreedte voor volgende week en het slagingspercentage van Gheymat AI betekenen en hoe je ze gebruikt."},
     },
     "tr": {
         "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
@@ -270,7 +270,7 @@ TRANSLATED_META = {
         "compare": {"title": "Gheymat, Mesghal, Alanchand ve Chand karşılaştırması", "desc": "İran fiyat uygulamalarını karşılaştırın: Gheymat, Mesghal, Alanchand ve Chand. Yapay zeka tahmini, reklam, widget, Apple Watch, geçmiş ve fiyat."},
         "mesghal-alternative": {"title": "Yapay zekalı, reklamsız Mesghal alternatifi | Gheymat", "desc": "Mesghal alternatifi mi arıyorsunuz? Gheymat; yapay zeka tahmini, yapay zeka haberleri ve Ask Gheymat sunar, reklamsızdır. Özellikleri karşılaştırın."},
         "blog": {"title": "Gheymat blogu: İran fiyatlarını okumak", "desc": "Gheymat'ten rehberler ve notlar: yapay zeka özetini, gelecek hafta tahminini ve Tahran serbest piyasa fiyatlarını nasıl okursunuz."},
-        "how-to-read-the-ai-brief": {"title": "Yapay zeka özeti ve tahmin nasıl okunur | Gheymat", "desc": "Gheymat'in günlük özetinin, haber havasının, gelecek hafta aralığının ve isabet oranının ne anlama geldiği ve bunların abartmadan nasıl kullanılacağı."},
+        "how-to-read-the-ai-brief": {"title": "Yapay zeka özeti ve tahmin nasıl okunur | Gheymat", "desc": "Gheymat'in özetinin, yapay zeka haber satırlarının, gelecek hafta aralığının ve isabet oranının ne anlama geldiği ve bunların nasıl kullanılacağı."},
     },
 }
 for _code, _pages in TRANSLATED_META.items():
