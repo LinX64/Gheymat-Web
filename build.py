@@ -333,6 +333,7 @@ LANG_NAME = {
 }
 
 FA_ATTR = {
+    "Close": "بستن",
     "Main": "اصلی",
     "Footer": "پایین صفحه",
     "Theme": "ظاهر",
@@ -390,6 +391,7 @@ FA_ATTR = {
 ATTRS = {
     "fa": FA_ATTR,
     "de": {
+        "Close": "Schließen",
         "Main": "Hauptnavigation",
         "Theme": "Darstellung",
         "Language": "Sprache",
@@ -439,6 +441,7 @@ ATTRS = {
         "Screenshots": "Bildschirmfotos aus der App",
     },
     "fr": {
+        "Close": "Fermer",
         "Main": "Navigation principale",
         "Theme": "Apparence",
         "Language": "Langue",
@@ -488,6 +491,7 @@ ATTRS = {
         "Screenshots": "Captures d'écran de l'app",
     },
     "es": {
+        "Close": "Cerrar",
         "Main": "Navegación principal",
         "Theme": "Apariencia",
         "Language": "Idioma",
@@ -537,6 +541,7 @@ ATTRS = {
         "Screenshots": "Capturas de pantalla de la app",
     },
     "it": {
+        "Close": "Chiudi",
         "Main": "Navigazione principale",
         "Theme": "Aspetto",
         "Language": "Lingua",
@@ -586,6 +591,7 @@ ATTRS = {
         "Screenshots": "Schermate dell'app",
     },
     "nl": {
+        "Close": "Sluiten",
         "Main": "Hoofdnavigatie",
         "Theme": "Weergave",
         "Language": "Taal",
@@ -635,6 +641,7 @@ ATTRS = {
         "Screenshots": "Schermafbeeldingen van de app",
     },
     "tr": {
+        "Close": "Kapat",
         "Main": "Ana gezinme",
         "Theme": "Görünüm",
         "Language": "Dil",
@@ -1041,7 +1048,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=103">')
+    a('<link rel="stylesheet" href="/styles.css?v=104">')
     return "\n".join(L) + "\n"
 
 

@@ -400,3 +400,20 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
   move();
 })();
+(function () {
+  var dlg = document.getElementById('dlDlg');
+  var open = document.getElementById('dlOpen');
+  if (!dlg || !open || !dlg.showModal) return;
+  var wide = window.matchMedia('(min-width: 900px)');
+  open.addEventListener('click', function (e) {
+    if (!wide.matches) return;
+    e.preventDefault();
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) dlg.close();
+  });
+  dlg.querySelector('[data-dlg-close]').addEventListener('click', function () {
+    dlg.close();
+  });
+})();
