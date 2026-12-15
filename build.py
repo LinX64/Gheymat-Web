@@ -339,6 +339,7 @@ FA_ATTR = {
     "Language": "زبان",
     "Prices screen": "صفحه قیمت‌ها",
     "Gheymat AI on Mac": "قیمت روی مک",
+    "Gheymat AI on Android": "قیمت روی اندروید",
     "Price app on Apple Watch": "اپ قیمت روی اپل واچ",
     "Gheymat AI on Apple Watch": "قیمت روی اپل واچ",
     "Gheymat AI prices screen": "صفحه قیمت‌ها در اپ قیمت",
@@ -407,6 +408,7 @@ ATTRS = {
         "Dollar detail screen": "Dollar-Detailbildschirm",
         "Prices screen": "Preisbildschirm",
         "Gheymat AI on Mac": "Gheymat KI auf dem Mac",
+        "Gheymat AI on Android": "Gheymat KI auf Android",
         "Markets list with dollar, euro and dirham rates in toman": "Märkteliste mit Dollar-, Euro- und Dirham-Kursen in Toman",
         "Insights with a daily brief, news mood and a next-week estimate range": "Insights mit Tagesbrief, Nachrichtenstimmung und Spanne für nächste Woche",
         "US dollar price with an interactive chart": "US-Dollar-Preis mit interaktivem Diagramm",
@@ -451,6 +453,7 @@ ATTRS = {
         "Dollar detail screen": "Écran de détail du dollar",
         "Prices screen": "Écran des prix",
         "Gheymat AI on Mac": "Gheymat IA sur Mac",
+        "Gheymat AI on Android": "Gheymat IA sur Android",
         "Markets list with dollar, euro and dirham rates in toman": "Liste des marchés avec les cours du dollar, de l'euro et du dirham en toman",
         "Insights with a daily brief, news mood and a next-week estimate range": "Analyses avec résumé du jour, climat des actualités et fourchette de la semaine prochaine",
         "US dollar price with an interactive chart": "Prix du dollar américain avec un graphique interactif",
@@ -495,6 +498,7 @@ ATTRS = {
         "Dollar detail screen": "Pantalla de detalle del dólar",
         "Prices screen": "Pantalla de precios",
         "Gheymat AI on Mac": "Gheymat IA en Mac",
+        "Gheymat AI on Android": "Gheymat IA en Android",
         "Markets list with dollar, euro and dirham rates in toman": "Lista de mercados con cotizaciones del dólar, el euro y el dírham en tomanes",
         "Insights with a daily brief, news mood and a next-week estimate range": "Análisis con resumen del día, ánimo de las noticias y rango de la próxima semana",
         "US dollar price with an interactive chart": "Precio del dólar estadounidense con un gráfico interactivo",
@@ -539,6 +543,7 @@ ATTRS = {
         "Dollar detail screen": "Schermata di dettaglio del dollaro",
         "Prices screen": "Schermata dei prezzi",
         "Gheymat AI on Mac": "Gheymat IA su Mac",
+        "Gheymat AI on Android": "Gheymat IA su Android",
         "Markets list with dollar, euro and dirham rates in toman": "Elenco dei mercati con i cambi di dollaro, euro e dirham in toman",
         "Insights with a daily brief, news mood and a next-week estimate range": "Insight con riepilogo del giorno, clima delle notizie e intervallo della prossima settimana",
         "US dollar price with an interactive chart": "Prezzo del dollaro USA con un grafico interattivo",
@@ -583,6 +588,7 @@ ATTRS = {
         "Dollar detail screen": "Detailscherm van de dollar",
         "Prices screen": "Prijzenscherm",
         "Gheymat AI on Mac": "Gheymat AI op de Mac",
+        "Gheymat AI on Android": "Gheymat AI op Android",
         "Markets list with dollar, euro and dirham rates in toman": "Marktenlijst met koersen van dollar, euro en dirham in toman",
         "Insights with a daily brief, news mood and a next-week estimate range": "Inzichten met dagoverzicht, nieuwsstemming en bandbreedte voor volgende week",
         "US dollar price with an interactive chart": "Prijs van de Amerikaanse dollar met een interactieve grafiek",
@@ -627,6 +633,7 @@ ATTRS = {
         "Dollar detail screen": "Dolar detay ekranı",
         "Prices screen": "Fiyatlar ekranı",
         "Gheymat AI on Mac": "Mac'te Gheymat",
+        "Gheymat AI on Android": "Android'de Gheymat",
         "Markets list with dollar, euro and dirham rates in toman": "Dolar, euro ve dirhem kurlarını toman olarak gösteren piyasa listesi",
         "Insights with a daily brief, news mood and a next-week estimate range": "Günlük özet, haber havası ve gelecek hafta aralığı olan analizler",
         "US dollar price with an interactive chart": "Etkileşimli grafikle ABD doları fiyatı",
@@ -1006,7 +1013,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=83">')
+    a('<link rel="stylesheet" href="/styles.css?v=85">')
     return "\n".join(L) + "\n"
 
 

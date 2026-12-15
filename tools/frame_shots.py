@@ -9,6 +9,7 @@ OUT = REPO / "public/img/feat"
 BEZEL_PNG = Path("/Users/mohsen/StudioProjects/Gheymat/scripts/assets/iphone18promax-black.png")
 EN_RAW = Path("/Users/mohsen/Documents/gheymat-captures/store-2.0.0-coin")
 FA_RAW = Path("/Users/mohsen/StudioProjects/Gheymat-Android/docs/play/graphics/raw/fa")
+AND_RAW = Path("/Users/mohsen/StudioProjects/Gheymat-Android/docs/play/graphics/raw/en-US")
 BEZEL_HOLE = (75, 66, 1395, 2934)
 OUT_W = 600
 MAC_RAW = Path("/Users/mohsen/StudioProjects/Gheymat/build/raw-mac-1.9.1")
@@ -37,6 +38,17 @@ FA = {
     "07-alerts": "07_alerts",
     "08-holdings": "08_holdings",
     "09-favourites": "01_hero",
+}
+CROP_W = 720
+CROPS = {
+    "05-insights": (0.135, 0.46),
+    "06-ask": (0.12, 0.56),
+    "07-alerts": (0.13, 0.52),
+    "08-holdings": (0.13, 0.52),
+    "03-detail": (0.12, 0.64),
+    "02-markets": (0.18, 0.57),
+    "04-convert": (0.125, 0.50),
+    "09-favourites": (0.60, 0.88),
 }
 
 
@@ -105,7 +117,39 @@ def save(im, stem, directory):
     print(png.relative_to(REPO), im.width, im.height, png.stat().st_size // 1024, png.with_suffix(".webp").stat().st_size // 1024)
 
 
+def band(im, stem):
+    top, bottom = CROPS[stem]
+    inset = round(im.width * 0.05)
+    return im.crop((inset, round(im.height * top), im.width - inset, round(im.height * bottom)))
+
+
+def crops():
+    frame, screen = bezel()
+    size = None
+    for stem, name in EN.items():
+        if stem not in CROPS:
+            continue
+        im = iphone(EN_RAW / (name + ".png"), frame, screen)
+        im = im.resize((CROP_W, round(im.height * CROP_W / im.width)), Image.LANCZOS)
+        size = im.size
+        save(band(im, stem), stem + "-crop", OUT)
+    for stem, name in FA.items():
+        save(band(neutral(FA_RAW / (name + ".png"), size), stem), stem + "-crop", OUT / "fa")
+
+
+def android():
+    frame, screen = bezel()
+    im = iphone(EN_RAW / (EN["02-markets"] + ".png"), frame, screen)
+    size = (OUT_W, round(im.height * OUT_W / im.width))
+    save(neutral(AND_RAW / "01_hero.png", size), "10-android", OUT)
+    save(neutral(FA_RAW / "01_hero.png", size), "10-android", OUT / "fa")
+
+
 def main():
+    if sys.argv[1:] == ["crop"]:
+        return crops()
+    if sys.argv[1:] == ["android"]:
+        return android()
     frame, screen = bezel()
     size = None
     for stem, name in EN.items():
