@@ -199,7 +199,6 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
   .dd[open] .panel { animation-name: dd-up; }
   .dd .panel { position: fixed; inset: auto 0 0 0; top: auto; width: auto; max-width: none; max-height: 80vh; overflow-y: auto; overscroll-behavior-x: contain; border-radius: 38px 38px 0 0; background: var(--ground); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
-/* top-menu dropdowns (Features, Download): details.dd reusing the panel language; one open at a time via site.js */
 .ndd > summary { height: 44px; padding-inline: 14px 10px; background: none; color: var(--sec); transition: color var(--t-std) var(--e-std), background var(--t-std) var(--e-std), transform .42s var(--ease); }
 .ndd > summary:hover { color: var(--ink); background: var(--card); }
 .ndd[open] > summary, .ndd > summary[aria-current="page"] { color: var(--ink); background: var(--raised); }
@@ -642,7 +641,6 @@ html[lang="fa"] .hc-bc { transform: scaleX(-1); }
 .tbl td.y::before { content: "✓"; content: "✓" / ""; color: var(--up); }
 .tbl td.n::before { color: var(--down); }
 .tbl td.n::before { content: "✕"; content: "✕" / ""; }
-/* ---------- compare pages: tighter rhythm, tinted Gheymat column, sticky feature column ---------- */
 .pg.cmp { padding-bottom: clamp(24px, 4vw, 40px); }
 .cmp .sec { padding-top: clamp(28px, 4vw, 44px); }
 .cmp .sec h2 { margin-top: 0; }
