@@ -126,6 +126,8 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
 .nav-links a.l:active { transform: scale(.92); }
 .nav-links a.l:hover { color: var(--ink); background: var(--card); }
 .nav-links a.l[aria-current="page"] { color: var(--ink); background: var(--raised); }
+.nav-links a.l.dl { margin-inline-start: auto; background: var(--ctaBg); color: var(--ctaFg); font-weight: 600; }
+.nav-links a.l.dl:hover, .nav-links a.l.dl[aria-current="page"] { background: var(--ctaBg); color: var(--ctaFg); filter: brightness(1.12); }
 .tools { display: flex; align-items: center; margin-inline-start: auto; }
 .menu-btn, .nav-stores, .nav-grp { display: none; }
 .menu-btn { order: 5; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); cursor: pointer; transition: transform .42s var(--ease); -webkit-tap-highlight-color: transparent; }
@@ -143,6 +145,7 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
   .js .nav.menu-open::before { opacity: 1; background: var(--ground); }
   .js .nav.menu-open .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; top: 100%; inset-inline: 0; margin: 0; padding: 8px 20px 24px; background: var(--ground); border-bottom: 1px solid var(--hair); max-height: calc(100dvh - 64px); overflow-y: auto; box-shadow: 0 24px 40px -24px rgba(0,0,0,.45); }
   .nav.menu-open .nav-links a.l { min-height: 52px; padding: 0 14px; font-size: 18px; }
+  .nav.menu-open .nav-links a.l.dl { margin-inline-start: 0; justify-content: center; }
   .nav.menu-open .nav-grp { display: grid; gap: 2px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--hair); padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--hair); }
   .nav-grp .ngl { margin: 4px 14px; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--sec); }
   .nav.menu-open .nav-stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--hair); }
