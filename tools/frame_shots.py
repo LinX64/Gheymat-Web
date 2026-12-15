@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "public/img/feat"
@@ -39,17 +39,30 @@ FA = {
     "08-holdings": "08_holdings",
     "09-favourites": "01_hero",
 }
-CROP_W = 720
-CROPS = {
-    "05-insights": (0.135, 0.46),
-    "06-ask": (0.12, 0.56),
-    "07-alerts": (0.13, 0.52),
-    "08-holdings": (0.13, 0.52),
-    "03-detail": (0.12, 0.64),
-    "02-markets": (0.18, 0.57),
-    "04-convert": (0.125, 0.50),
-    "09-favourites": (0.60, 0.88),
+BAND_FADE = 12
+BANDS = {
+    "05-news": ("05-insights", 0.13, 0.58),
+    "05-estimate": ("05-insights", 0.73, 0.90),
+    "06-ask": ("06-ask", 0.12, 0.56),
+    "07-alerts": ("07-alerts", 0.13, 0.52),
+    "08-holdings": ("08-holdings", 0.13, 0.52),
+    "03-detail": ("03-detail", 0.12, 0.64),
+    "02-markets": ("02-markets", 0.18, 0.57),
+    "04-convert": ("04-convert", 0.125, 0.50),
+    "09-favourites": ("09-favourites", 0.60, 0.88),
 }
+BANDS_FA = {
+    "05-news": ("05-insights", 0.13, 0.58),
+    "05-estimate": ("05-insights", 0.13, 0.285),
+    "06-ask": ("06-ask", 0.12, 0.56),
+    "07-alerts": ("07-alerts", 0.13, 0.52),
+    "08-holdings": ("08-holdings", 0.13, 0.52),
+    "03-detail": ("03-detail", 0.12, 0.64),
+    "02-markets": ("02-markets", 0.18, 0.57),
+    "04-convert": ("04-convert", 0.125, 0.50),
+    "09-favourites": ("02-markets", 0.665, 0.84),
+}
+ANDROID_BAND = (0.07, 0.40)
 
 
 def bezel():
@@ -117,37 +130,53 @@ def save(im, stem, directory):
     print(png.relative_to(REPO), im.width, im.height, png.stat().st_size // 1024, png.with_suffix(".webp").stat().st_size // 1024)
 
 
-def band(im, stem):
-    top, bottom = CROPS[stem]
-    inset = round(im.width * 0.05)
-    return im.crop((inset, round(im.height * top), im.width - inset, round(im.height * bottom)))
+def band(im, top, bottom):
+    cut = im.crop((0, round(im.height * top), im.width, round(im.height * bottom)))
+    fade = Image.new("L", cut.size, 255)
+    px = fade.load()
+    for y in range(BAND_FADE):
+        value = round(255 * y / BAND_FADE)
+        for x in range(cut.width):
+            px[x, y] = value
+            px[x, cut.height - 1 - y] = value
+    cut.putalpha(ImageChops.multiply(cut.getchannel("A"), fade))
+    return cut
 
 
-def crops():
+def bands():
     frame, screen = bezel()
     size = None
-    for stem, name in EN.items():
-        if stem not in CROPS:
+    for source in EN:
+        stems = [stem for stem, spec in BANDS.items() if spec[0] == source]
+        if not stems:
             continue
-        im = iphone(EN_RAW / (name + ".png"), frame, screen)
-        im = im.resize((CROP_W, round(im.height * CROP_W / im.width)), Image.LANCZOS)
+        im = iphone(EN_RAW / (EN[source] + ".png"), frame, screen)
+        im = im.resize((OUT_W, round(im.height * OUT_W / im.width)), Image.LANCZOS)
         size = im.size
-        save(band(im, stem), stem + "-crop", OUT)
-    for stem, name in FA.items():
-        save(band(neutral(FA_RAW / (name + ".png"), size), stem), stem + "-crop", OUT / "fa")
+        for stem in stems:
+            save(band(im, *BANDS[stem][1:]), stem + "-band", OUT)
+    for source in FA:
+        raw = neutral(FA_RAW / (FA[source] + ".png"), size)
+        for stem, spec in BANDS_FA.items():
+            if spec[0] == source:
+                save(band(raw, *spec[1:]), stem + "-band", OUT / "fa")
 
 
 def android():
     frame, screen = bezel()
     im = iphone(EN_RAW / (EN["02-markets"] + ".png"), frame, screen)
     size = (OUT_W, round(im.height * OUT_W / im.width))
-    save(neutral(AND_RAW / "01_hero.png", size), "10-android", OUT)
-    save(neutral(FA_RAW / "01_hero.png", size), "10-android", OUT / "fa")
+    en = neutral(AND_RAW / "01_hero.png", size)
+    fa = neutral(FA_RAW / "01_hero.png", size)
+    save(en, "10-android", OUT)
+    save(fa, "10-android", OUT / "fa")
+    save(band(en, *ANDROID_BAND), "10-android-band", OUT)
+    save(band(fa, *ANDROID_BAND), "10-android-band", OUT / "fa")
 
 
 def main():
-    if sys.argv[1:] == ["crop"]:
-        return crops()
+    if sys.argv[1:] == ["band"]:
+        return bands()
     if sys.argv[1:] == ["android"]:
         return android()
     frame, screen = bezel()
