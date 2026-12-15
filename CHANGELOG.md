@@ -6,7 +6,16 @@ Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follo
 
 ### Changed
 - Screenshot strips on the compare, Mesghal alternative and blog post pages are centred (they still scroll on phones).
-- The compare tables show each app's icon above its name.
+- The compare tables show each app's icon above its name, and a green tick or red cross instead of Yes / Not listed. The table heading is now "Comparison".
+- Shorter compare pages: the six feature cards and the "Compare" kicker are gone; the screenshot strip shows those features.
+- Footer: "Developed & designed with ❤️ in Poland", in all eight languages.
+
+### Fixed
+- The Mesghal alternative FAQ no longer says low-confidence estimates are hidden (they are shown).
+- The compare table's screen-reader text no longer widens the page on phones.
+
+### Removed
+- An unused light hero image (store-01-hero-light).
 
 ## 2.0.22 — 2026-12-15
 
