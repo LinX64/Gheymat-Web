@@ -680,7 +680,6 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .cmp .wy { text-align: center; }
 .cmp .wy .wic { display: block; width: 32px; height: 32px; margin: 0 auto 12px; fill: none; stroke: var(--ctaBg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .cmp .sec:has(+ .why) { text-align: center; }
-.cmp .sub, .cmp .story, .cmp h1 { max-width: none; }
 .cmp .wy h3 { margin: 0 0 8px; }
 .cmp .wy p { margin: 0; color: var(--sec); line-height: 1.5; }
 .cmp .fimg .ultra { width: 170px; margin-inline: auto; }
@@ -688,4 +687,6 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .cmp .chl { list-style: none; padding: 0; margin: clamp(16px, 2.5vw, 24px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px 24px; }
 .cmp .chl li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
 .cmp .chl svg { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--ctaBg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.cmp h1 { font-size: clamp(30px, 4.2vw, 46px); }
+.sub, .story, .steps, .ftag, .doc > *, .doc .faq, .pg .lead { max-width: none; }
+.pg h1, .doc h1 { font-size: clamp(30px, 4.2vw, 46px); }
+.wrap.doc { width: min(var(--wrap), 100% - 40px); }
