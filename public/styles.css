@@ -576,7 +576,7 @@ html[dir="rtl"] .cmp .tbl thead th:first-child, html[dir="rtl"] .cmp .tbl tbody 
 html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(--hair); }
 @media (max-width: 600px) { .cmp .tbl thead th:first-child, .cmp .tbl tbody th { width: 120px; min-width: 120px; padding-inline: 12px; font-size: 14px; } }
 
-.cmp .fgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 32px); max-width: 960px; margin: clamp(12px, 2vw, 20px) auto 0; }
+.cmp .fgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 32px); width: min(960px, 100% - 40px); max-width: none; margin: clamp(12px, 2vw, 20px) auto 0; }
 .cmp .fsec { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px; }
 .cmp .fsec h3 { margin: 0 0 8px; }
 .cmp .fsec .pm { display: flex; align-items: center; gap: 6px; width: max-content; margin-bottom: 6px; font-size: 13px; color: var(--sec); }

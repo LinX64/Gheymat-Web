@@ -58,4 +58,4 @@ Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudfl
   - AI news one-liners; the brief headline is a template;
   - no ads, no analytics or tracking SDKs, as `pages/privacy.html` says.
 - Competitor cells on `compare` and `mesghal-alternative` must come from the store listings.
-- Site screenshots in `public/img/store-NN-*` are App Store composites, one pair per light and dark theme. The `.phone` CSS frame is for raw screens.
+- Screenshots are device frames only (owner rule): never add a background, card fill, ground, glow or shadow behind or under a frame; outside the device is transparent so the page background shows. Feature close-ups are transparent outside the UI element. Dotted connectors only between side-by-side frames. Build them with `tools/frame_shots.py`. The `.phone` CSS frame is for raw screens.
