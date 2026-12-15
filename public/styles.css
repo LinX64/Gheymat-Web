@@ -765,13 +765,13 @@ dialog.mdlg.pglass { overflow: hidden; background: color-mix(in srgb, var(--dial
 .fts-card .ico { margin-bottom: 14px; }
 .fts-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .fts-card p { margin: 0; color: var(--sec); font-size: 15px; line-height: 1.5; }
-.fts-list { display: grid; gap: clamp(56px, 8vw, 96px); margin-top: clamp(48px, 7vw, 80px); }
-.fts-feat { display: grid; gap: 24px; align-items: center; }
+.fts-list { display: grid; gap: 16px; margin-top: clamp(48px, 7vw, 80px); }
+.fts-feat { display: grid; gap: 24px; align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 32px; background: var(--card); scroll-margin-top: 88px; }
 .fts-feat h2 { margin: 0 0 8px; }
 .fts-feat p { margin: 0; color: var(--sec); }
 .fts-tx .fts-pro { margin-bottom: 12px; }
-.fts-shot { justify-self: center; width: min(100%, 360px); height: auto; }
-@media (min-width: 800px) { .fts-feat { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: clamp(32px, 5vw, 64px); } }
+.fts-shot { justify-self: center; width: min(100%, 440px); height: auto; }
+@media (min-width: 800px) { .fts-feat { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(32px, 5vw, 64px); } .fts-feat:nth-child(even) { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); } .fts-feat:nth-child(even) .fts-tx { order: 2; } }
 .fts-pro { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
 .fts-pro .lu { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .fcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; list-style: none; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; }
