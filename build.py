@@ -338,6 +338,7 @@ FA_ATTR = {
     "Theme": "ظاهر",
     "Language": "زبان",
     "Prices screen": "صفحه قیمت‌ها",
+    "Scrollable prices screen preview": "پیش‌نمایش اسکرول‌پذیر صفحه قیمت‌ها",
     "Gheymat AI on Mac": "قیمت روی مک",
     "Gheymat AI on Android": "قیمت روی اندروید",
     "Price app on Apple Watch": "اپ قیمت روی اپل واچ",
@@ -408,6 +409,7 @@ ATTRS = {
         "Gheymat AI price list": "Preisliste in Gheymat KI",
         "Dollar detail screen": "Dollar-Detailbildschirm",
         "Prices screen": "Preisbildschirm",
+        "Scrollable prices screen preview": "Scrollbare Vorschau des Preisbildschirms",
         "Gheymat AI on Mac": "Gheymat KI auf dem Mac",
         "Gheymat AI on Android": "Gheymat KI auf Android",
         "Markets list with dollar, euro and dirham rates in toman": "Märkteliste mit Dollar-, Euro- und Dirham-Kursen in Toman",
@@ -454,6 +456,7 @@ ATTRS = {
         "Gheymat AI price list": "Liste des prix dans Gheymat IA",
         "Dollar detail screen": "Écran de détail du dollar",
         "Prices screen": "Écran des prix",
+        "Scrollable prices screen preview": "Aperçu défilable de l'écran des prix",
         "Gheymat AI on Mac": "Gheymat IA sur Mac",
         "Gheymat AI on Android": "Gheymat IA sur Android",
         "Markets list with dollar, euro and dirham rates in toman": "Liste des marchés avec les cours du dollar, de l'euro et du dirham en toman",
@@ -500,6 +503,7 @@ ATTRS = {
         "Gheymat AI price list": "Lista de precios en Gheymat IA",
         "Dollar detail screen": "Pantalla de detalle del dólar",
         "Prices screen": "Pantalla de precios",
+        "Scrollable prices screen preview": "Vista previa desplazable de la pantalla de precios",
         "Gheymat AI on Mac": "Gheymat IA en Mac",
         "Gheymat AI on Android": "Gheymat IA en Android",
         "Markets list with dollar, euro and dirham rates in toman": "Lista de mercados con cotizaciones del dólar, el euro y el dírham en tomanes",
@@ -546,6 +550,7 @@ ATTRS = {
         "Gheymat AI price list": "Elenco dei prezzi in Gheymat IA",
         "Dollar detail screen": "Schermata di dettaglio del dollaro",
         "Prices screen": "Schermata dei prezzi",
+        "Scrollable prices screen preview": "Anteprima scorrevole della schermata dei prezzi",
         "Gheymat AI on Mac": "Gheymat IA su Mac",
         "Gheymat AI on Android": "Gheymat IA su Android",
         "Markets list with dollar, euro and dirham rates in toman": "Elenco dei mercati con i cambi di dollaro, euro e dirham in toman",
@@ -592,6 +597,7 @@ ATTRS = {
         "Gheymat AI price list": "Prijslijst in Gheymat AI",
         "Dollar detail screen": "Detailscherm van de dollar",
         "Prices screen": "Prijzenscherm",
+        "Scrollable prices screen preview": "Scrollbare voorbeeldweergave van het prijzenscherm",
         "Gheymat AI on Mac": "Gheymat AI op de Mac",
         "Gheymat AI on Android": "Gheymat AI op Android",
         "Markets list with dollar, euro and dirham rates in toman": "Marktenlijst met koersen van dollar, euro en dirham in toman",
@@ -638,6 +644,7 @@ ATTRS = {
         "Gheymat AI price list": "Gheymat fiyat listesi",
         "Dollar detail screen": "Dolar detay ekranı",
         "Prices screen": "Fiyatlar ekranı",
+        "Scrollable prices screen preview": "Kaydırılabilir fiyat ekranı önizlemesi",
         "Gheymat AI on Mac": "Mac'te Gheymat",
         "Gheymat AI on Android": "Android'de Gheymat",
         "Markets list with dollar, euro and dirham rates in toman": "Dolar, euro ve dirhem kurlarını toman olarak gösteren piyasa listesi",
@@ -1020,7 +1027,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=94">')
+    a('<link rel="stylesheet" href="/styles.css?v=96">')
     return "\n".join(L) + "\n"
 
 
