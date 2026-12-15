@@ -531,3 +531,4 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .tips { margin: 12px 0 0; padding-inline-start: 22px; }
 .story.lede { color: var(--sec); font-weight: 400; }
 .feats.c { --edge: 20px; } .feats.c > :first-child { margin-inline-start: auto; } .feats.c > :last-child { margin-inline-end: auto; }
+.tbl .appi { display: block; width: 40px; height: 40px; border-radius: 10px; margin-bottom: 8px; }
