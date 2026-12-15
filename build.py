@@ -296,14 +296,14 @@ OG_ALT = {
     "tr": "Tahran dolar, altın ve sikke fiyatlarını gösteren Gheymat uygulaması",
 }
 APP_DESC = {
-    "en": "Tehran free-market rates for currencies, gold, coins and Bitcoin, each with the time it is from.",
-    "fa": "نرخ بازار آزاد تهران برای ارز، طلا، سکه و بیت‌کوین، کنار هرکدوم ساعتش.",
-    "de": "Freie Marktkurse aus Teheran für Währungen, Gold, Münzen und Bitcoin, jeweils mit der Uhrzeit des Kurses.",
-    "fr": "Cours du marché libre de Téhéran pour les devises, l'or, les pièces et le Bitcoin, chacun avec l'heure de son relevé.",
-    "es": "Cotizaciones del mercado libre de Teherán para divisas, oro, monedas y Bitcoin, cada una con la hora de su dato.",
-    "it": "Quotazioni del mercato libero di Teheran per valute, oro, monete e Bitcoin, ciascuna con l'orario del dato.",
-    "nl": "Koersen van de Teheraanse vrije markt voor valuta's, goud, munten en Bitcoin, elk met het tijdstip van de koers.",
-    "tr": "Tahran serbest piyasa kurları: para birimleri, altın, sikkeler ve Bitcoin, her birinde verinin saatiyle.",
+    "en": "Tehran free-market rates for currencies, gold, coins and 7 cryptocurrencies, each with the time it is from.",
+    "fa": "نرخ بازار آزاد تهران برای ارز، طلا، سکه و ۷ رمزارز، کنار هرکدوم ساعتش.",
+    "de": "Freie Marktkurse aus Teheran für Währungen, Gold, Münzen und 7 Kryptowährungen, jeweils mit der Uhrzeit des Kurses.",
+    "fr": "Cours du marché libre de Téhéran pour les devises, l'or, les pièces et 7 cryptomonnaies, chacun avec l'heure de son relevé.",
+    "es": "Cotizaciones del mercado libre de Teherán para divisas, oro, monedas y 7 criptomonedas, cada una con la hora de su dato.",
+    "it": "Quotazioni del mercato libero di Teheran per valute, oro, monete e 7 criptovalute, ciascuna con l'orario del dato.",
+    "nl": "Koersen van de Teheraanse vrije markt voor valuta's, goud, munten en 7 cryptomunten, elk met het tijdstip van de koers.",
+    "tr": "Tahran serbest piyasa kurları: para birimleri, altın, sikkeler ve 7 kripto para, her birinde verinin saatiyle.",
 }
 LANG_NAME = {
     "en": "English",
@@ -929,7 +929,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=75">')
+    a('<link rel="stylesheet" href="/styles.css?v=80">')
     return "\n".join(L) + "\n"
 
 
