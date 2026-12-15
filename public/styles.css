@@ -737,22 +737,29 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .dd .panel.glass, .ndd .panel.glass { background: var(--card); } }
 @media (min-width: 961px) and ((prefers-reduced-transparency: reduce), (prefers-contrast: more)) { .dd .panel.glass, .ndd .panel.glass { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-dialog.mdlg { width: min(440px, calc(100vw - 48px)); margin: auto; padding: 0; border: 0; border-radius: 32px; background: var(--dialogSurface); color: var(--ink); overflow: visible; }
+dialog.mdlg { width: min(520px, calc(100vw - 32px)); margin: auto; padding: 0; border: 0; border-radius: 40px; background: var(--dialogSurface); color: var(--ink); overflow: visible; }
 dialog.mdlg:focus { outline: none; }
 dialog.mdlg::backdrop { background: var(--dialogDim); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 :root[data-theme="light"] dialog.mdlg, :root:not([data-theme="dark"]) dialog.mdlg { box-shadow: 0 16px 48px rgba(0,0,0,.16); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) dialog.mdlg { box-shadow: none; } }
 @media (prefers-reduced-motion: no-preference) { dialog.mdlg[open] { animation: mdlg-in .32s cubic-bezier(.2,.8,.2,1); } }
 @keyframes mdlg-in { from { opacity: 0; transform: scale(.96); } }
-.mdlg-x { position: absolute; top: 16px; left: 16px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; color: var(--ink); cursor: pointer; }
+.mdlg-x { position: absolute; top: 20px; inset-inline-end: 20px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; color: var(--ink); cursor: pointer; }
 .mdlg-x svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.mdlg-b { display: grid; justify-items: center; padding: 24px 20px 20px; text-align: center; }
-.mdlg-t { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; }
-.mdlg-s { margin: 6px 0 0; font-size: 15px; line-height: 20px; color: var(--sec); }
-.mdlg-qr { display: grid; grid-template-columns: repeat(2, 164px); justify-content: center; gap: 16px; margin-top: 16px; }
-.mdlg-qr figcaption { display: flex; align-items: center; justify-content: center; gap: 6px; }
-.mdlg-qr figcaption svg { width: 16px; height: 16px; flex: none; }
-.mdlg-b > .btn { width: 100%; margin-top: 20px; }
+.mdlg-b { display: grid; justify-items: center; padding: clamp(48px, 8vw, 64px) clamp(24px, 6vw, 48px) clamp(28px, 5vw, 40px); text-align: center; }
+.mdlg-t { margin: 0; max-width: 12em; font-size: clamp(30px, 5vw, 40px); line-height: 1.08; letter-spacing: -.02em; font-weight: 600; }
+.mdlg-s { margin: 14px 0 0; font-size: 17px; line-height: 24px; color: var(--ink); }
+.mdlg-seg { display: inline-flex; gap: 4px; margin-top: 24px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.mdlg-seg label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--sec); cursor: pointer; }
+.mdlg-seg label svg { width: 16px; height: 16px; flex: none; }
+.mdlg-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.mdlg-seg label:has(input:checked) { background: color-mix(in srgb, var(--ink) 12%, var(--dialogSurface)); color: var(--ink); }
+.mdlg-seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mdlg-qr { display: grid; justify-content: center; margin-top: 24px; }
+.mdlg-qr .qr img { width: 200px; height: 200px; border-radius: 16px; }
+.mdlg .q-android, .mdlg:has(input[value="android"]:checked) .q-ios { display: none; }
+.mdlg:has(input[value="android"]:checked) .q-android { display: grid; }
+.mdlg-b > .btn { width: 100%; margin-top: 28px; }
 @media (min-width: 961px) { .nav-links a.l:hover, .nav-links a.l[aria-current="page"] { background: none; } }
 .nav .tools .dd > summary.glass { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .nav .tools .dd[open] > summary.glass { background: var(--raised); }
