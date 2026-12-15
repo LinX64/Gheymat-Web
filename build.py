@@ -338,6 +338,8 @@ FA_ATTR = {
     "Theme": "ظاهر",
     "Language": "زبان",
     "Prices screen": "صفحه قیمت‌ها",
+    "QR code for the App Store listing": "کد کیوآر برای فروشگاه اپ‌استور",
+    "QR code for Google Play listing": "کد کیوآر برای گوگل‌پلی",
     "Scrollable prices screen preview": "پیش‌نمایش اسکرول‌پذیر صفحه قیمت‌ها",
     "Gheymat AI on Mac": "قیمت روی مک",
     "Gheymat AI on Android": "قیمت روی اندروید",
@@ -409,6 +411,8 @@ ATTRS = {
         "Gheymat AI price list": "Preisliste in Gheymat KI",
         "Dollar detail screen": "Dollar-Detailbildschirm",
         "Prices screen": "Preisbildschirm",
+        "QR code for the App Store listing": "QR-Code für den App Store",
+        "QR code for Google Play listing": "QR-Code für Google Play",
         "Scrollable prices screen preview": "Scrollbare Vorschau des Preisbildschirms",
         "Gheymat AI on Mac": "Gheymat KI auf dem Mac",
         "Gheymat AI on Android": "Gheymat KI auf Android",
@@ -456,6 +460,8 @@ ATTRS = {
         "Gheymat AI price list": "Liste des prix dans Gheymat IA",
         "Dollar detail screen": "Écran de détail du dollar",
         "Prices screen": "Écran des prix",
+        "QR code for the App Store listing": "Code QR pour l'App Store",
+        "QR code for Google Play listing": "Code QR pour Google Play",
         "Scrollable prices screen preview": "Aperçu défilable de l'écran des prix",
         "Gheymat AI on Mac": "Gheymat IA sur Mac",
         "Gheymat AI on Android": "Gheymat IA sur Android",
@@ -503,6 +509,8 @@ ATTRS = {
         "Gheymat AI price list": "Lista de precios en Gheymat IA",
         "Dollar detail screen": "Pantalla de detalle del dólar",
         "Prices screen": "Pantalla de precios",
+        "QR code for the App Store listing": "Código QR para la App Store",
+        "QR code for Google Play listing": "Código QR para Google Play",
         "Scrollable prices screen preview": "Vista previa desplazable de la pantalla de precios",
         "Gheymat AI on Mac": "Gheymat IA en Mac",
         "Gheymat AI on Android": "Gheymat IA en Android",
@@ -550,6 +558,8 @@ ATTRS = {
         "Gheymat AI price list": "Elenco dei prezzi in Gheymat IA",
         "Dollar detail screen": "Schermata di dettaglio del dollaro",
         "Prices screen": "Schermata dei prezzi",
+        "QR code for the App Store listing": "Codice QR per l'App Store",
+        "QR code for Google Play listing": "Codice QR per Google Play",
         "Scrollable prices screen preview": "Anteprima scorrevole della schermata dei prezzi",
         "Gheymat AI on Mac": "Gheymat IA su Mac",
         "Gheymat AI on Android": "Gheymat IA su Android",
@@ -597,6 +607,8 @@ ATTRS = {
         "Gheymat AI price list": "Prijslijst in Gheymat AI",
         "Dollar detail screen": "Detailscherm van de dollar",
         "Prices screen": "Prijzenscherm",
+        "QR code for the App Store listing": "QR-code voor de App Store",
+        "QR code for Google Play listing": "QR-code voor Google Play",
         "Scrollable prices screen preview": "Scrollbare voorbeeldweergave van het prijzenscherm",
         "Gheymat AI on Mac": "Gheymat AI op de Mac",
         "Gheymat AI on Android": "Gheymat AI op Android",
@@ -644,6 +656,8 @@ ATTRS = {
         "Gheymat AI price list": "Gheymat fiyat listesi",
         "Dollar detail screen": "Dolar detay ekranı",
         "Prices screen": "Fiyatlar ekranı",
+        "QR code for the App Store listing": "App Store için QR kodu",
+        "QR code for Google Play listing": "Google Play için QR kodu",
         "Scrollable prices screen preview": "Kaydırılabilir fiyat ekranı önizlemesi",
         "Gheymat AI on Mac": "Mac'te Gheymat",
         "Gheymat AI on Android": "Android'de Gheymat",
@@ -799,7 +813,7 @@ class Rewriter(HTMLParser):
             new.append((k, nv))
         if tag == "img":
             src = d["src"]
-            w, h = image_size(src)
+            w, h = (int(d["width"]), int(d["height"])) if src.endswith(".svg") else image_size(src)
             width = int(d["width"]) if "width" in d else w
             height = str(round(width * h / w))
             keys = [k for k, _ in new]
@@ -1027,7 +1041,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=102">')
+    a('<link rel="stylesheet" href="/styles.css?v=103">')
     return "\n".join(L) + "\n"
 
 
