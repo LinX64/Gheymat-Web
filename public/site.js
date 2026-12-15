@@ -402,16 +402,14 @@
 })();
 (function () {
   var dlg = document.getElementById('dlDlg');
-  var opens = document.querySelectorAll('#dlOpen, [data-dl-open]');
-  if (!dlg || !opens.length || !dlg.showModal) return;
+  var open = document.getElementById('dlOpen');
+  if (!dlg || !open || !dlg.showModal) return;
   var wide = window.matchMedia('(min-width: 961px)');
-  opens.forEach(function (open) {
-    open.addEventListener('click', function (e) {
-      if (!wide.matches) return;
-      e.preventDefault();
-      dlg.showModal();
-      dlg.focus();
-    });
+  open.addEventListener('click', function (e) {
+    if (!wide.matches) return;
+    e.preventDefault();
+    dlg.showModal();
+    dlg.focus();
   });
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg) dlg.close();

@@ -707,8 +707,13 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .cmp .why { margin-block-start: clamp(24px, 3.5vw, 40px); }
 .cmp .wy { padding: clamp(24px, 3vw, 32px) 20px; border-radius: var(--r-card); background: var(--card); }
 .fan .phone { translate: 0 0; }
-.proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 22px; color: var(--sec); text-align: center; }
-.proof li { display: grid; justify-items: center; gap: 8px; }
+.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: start; gap: 24px 16px; max-width: 980px; margin: 0 auto; padding: 0; list-style: none; font-size: 16px; line-height: 22px; color: var(--sec); text-align: center; }
+.proof li { display: grid; grid-template-rows: 40px auto auto; justify-items: center; align-content: start; gap: 8px; }
+.proof .ico { display: grid; place-items: center; width: 40px; height: 40px; margin: 0; border-radius: 50%; background: var(--tileNeutral); color: var(--ink); }
+.proof .ico svg { width: 20px; height: 20px; }
+.proof li { min-width: 0; }
+.proof .pl { max-width: 18ch; }
+@media (max-width: 599px) { .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } .proof .pn { font-size: 24px; line-height: 28px; } .proof li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .proof .pn { font-size: 28px; line-height: 32px; font-weight: 600; color: var(--ink); }
 .proof .pl { font-size: 14px; line-height: 18px; color: var(--sec); }
 .proof b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -716,6 +721,8 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .qr { display: grid; justify-items: center; gap: 10px; margin: 0; }
 .qr img { display: block; width: 164px; height: 164px; border-radius: 12px; }
 .qr figcaption { max-width: 22em; font-size: 14px; line-height: 18px; color: var(--sec); text-align: center; }
+.qrs { display: none; }
+@media (min-width: 900px) { .qrs { display: flex; justify-content: center; gap: 40px; margin-top: 40px; } .qrs .qr img { width: 132px; height: 132px; } }
 @media (max-width: 899px) { .dls .qr { display: none; } }
 .pro-card { isolation: isolate; }
 @media (hover: hover) and (pointer: fine) {
