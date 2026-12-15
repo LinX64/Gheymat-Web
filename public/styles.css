@@ -672,3 +672,8 @@ html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(-
 .card.dl { background: none; }
 .dl .btn { width: 100%; white-space: nowrap; }
 html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; }
+.cmp .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(20px, 3vw, 32px); margin-block-start: clamp(12px, 2vw, 20px); }
+.cmp .wy h3 { margin: 0 0 8px; }
+.cmp .wy p { margin: 0; color: var(--sec); line-height: 1.5; }
+.cmp .fimg .ultra { width: 170px; margin-inline: auto; }
+.cmp .fimg .mac { grid-column: auto; grid-row: auto; width: 100%; }
