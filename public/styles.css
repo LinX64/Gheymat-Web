@@ -514,7 +514,7 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .nf a.card { display: block; text-decoration: none; transition: transform .42s var(--ease); } .nf a.card:active { transform: scale(.98); } .nf a.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .nf { text-align: center; } .nf .sub { margin-inline: auto; } .nf .sub + .sub { margin-top: 8px; } .nf .cta { margin-top: 28px; justify-content: center; }
 .nf .grid { max-width: 960px; margin-inline: auto; text-align: start; } .nf .grid [dir="rtl"] { text-align: right; }
-.tbl { margin-top: 24px; overflow-x: auto; border-radius: var(--r-card); background: var(--card); }
+.tbl { position: relative; margin-top: 24px; overflow-x: auto; border-radius: var(--r-card); background: var(--card); }
 .tbl:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .tbl table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; line-height: 20px; }
 .tbl th, .tbl td { padding: 12px 16px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--hair); }
@@ -530,3 +530,10 @@ html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan 
 .card h3 a { text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
 .tips { margin: 12px 0 0; padding-inline-start: 22px; }
 .story.lede { color: var(--sec); font-weight: 400; }
+.feats.c { --edge: 20px; } .feats.c > :first-child { margin-inline-start: auto; } .feats.c > :last-child { margin-inline-end: auto; }
+.tbl .appi { display: block; width: 40px; height: 40px; border-radius: 10px; margin-bottom: 8px; }
+.tbl td.y::before, .tbl td.n::before, .note .xn { font-weight: 700; }
+.tbl td.y::before, .tbl td.n::before { display: inline-block; margin-inline-end: 6px; }
+.tbl td.y::before { content: "✓"; content: "✓" / ""; color: var(--up); }
+.tbl td.n::before, .note .xn { color: var(--down); }
+.tbl td.n::before { content: "✕"; content: "✕" / ""; }
