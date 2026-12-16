@@ -177,6 +177,7 @@ FX = {
     "themes": ("theme-persian-dark", (0, 340, 1320, 860)),
     "favourites": ("theme-persian-dark", (0, 2110, 1320, 2600)),
     "history": ("v2-detail-usd-dark", (0, 790, 1320, 2280)),
+    "alerts": ("v2-alerts-dark", (48, 582, 1272, 1352)),
 }
 
 
