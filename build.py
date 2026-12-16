@@ -185,26 +185,26 @@ TRANSLATED_META = {
     },
     "tr": {
         "features": {"title": "Gheymat AI özellikleri: fiyat, grafik ve Pro AI", "desc": "Gheymat AI özellikleri: 36 para birimi, altın ve sikke, her kurun saatiyle; 2018'den beri geçmiş, çevirici ve Pro AI. iPhone ve Android'de ücretsiz."},
-        "index": {"title": "Gheymat: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
+        "index": {"title": "Gheymat AI: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat AI", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
         "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Varlıklar, Market map ve Coin bubble gibi Pro araçları."},
-        "download": {"title": "Gheymat'i indirin: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat'i App Store veya Google Play'den edinin: iPhone, iPad, Apple Watch, Mac ve Android. Tahran dolar, altın ve sikke fiyatları, reklamsız."},
-        "watch": {"title": "Gheymat Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
-        "widgets": {"title": "Gheymat: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
-        "about": {"title": "Gheymat hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
-        "privacy": {"title": "Gheymat Gizlilik Politikası", "desc": "Gheymat verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
-        "terms": {"title": "Gheymat Kullanım Koşulları", "desc": "Gheymat ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
-        "support": {"title": "Gheymat destek: yardım, SSS ve iletişim", "desc": "Gheymat yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destekle nasıl iletişime geçeceğiniz."},
-        "delete-account": {"title": "Gheymat hesabınızı silin", "desc": "Gheymat hesabınızı ve verilerini silme: uygulamada Profile bölümünden ya da web üzerinden talep ederek. Nelerin silindiği, nelerin kaldığı ve süre."},
-        "faq": {"title": "Gheymat SSS: sorular ve yanıtlar", "desc": "Gheymat hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
-        "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat uygulamasında toman ile rial arasında geçin."},
-        "dollar-rate-tehran": {"title": "Tahran'da dolar kuru: serbest piyasa ve resmi", "desc": "Tahran serbest piyasa dolar kuru nedir, alış ve satış fiyatı, resmi kurdan neden farklı olduğu ve Gheymat'in doları saatiyle nasıl gösterdiği."},
-        "free-market-vs-official-rate": {"title": "İran'da serbest piyasa ve resmi kur | Gheymat", "desc": "İran'ın neden hem serbest piyasa hem resmi kuru olduğu, yurt dışındaki aileler ve tüccarların hangisini kullandığı ve Gheymat rakamlarının nereden geldiği."},
-        "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat", "desc": "Dubai'deki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; ücretsiz Gheymat uygulamasında nasıl yapılır."},
-        "rial-to-try": {"title": "Toman ve rial'den Türk lirası (TRY) | Gheymat", "desc": "İstanbul'daki kişi ve firmalar için toman ve rial nasıl okunur, Türk lirası (TRY) karşılığına nasıl çevrilir; ücretsiz Gheymat uygulamasında nasıl yapılır."},
-        "compare": {"title": "Gheymat, Mesghal, Alanchand ve Chand karşılaştırması", "desc": "İran fiyat uygulamalarını karşılaştırın: Gheymat, Mesghal, Alanchand ve Chand. Yapay zeka tahmini, reklam, widget, Apple Watch, geçmiş ve fiyat."},
-        "mesghal-alternative": {"title": "Yapay zekalı, reklamsız Mesghal alternatifi | Gheymat", "desc": "Mesghal alternatifi mi arıyorsunuz? Gheymat; yapay zeka tahmini, yapay zeka haberleri ve Ask Gheymat sunar, reklamsızdır. Özellikleri karşılaştırın."},
-        "blog": {"title": "Gheymat blogu: İran fiyatlarını okumak", "desc": "Gheymat'ten rehberler ve notlar: yapay zeka özetini, gelecek hafta tahminini ve Tahran serbest piyasa fiyatlarını nasıl okursunuz."},
-        "how-to-read-the-ai-brief": {"title": "Yapay zeka özeti ve tahmin nasıl okunur | Gheymat", "desc": "Gheymat'in özetinin, yapay zeka haber satırlarının, gelecek hafta aralığının ve isabet oranının ne anlama geldiği ve bunların nasıl kullanılacağı."},
+        "download": {"title": "Gheymat AI'ı indirin: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat AI'ı App Store veya Google Play'den edinin: iPhone, iPad, Apple Watch, Mac ve Android. Tahran dolar, altın ve sikke fiyatları, reklamsız."},
+        "watch": {"title": "Gheymat AI Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
+        "widgets": {"title": "Gheymat AI: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
+        "about": {"title": "Gheymat AI hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat AI neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
+        "privacy": {"title": "Gheymat AI Gizlilik Politikası", "desc": "Gheymat AI verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
+        "terms": {"title": "Gheymat AI Kullanım Koşulları", "desc": "Gheymat AI ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
+        "support": {"title": "Gheymat AI destek: yardım, SSS ve iletişim", "desc": "Gheymat AI yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destek iletişimi."},
+        "delete-account": {"title": "Gheymat AI hesabınızı silin", "desc": "Gheymat AI hesabınızı ve verilerini silme: uygulamada Profile bölümünden ya da web üzerinden talep ederek. Nelerin silindiği, nelerin kaldığı ve süre."},
+        "faq": {"title": "Gheymat AI SSS: sorular ve yanıtlar", "desc": "Gheymat AI hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
+        "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat AI", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat AI uygulamasında toman ile rial arasında geçin."},
+        "dollar-rate-tehran": {"title": "Tahran'da dolar kuru: serbest piyasa ve resmi", "desc": "Tahran serbest piyasa dolar kuru nedir, alış ve satış fiyatı, resmi kurdan neden farklı olduğu ve Gheymat AI'ın doları saatiyle nasıl gösterdiği."},
+        "free-market-vs-official-rate": {"title": "İran'da serbest piyasa ve resmi kur | Gheymat AI", "desc": "İran'ın neden hem serbest piyasa hem resmi kuru olduğu, yurt dışındaki aileler ve tüccarların hangisini kullandığı ve Gheymat AI rakamlarının nereden geldiği."},
+        "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat AI", "desc": "Dubai'deki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; ücretsiz Gheymat AI uygulamasında nasıl yapılır."},
+        "rial-to-try": {"title": "Toman ve rial'den Türk lirası (TRY) | Gheymat AI", "desc": "İstanbul'daki kişi ve firmalar için toman ve rial nasıl okunur, Türk lirası (TRY) karşılığına nasıl çevrilir; ücretsiz Gheymat AI uygulamasında nasıl yapılır."},
+        "compare": {"title": "Gheymat AI, Mesghal, Alanchand ve Chand karşılaştırması", "desc": "İran fiyat uygulamalarını karşılaştırın: Gheymat AI, Mesghal, Alanchand ve Chand. Yapay zeka tahmini, reklam, widget, Apple Watch, geçmiş ve fiyat."},
+        "mesghal-alternative": {"title": "Yapay zekalı, reklamsız Mesghal alternatifi | Gheymat AI", "desc": "Mesghal alternatifi mi arıyorsunuz? Gheymat AI; yapay zeka tahmini, yapay zeka haberleri ve Ask Gheymat sunar, reklamsızdır. Özellikleri karşılaştırın."},
+        "blog": {"title": "Gheymat AI blogu: İran fiyatlarını okumak", "desc": "Gheymat AI'dan rehberler ve notlar: yapay zeka özetini, gelecek hafta tahminini ve Tahran serbest piyasa fiyatlarını nasıl okursunuz."},
+        "how-to-read-the-ai-brief": {"title": "Yapay zeka özeti ve tahmin nasıl okunur | Gheymat AI", "desc": "Gheymat AI'ın özetinin, yapay zeka haber satırlarının, gelecek hafta aralığının ve isabet oranının ne anlama geldiği ve bunların nasıl kullanılacağı."},
     },
 }
 for _code, _pages in TRANSLATED_META.items():
@@ -223,7 +223,7 @@ OG_ALT = {
     "en": "Gheymat AI app showing Tehran dollar, gold and coin prices",
     "fa": "اپ قیمت با نرخ دلار، طلا و سکه در تهران",
     "de": "Gheymat KI-App mit Dollar-, Gold- und Münzpreisen in Teheran",
-    "tr": "Tahran dolar, altın ve sikke fiyatlarını gösteren Gheymat uygulaması",
+    "tr": "Tahran dolar, altın ve sikke fiyatlarını gösteren Gheymat AI uygulaması",
 }
 APP_DESC = {
     "en": "Tehran free-market rates for currencies, gold, coins and 7 cryptocurrencies, each with the time it is from.",
@@ -690,7 +690,7 @@ def ld_json(lang, page, faq):
         graph = [
             {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat AI", "alternateName": ["Gheymat", "قیمت", "Gheimat", "Gheymat app"],
              "url": SITE + "/", "logo": SITE + "/img/icon.png",
-             "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_fresh"]},
+             "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_fresh", "https://x.com/GheymatAI"]},
             {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Gheymat AI", "inLanguage": LANGS,
              "publisher": org},
             app_node(lang, "iOS 17, iPadOS, macOS, watchOS", APPSTORE, APP_SHOTS_IOS),
@@ -769,7 +769,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=129">')
+    a('<link rel="stylesheet" href="/styles.css?v=130">')
     return "\n".join(L) + "\n"
 
 

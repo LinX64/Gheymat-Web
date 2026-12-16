@@ -2,6 +2,19 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.29 — 2026-12-16
+
+### Fixed
+- Privacy policy no longer says the footer shows your IP address or that fonts load from Google Fonts; neither is true.
+- The language and appearance button is 44px tall, the minimum touch size on phones.
+- Compare page cards line up when a title wraps.
+- The home hero card no longer repeats an element id.
+
+### Changed
+- Turkish pages use the brand name Gheymat AI in the logo, titles and descriptions.
+- The footer links to the Mesghal alternative page and the AI brief guide.
+- Structured data lists the X profile.
+
 ## 2.0.28 — 2026-12-16
 
 ### Fixed

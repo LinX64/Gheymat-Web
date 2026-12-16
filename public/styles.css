@@ -161,7 +161,7 @@ html { --nav-h: 64px; }
 /* language + appearance: one pill opens a panel (details.dd contract used by site.js); bottom sheet on phones */
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .dd { position: relative; }
-.dd > summary { list-style: none; position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding-inline: 12px 14px; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); font-size: 16px; line-height: 20px; font-weight: 500; transition: transform .42s var(--ease); -webkit-tap-highlight-color: transparent; }
+.dd > summary { list-style: none; position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding-inline: 12px 14px; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); font-size: 16px; line-height: 20px; font-weight: 500; transition: transform .42s var(--ease); -webkit-tap-highlight-color: transparent; }
 .dd > summary::-webkit-details-marker { display: none; }
 .dd > summary:active { transform: scale(.92); }
 .dd > summary::before { content: ""; position: absolute; inset: -2px 0; }
@@ -681,7 +681,7 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .cmp .fimg .ultra { width: 170px; margin-inline: auto; }
 .cmp .fimg .mac { grid-column: auto; grid-row: auto; width: 100%; }
 .cmp .chl { list-style: none; padding: 0; margin: clamp(28px, 4vw, 44px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px 24px; }
-.cmp .chl li { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; font-weight: 600; padding: clamp(24px, 3vw, 32px) 20px; border-radius: var(--r-card); background: var(--card); }
+.cmp .chl li { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 14px; font-weight: 600; padding: clamp(24px, 3vw, 32px) 20px; border-radius: var(--r-card); background: var(--card); }
 .cmp .wy .ico { margin: 0 auto 12px; }
 .cmp .chl svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .sub, .story, .steps, .ftag, .doc > *, .doc .faq, .pg .lead { max-width: none; }
