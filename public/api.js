@@ -204,14 +204,24 @@
       copyButtons.forEach(copyName);
     }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.tc .pick[data-tier]'), function (a) {
-    a.addEventListener('click', function () {
+  var keyDlg = document.getElementById('keyDlg');
+  if (keyDlg && keyDlg.showModal) {
+    var openKey = function (tier) {
       var r = document.getElementById('aTier');
-      if (r) r.value = a.getAttribute('data-tier');
-      var email = document.getElementById('aEmail');
-      if (email) setTimeout(function () { email.focus({ preventScroll: true }); }, 400);
+      if (r && tier) r.value = tier;
+      if (!keyDlg.open) keyDlg.showModal();
+      document.getElementById('aEmail').focus();
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('.tc .pick[data-tier]'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        openKey(a.getAttribute('data-tier'));
+      });
     });
-  });
+    keyDlg.addEventListener('click', function (e) { if (e.target === keyDlg) keyDlg.close(); });
+    keyDlg.querySelector('[data-dlg-close]').addEventListener('click', function () { keyDlg.close(); });
+    if (location.hash === '#get-key') openKey();
+  }
   var terms = document.getElementById('termsDlg');
   if (terms && terms.showModal) {
     var openTerms = function (e) {
