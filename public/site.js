@@ -365,11 +365,11 @@
   var fmt = new Intl.NumberFormat(document.documentElement.lang);
   function countUp(el) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var to = Number(el.getAttribute('data-to')), end = el.textContent, t0 = performance.now();
+    var to = Number(el.getAttribute('data-to')), t0 = performance.now();
     el.style.minWidth = el.getBoundingClientRect().width + 'px';
     requestAnimationFrame(function step(now) {
       var p = Math.min(1, (now - t0) / 900);
-      el.textContent = p < 1 ? fmt.format(Math.round(to * (1 - Math.pow(1 - p, 3)))) : end;
+      el.textContent = fmt.format(p < 1 ? Math.round(to * (1 - Math.pow(1 - p, 3))) : to);
       if (p < 1) requestAnimationFrame(step); else el.style.minWidth = '';
     });
   }

@@ -104,15 +104,16 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
 .fine { margin: 14px 0 0; }
 
 /* ---------- nav (solid, hairline, current-page state) ---------- */
+html { --nav-h: 64px; }
+@media (min-width: 961px) { html { --nav-h: 72px; } }
 .nav { position: sticky; top: 0; z-index: 40; isolation: isolate; transition: transform var(--t-std) var(--e-std); }
 .js .nav.nav-hidden { transform: translateY(-100%); }
 .js .nav.nav-hidden:has(:focus-visible), .js .nav:has(.dd[open]) { transform: none; }
 .js .nav:has(.dd[open]) { transition: border-color var(--t-std) var(--e-std); }
-/* Liquid Glass toolbar (owner 9 Dec): tinted translucent ground, blur + saturation, light top sheen. On a pseudo-element so the
-   filter does not make .nav the containing block of the fixed mobile sheet and scrim inside it. */
 .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity var(--t-std) var(--e-std);
   background: transparent;
   -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); }
+.nav.scrolled::before { background: color-mix(in srgb, var(--ground) 70%, transparent); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav::before { background: var(--ground); } }
 @media (prefers-reduced-transparency: reduce) { .nav::before { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .nav .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; }
@@ -142,7 +143,7 @@ html[lang="fa"] h1 { line-height: 1.3; } html[lang="fa"] h2 { line-height: 1.35;
   .js .nav-links .ndd { display: none; }
   .js .nav.menu-open { transform: none; border-bottom-color: var(--hair); }
   .js .nav.menu-open::before { opacity: 1; background: var(--ground); }
-  .js .nav.menu-open .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; top: 100%; inset-inline: 0; margin: 0; padding: 8px 20px 24px; background: var(--ground); border-bottom: 1px solid var(--hair); max-height: calc(100dvh - 64px); overflow-y: auto; box-shadow: 0 24px 40px -24px rgba(0,0,0,.45); }
+  .js .nav.menu-open .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; top: 100%; inset-inline: 0; margin: 0; padding: 8px 20px 24px; background: var(--ground); border-bottom: 1px solid var(--hair); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; box-shadow: 0 24px 40px -24px rgba(0,0,0,.45); }
   .nav.menu-open .nav-links a.l { min-height: 52px; padding: 0 14px; font-size: 18px; gap: 12px; }
   .nav.menu-open .nav-links > a.l > .lu { display: block; width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
   .nav.menu-open .nav-links a.l.dl { margin-inline-start: 0; justify-content: center; }
@@ -241,7 +242,7 @@ html[dir="rtl"] #cSend .lu { transform: scaleX(-1); }
 
 /* ---------- hero (full-bleed, art behind, one phone) ---------- */
 section { padding: clamp(32px, 6vw, 64px) 0 0; }
-.hero { position: relative; isolation: isolate; overflow-x: clip; margin-top: -65px; padding: calc(clamp(40px, 7vw, 88px) + 65px) 0 clamp(8px, 3vw, 32px); }
+.hero { position: relative; isolation: isolate; overflow-x: clip; margin-top: calc(var(--nav-h) * -1); padding: calc(clamp(40px, 7vw, 88px) + var(--nav-h)) 0 clamp(8px, 3vw, 32px); }
 .hero > .wrap { position: relative; z-index: 1; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: clamp(24px, 4vw, 48px); align-items: center; }
 .hero .lead { margin-top: 20px; }
@@ -749,20 +750,20 @@ dialog.mdlg::backdrop { background: var(--dialogDim); -webkit-backdrop-filter: b
 .mdlg-b { display: grid; justify-items: center; padding: clamp(48px, 8vw, 64px) clamp(24px, 6vw, 48px) clamp(28px, 5vw, 40px); text-align: center; }
 .mdlg-t { margin: 0; max-width: 12em; font-size: clamp(30px, 5vw, 40px); line-height: 1.08; letter-spacing: -.02em; font-weight: 600; }
 .mdlg-s { margin: 14px 0 0; font-size: 17px; line-height: 24px; color: var(--ink); }
-.mdlg-seg { display: inline-flex; gap: 4px; margin-top: 24px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.mdlg-seg { display: inline-flex; gap: 4px; margin: 24px 0 0; min-width: 0; border: 0; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .mdlg-seg label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--sec); cursor: pointer; }
 .mdlg-seg label svg { width: 16px; height: 16px; flex: none; }
 .mdlg-seg input { position: absolute; opacity: 0; pointer-events: none; }
 .mdlg-seg label:has(input:checked) { background: color-mix(in srgb, var(--ink) 12%, var(--dialogSurface)); color: var(--ink); }
 .mdlg-seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mdlg-seg input:focus-visible + svg { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
 .mdlg-qr { display: grid; justify-content: center; margin-top: 24px; }
 .mdlg-qr .qr img { width: 200px; height: 200px; border-radius: 16px; }
 .mdlg .q-android, .mdlg:has(input[value="android"]:checked) .q-ios { display: none; }
 .mdlg:has(input[value="android"]:checked) .q-android { display: grid; }
 .mdlg-b > .btn { width: 100%; margin-top: 28px; }
 @media (min-width: 961px) { .nav-links a.l:hover, .nav-links a.l[aria-current="page"] { background: none; } }
-.nav .tools .dd > summary.glass { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.nav .tools .dd[open] > summary.glass { background: var(--raised); }
+.nav .tools .dd[open] > summary.pill { background: var(--raised); }
 .pglass { position: relative; isolation: isolate; overflow: hidden; border-radius: 32px; background: color-mix(in srgb, var(--ground) 58%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 40%, transparent), inset 0 0 0 1px var(--glassBorder), 0 20px 60px rgba(0,0,0,.10); }
 .pglass::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 5%, transparent), transparent 45%, color-mix(in srgb, var(--ink) 3%, transparent)); }
 dialog.mdlg.pglass { overflow: hidden; background: color-mix(in srgb, var(--dialogSurface) 80%, transparent); }
