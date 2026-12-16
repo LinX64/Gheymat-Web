@@ -362,10 +362,59 @@
     hc.parentNode.classList.add('live-on');
   })();
 
-  var items = document.querySelectorAll('.reveal');
+  var fmt = new Intl.NumberFormat(document.documentElement.lang);
+  function countUp(el) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var to = Number(el.getAttribute('data-to')), t0 = performance.now();
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
+    requestAnimationFrame(function step(now) {
+      var p = Math.min(1, (now - t0) / 900);
+      el.textContent = fmt.format(p < 1 ? Math.round(to * (1 - Math.pow(1 - p, 3))) : to);
+      if (p < 1) requestAnimationFrame(step); else el.style.minWidth = '';
+    });
+  }
+
+  var items = document.querySelectorAll('.reveal, .cnt[data-to]');
   if (!('IntersectionObserver' in window)) { items.forEach(function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (e.target.hasAttribute('data-to')) countUp(e.target); else e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
   }, { threshold: 0.12 });
   items.forEach(function (e) { io.observe(e); });
+})();
+
+(function () {
+  var fan = document.querySelector('.fan');
+  if (!fan || !window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) return;
+  var phones = fan.querySelectorAll('.phone');
+  var ticking = false;
+  function move() {
+    ticking = false;
+    var r = fan.getBoundingClientRect();
+    var p = Math.max(-1, Math.min(1, (window.innerHeight / 2 - (r.top + r.height / 2)) / window.innerHeight));
+    phones.forEach(function (ph) { ph.style.translate = '0 ' + (p * (ph.classList.contains('c') ? 12 : 24)).toFixed(1) + 'px'; });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+  move();
+})();
+(function () {
+  var dlg = document.getElementById('dlDlg');
+  var open = document.getElementById('dlOpen');
+  if (!dlg || !open || !dlg.showModal) return;
+  var wide = window.matchMedia('(min-width: 961px)');
+  open.addEventListener('click', function (e) {
+    if (!wide.matches) return;
+    e.preventDefault();
+    dlg.showModal();
+    dlg.focus();
+  });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) dlg.close();
+  });
+  dlg.querySelector('[data-dlg-close]').addEventListener('click', function () {
+    dlg.close();
+  });
 })();
