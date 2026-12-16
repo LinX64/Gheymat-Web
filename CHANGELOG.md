@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.40 — 2026-12-16
+
+### Changed
+- Data API pages: JSON and code samples are colour-coded (keys, strings, numbers) so they are easier to read.
+
 ## 2.0.39 — 2026-12-16
 
 ### Changed
