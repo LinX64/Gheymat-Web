@@ -823,13 +823,13 @@ def head_html(lang, page, faq):
     return "\n".join(L) + "\n"
 
 
-CODE_BLOCK = re.compile(r'(<pre dir="ltr"><code>)(.+?)(</code></pre>)', re.S)
-CODE_TOKEN = re.compile(r'("(?:[^"\\\n]|\\.)*")(\s*:)?|(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])|\b(?:true|false|null)\b')
+CODE_BLOCK = re.compile(r'(<pre dir="ltr"><code>)([^<]+)(</code></pre>)')
+CODE_TOKEN = re.compile(r'("(?:[^"\\\n]|\\.)*")(\s*:)?|(?<![\w.])-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(?![\w.])|\b(?:true|false|null)\b')
 
 
 def colour_code(m):
     text = html.unescape(m.group(2))
-    is_json = text.lstrip().startswith("{")
+    is_json = text.lstrip().startswith(("{", "["))
     out = []
     pos = 0
     for t in CODE_TOKEN.finditer(text):
