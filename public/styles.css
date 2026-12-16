@@ -497,6 +497,10 @@ html[dir="rtl"] .cbar span { animation-name: cbar-rtl; }
 :root[data-theme="dark"] img.on-dark { display: block; }
 :root[data-theme="dark"] img.on-light { display: none; }
 
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) picture:has(> img.on-dark) { display: none; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) picture:has(> img.on-light) { display: none; } }
+:root[data-theme="light"] picture:has(> img.on-dark), :root[data-theme="dark"] picture:has(> img.on-light) { display: none; }
+
 html[lang="fa"] ol { list-style-type: persian; }
 
 /* Apple Watch Ultra-style case (CSS only). .ultra = size container + crown guard and crown on the right;
@@ -794,6 +798,6 @@ dialog.mdlg.pglass::backdrop { background: color-mix(in srgb, var(--dialogDim) 6
 }
 :root[data-theme="dark"] :is(.fcard, .fts-feat) { --shotGround: #0e0e10; }
 :root[data-theme="dark"] :is(.fcard.g0, .fts-feat.g0) { --shotGround: #0a0a0b; }
-:is(.fcard-img, .fts-feat) img[src*="fx/favourites"], :is(.fcard-img, .fts-feat) img[src*="fx/convert"], :is(.fcard-img, .fts-feat) img[src*="fx/ask"], :is(.fcard-img, .fts-feat) img[src*="fx/themes"], :is(.fcard-img, .fts-feat) img[src*="fx/history"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+:is(.fcard-img, .fts-feat) img:is([src*="fx/favourites."], [src*="fx/light/favourites."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/convert."], [src*="fx/light/convert."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/ask."], [src*="fx/light/ask."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/themes."], [src*="fx/light/themes."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/history."], [src*="fx/light/history."]) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
 .fcards-more { display: flex; justify-content: center; margin: 28px 0 0; }
 html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
