@@ -536,7 +536,7 @@ class Rewriter(HTMLParser):
             def themed(src, cls):
                 own = [(k, v) for k, v in attrs if k not in ("src", "class", "height") and not (k == "fetchpriority" and cls == "on-dark")]
                 return [("class", (d.get("class", "") + " " + cls).strip()), ("src", src)] + own
-            return self.rewrite(tag, themed(d["src"], "on-dark"), raw, selfclose) + self.rewrite(tag, themed(light, "on-light"), raw, selfclose)
+            return self.rewrite(tag, themed(light, "on-light"), raw, selfclose) + self.rewrite(tag, themed(d["src"], "on-dark"), raw, selfclose)
         new = []
         changed = False
         for k, v in attrs:
