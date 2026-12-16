@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.28 — 2026-12-16
+
+### Fixed
+- Footer links are text only: Compare apps no longer shows a large black icon and wraps onto two lines.
+
 ## 2.0.27 — 2026-12-16
 
 ### Changed
