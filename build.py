@@ -102,6 +102,14 @@ META = {
         "en": {"title": "Gheymat AI Privacy Policy", "desc": "How Gheymat AI handles your data: what the app and this website collect, what stays on your device, and how to contact us with privacy questions."},
         "fa": {"title": "قیمت: سیاست حریم خصوصی", "desc": "اپ «قیمت» با داده‌های شما چطور رفتار می‌کند: اپ و این سایت چه چیزی جمع می‌کنند، چه چیزی روی دستگاه شما می‌ماند و چطور با ما تماس بگیرید."},
     },
+    "api": {
+        "en": {"title": "Gheymat data API: Iran rates, history and forecasts", "desc": "A key-protected JSON API with Gheymat's combined rates, cross-rates, history and next-week estimates. Three tiers with daily request limits and card checkout."},
+        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با کلید اختصاصی و خروجی JSON برای نرخ‌های ترکیبی، نرخ‌های متقاطع، تاریخچه و برآورد هفته بعد «قیمت». سه پلن با سقف درخواست روزانه و پرداخت با کارت."},
+    },
+    "api-success": {
+        "en": {"title": "Your Gheymat API key", "desc": "Your payment is confirmed. Copy your Gheymat data API key now: it is shown only once."},
+        "fa": {"title": "کلید API شما | قیمت", "desc": "پرداخت شما تأیید شد. کلید API داده «قیمت» را همین حالا کپی کنید؛ فقط یک بار نشان داده می‌شود."},
+    },
     "terms": {
         "en": {"title": "Gheymat AI Terms of Use", "desc": "Terms of use for Gheymat AI and Gheymat Pro: how to use the app and its prices, subscriptions, limits of liability and how to contact us about the terms."},
         "fa": {"title": "قیمت: شرایط استفاده", "desc": "شرایط استفاده از اپ «قیمت» و قیمت پرو: نحوه استفاده از اپ و قیمت‌ها، اشتراک، محدودیت مسئولیت و راه تماس با ما درباره این شرایط."},
@@ -175,6 +183,8 @@ TRANSLATED_META = {
         "widgets": {"title": "Gheymat KI: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
         "about": {"title": "Über Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat KI gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
         "privacy": {"title": "Gheymat KI Datenschutzerklärung", "desc": "Wie Gheymat KI mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
+        "api": {"title": "Gheymat Daten-API: Kurse, Verlauf, Prognosen", "desc": "Schlüsselgeschützte JSON-API mit kombinierten Kursen, Kreuzkursen, Verlauf und Prognosen für die nächste Woche. Drei Stufen mit Tageslimit, Zahlung per Karte."},
+        "api-success": {"title": "Ihr Gheymat-API-Schlüssel", "desc": "Ihre Zahlung ist bestätigt. Kopieren Sie jetzt Ihren Schlüssel für die Gheymat-Daten-API: Er wird nur einmal angezeigt."},
         "terms": {"title": "Gheymat KI Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat KI und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
         "support": {"title": "Gheymat KI Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat KI: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
         "delete-account": {"title": "Gheymat KI-Konto löschen", "desc": "So löschen Sie Ihr Gheymat KI-Konto und seine Daten: in der App unter Profile oder per Anfrage im Web. Was gelöscht wird, was bleibt und wie lange es dauert."},
@@ -198,6 +208,8 @@ TRANSLATED_META = {
         "widgets": {"title": "Gheymat AI: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
         "about": {"title": "Gheymat AI hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat AI neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
         "privacy": {"title": "Gheymat AI Gizlilik Politikası", "desc": "Gheymat AI verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
+        "api": {"title": "Gheymat veri API'si: kurlar, geçmiş, tahminler", "desc": "Gheymat'ın birleşik kurlarını, çapraz kurlarını, geçmişini ve gelecek hafta tahminlerini sunan anahtarlı JSON API. Günlük istek sınırlı üç plan ve kartla ödeme."},
+        "api-success": {"title": "Gheymat API anahtarınız", "desc": "Ödemeniz onaylandı. Gheymat veri API anahtarınızı şimdi kopyalayın: yalnızca bir kez gösterilir."},
         "terms": {"title": "Gheymat AI Kullanım Koşulları", "desc": "Gheymat AI ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
         "support": {"title": "Gheymat AI destek: yardım, SSS ve iletişim", "desc": "Gheymat AI yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destek iletişimi."},
         "delete-account": {"title": "Gheymat AI hesabınızı silin", "desc": "Gheymat AI hesabınızı ve verilerini silme: uygulamada Profile bölümünden ya da web üzerinden talep ederek. Nelerin silindiği, nelerin kaldığı ve süre."},
@@ -217,7 +229,7 @@ for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("features", "pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
+for _p in ("api", "api-success", "features", "pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -420,6 +432,7 @@ ATTRS = {
 }
 
 def page_path(lang, page):
+    page = ROUTES.get(page, page)
     if lang == "en":
         return "/" if page == "index" else "/" + page
     return "/%s/" % lang if page == "index" else "/%s/%s" % (lang, page)
@@ -430,7 +443,7 @@ def page_url(lang, page):
 
 
 def out_file(lang, page):
-    return ("" if lang == "en" else lang + "/") + page + ".html"
+    return ("" if lang == "en" else lang + "/") + ROUTES.get(page, page) + ".html"
 
 
 def read(path):
@@ -465,8 +478,11 @@ def have_widgets():
     return all(os.path.exists(os.path.join(PUBLIC, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
+PAGES = ["index", "pro", "api", "api-success", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
 POST = "how-to-read-the-ai-brief"
+NOINDEX = ("api-success",)
+ROUTES = {"api-success": "api/success"}
+INDEXED = [p for p in PAGES if p not in NOINDEX]
 FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
 
 
@@ -511,6 +527,7 @@ class Rewriter(HTMLParser):
         if path == "/":
             return page_path(self.lang, "index") + sep + frag
         name = path.lstrip("/")
+        name = {v: k for k, v in ROUTES.items()}.get(name, name)
         if path.startswith("/") and name in PAGES and name != "index":
             return page_path(self.lang, name) + sep + frag
         raise ValueError("unhandled href " + href)
@@ -769,7 +786,7 @@ def head_html(lang, page, faq):
     for _l in LANGS:
         a('<link rel="alternate" hreflang="%s" href="%s">' % (_l, page_url(_l, page)))
     a('<link rel="alternate" hreflang="x-default" href="%s">' % page_url("en", page))
-    a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "index, follow"))
+    a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "noindex, nofollow" if page in NOINDEX else "index, follow"))
     a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
     a('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">')
     a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b">')
@@ -781,7 +798,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=134">')
+    a('<link rel="stylesheet" href="/styles.css?v=135">')
     return "\n".join(L) + "\n"
 
 
@@ -812,7 +829,7 @@ def sitemap():
     L = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for lang in LANGS:
-        for page in PAGES:
+        for page in INDEXED:
             L.append("  <url>")
             L.append("    <loc>%s</loc>" % page_url(lang, page))
             L.append("    <lastmod>%s</lastmod>" % lastmod("pages/" + page + ".html"))
@@ -833,12 +850,14 @@ def build(out):
     os.makedirs(out)
     for _l in LANGS[1:]:
         os.makedirs(os.path.join(out, _l))
+    for _l in LANGS:
+        os.makedirs(os.path.join(out, "" if _l == "en" else _l, "api"))
     widgets = have_widgets()
     for lang in LANGS:
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
-    for name in ("site.js", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("site.js", "api.js", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
     with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
         css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
@@ -1064,15 +1083,15 @@ def check(out):
     sm = os.path.join(out, "sitemap.xml")
     if os.path.isfile(sm):
         x = open(sm, encoding="utf-8").read()
-        if x.count("<loc>") != len(LANGS) * len(PAGES) or x.count("<xhtml:link") != len(LANGS) * (len(LANGS) + 1) * len(PAGES):
-            errs.append("sitemap.xml: expected %d urls with alternates" % (len(LANGS) * len(PAGES)))
+        if x.count("<loc>") != len(LANGS) * len(INDEXED) or x.count("<xhtml:link") != len(LANGS) * (len(LANGS) + 1) * len(INDEXED):
+            errs.append("sitemap.xml: expected %d urls with alternates" % (len(LANGS) * len(INDEXED)))
         for lang in LANGS:
-            for page in PAGES:
+            for page in INDEXED:
                 if "<loc>%s</loc>" % page_url(lang, page) not in x:
                     errs.append("sitemap.xml: missing " + page_url(lang, page))
     else:
         errs.append("sitemap.xml missing")
-    for name in ("styles.css", "site.js", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("styles.css", "site.js", "api.js", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
     if errs:
