@@ -92,22 +92,30 @@
       sayS('err', m0.bad);
     } else {
       sayS('', m0.claiming);
-      window.history.replaceState(null, '', window.location.pathname);
-      request(API + '/v1/checkout/claim?session_id=' + encodeURIComponent(id), { method: 'GET' }).then(function (x) {
-        var m = text();
-        if (x.s === 200 && typeof x.j.key === 'string' && x.j.key) {
-          sKey.textContent = x.j.key;
-          sCurl.textContent = 'curl -H "Authorization: Bearer ' + x.j.key + '" ' + API + '/v1/rates';
-          keyBox.hidden = false;
-          sayS('ok', m.ready);
-          return;
-        }
-        sLead.hidden = true;
-        sayS('err', m[claimErrors[x.j.error] || 'failClaim']);
-      }).catch(function () {
-        sLead.hidden = true;
-        sayS('err', text().failClaim);
-      });
+      var transient = { 402: 1, 429: 1, 503: 1 };
+      var delays = [2000, 4000, 8000, 15000];
+      var attempt = function (n) {
+        request(API + '/v1/checkout/claim?session_id=' + encodeURIComponent(id), { method: 'GET' }).then(function (x) {
+          var m = text();
+          if (x.s === 200 && typeof x.j.key === 'string' && x.j.key) {
+            window.history.replaceState(null, '', window.location.pathname);
+            sKey.textContent = x.j.key;
+            sCurl.textContent = 'curl -H "Authorization: Bearer ' + x.j.key + '" ' + API + '/v1/rates';
+            keyBox.hidden = false;
+            sayS('ok', m.ready);
+            return;
+          }
+          if (transient[x.s] && n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
+          if (!transient[x.s]) window.history.replaceState(null, '', window.location.pathname);
+          sLead.hidden = true;
+          sayS('err', m[claimErrors[x.j.error] || 'failClaim']);
+        }).catch(function () {
+          if (n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
+          sLead.hidden = true;
+          sayS('err', text().failClaim);
+        });
+      };
+      attempt(0);
       sCopy.addEventListener('click', function () {
         var m = text();
         var value = sKey.textContent;
