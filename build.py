@@ -819,7 +819,7 @@ def head_html(lang, page, faq):
     a('<link rel="stylesheet" href="/styles.css?v=141">')
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
-        a('<link rel="stylesheet" href="/swagger-theme.css?v=1">')
+        a('<link rel="stylesheet" href="/swagger-theme.css?v=2">')
     return "\n".join(L) + "\n"
 
 
