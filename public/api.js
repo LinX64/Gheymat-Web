@@ -1,0 +1,215 @@
+(function () {
+  'use strict';
+  var API = 'https://data.gheymatapp.com';
+  var root = document.documentElement;
+  var emailRe = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+  var msgs = {
+    en: { sending: 'Opening checkout…', needEmail: 'Enter your email.', email: 'That email looks wrong.', consent: 'Accept the terms to continue.', limit: 'Too many attempts. Try again later.', fail: 'Something went wrong. Please try again.', claiming: 'Creating your key…', ready: 'Your key is ready.', copied: 'Copied.', copyFail: 'Copy failed. Select the key and copy it by hand.', used: 'This key was already shown. If you lost it, contact support.', unpaid: 'Payment is not confirmed yet. Wait a moment and reload this page.', canceled: 'This subscription is cancelled, so no key was issued.', bad: 'This link is not valid.', failClaim: 'We could not create your key. Reload this page, or contact support.', badInput: 'Check your email and plan, then try again.', origin: 'Open this page on gheymatapp.com to continue.', tooLong: 'Your note is too long. Shorten it and try again.', unavailable: 'The service is temporarily unavailable. Try again in a few minutes.', unknown: 'We could not find this payment. Check the link or contact support.', forbidden: 'This key can only be shown in the browser where you started checkout. If you switched browsers, contact support.' },
+    fa: { sending: 'در حال باز کردن صفحه پرداخت…', needEmail: 'ایمیل‌تان را وارد کنید.', email: 'ایمیل درست نیست.', consent: 'برای ادامه شرایط را بپذیرید.', limit: 'تلاش‌های زیاد. بعداً دوباره امتحان کنید.', fail: 'مشکلی پیش آمد. دوباره تلاش کنید.', claiming: 'در حال ساخت کلید شما…', ready: 'کلید شما آماده است.', copied: 'کپی شد.', copyFail: 'کپی نشد. کلید را انتخاب و دستی کپی کنید.', used: 'این کلید قبلاً نشان داده شده. اگر گمش کرده‌اید، با پشتیبانی تماس بگیرید.', unpaid: 'پرداخت هنوز تأیید نشده. کمی صبر کنید و صفحه را دوباره باز کنید.', canceled: 'این اشتراک لغو شده، پس کلیدی صادر نشد.', bad: 'این پیوند معتبر نیست.', failClaim: 'نتوانستیم کلید شما را بسازیم. صفحه را دوباره باز کنید یا با پشتیبانی تماس بگیرید.', badInput: 'ایمیل و پلن را بررسی کنید و دوباره تلاش کنید.', origin: 'برای ادامه این صفحه را در gheymatapp.com باز کنید.', tooLong: 'توضیحتان خیلی بلند است. کوتاهش کنید و دوباره تلاش کنید.', unavailable: 'سرویس موقتاً در دسترس نیست. چند دقیقه بعد دوباره تلاش کنید.', unknown: 'این پرداخت پیدا نشد. پیوند را بررسی کنید یا با پشتیبانی تماس بگیرید.', forbidden: 'این کلید فقط در مرورگری نشان داده می‌شود که پرداخت را در آن شروع کرده‌اید. اگر مرورگر را عوض کرده‌اید، با پشتیبانی تماس بگیرید.' },
+    de: { sending: 'Zahlungsseite wird geöffnet…', needEmail: 'Geben Sie Ihre E-Mail-Adresse ein.', email: 'Die E-Mail-Adresse sieht falsch aus.', consent: 'Akzeptieren Sie die Bedingungen, um fortzufahren.', limit: 'Zu viele Versuche. Versuchen Sie es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal.', claiming: 'Ihr Schlüssel wird erstellt…', ready: 'Ihr Schlüssel ist bereit.', copied: 'Kopiert.', copyFail: 'Kopieren fehlgeschlagen. Markieren Sie den Schlüssel und kopieren Sie ihn von Hand.', used: 'Dieser Schlüssel wurde bereits angezeigt. Bei Verlust wenden Sie sich an den Support.', unpaid: 'Die Zahlung ist noch nicht bestätigt. Warten Sie kurz und laden Sie die Seite neu.', canceled: 'Dieses Abonnement ist gekündigt, daher wurde kein Schlüssel ausgestellt.', bad: 'Dieser Link ist ungültig.', failClaim: 'Wir konnten Ihren Schlüssel nicht erstellen. Laden Sie die Seite neu oder wenden Sie sich an den Support.', badInput: 'Prüfen Sie E-Mail und Stufe und versuchen Sie es noch einmal.', origin: 'Öffnen Sie diese Seite auf gheymatapp.com, um fortzufahren.', tooLong: 'Ihr Hinweis ist zu lang. Kürzen Sie ihn und versuchen Sie es noch einmal.', unavailable: 'Der Dienst ist vorübergehend nicht verfügbar. Versuchen Sie es in einigen Minuten noch einmal.', unknown: 'Wir konnten diese Zahlung nicht finden. Prüfen Sie den Link oder wenden Sie sich an den Support.', forbidden: 'Dieser Schlüssel kann nur in dem Browser angezeigt werden, in dem Sie die Zahlung gestartet haben. Bei einem Browserwechsel wenden Sie sich an den Support.' },
+    tr: { sending: 'Ödeme sayfası açılıyor…', needEmail: 'E-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', consent: 'Devam etmek için koşulları kabul edin.', limit: 'Çok fazla deneme. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.', claiming: 'Anahtarınız oluşturuluyor…', ready: 'Anahtarınız hazır.', copied: 'Kopyalandı.', copyFail: 'Kopyalanamadı. Anahtarı seçip elle kopyalayın.', used: 'Bu anahtar daha önce gösterildi. Kaybettiyseniz destekle iletişime geçin.', unpaid: 'Ödeme henüz onaylanmadı. Biraz bekleyip sayfayı yeniden yükleyin.', canceled: 'Bu abonelik iptal edildi, bu yüzden anahtar verilmedi.', bad: 'Bu bağlantı geçerli değil.', failClaim: 'Anahtarınız oluşturulamadı. Sayfayı yeniden yükleyin veya destekle iletişime geçin.', badInput: 'E-postanızı ve planı kontrol edip tekrar deneyin.', origin: 'Devam etmek için bu sayfayı gheymatapp.com üzerinde açın.', tooLong: 'Notunuz çok uzun. Kısaltıp tekrar deneyin.', unavailable: 'Hizmet geçici olarak kullanılamıyor. Birkaç dakika sonra tekrar deneyin.', unknown: 'Bu ödeme bulunamadı. Bağlantıyı kontrol edin veya destekle iletişime geçin.', forbidden: 'Bu anahtar yalnızca ödemeyi başlattığınız tarayıcıda gösterilebilir. Tarayıcı değiştirdiyseniz destekle iletişime geçin.' }
+  };
+  var checkoutErrors = { bad_request: 'badInput', forbidden_origin: 'origin', method_not_allowed: 'fail', payload_too_large: 'tooLong', too_many_requests: 'limit', data_unavailable: 'unavailable' };
+  var claimErrors = { bad_request: 'bad', forbidden_origin: 'origin', method_not_allowed: 'failClaim', unknown_session: 'unknown', payment_required: 'unpaid', not_active: 'canceled', already_claimed: 'used', forbidden: 'forbidden', too_many_requests: 'limit', data_unavailable: 'unavailable' };
+  var NONCE_KEY = 'gheymat_claim_nonce';
+  function newNonce() {
+    var bytes = new Uint8Array(32);
+    window.crypto.getRandomValues(bytes);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return window.btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function storeNonce(n) { try { window.sessionStorage.setItem(NONCE_KEY, n); } catch (err) { return false; } return true; }
+  function readNonce() { try { return window.sessionStorage.getItem(NONCE_KEY) || ''; } catch (err) { return ''; } }
+  var SESSION_KEY = 'gheymat_claim_session';
+  function readSession() { try { return window.sessionStorage.getItem(SESSION_KEY) || ''; } catch (err) { return ''; } }
+  function keepClaimState(id) {
+    try { window.sessionStorage.setItem(SESSION_KEY, id); } catch (err) { }
+    window.history.replaceState(null, '', window.location.pathname);
+  }
+  function clearClaimState() {
+    try { window.sessionStorage.removeItem(NONCE_KEY); window.sessionStorage.removeItem(SESSION_KEY); } catch (err) { }
+    window.history.replaceState(null, '', window.location.pathname);
+  }
+  function text() { return msgs[root.getAttribute('data-lang')] || msgs.en; }
+  function request(url, options) {
+    var ctl = 'AbortController' in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    options.signal = ctl ? ctl.signal : undefined;
+    return fetch(url, options).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) { return { s: r.status, j: j || {} }; });
+    }).then(function (x) { clearTimeout(timer); return x; }, function (e) { clearTimeout(timer); throw e; });
+  }
+
+  var form = document.getElementById('apiForm');
+  if (form) {
+    var busy = false;
+    var status = document.getElementById('aStatus');
+    var bar = document.getElementById('aBar');
+    var btn = document.getElementById('aSend');
+    var btnHtml = btn.innerHTML;
+    var say = function (kind, t) { status.textContent = t; status.className = 'cstatus' + (kind ? ' ' + kind : ''); };
+    var fieldError = function (el, id, t) {
+      document.getElementById(id).textContent = t || '';
+      if (t) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    };
+    var setBusy = function (on, label) {
+      busy = on;
+      btn.disabled = on;
+      bar.hidden = !on;
+      if (on) form.setAttribute('aria-busy', 'true'); else form.removeAttribute('aria-busy');
+      btn.innerHTML = on && label ? '<span>' + label + '</span>' : btnHtml;
+    };
+    form.email.addEventListener('input', function () { fieldError(form.email, 'aEmailErr', ''); });
+    form.consent.addEventListener('change', function () { fieldError(form.consent, 'aConsentErr', ''); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var m = text();
+      var email = form.email.value.trim();
+      var tier = form.querySelector('input[name="tier"]:checked');
+      var emailErr = !email ? m.needEmail : !emailRe.test(email) ? m.email : '';
+      var consentErr = form.consent.checked ? '' : m.consent;
+      fieldError(form.email, 'aEmailErr', emailErr);
+      fieldError(form.consent, 'aConsentErr', consentErr);
+      if (emailErr || consentErr || !tier) { say('', ''); (emailErr ? form.email : form.consent).focus(); return; }
+      var nonce = newNonce();
+      var body = { email: email, tier: tier.value, nonce: nonce };
+      var use = form.useCase.value.trim();
+      if (use) body.useCase = use;
+      say('', '');
+      setBusy(true, m.sending);
+      request(API + '/v1/checkout', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (x) {
+        var url = x.s === 200 && typeof x.j.url === 'string' ? x.j.url : '';
+        var host = '';
+        try { var u = new URL(url); host = u.protocol === 'https:' ? u.hostname : ''; } catch (err) { host = ''; }
+        if (host === 'stripe.com' || host.slice(-11) === '.stripe.com') {
+          if (!storeNonce(nonce)) { setBusy(false); say('err', m.fail); return; }
+          window.location.assign(url);
+          return;
+        }
+        setBusy(false);
+        var kind = checkoutErrors[x.j.error];
+        say('err', m[kind || 'fail']);
+      }).catch(function () {
+        setBusy(false);
+        say('err', m.fail);
+      });
+    });
+  }
+
+  var keyBox = document.getElementById('sKeyBox');
+  if (keyBox) {
+    var sStatus = document.getElementById('sStatus');
+    var sLead = document.getElementById('sLead');
+    var sKey = document.getElementById('sKey');
+    var sCurl = document.getElementById('sCurl');
+    var sCopy = document.getElementById('sCopy');
+    var sayS = function (kind, t) { sStatus.textContent = t; sStatus.className = 'cstatus' + (kind ? ' ' + kind : ''); };
+    var m0 = text();
+    var id = new URLSearchParams(window.location.search).get('session_id') || readSession();
+    var nonce = readNonce();
+    if (!/^cs_[A-Za-z0-9_]{8,200}$/.test(id) || !/^[A-Za-z0-9_-]{43}$/.test(nonce)) {
+      clearClaimState();
+      sLead.hidden = true;
+      sayS('err', m0.bad);
+    } else {
+      sayS('', m0.claiming);
+      var settled = { 200: 1, 400: 1, 403: 1, 404: 1, 409: 1, 410: 1 };
+      var delays = [2000, 4000, 8000, 15000];
+      var giveUp = function (t, retryable) {
+        if (retryable) keepClaimState(id); else clearClaimState();
+        sLead.hidden = true;
+        sayS('err', t);
+      };
+      var attempt = function (n) {
+        request(API + '/v1/checkout/claim', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ session_id: id, nonce: nonce })
+        }).then(function (x) {
+          var m = text();
+          if (x.s === 200 && typeof x.j.key === 'string' && x.j.key) {
+            clearClaimState();
+            sKey.textContent = x.j.key;
+            sCurl.textContent = 'curl -H "Authorization: Bearer ' + x.j.key + '" ' + API + '/v1/rates';
+            keyBox.hidden = false;
+            sayS('ok', m.ready);
+            return;
+          }
+          if (!settled[x.s] && n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
+          giveUp(m[claimErrors[x.j.error] || 'failClaim'], !settled[x.s]);
+        }).catch(function () {
+          if (n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
+          giveUp(text().failClaim, true);
+        });
+      };
+      attempt(0);
+      sCopy.addEventListener('click', function () {
+        var m = text();
+        var value = sKey.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(function () { sayS('ok', m.copied); }, function () { sayS('err', m.copyFail); });
+        } else {
+          sayS('err', m.copyFail);
+        }
+      });
+    }
+  }
+  var copyLabels = { en: ['Copy', 'Copied', 'Copy failed'], fa: ['کپی', 'کپی شد', 'کپی نشد'], de: ['Kopieren', 'Kopiert', 'Fehlgeschlagen'], tr: ['Kopyala', 'Kopyalandı', 'Kopyalanamadı'] };
+  var copyButtons = [];
+  var copyLive = null;
+  function copyLabel(i) { return (copyLabels[root.getAttribute('data-lang')] || copyLabels.en)[i]; }
+  function copyName(b) { b.textContent = copyLabel(0); b.setAttribute('aria-label', copyLabel(0) + ': ' + b.getAttribute('data-hint')); }
+  Array.prototype.forEach.call(document.querySelectorAll('.api.pg pre'), function (pre) {
+    var code = pre.querySelector('code');
+    if (!code) return;
+    if (!copyLive) {
+      copyLive = document.createElement('span');
+      copyLive.className = 'sr';
+      copyLive.setAttribute('role', 'status');
+      document.body.appendChild(copyLive);
+    }
+    var box = document.createElement('div');
+    box.className = 'codebox';
+    pre.parentNode.insertBefore(box, pre);
+    box.appendChild(pre);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copybtn';
+    b.setAttribute('data-hint', code.textContent.split('\n')[0].slice(0, 40));
+    copyName(b);
+    b.addEventListener('click', function () {
+      var done = function (ok) {
+        b.textContent = copyLabel(ok ? 1 : 2);
+        copyLive.textContent = copyLabel(ok ? 1 : 2);
+        setTimeout(function () { b.textContent = copyLabel(0); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code.textContent).then(function () { done(true); }, function () { done(false); });
+      } else {
+        done(false);
+      }
+    });
+    pre.classList.add('hascopy');
+    box.appendChild(b);
+    copyButtons.push(b);
+  });
+  if (copyButtons.length && 'MutationObserver' in window) {
+    new MutationObserver(function () {
+      copyButtons.forEach(copyName);
+    }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tc .pick[data-tier]'), function (a) {
+    a.addEventListener('click', function () {
+      var r = document.querySelector('input[name="tier"][value="' + a.getAttribute('data-tier') + '"]');
+      if (r) r.checked = true;
+      var email = document.getElementById('aEmail');
+      if (email) setTimeout(function () { email.focus({ preventScroll: true }); }, 400);
+    });
+  });
+})();
