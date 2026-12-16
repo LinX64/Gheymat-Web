@@ -96,3 +96,4 @@
   .swg .swagger-ui .scheme-container { padding: 12px; }
   .swg .swagger-ui .table-container { overflow-x: auto; }
 }
+.swg .swagger-ui .servers select { -webkit-appearance: none; appearance: none; min-width: 0; padding: 0; border: 0; background: none; font-weight: 500; pointer-events: none; }
