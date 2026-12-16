@@ -258,20 +258,18 @@ WIDGETS = {"wg-small": ("widgets-small", (48, 303, 522, 769)), "wg-medium": ("wi
 WIDGET_RADIUS = 66
 
 
-def widget(raw_path, box, edge):
+def widget(raw_path, box):
     im = Image.open(raw_path).convert("RGBA").crop(box)
     mask = Image.new("L", im.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=WIDGET_RADIUS, fill=255)
     im.putalpha(mask)
-    if edge:
-        ImageDraw.Draw(im).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=WIDGET_RADIUS, outline=edge, width=2)
     return im
 
 
 def widgets():
     for stem, (name, box) in WIDGETS.items():
-        save(widget(EN_RAW / (name + "-dark.png"), box, None), stem, REPO / "public/img", exact=True)
-        save(widget(LIGHT_RAW / "widgets" / (name + "-light.png"), box, (226, 226, 231, 255)), stem, REPO / "public/img/light", exact=True)
+        save(widget(EN_RAW / (name + "-dark.png"), box), stem, REPO / "public/img", exact=True)
+        save(widget(LIGHT_RAW / "widgets" / (name + "-light.png"), box), stem, REPO / "public/img/light", exact=True)
 
 
 def main():
