@@ -742,7 +742,7 @@ def head_html(lang, page, faq):
     a = L.append
     a('<meta charset="utf-8">')
     a('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
-    a('<script src="/theme.js?v=10"></script>')
+    a('<script src="/theme.js?v=11"></script>')
     a("<title>%s</title>" % e(m["title"]))
     a('<meta name="description" content="%s">' % e(m["desc"], quote=True))
     a('<meta property="og:title" content="%s">' % e(m["ogt"], quote=True))
