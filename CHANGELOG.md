@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.27 — 2026-12-16
+
+### Changed
+- Larger icons: card, feature and tile icons are 56px with 28px symbols; the Pro list, badges and compare page icons grow to match.
+
 ## 2.0.26 — 2026-12-16
 
 ### Added
