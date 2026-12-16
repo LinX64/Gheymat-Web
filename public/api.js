@@ -21,8 +21,14 @@
   }
   function storeNonce(n) { try { window.sessionStorage.setItem(NONCE_KEY, n); } catch (err) { return false; } return true; }
   function readNonce() { try { return window.sessionStorage.getItem(NONCE_KEY) || ''; } catch (err) { return ''; } }
+  var SESSION_KEY = 'gheymat_claim_session';
+  function readSession() { try { return window.sessionStorage.getItem(SESSION_KEY) || ''; } catch (err) { return ''; } }
+  function keepClaimState(id) {
+    try { window.sessionStorage.setItem(SESSION_KEY, id); } catch (err) { }
+    window.history.replaceState(null, '', window.location.pathname);
+  }
   function clearClaimState() {
-    try { window.sessionStorage.removeItem(NONCE_KEY); } catch (err) { }
+    try { window.sessionStorage.removeItem(NONCE_KEY); window.sessionStorage.removeItem(SESSION_KEY); } catch (err) { }
     window.history.replaceState(null, '', window.location.pathname);
   }
   function text() { return msgs[root.getAttribute('data-lang')] || msgs.en; }
@@ -68,7 +74,6 @@
       fieldError(form.consent, 'aConsentErr', consentErr);
       if (emailErr || consentErr || !tier) { say('', ''); (emailErr ? form.email : form.consent).focus(); return; }
       var nonce = newNonce();
-      if (!storeNonce(nonce)) { say('err', m.fail); return; }
       var body = { email: email, tier: tier.value, nonce: nonce };
       var use = form.useCase.value.trim();
       if (use) body.useCase = use;
@@ -82,7 +87,11 @@
         var url = x.s === 200 && typeof x.j.url === 'string' ? x.j.url : '';
         var host = '';
         try { var u = new URL(url); host = u.protocol === 'https:' ? u.hostname : ''; } catch (err) { host = ''; }
-        if (host === 'stripe.com' || host.slice(-11) === '.stripe.com') { window.location.assign(url); return; }
+        if (host === 'stripe.com' || host.slice(-11) === '.stripe.com') {
+          if (!storeNonce(nonce)) { setBusy(false); say('err', m.fail); return; }
+          window.location.assign(url);
+          return;
+        }
         setBusy(false);
         var kind = checkoutErrors[x.j.error];
         say('err', m[kind || 'fail']);
@@ -102,7 +111,7 @@
     var sCopy = document.getElementById('sCopy');
     var sayS = function (kind, t) { sStatus.textContent = t; sStatus.className = 'cstatus' + (kind ? ' ' + kind : ''); };
     var m0 = text();
-    var id = new URLSearchParams(window.location.search).get('session_id') || '';
+    var id = new URLSearchParams(window.location.search).get('session_id') || readSession();
     var nonce = readNonce();
     if (!/^cs_[A-Za-z0-9_]{8,200}$/.test(id) || !/^[A-Za-z0-9_-]{43}$/.test(nonce)) {
       clearClaimState();
@@ -112,8 +121,8 @@
       sayS('', m0.claiming);
       var settled = { 200: 1, 400: 1, 403: 1, 404: 1, 409: 1, 410: 1 };
       var delays = [2000, 4000, 8000, 15000];
-      var giveUp = function (t) {
-        clearClaimState();
+      var giveUp = function (t, retryable) {
+        if (retryable) keepClaimState(id); else clearClaimState();
         sLead.hidden = true;
         sayS('err', t);
       };
@@ -133,10 +142,10 @@
             return;
           }
           if (!settled[x.s] && n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
-          giveUp(m[claimErrors[x.j.error] || 'failClaim']);
+          giveUp(m[claimErrors[x.j.error] || 'failClaim'], !settled[x.s]);
         }).catch(function () {
           if (n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
-          giveUp(text().failClaim);
+          giveUp(text().failClaim, true);
         });
       };
       attempt(0);
