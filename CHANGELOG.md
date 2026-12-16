@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.34 — 2026-12-16
+
+### Fixed
+- The interactive API docs at `/api/docs` load Swagger UI again. The 2.0.33 version bump had dropped its scripts from the page; the build now fails if they are missing.
+
 ## 2.0.33 — 2026-12-16
 
 ### Fixed
