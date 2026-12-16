@@ -6,7 +6,7 @@ Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follo
 
 ### Added
 - Features page at /features with a Liquid Glass card for each reason and a close-up of each feature, plus an Alerts feature.
-- Home feature cards link to the Features page; the top menu and footer link to All features.
+- Home feature cards with an All features button under the grid; the top menu and footer link to All features.
 - Download dialog as Liquid Glass with one QR code and an App Store / Google Play switch.
 
 ### Changed
