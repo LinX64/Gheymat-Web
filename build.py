@@ -816,16 +816,39 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=145">')
+    a('<link rel="stylesheet" href="/styles.css?v=146">')
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=3">')
     return "\n".join(L) + "\n"
 
 
+CODE_BLOCK = re.compile(r'(<pre dir="ltr"><code>)(.+?)(</code></pre>)', re.S)
+CODE_TOKEN = re.compile(r'("(?:[^"\\\n]|\\.)*")(\s*:)?|(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])|\b(?:true|false|null)\b')
+
+
+def colour_code(m):
+    text = html.unescape(m.group(2))
+    is_json = text.lstrip().startswith("{")
+    out = []
+    pos = 0
+    for t in CODE_TOKEN.finditer(text):
+        if t.group(1):
+            cls, end = ("tk" if is_json and t.group(2) else "ts"), t.end(1)
+        elif not is_json:
+            continue
+        else:
+            cls, end = "tn", t.end()
+        out.append(html.escape(text[pos:t.start()]))
+        out.append('<span class="%s">%s</span>' % (cls, html.escape(text[t.start():end])))
+        pos = end
+    out.append(html.escape(text[pos:]))
+    return m.group(1) + "".join(out) + m.group(3)
+
+
 def render(lang, page, widgets):
     p = Rewriter(lang, page, widgets)
-    src = read(page + ".html")
+    src = CODE_BLOCK.sub(colour_code, read(page + ".html"))
     p.hero_done = "fetchpriority" in src
     p.feed(src)
     p.close()
