@@ -2,6 +2,13 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.30 — 2026-12-16
+
+### Changed
+- Screenshots follow the page theme: in light mode every app screenshot, feature close-up, widget and mockup is light, in dark mode it is dark. Apple Watch shots stay dark, as watchOS has no light mode.
+- Home feature cards and the features page panels follow the theme instead of staying dark.
+- Widgets page shows the current Small and Medium widgets, and the Lock Screen mockup follows the theme.
+
 ## 2.0.29 — 2026-12-16
 
 ### Fixed
