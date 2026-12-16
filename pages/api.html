@@ -77,7 +77,7 @@
       <p><span data-l="en">Send your key as a Bearer token. Use it from your servers only, never in a website or an app.</span><span data-l="fa">کلیدتان را به‌صورت Bearer token بفرستید. فقط از سرورهای خودتان استفاده کنید، نه در وب‌سایت یا اپ.</span><span data-l="de">Senden Sie Ihren Schlüssel als Bearer-Token. Nutzen Sie ihn nur von Ihren Servern, nie in einer Website oder App.</span><span data-l="tr">Anahtarınızı Bearer token olarak gönderin. Yalnızca sunucularınızdan kullanın, hiçbir zaman bir web sitesinde veya uygulamada değil.</span></p>
       <pre dir="ltr"><code>curl -H "Authorization: Bearer YOUR_KEY" \
   "https://data.gheymatapp.com/v1/rates/usd"</code></pre>
-      <p><span data-l="en">The response looks like this:</span><span data-l="fa">پاسخ این شکلی است:</span><span data-l="de">Die Antwort sieht so aus:</span><span data-l="tr">Yanıt şöyle görünür:</span></p>
+      <details class="resp"><summary><span data-l="en">Example response</span><span data-l="fa">نمونه پاسخ</span><span data-l="de">Beispielantwort</span><span data-l="tr">Örnek yanıt</span></summary>
       <pre dir="ltr"><code>{
   "updatedAt": "2026-01-15T08:00:00Z",
   "stale": false,
@@ -95,15 +95,8 @@
     "en": "US Dollar",
     "updatedAt": "2026-01-15T08:00:00Z"
   }
-}</code></pre>
+}</code></pre></details>
       <p class="fine"><span data-l="en">Sample values, not live prices. Fields are trimmed for brevity.</span><span data-l="fa">مقدارها نمونه‌اند، نه قیمت زنده. فیلدها برای کوتاهی خلاصه شده‌اند.</span><span data-l="de">Beispielwerte, keine Live-Preise. Felder sind der Kürze halber gekürzt.</span><span data-l="tr">Değerler örnektir, canlı fiyat değildir. Alanlar kısalık için kısaltılmıştır.</span></p>
-      <h3><span data-l="en">Endpoints</span><span data-l="fa">نقاط دسترسی</span><span data-l="de">Endpunkte</span><span data-l="tr">Uç noktalar</span></h3>
-      <ul class="eps">
-        <li><code dir="ltr">GET /v1/rates</code> <span data-l="en">all rates</span><span data-l="fa">همهٔ نرخ‌ها</span><span data-l="de">alle Kurse</span><span data-l="tr">tüm kurlar</span></li>
-        <li><code dir="ltr">GET /v1/rates/{code}</code> <span data-l="en">one rate by code</span><span data-l="fa">یک نرخ با کد</span><span data-l="de">ein Kurs nach Code</span><span data-l="tr">koda göre tek kur</span></li>
-        <li><code dir="ltr">GET /v1/history/{code}?days=30</code> <span data-l="en">daily history, with the number of days</span><span data-l="fa">تاریخچه روزانه، با تعداد روز</span><span data-l="de">Tagesverlauf, mit Anzahl der Tage</span><span data-l="tr">günlük geçmiş, gün sayısıyla</span></li>
-        <li><code dir="ltr">GET /v1/forecast/{code}</code> <span data-l="en">next-week estimate with a likely range</span><span data-l="fa">برآورد هفته بعد با بازهٔ محتمل</span><span data-l="de">Prognose für die nächste Woche mit wahrscheinlicher Spanne</span><span data-l="tr">olası aralıkla gelecek hafta tahmini</span></li>
-      </ul>
       <p><span data-l="en">Every field, error and limit is in the <a href="/api/reference">API reference</a>, with curl, Python and JavaScript examples. To send live requests from your browser, open the <a href="/api/docs">interactive docs</a>.</span><span data-l="fa">همهٔ فیلدها، خطاها و سقف‌ها در <a href="/api/reference">مرجع API</a> است، با نمونه‌های curl، Python و JavaScript. برای فرستادن درخواست زنده از مرورگر، <a href="/api/docs">مستندات تعاملی</a> را باز کنید.</span><span data-l="de">Jedes Feld, jeder Fehler und jedes Limit steht in der <a href="/api/reference">API-Referenz</a>, mit Beispielen in curl, Python und JavaScript. Für Live-Anfragen aus dem Browser öffnen Sie die <a href="/api/docs">interaktive Doku</a>.</span><span data-l="tr">Her alan, hata ve sınır, curl, Python ve JavaScript örnekleriyle <a href="/api/reference">API başvurusunda</a> yer alır. Tarayıcıdan canlı istek göndermek için <a href="/api/docs">etkileşimli belgeleri</a> açın.</span></p>
       <p><span data-l="en">Send your key in the header:</span><span data-l="fa">کلیدتان را در هدر بفرستید:</span><span data-l="de">Senden Sie Ihren Schlüssel im Header:</span><span data-l="tr">Anahtarınızı başlıkta gönderin:</span> <code dir="ltr">Authorization: Bearer &lt;key&gt;</code></p>
       <h2 id="tiers" class="tierhead"><span data-l="en">Tiers</span><span data-l="fa">پلن‌ها</span><span data-l="de">Stufen</span><span data-l="tr">Planlar</span></h2>

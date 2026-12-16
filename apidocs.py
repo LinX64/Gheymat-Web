@@ -330,7 +330,7 @@ def endpoint(spec, path, method, op):
         rows.append([th_row(code(dotted)), td(code(label)), td(esc_all(texts))])
     parts.append("<h4>%s</h4><p class=\"fine\">%s</p>%s" % (ui("response"), ui("ratesnote"), table([ui("field"), ui("type"), ui("desc")], rows, ui("response"))))
     parts.append("<h4>%s</h4>%s" % (ui("request"), tabs("t-" + oid, samples(path, op))))
-    parts.append("<h4>%s</h4><pre dir=\"ltr\"><code>%s</code></pre>" % (ui("example"), sample_json(success["example"])))
+    parts.append("<details class=\"resp\"><summary>%s</summary><pre dir=\"ltr\"><code>%s</code></pre></details>" % (ui("example"), sample_json(success["example"])))
     codes = []
     for status, err in error_rows(spec, op):
         codes.append("<li><code>%s</code> <code>%s</code></li>" % (status, err))
