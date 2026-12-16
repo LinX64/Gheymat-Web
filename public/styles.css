@@ -815,5 +815,5 @@ html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
 .pg .grid.two > :only-child { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
 .blk .fcard .fts-pro { align-self: center; }
 .pg pre { text-align: start; }
-@media (min-width: 1048px) { .pg .grid:not(.two):not(.three):not(.four) > :last-child:nth-child(4n+1):not(:only-child) { grid-column: 2 / 4; justify-self: center; width: calc(50% - 8px); } }
+@media (min-width: 1080px) { .pg .grid:not(.two):not(.three):not(.four) > :last-child:nth-child(4n+1):not(:only-child) { grid-column: 2 / 4; justify-self: center; width: calc(50% - 8px); } }
 @media (min-width: 900px) { .fts .fts-why { grid-template-columns: repeat(3, 1fr); } }
