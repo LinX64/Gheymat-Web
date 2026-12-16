@@ -92,7 +92,7 @@
       sayS('err', m0.bad);
     } else {
       sayS('', m0.claiming);
-      var transient = { 402: 1, 429: 1, 503: 1 };
+      var settled = { 200: 1, 400: 1, 404: 1, 409: 1, 410: 1 };
       var delays = [2000, 4000, 8000, 15000];
       var attempt = function (n) {
         request(API + '/v1/checkout/claim?session_id=' + encodeURIComponent(id), { method: 'GET' }).then(function (x) {
@@ -105,8 +105,8 @@
             sayS('ok', m.ready);
             return;
           }
-          if (transient[x.s] && n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
-          if (!transient[x.s]) window.history.replaceState(null, '', window.location.pathname);
+          if (!settled[x.s] && n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
+          if (settled[x.s]) window.history.replaceState(null, '', window.location.pathname);
           sLead.hidden = true;
           sayS('err', m[claimErrors[x.j.error] || 'failClaim']);
         }).catch(function () {
