@@ -786,8 +786,14 @@ dialog.mdlg.pglass::backdrop { background: color-mix(in srgb, var(--dialogDim) 6
 .fcard .fts-pro { align-self: flex-start; }
 .fcard h3 { margin: 0; font-size: 18px; font-weight: 600; }
 .fcard p { margin: 0; color: var(--sec); font-size: 15px; line-height: 1.5; }
-.fcard, .fts-feat { --shotGround: #0e0e10; --ink: #f5f5f7; --sec: #a1a1a6; --raised: #1a1a1d; color-scheme: dark; }
-.fcard.g0, .fts-feat.g0 { --shotGround: #0a0a0b; }
+.fcard, .fts-feat { --shotGround: #f7f7fa; }
+.fcard.g0, .fts-feat.g0 { --shotGround: #f2f2f7; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.fcard, .fts-feat) { --shotGround: #0e0e10; }
+  :root:not([data-theme="light"]) :is(.fcard.g0, .fts-feat.g0) { --shotGround: #0a0a0b; }
+}
+:root[data-theme="dark"] :is(.fcard, .fts-feat) { --shotGround: #0e0e10; }
+:root[data-theme="dark"] :is(.fcard.g0, .fts-feat.g0) { --shotGround: #0a0a0b; }
 :is(.fcard-img, .fts-feat) img[src*="fx/favourites"], :is(.fcard-img, .fts-feat) img[src*="fx/convert"], :is(.fcard-img, .fts-feat) img[src*="fx/ask"], :is(.fcard-img, .fts-feat) img[src*="fx/themes"], :is(.fcard-img, .fts-feat) img[src*="fx/history"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
 .fcards-more { display: flex; justify-content: center; margin: 28px 0 0; }
 html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
