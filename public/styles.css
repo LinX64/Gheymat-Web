@@ -295,10 +295,10 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .card ol { margin: 8px 0 0; padding-inline-start: 22px; color: var(--sec); display: grid; gap: 8px; }
 .card.row { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: start; }
 .card.row .ico { grid-row: span 2; } .card.row h3 { margin-top: 2px; }
-.ico, .tico { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--raised); color: var(--ink); flex: none; }
-.ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.tico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.tico { width: 44px; height: 44px; border-radius: 16px; }
+.ico, .tico { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--raised); color: var(--ink); flex: none; }
+.ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tico { width: 56px; height: 56px; border-radius: 18px; }
 .tico.gold { background: var(--goldTile); color: var(--gold); box-shadow: inset 0 0 0 1px var(--goldRim); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
 .tile { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 20px; min-height: 84px; border-radius: var(--r-card); background: var(--card); text-decoration: none; transition: transform .42s var(--ease), translate .42s var(--ease), background var(--t-std) var(--e-std), box-shadow var(--t-std) var(--e-std); }
@@ -316,13 +316,13 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .pro.pg { padding: clamp(24px, 4vw, 40px) 0 clamp(32px, 5vw, 56px); }
 .pro-card, .tools-card { position: relative; overflow: hidden; border-radius: var(--r-card); padding: clamp(24px, 4vw, 48px); background: var(--card); }
 .badge { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 0 12px; border-radius: var(--r-pill); font-size: 15px; line-height: 20px; font-weight: 500; background: var(--goldTile); color: var(--goldText); box-shadow: inset 0 0 0 1px var(--goldRim); margin-bottom: 18px; }
-.badge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.badge svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .pro-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
 .pg .pro-card h1 { font-size: clamp(36px, 5.4vw, 56px); }
 .pro-card .cta { margin-top: 16px; }
 .points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
-.points li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; color: var(--sec); font-size: 16px; line-height: 1.5; }
-.points li svg { width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.points li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; color: var(--sec); font-size: 16px; line-height: 1.5; }
+.points li svg { width: 28px; height: 28px; margin-top: -2px; fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .points b { display: block; color: var(--ink); font-weight: 500; }
 .pro-phones { display: flex; justify-content: center; align-items: flex-start; gap: 16px; }
 .pro-phones, .tool-shots { position: relative; isolation: isolate; }
@@ -656,7 +656,7 @@ html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(-
 .cmp .fsec { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .cmp .fsec h3 { margin: 0 0 8px; }
 .cmp .fsec .pm { display: flex; align-items: center; gap: 6px; width: max-content; margin-bottom: 6px; font-size: 14px; color: var(--sec); }
-.cmp .fsec .pm svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cmp .fsec .pm svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .cmp .fsec p { margin: 0; color: var(--sec); line-height: 1.5; }
 .cmp .fimg { width: min(100%, 380px); margin-inline: auto; }
 .cmp .fsec .sc { width: 100%; height: auto; aspect-ratio: auto; }
@@ -674,7 +674,7 @@ html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(-
 html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; }
 .cmp .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(20px, 3vw, 32px); margin-block-start: clamp(12px, 2vw, 20px); }
 .cmp .wy { text-align: center; }
-.cmp .wy .wic { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cmp .wy .wic { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .cmp .sec:has(+ .why) { text-align: center; }
 .cmp .wy h3 { margin: 0 0 8px; }
 .cmp .wy p { margin: 0; color: var(--sec); line-height: 1.5; }
@@ -683,7 +683,7 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .cmp .chl { list-style: none; padding: 0; margin: clamp(28px, 4vw, 44px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px 24px; }
 .cmp .chl li { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; font-weight: 600; padding: clamp(24px, 3vw, 32px) 20px; border-radius: var(--r-card); background: var(--card); }
 .cmp .wy .ico { margin: 0 auto 12px; }
-.cmp .chl svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cmp .chl svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .sub, .story, .steps, .ftag, .doc > *, .doc .faq, .pg .lead { max-width: none; }
 .pg h1, .doc h1 { font-size: clamp(30px, 4.2vw, 46px); }
 .wrap.doc { width: min(var(--wrap), 100% - 40px); }
@@ -698,9 +698,9 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .cmp .wy { padding: clamp(24px, 3vw, 32px) 20px; border-radius: var(--r-card); background: var(--card); }
 .fan .phone { translate: 0 0; }
 .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: start; gap: 24px 16px; max-width: 980px; margin: 0 auto; padding: 0; list-style: none; font-size: 16px; line-height: 22px; color: var(--sec); text-align: center; }
-.proof li { display: grid; grid-template-rows: 40px auto auto; justify-items: center; align-content: start; gap: 8px; }
-.proof .ico { display: grid; place-items: center; width: 40px; height: 40px; margin: 0; border-radius: 50%; background: var(--tileNeutral); color: var(--ink); }
-.proof .ico svg { width: 20px; height: 20px; }
+.proof li { display: grid; grid-template-rows: 56px auto auto; justify-items: center; align-content: start; gap: 8px; }
+.proof .ico { display: grid; place-items: center; width: 56px; height: 56px; margin: 0; border-radius: 50%; background: var(--tileNeutral); color: var(--ink); }
+.proof .ico svg { width: 28px; height: 28px; }
 .proof li { min-width: 0; }
 .proof .pl { max-width: 18ch; }
 @media (max-width: 599px) { .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } .proof .pn { font-size: 24px; line-height: 28px; } .proof li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
