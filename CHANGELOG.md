@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.37 — 2026-12-16
+
+### Changed
+- About page: the story, the supported devices and the contact link are now cards.
+
 ## 2.0.36 — 2026-12-16
 
 ### Changed
