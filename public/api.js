@@ -127,19 +127,33 @@
       });
     }
   }
-  var copyLabels = { en: ['Copy', 'Copied'], fa: ['کپی', 'کپی شد'], de: ['Kopieren', 'Kopiert'], tr: ['Kopyala', 'Kopyalandı'] };
+  var copyLabels = { en: ['Copy', 'Copied', 'Copy failed'], fa: ['کپی', 'کپی شد', 'کپی نشد'], de: ['Kopieren', 'Kopiert', 'Fehlgeschlagen'], tr: ['Kopyala', 'Kopyalandı', 'Kopyalanamadı'] };
   var copyButtons = [];
+  var copyLive = null;
   function copyLabel(i) { return (copyLabels[root.getAttribute('data-lang')] || copyLabels.en)[i]; }
+  function copyName(b) { b.textContent = copyLabel(0); b.setAttribute('aria-label', copyLabel(0) + ': ' + b.getAttribute('data-hint')); }
   Array.prototype.forEach.call(document.querySelectorAll('.api.pg pre'), function (pre) {
     var code = pre.querySelector('code');
     if (!code) return;
+    if (!copyLive) {
+      copyLive = document.createElement('span');
+      copyLive.className = 'sr';
+      copyLive.setAttribute('role', 'status');
+      document.body.appendChild(copyLive);
+    }
+    var box = document.createElement('div');
+    box.className = 'codebox';
+    pre.parentNode.insertBefore(box, pre);
+    box.appendChild(pre);
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'copybtn';
-    b.textContent = copyLabel(0);
+    b.setAttribute('data-hint', code.textContent.split('\n')[0].slice(0, 40));
+    copyName(b);
     b.addEventListener('click', function () {
       var done = function (ok) {
-        b.textContent = ok ? copyLabel(1) : text().copyFail;
+        b.textContent = copyLabel(ok ? 1 : 2);
+        copyLive.textContent = copyLabel(ok ? 1 : 2);
         setTimeout(function () { b.textContent = copyLabel(0); }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -149,12 +163,12 @@
       }
     });
     pre.classList.add('hascopy');
-    pre.appendChild(b);
+    box.appendChild(b);
     copyButtons.push(b);
   });
   if (copyButtons.length && 'MutationObserver' in window) {
     new MutationObserver(function () {
-      copyButtons.forEach(function (b) { b.textContent = copyLabel(0); });
+      copyButtons.forEach(copyName);
     }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tc .pick[data-tier]'), function (a) {
