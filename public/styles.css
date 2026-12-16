@@ -920,6 +920,7 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 .api.pg.docs .dmain { min-width: 0; text-align: start; }
 .api.pg.docs .dnav { text-align: start; }
 .api.pg .eps, .api.pg .terms { text-align: start; }
+.api.pg .terms { color: var(--sec); }
 .api.pg.docs .dmain h2 { margin-top: clamp(40px, 6vw, 64px); scroll-margin-top: calc(var(--nav-h, 72px) + 16px); text-align: start; }
 .api.pg.docs .dmain > section:first-child h2 { margin-top: 0; }
 .api.pg.docs .dmain h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 0; font-size: 20px; }
