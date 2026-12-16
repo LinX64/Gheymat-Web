@@ -2,6 +2,15 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.42 — 2026-12-16
+
+### Changed
+- Data API page: "What you get" has six cards instead of nine.
+- Data API pages: example responses are collapsible and start closed.
+
+### Removed
+- Data API page: the endpoint list; the API reference and interactive docs carry it.
+
 ## 2.0.41 — 2026-12-16
 
 ### Changed
