@@ -208,7 +208,6 @@ html { --nav-h: 64px; }
 .ndd .panel { inset-inline: 0 auto; width: max-content; min-width: 224px; max-width: calc(100vw - 24px); padding: 8px; border-radius: 24px; }
 .pcol { display: grid; align-content: start; gap: 2px; min-width: 0; }
 .pcl { margin: 6px 14px 4px; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--sec); }
-.pqr { display: block; width: 96px; height: 96px; margin: 8px 14px 4px; border-radius: 12px; }
 .ndd .panel a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 500; }
 .ndd .panel a:hover { background: var(--raised); }
 .ndd .panel a[aria-current="page"] { background: var(--raised); }
@@ -724,7 +723,7 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .glass, .dd > summary.glass { background: var(--raisedCircle); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (min-width: 961px) {
   .dd .panel.glass, .ndd .panel.glass { background: color-mix(in srgb, var(--ground) 62%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), 0 0 0 1px var(--glassBorder), 0 16px 48px rgba(0,0,0,.16); }
-  .ndd .panel.pw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: min(660px, calc(100vw - 48px)); padding: 12px; }
+  .ndd .panel.pw { display: grid; gap: 4px; width: min(260px, calc(100vw - 48px)); padding: 12px; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .dd .panel.glass, .ndd .panel.glass { background: var(--card); } }
 @media (min-width: 961px) and ((prefers-reduced-transparency: reduce), (prefers-contrast: more)) { .dd .panel.glass, .ndd .panel.glass { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }
@@ -767,7 +766,7 @@ dialog.mdlg.pglass { overflow: hidden; background: color-mix(in srgb, var(--dial
 .fts-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .fts-card p { margin: 0; color: var(--sec); font-size: 15px; line-height: 1.5; }
 .fts-list { display: grid; gap: 16px; margin-top: clamp(48px, 7vw, 80px); }
-.fts-feat { display: grid; gap: 24px; align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 32px; background: var(--card); scroll-margin-top: 88px; }
+.fts-feat { display: grid; gap: 24px; align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: 32px; background: var(--shotGround); color: var(--ink); scroll-margin-top: 88px; }
 .fts-feat h2 { margin: 0 0 8px; }
 .fts-feat p { margin: 0; color: var(--sec); }
 .fts-tx .fts-pro { margin-bottom: 12px; }
@@ -779,11 +778,12 @@ dialog.mdlg.pglass { overflow: hidden; background: color-mix(in srgb, var(--dial
 .fts .fts-pts li { display: flex; align-items: flex-start; gap: 8px; color: var(--sec); font-size: 15px; line-height: 1.5; }
 .fts .fts-pts .lu { flex: none; width: 16px; height: 16px; margin-block-start: 3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; list-style: none; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; }
-.fcard { display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: 100%; box-sizing: border-box; padding: 20px; border-radius: 32px; background: var(--card); color: var(--ink); }
+.fcard { display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: 100%; box-sizing: border-box; padding: 20px; border-radius: 32px; background: var(--shotGround); color: var(--ink); }
 .fcard-img { display: block; }
 .fcard-img img { display: block; width: 100%; height: auto; max-height: 200px; object-fit: contain; object-position: 50% 0; }
 .fcard .fts-pro { align-self: flex-start; }
 .fcard h3 { margin: 0; font-size: 18px; font-weight: 600; }
 .fcard p { margin: 0; color: var(--sec); font-size: 15px; line-height: 1.5; }
+.fcard, .fts-feat { --shotGround: #0e0e10; --ink: #f5f5f7; --sec: #a1a1a6; --raised: #1a1a1d; color-scheme: dark; }
 .fcards-more { display: flex; justify-content: center; margin: 28px 0 0; }
 html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
