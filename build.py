@@ -105,8 +105,8 @@ META = {
         "fa": {"title": "قیمت: سیاست حریم خصوصی", "desc": "اپ «قیمت» با داده‌های شما چطور رفتار می‌کند: اپ و این سایت چه چیزی جمع می‌کنند، چه چیزی روی دستگاه شما می‌ماند و چطور با ما تماس بگیرید."},
     },
     "api": {
-        "en": {"title": "Gheymat data API: Iran rates, history, forecasts", "desc": "JSON API for 80+ rate codes: combined rates, cross-rates, daily history and next-week estimates, refreshed in Tehran market hours. Card checkout coming soon."},
-        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای بیش از ۸۰ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفته بعد، به‌روز در ساعت بازار تهران. پرداخت با کارت به‌زودی."},
+        "en": {"title": "Gheymat data API: Iran rates, history, forecasts", "desc": "JSON API for 80+ rate codes: combined rates, cross-rates, daily history and next-week estimates, refreshed in Tehran market hours."},
+        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای بیش از ۸۰ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفته بعد، به‌روز در ساعت بازار تهران."},
     },
     "api-docs": {
         "en": {"title": "Gheymat data API docs: try it out (Swagger)", "desc": "Interactive Swagger UI for the Gheymat data API: browse every endpoint, add your key and send live requests from the page. OpenAPI 3.1."},
@@ -193,7 +193,7 @@ TRANSLATED_META = {
         "widgets": {"title": "Gheymat KI: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
         "about": {"title": "Über Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat KI gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
         "privacy": {"title": "Gheymat KI Datenschutzerklärung", "desc": "Wie Gheymat KI mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
-        "api": {"title": "Gheymat Daten-API: Kurse, Verlauf, Prognosen", "desc": "JSON-API mit über 80 Kurscodes: kombinierte Kurse, Kreuzkurse, Tagesverlauf und Wochenprognosen, aktuell zu Teheraner Marktzeiten. Kartenzahlung demnächst."},
+        "api": {"title": "Gheymat Daten-API: Kurse, Verlauf, Prognosen", "desc": "JSON-API mit über 80 Kurscodes: kombinierte Kurse, Kreuzkurse, Tagesverlauf und Wochenprognosen, aktuell zu Teheraner Marktzeiten."},
         "api-docs": {"title": "Gheymat Daten-API: Doku zum Ausprobieren (Swagger)", "desc": "Interaktive Swagger UI für die Gheymat-Daten-API: alle Endpunkte ansehen, Schlüssel eintragen und Live-Anfragen von der Seite senden. OpenAPI 3.1."},
         "api-reference": {"title": "Gheymat Daten-API: Referenz (OpenAPI)", "desc": "Endpunkte, Felder, Fehler und Limits der Gheymat-Daten-API mit Beispielen in curl, Python und JavaScript sowie einer OpenAPI-3.1-Spezifikation."},
         "api-success": {"title": "Ihr Gheymat-API-Schlüssel", "desc": "Ihre Zahlung ist bestätigt. Kopieren Sie jetzt Ihren Schlüssel für die Gheymat-Daten-API: Er wird nur einmal angezeigt."},
@@ -220,7 +220,7 @@ TRANSLATED_META = {
         "widgets": {"title": "Gheymat AI: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
         "about": {"title": "Gheymat AI hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat AI neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
         "privacy": {"title": "Gheymat AI Gizlilik Politikası", "desc": "Gheymat AI verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
-        "api": {"title": "Gheymat veri API'si: kurlar, geçmiş, tahminler", "desc": "80+ kur kodu için JSON API: birleşik kurlar, çapraz kurlar, günlük geçmiş ve gelecek hafta tahminleri, Tahran piyasa saatlerinde güncel. Kartla ödeme yakında."},
+        "api": {"title": "Gheymat veri API'si: kurlar, geçmiş, tahminler", "desc": "80+ kur kodu için JSON API: birleşik kurlar, çapraz kurlar, günlük geçmiş ve gelecek hafta tahminleri, Tahran piyasa saatlerinde güncel."},
         "api-docs": {"title": "Gheymat veri API belgeleri: canlı deneme (Swagger)", "desc": "Gheymat veri API için etkileşimli Swagger UI: tüm uç noktalara göz atın, anahtarınızı girin ve sayfadan canlı istek gönderin. OpenAPI 3.1."},
         "api-reference": {"title": "Gheymat veri API'si başvurusu (OpenAPI)", "desc": "Gheymat veri API'sinin uç noktaları, alanları, hataları ve istek sınırları; curl, Python ve JavaScript örnekleri ile OpenAPI 3.1 şartnamesi."},
         "api-success": {"title": "Gheymat API anahtarınız", "desc": "Ödemeniz onaylandı. Gheymat veri API anahtarınızı şimdi kopyalayın: yalnızca bir kez gösterilir."},
@@ -777,7 +777,7 @@ def head_html(lang, page, faq):
     a = L.append
     a('<meta charset="utf-8">')
     a('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
-    a('<script src="/theme.js?v=11"></script>')
+    a('<script src="/theme.js?v=12"></script>')
     a("<title>%s</title>" % e(m["title"]))
     a('<meta name="description" content="%s">' % e(m["desc"], quote=True))
     a('<meta property="og:title" content="%s">' % e(m["ogt"], quote=True))
@@ -819,7 +819,7 @@ def head_html(lang, page, faq):
     a('<link rel="stylesheet" href="/styles.css?v=141">')
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
-        a('<link rel="stylesheet" href="/swagger-theme.css?v=2">')
+        a('<link rel="stylesheet" href="/swagger-theme.css?v=3">')
     return "\n".join(L) + "\n"
 
 
