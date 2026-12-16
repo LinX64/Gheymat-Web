@@ -412,5 +412,7 @@ def swagger_page(api_source):
     head, rest = api_source.split('<main id="main">', 1)
     _, tail = rest.split("</main>", 1)
     head = head.replace(' aria-current="page"', "")
-    tail = tail.replace('<script src="/api.js?v=8"></script>', '<script src="/vendor/swagger-ui/%s/swagger-ui-bundle.js"></script>\n<script src="/swagger-init.js?v=1"></script>' % SWAGGER_VERSION)
+    tail, swapped = re.subn(r'<script src="/api\.js\?v=\d+"></script>', '<script src="/vendor/swagger-ui/%s/swagger-ui-bundle.js"></script>\n<script src="/swagger-init.js?v=1"></script>' % SWAGGER_VERSION, tail)
+    if swapped != 1:
+        raise ValueError("api.html: expected one api.js script tag to swap for Swagger UI, found %d" % swapped)
     return head + swagger_main() + tail
