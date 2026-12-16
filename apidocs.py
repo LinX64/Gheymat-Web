@@ -18,14 +18,14 @@ UI = {
         "Alle Endpunkte, Felder, Fehler und Limits der Gheymat-Daten-API. Nutzen Sie sie von Ihren eigenen Servern; die maschinenlesbare OpenAPI-3.1-Spezifikation ist offen unter",
         "Gheymat veri API'sinin tüm uç noktaları, alanları, hataları ve sınırları. Kendi sunucularınızdan kullanın; makine tarafından okunabilir OpenAPI 3.1 şartnamesi şu adreste açıktır:",
     ),
-    "getkey": ("See the plans", "دیدن پلن‌ها", "Stufen ansehen", "Planları gör"),
+    "getkey": ("Get an API key", "کلید API بگیرید", "API-Schlüssel erhalten", "API anahtarı alın"),
     "overview": ("Overview and plans", "نمای کلی و پلن‌ها", "Überblick und Stufen", "Genel bakış ve planlar"),
     "swtitle": ("Interactive API docs", "مستندات تعاملی API", "Interaktive API-Doku", "Etkileşimli API belgeleri"),
     "swlead": (
-        "Browse every endpoint and send live requests from this page: keys are available once card checkout opens. With a key: choose Authorize, paste it, then Try it out. The key stays in this tab and is never stored. The OpenAPI 3.1 spec is open at",
-        "همهٔ نقاط دسترسی را ببینید و از همین صفحه درخواست زنده بفرستید: کلیدها بعد از باز شدن پرداخت با کارت در دسترس‌اند. با کلید: Authorize را بزنید، کلیدتان را بچسبانید و بعد Try it out را بزنید. کلید فقط در همین زبانه می‌ماند و ذخیره نمی‌شود. مشخصات OpenAPI 3.1 در این نشانی باز است:",
-        "Sehen Sie alle Endpunkte an und senden Sie Live-Anfragen von dieser Seite: Schlüssel gibt es, sobald die Kartenzahlung startet. Mit Schlüssel: Authorize wählen, einfügen, dann Try it out. Der Schlüssel bleibt in diesem Tab und wird nicht gespeichert. Die OpenAPI-3.1-Spezifikation ist offen unter",
-        "Tüm uç noktalara göz atın ve bu sayfadan canlı istek gönderin: Anahtarlar kartla ödeme açılınca alınabilecek. Anahtarınız varsa: Authorize'a basın, yapıştırın, sonra Try it out'a basın. Anahtar yalnızca bu sekmede kalır ve saklanmaz. OpenAPI 3.1 şartnamesi şu adreste açıktır:",
+        "Browse every endpoint and send live requests from this page: choose Authorize, paste your key, then Try it out. The key stays in this tab and is never stored. The OpenAPI 3.1 spec is open at",
+        "همهٔ نقاط دسترسی را ببینید و از همین صفحه درخواست زنده بفرستید: Authorize را بزنید، کلیدتان را بچسبانید و بعد Try it out را بزنید. کلید فقط در همین زبانه می‌ماند و ذخیره نمی‌شود. مشخصات OpenAPI 3.1 در این نشانی باز است:",
+        "Sehen Sie alle Endpunkte an und senden Sie Live-Anfragen von dieser Seite: Authorize wählen, Schlüssel einfügen, dann Try it out. Der Schlüssel bleibt in diesem Tab und wird nicht gespeichert. Die OpenAPI-3.1-Spezifikation ist offen unter",
+        "Tüm uç noktalara göz atın ve bu sayfadan canlı istek gönderin: Authorize'a basın, anahtarınızı yapıştırın, sonra Try it out'a basın. Anahtar yalnızca bu sekmede kalır ve saklanmaz. OpenAPI 3.1 şartnamesi şu adreste açıktır:",
     ),
     "swstatic": ("Static reference", "مرجع ایستا", "Statische Referenz", "Statik başvuru"),
     "swnojs": (
@@ -348,7 +348,7 @@ def main_html(spec):
     out = ['<main id="main">\n  <section class="api pg docs">\n    <div class="wrap">']
     out.append('<div class="api-hero"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span data-l="en">OpenAPI 3.1</span><span data-l="fa">OpenAPI 3.1</span><span data-l="de">OpenAPI 3.1</span><span data-l="tr">OpenAPI 3.1</span></span>')
     out.append('<h1>%s</h1><p class="lead">%s <code dir="ltr">%s</code></p>' % (ui("title"), ui("lead"), "https://data.gheymatapp.com/v1/openapi.json"))
-    out.append('<div class="cta"><a class="btn" href="/api#tiers"><span>%s</span></a><a class="btn ghost" href="/api"><span>%s</span></a></div></div>' % (ui("getkey"), ui("overview")))
+    out.append('<div class="cta"><a class="btn" href="/api#get-key"><span>%s</span></a><a class="btn ghost" href="/api"><span>%s</span></a></div></div>' % (ui("getkey"), ui("overview")))
     out.append('<div class="docs-layout"><nav class="dnav" aria-labelledby="dnavh"><p class="dnavh" id="dnavh">%s</p><ul>%s</ul></nav><div class="dmain">' % (ui("contents"), "".join(nav)))
     out.append('<section id="authentication"><h2>%s</h2><p>%s</p><p>%s <code dir="ltr">https://data.gheymatapp.com</code></p>' % (ui("auth"), ui("authp"), ui("base")))
     out.append(pre('curl -H "Authorization: Bearer %s" \\\n  "https://data.gheymatapp.com/v1/rates/usd"' % PLACEHOLDER))
@@ -401,7 +401,7 @@ def swagger_main():
     out = ['<main id="main">\n  <section class="api pg docs">\n    <div class="wrap">']
     out.append('<div class="api-hero"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span data-l="en">OpenAPI 3.1</span><span data-l="fa">OpenAPI 3.1</span><span data-l="de">OpenAPI 3.1</span><span data-l="tr">OpenAPI 3.1</span></span>')
     out.append('<h1>%s</h1><p class="lead">%s <code dir="ltr">%s</code></p>' % (ui("swtitle"), ui("swlead"), "https://gheymatapp.com/openapi.json"))
-    out.append('<div class="cta"><a class="btn" href="/api#tiers"><span>%s</span></a><a class="btn ghost" href="/api/reference"><span>%s</span></a></div></div>' % (ui("getkey"), ui("swstatic")))
+    out.append('<div class="cta"><a class="btn" href="/api#get-key"><span>%s</span></a><a class="btn ghost" href="/api/reference"><span>%s</span></a></div></div>' % (ui("getkey"), ui("swstatic")))
     out.append('<div id="swagger-ui" class="swg" dir="ltr"></div>')
     out.append('<noscript><p class="fine">%s <a href="/api/reference">%s</a></p></noscript>' % (ui("swnojs"), ui("swstatic")))
     out.append("</div>\n  </section>\n</main>")

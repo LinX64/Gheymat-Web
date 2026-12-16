@@ -67,7 +67,7 @@
       if (busy) return;
       var m = text();
       var email = form.email.value.trim();
-      var tier = form.querySelector('input[name="tier"]:checked');
+      var tier = form.tier;
       var emailErr = !email ? m.needEmail : !emailRe.test(email) ? m.email : '';
       var consentErr = form.consent.checked ? '' : m.consent;
       fieldError(form.email, 'aEmailErr', emailErr);
@@ -206,10 +206,21 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('.tc .pick[data-tier]'), function (a) {
     a.addEventListener('click', function () {
-      var r = document.querySelector('input[name="tier"][value="' + a.getAttribute('data-tier') + '"]');
-      if (r) r.checked = true;
+      var r = document.getElementById('aTier');
+      if (r) r.value = a.getAttribute('data-tier');
       var email = document.getElementById('aEmail');
       if (email) setTimeout(function () { email.focus({ preventScroll: true }); }, 400);
     });
   });
+  var terms = document.getElementById('termsDlg');
+  if (terms && terms.showModal) {
+    var openTerms = function (e) {
+      if (e) e.preventDefault();
+      if (!terms.open) { terms.showModal(); terms.focus(); }
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-terms-open]'), function (a) { a.addEventListener('click', openTerms); });
+    terms.addEventListener('click', function (e) { if (e.target === terms) terms.close(); });
+    terms.querySelector('[data-dlg-close]').addEventListener('click', function () { terms.close(); });
+    if (location.hash === '#terms') openTerms();
+  }
 })();
