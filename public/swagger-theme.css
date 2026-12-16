@@ -97,3 +97,6 @@
   .swg .swagger-ui .table-container { overflow-x: auto; }
 }
 .swg .swagger-ui .servers select { -webkit-appearance: none; appearance: none; min-width: 0; padding: 0; border: 0; background: none; font-weight: 500; pointer-events: none; }
+.swg .swagger-ui .opblock-tag { border-bottom: 0; border-radius: 16px; }
+.swg .swagger-ui .opblock-summary-control:focus, .swg .swagger-ui .opblock-tag a:focus, .swg .swagger-ui .opblock-tag button:focus { outline: none; }
+.swg .swagger-ui .opblock:has(.opblock-summary-control:focus-visible), .swg .swagger-ui .opblock-tag:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
