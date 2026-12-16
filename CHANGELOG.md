@@ -2,6 +2,18 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.36 — 2026-12-16
+
+### Changed
+- The Light or Dark choice now holds while you move between pages in the same tab. A new visit starts on your device's theme.
+- Interactive API docs: the API title sits in a card, with more space above it.
+
+### Fixed
+- Interactive API docs: lock and arrow icons, version badges, the schema view and the Cancel button are readable in light and dark.
+
+### Removed
+- The card checkout note under the API page buttons.
+
 ## 2.0.35 — 2026-12-16
 
 ### Fixed
