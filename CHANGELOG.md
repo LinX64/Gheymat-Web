@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.39 — 2026-12-16
+
+### Changed
+- Data API page: the terms list is shown in secondary grey.
+
 ## 2.0.38 — 2026-12-16
 
 ### Added
