@@ -22,6 +22,12 @@ VOID = {"meta", "link", "img", "input", "br", "hr", "area", "base", "col", "embe
 _IMG_HASH = {}
 
 
+def light_variant(src):
+    head, name = os.path.split(src)
+    light = head + "/light/" + name
+    return light if src.startswith("img/") and os.path.isfile(os.path.join(PUBLIC, light)) else None
+
+
 def img_url(rel):
     if rel not in _IMG_HASH:
         with open(os.path.join(PUBLIC, rel), "rb") as f:
@@ -525,6 +531,12 @@ class Rewriter(HTMLParser):
         if self.lang == "fa":
             attrs = [(k, self.fa_feat(v) if k in ("src", "srcset") else v) for k, v in attrs]
         d = dict(attrs)
+        light = light_variant(d.get("src", "")) if tag == "img" and not {"on-dark", "on-light"} & set(class_tokens(d)) else None
+        if light:
+            def themed(src, cls):
+                own = [(k, v) for k, v in attrs if k not in ("src", "class", "height") and not (k == "fetchpriority" and cls == "on-dark")]
+                return [("class", (d.get("class", "") + " " + cls).strip()), ("src", src)] + own
+            return self.rewrite(tag, themed(d["src"], "on-dark"), raw, selfclose) + self.rewrite(tag, themed(light, "on-light"), raw, selfclose)
         new = []
         changed = False
         for k, v in attrs:
@@ -769,7 +781,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=130">')
+    a('<link rel="stylesheet" href="/styles.css?v=132">')
     return "\n".join(L) + "\n"
 
 
