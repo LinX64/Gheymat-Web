@@ -809,8 +809,9 @@ html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
 .doc > p, .doc > ul, .doc > ol { max-width: 720px; margin-inline: auto; text-align: start; }
 .doc.support > p, .doc > .meta { text-align: center; }
 .pg .tips, .pg .sec > ol, .pg .sec > ul:not([class]) { width: fit-content; max-width: 100%; margin-inline: auto; text-align: start; }
-.pg .tbl, .pg .faq, .doc .faq, .pg .steps, .pg .card ol, .pg .pro-grid, .pg .tool-group, .pg .fts-tx, .pg .ftxt, .cform { text-align: start; }
+.pg .tbl, .pg .faq, .doc .faq, .pg .steps, .pg .card ol, .pg .pro-grid, .pg .tool-group, .pg .fts-tx, .pg .ftxt, .blk .tile, .blk .wm-card, .cform { text-align: start; }
 .pg .cta { justify-content: center; }
+.pg .pro-grid .cta { justify-content: flex-start; }
 .pg .grid.two > :only-child { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
 .blk .fcard .fts-pro { align-self: center; }
 .pg pre { text-align: start; }
