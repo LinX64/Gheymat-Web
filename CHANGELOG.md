@@ -2,6 +2,14 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.32 — 2026-12-16
+
+### Added
+- Data API pages: `/api` with the Starter, Pro and Business tiers, `/api/docs` (interactive docs) and `/api/reference`, in English, Persian, German and Turkish. Card checkout for Starter and Pro is marked as coming soon.
+
+### Changed
+- Page content is centred across the site: headings, short text, cards and buttons on blog, guide, feature, compare, Pro, download, Watch, widgets, legal and support pages. Tables, FAQ rows, forms and lists stay start-aligned.
+
 ## 2.0.31 — 2026-12-16
 
 ### Changed
