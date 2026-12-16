@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.31 — 2026-12-16
+
+### Changed
+- Every visit starts on the device's system theme. The System, Light and Dark switch still works on the page you are viewing, but the choice is no longer saved.
+
 ## 2.0.30 — 2026-12-16
 
 ### Changed
