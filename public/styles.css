@@ -674,7 +674,7 @@ html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(-
 html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; }
 .cmp .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(20px, 3vw, 32px); margin-block-start: clamp(12px, 2vw, 20px); }
 .cmp .wy { text-align: center; }
-.cmp .wy .wic { display: block; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cmp .wy .wic { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .cmp .sec:has(+ .why) { text-align: center; }
 .cmp .wy h3 { margin: 0 0 8px; }
 .cmp .wy p { margin: 0; color: var(--sec); line-height: 1.5; }
@@ -683,7 +683,7 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .cmp .chl { list-style: none; padding: 0; margin: clamp(28px, 4vw, 44px) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px 24px; }
 .cmp .chl li { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; font-weight: 600; padding: clamp(24px, 3vw, 32px) 20px; border-radius: var(--r-card); background: var(--card); }
 .cmp .wy .ico { margin: 0 auto 12px; }
-.cmp .chl svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cmp .chl svg { flex: none; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .sub, .story, .steps, .ftag, .doc > *, .doc .faq, .pg .lead { max-width: none; }
 .pg h1, .doc h1 { font-size: clamp(30px, 4.2vw, 46px); }
 .wrap.doc { width: min(var(--wrap), 100% - 40px); }
@@ -698,7 +698,7 @@ html[lang="fa"] .hc-tip, html[lang="fa"] .hc-ax span { unicode-bidi: plaintext; 
 .cmp .wy { padding: clamp(24px, 3vw, 32px) 20px; border-radius: var(--r-card); background: var(--card); }
 .fan .phone { translate: 0 0; }
 .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: start; gap: 24px 16px; max-width: 980px; margin: 0 auto; padding: 0; list-style: none; font-size: 16px; line-height: 22px; color: var(--sec); text-align: center; }
-.proof li { display: grid; grid-template-rows: 40px auto auto; justify-items: center; align-content: start; gap: 8px; }
+.proof li { display: grid; grid-template-rows: 56px auto auto; justify-items: center; align-content: start; gap: 8px; }
 .proof .ico { display: grid; place-items: center; width: 56px; height: 56px; margin: 0; border-radius: 50%; background: var(--tileNeutral); color: var(--ink); }
 .proof .ico svg { width: 28px; height: 28px; }
 .proof li { min-width: 0; }
