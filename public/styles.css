@@ -908,6 +908,7 @@ html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
 .api.pg.docs .dnav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .api.pg.docs .dnav code { padding: 0; background: none; font-size: 14px; }
 .api.pg.docs .dmain { min-width: 0; text-align: start; }
+.api.pg.docs .dnav { text-align: start; }
 .api.pg .eps, .api.pg .terms { text-align: start; }
 .api.pg.docs .dmain h2 { margin-top: clamp(40px, 6vw, 64px); scroll-margin-top: calc(var(--nav-h, 72px) + 16px); text-align: start; }
 .api.pg.docs .dmain > section:first-child h2 { margin-top: 0; }

@@ -24,7 +24,7 @@ UI = {
     "swlead": (
         "Browse every endpoint and send live requests from this page: keys are available once card checkout opens. With a key: choose Authorize, paste it, then Try it out. The key stays in this tab and is never stored. The OpenAPI 3.1 spec is open at",
         "همهٔ نقاط دسترسی را ببینید و از همین صفحه درخواست زنده بفرستید: کلیدها بعد از باز شدن پرداخت با کارت در دسترس‌اند. با کلید: Authorize را بزنید، کلیدتان را بچسبانید و بعد Try it out را بزنید. کلید فقط در همین زبانه می‌ماند و ذخیره نمی‌شود. مشخصات OpenAPI 3.1 در این نشانی باز است:",
-        "Sehen Sie alle Endpunkte an und senden Sie Live-Anfragen von dieser Seite: Schlüssel gibt es, sobald der Kartenkauf startet. Mit Schlüssel: Authorize wählen, einfügen, dann Try it out. Der Schlüssel bleibt in diesem Tab und wird nicht gespeichert. Die OpenAPI-3.1-Spezifikation ist offen unter",
+        "Sehen Sie alle Endpunkte an und senden Sie Live-Anfragen von dieser Seite: Schlüssel gibt es, sobald die Kartenzahlung startet. Mit Schlüssel: Authorize wählen, einfügen, dann Try it out. Der Schlüssel bleibt in diesem Tab und wird nicht gespeichert. Die OpenAPI-3.1-Spezifikation ist offen unter",
         "Tüm uç noktalara göz atın ve bu sayfadan canlı istek gönderin: Anahtarlar kartla ödeme açılınca alınabilecek. Anahtarınız varsa: Authorize'a basın, yapıştırın, sonra Try it out'a basın. Anahtar yalnızca bu sekmede kalır ve saklanmaz. OpenAPI 3.1 şartnamesi şu adreste açıktır:",
     ),
     "swstatic": ("Static reference", "مرجع ایستا", "Statische Referenz", "Statik başvuru"),
