@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.33 — 2026-12-16
+
+### Fixed
+- Some visitors got the previous stylesheet on the new pages, so the API tier cards and the centred layout did not show. The stylesheet and API script now load under new version numbers.
+
 ## 2.0.32 — 2026-12-16
 
 ### Added
