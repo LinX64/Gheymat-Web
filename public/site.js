@@ -15,8 +15,9 @@
     });
     mark('[data-theme-set]', 'data-theme-set', t);
     document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.tabIndex = b.getAttribute('data-theme-set') === t ? 0 : -1; });
+    try { sessionStorage.setItem('theme', t); } catch (e) {}
   }
-  setTheme('system');
+  setTheme(root.getAttribute('data-theme'));
 
   document.querySelectorAll('[data-theme-set]').forEach(function (b) {
     b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set')); });
