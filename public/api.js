@@ -127,4 +127,42 @@
       });
     }
   }
+  var copyLabels = { en: ['Copy', 'Copied'], fa: ['کپی', 'کپی شد'], de: ['Kopieren', 'Kopiert'], tr: ['Kopyala', 'Kopyalandı'] };
+  var copyButtons = [];
+  function copyLabel(i) { return (copyLabels[root.getAttribute('data-lang')] || copyLabels.en)[i]; }
+  Array.prototype.forEach.call(document.querySelectorAll('.api.pg pre'), function (pre) {
+    var code = pre.querySelector('code');
+    if (!code) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copybtn';
+    b.textContent = copyLabel(0);
+    b.addEventListener('click', function () {
+      var done = function (ok) {
+        b.textContent = ok ? copyLabel(1) : text().copyFail;
+        setTimeout(function () { b.textContent = copyLabel(0); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code.textContent).then(function () { done(true); }, function () { done(false); });
+      } else {
+        done(false);
+      }
+    });
+    pre.classList.add('hascopy');
+    pre.appendChild(b);
+    copyButtons.push(b);
+  });
+  if (copyButtons.length && 'MutationObserver' in window) {
+    new MutationObserver(function () {
+      copyButtons.forEach(function (b) { b.textContent = copyLabel(0); });
+    }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tc .pick[data-tier]'), function (a) {
+    a.addEventListener('click', function () {
+      var r = document.querySelector('input[name="tier"][value="' + a.getAttribute('data-tier') + '"]');
+      if (r) r.checked = true;
+      var email = document.getElementById('aEmail');
+      if (email) setTimeout(function () { email.focus({ preventScroll: true }); }, 400);
+    });
+  });
 })();
