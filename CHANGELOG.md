@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.43 — 2026-12-16
+
+- Data API page: "Get an API key" goes to the tiers, and the key form opens in a dialog from the Starter and Pro cards with the tier preselected.
+- Data API page: shorter quick start, with the sample note inside the collapsed example response.
+
 ## 2.0.42 — 2026-12-16
 
 ### Changed
