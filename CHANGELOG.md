@@ -2,6 +2,18 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.38 — 2026-12-16
+
+### Added
+- Data API: card checkout for Starter and Pro is open. Pick a tier, pay on Stripe and get your key right after payment.
+
+### Changed
+- Data API page: the tier is a dropdown, and the terms open in a dialog from "Read the terms".
+- Features page: the "Why Gheymat AI" cards are solid cards.
+
+### Fixed
+- Opening the download dialog while scrolled down no longer jumps the page to the top.
+
 ## 2.0.37 — 2026-12-16
 
 ### Changed
