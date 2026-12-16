@@ -664,7 +664,17 @@ html[lang="fa"] .hc-bc { transform: scaleX(-1); }
 .cmp .tbl tbody tr:last-child th { box-shadow: inset -1px 0 var(--hair); }
 html[dir="rtl"] .cmp .tbl thead th:first-child, html[dir="rtl"] .cmp .tbl tbody th { box-shadow: inset 1px 0 var(--hair), inset 0 -1px var(--hair); }
 html[dir="rtl"] .cmp .tbl tbody tr:last-child th { box-shadow: inset 1px 0 var(--hair); }
-@media (max-width: 600px) { .cmp .tbl thead th:first-child, .cmp .tbl tbody th { width: 120px; min-width: 120px; padding-inline: 12px; font-size: 14px; } }
+.cmp .tbl table { table-layout: fixed; }
+.cmp .tbl thead th { width: 17.5%; padding-block: 20px 16px; background: var(--raised); color: var(--ink); font-weight: 600; text-align: center; vertical-align: bottom; border-bottom: 2px solid color-mix(in srgb, var(--ink) 24%, transparent); }
+.cmp .tbl thead th:first-child { width: 30%; background: var(--raised); color: var(--sec); font-weight: 500; text-align: start; }
+.cmp .tbl thead .us { background: color-mix(in srgb, var(--ink) 10%, var(--raised)); }
+.cmp .tbl .appi { width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 10px; }
+.cmp .tbl td { padding-block: 14px; text-align: center; vertical-align: middle; }
+.cmp .tbl tbody th { vertical-align: middle; }
+.cmp .tbl td.y::before, .cmp .tbl td.n::before { font-size: 17px; }
+.cmp .tbl td.y::before { color: var(--up); }
+.cmp .tbl td:has(> .sr:only-child)::before { margin-inline-end: 0; }
+@media (max-width: 600px) { .cmp .tbl thead th:first-child, .cmp .tbl tbody th { width: 120px; min-width: 120px; padding-inline: 12px; font-size: 14px; } .cmp .tbl thead th:not(:first-child) { width: auto; } .cmp .tbl td, .cmp .tbl thead th:not(:first-child) { padding-inline: 8px; } .cmp .tbl table:not(:has(thead th:nth-child(4))) { min-width: 0; } }
 
 .cmp .fgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 32px); width: min(960px, 100% - 40px); max-width: none; margin: clamp(12px, 2vw, 20px) auto 0; }
 .cmp .fsec { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); gap: 16px; }

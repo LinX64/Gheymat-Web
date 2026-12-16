@@ -78,7 +78,8 @@
       </div>
       <h2 id="quick-start"><span data-l="en">Quick start</span><span data-l="fa">شروع سریع</span><span data-l="de">Schnellstart</span><span data-l="tr">Hızlı başlangıç</span></h2>
       <p><span data-l="en">Send your key as a Bearer token. Use it from your servers only, never in a website or an app.</span><span data-l="fa">کلیدتان را به‌صورت Bearer token بفرستید. فقط از سرورهای خودتان استفاده کنید، نه در وب‌سایت یا اپ.</span><span data-l="de">Senden Sie Ihren Schlüssel als Bearer-Token. Nutzen Sie ihn nur von Ihren Servern, nie in einer Website oder App.</span><span data-l="tr">Anahtarınızı Bearer token olarak gönderin. Yalnızca sunucularınızdan kullanın, hiçbir zaman bir web sitesinde veya uygulamada değil.</span></p>
-      <pre dir="ltr"><code>curl -H "Authorization: Bearer YOUR_KEY" https://data.gheymatapp.com/v1/rates/usd</code></pre>
+      <pre dir="ltr"><code>curl -H "Authorization: Bearer YOUR_KEY" \
+  "https://data.gheymatapp.com/v1/rates/usd"</code></pre>
       <p><span data-l="en">The response looks like this:</span><span data-l="fa">پاسخ این شکلی است:</span><span data-l="de">Die Antwort sieht so aus:</span><span data-l="tr">Yanıt şöyle görünür:</span></p>
       <pre dir="ltr"><code>{
   "updatedAt": "2026-01-15T08:00:00Z",
