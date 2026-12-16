@@ -536,7 +536,7 @@ class Rewriter(HTMLParser):
             def themed(src, cls):
                 own = [(k, v) for k, v in attrs if k not in ("src", "class", "height") and not (k == "fetchpriority" and cls == "on-dark")]
                 return [("class", (d.get("class", "") + " " + cls).strip()), ("src", src)] + own
-            return self.rewrite(tag, themed(d["src"], "on-dark"), raw, selfclose) + self.rewrite(tag, themed(light, "on-light"), raw, selfclose)
+            return self.rewrite(tag, themed(light, "on-light"), raw, selfclose) + self.rewrite(tag, themed(d["src"], "on-dark"), raw, selfclose)
         new = []
         changed = False
         for k, v in attrs:
@@ -781,7 +781,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=132">')
+    a('<link rel="stylesheet" href="/styles.css?v=134">')
     return "\n".join(L) + "\n"
 
 

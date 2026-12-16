@@ -140,10 +140,10 @@ def window(raw_path):
     return im.resize((MAC_W, round(im.height * MAC_W / im.width)), Image.LANCZOS)
 
 
-def save(im, stem, directory):
+def save(im, stem, directory, exact=False):
     directory.mkdir(parents=True, exist_ok=True)
     png = directory / (stem + ".png")
-    im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(png, optimize=True)
+    (im if exact else im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)).save(png, optimize=True)
     im.save(png.with_suffix(".webp"), "WEBP", quality=82, method=6)
     print(png.relative_to(REPO), im.width, im.height, png.stat().st_size // 1024, png.with_suffix(".webp").stat().st_size // 1024)
 
@@ -246,11 +246,35 @@ def light():
         for band_stem, spec in BANDS_FA.items():
             if spec[0] == stem:
                 save(band(raw, *spec[1:]), band_stem + "-band", OUT / "fa" / "light")
+    for lang, directory in (("en", OUT / "light"), ("fa", OUT / "fa" / "light")):
+        raw = neutral(LIGHT_RAW / "android" / ("01_hero_" + lang + ".png"), size)
+        save(raw, "10-android", directory)
+        save(band(raw, *ANDROID_BAND), "10-android-band", directory)
     for stem, (name, box) in FX_LIGHT.items():
         save(fx(LIGHT_RAW / (name + ".png"), box), stem, REPO / "public/img/fx/light")
 
 
+WIDGETS = {"wg-small": ("widgets-small", (48, 303, 522, 769)), "wg-medium": ("widgets-medium", (48, 303, 1062, 769))}
+WIDGET_RADIUS = 66
+
+
+def widget(raw_path, box):
+    im = Image.open(raw_path).convert("RGBA").crop(box)
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=WIDGET_RADIUS, fill=255)
+    im.putalpha(mask)
+    return im
+
+
+def widgets():
+    for stem, (name, box) in WIDGETS.items():
+        save(widget(EN_RAW / (name + "-dark.png"), box), stem, REPO / "public/img", exact=True)
+        save(widget(LIGHT_RAW / "widgets" / (name + "-light.png"), box), stem, REPO / "public/img/light", exact=True)
+
+
 def main():
+    if sys.argv[1:] == ["widgets"]:
+        return widgets()
     if sys.argv[1:] == ["light"]:
         return light()
     if sys.argv[1:] == ["band"]:

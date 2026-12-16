@@ -359,10 +359,13 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .wstage { margin-top: 28px; padding: clamp(20px, 4vw, 44px); border-radius: 32px; background: var(--card); display: grid; grid-template-columns: 1.75fr 1fr 1.6fr; gap: clamp(16px, 3vw, 36px); align-items: center; }
 .wg { margin: 0; text-align: center; min-width: 0; } .wg img { display: block; width: 100%; height: auto; }
 /* Home Screen widget captures share the card colour in dark: a hairline keeps their edge (radii measured from the captures) */
-.wg img { border-radius: 7.5% / 15.9%; box-shadow: 0 0 0 1px var(--raisedLine); } .wg.small img { border-radius: 16%; }
+.wg img { border-radius: 6.5% / 14.2%; box-shadow: 0 0 0 1px var(--raisedLine); } .wg.small img { border-radius: 13.9% / 14.2%; }
 /* Lock Screen widgets drawn in HTML: iOS accessory style, monochrome on a wallpaper tile, with real insets */
-.wg .lock { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 16px; border-radius: 24px; background: linear-gradient(160deg, #26324a, #141a26 60%, #0d1018); color: #fff; }
-.lock .lc, .lock .lr { background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-variant-numeric: tabular-nums; }
+.wg .lock { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 16px; border-radius: 24px; background: var(--lockBg); color: var(--lockInk); }
+.wg .lock { --lockBg: linear-gradient(160deg, #e8edf6, #f3f5fa 60%, #fbfcfe); --lockInk: #0a0a0b; --lockGlass: rgba(10,10,11,.07); box-shadow: 0 0 0 1px var(--raisedLine); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wg .lock { --lockBg: linear-gradient(160deg, #26324a, #141a26 60%, #0d1018); --lockInk: #fff; --lockGlass: rgba(255,255,255,.16); } }
+:root[data-theme="dark"] .wg .lock { --lockBg: linear-gradient(160deg, #26324a, #141a26 60%, #0d1018); --lockInk: #fff; --lockGlass: rgba(255,255,255,.16); }
+.lock .lc, .lock .lr { background: var(--lockGlass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-variant-numeric: tabular-nums; }
 .lock .lc { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-content: center; text-align: center; line-height: 1.1; }
 .lock .lc small { font-size: 11px; font-weight: 500; opacity: .8; } .lock .lc b { font-size: 14px; font-weight: 600; }
 .lock .lr { min-width: 0; flex: 0 1 158px; height: 64px; border-radius: 16px; padding: 8px 12px; display: grid; align-content: center; text-align: start; line-height: 1.2; }
