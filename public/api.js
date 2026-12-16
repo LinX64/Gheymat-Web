@@ -100,6 +100,9 @@
         say('err', m.fail);
       });
     });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { setBusy(false); say('', ''); }
+    });
   }
 
   var keyBox = document.getElementById('sKeyBox');
