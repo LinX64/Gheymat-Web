@@ -774,6 +774,9 @@ dialog.mdlg.pglass { overflow: hidden; background: color-mix(in srgb, var(--dial
 @media (min-width: 800px) { .fts-feat { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(32px, 5vw, 64px); } .fts-feat:nth-child(even) { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); } .fts-feat:nth-child(even) .fts-tx { order: 2; } }
 .fts-pro { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
 .fts-pro .lu { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.fts .fts-pts { display: grid; gap: 8px; list-style: none; margin: 16px 0 0; padding: 0; }
+.fts .fts-pts li { display: flex; align-items: flex-start; gap: 8px; color: var(--sec); font-size: 15px; line-height: 1.5; }
+.fts .fts-pts .lu { flex: none; width: 16px; height: 16px; margin-block-start: 3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; list-style: none; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; }
 .fcard { display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: 100%; box-sizing: border-box; padding: 20px; border-radius: 32px; color: var(--ink); text-decoration: none; }
 .fcard:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

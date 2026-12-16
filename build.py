@@ -349,6 +349,7 @@ FA_ATTR = {
     "Converter card turning US dollars into toman": "مبدلی که دلار آمریکا را به تومان تبدیل می‌کند",
     "Today's brief card with an AI badge": "کارت خلاصهٔ امروز با نشان هوش مصنوعی",
     "Ask about any rate input bar with a send button": "نوار ورودی «از هر نرخ بپرس» با دکمهٔ ارسال",
+    "Price alerts list with four rules: dollar, gram 18k, Emami and Bitcoin": "فهرست هشدارهای قیمت با چهار قاعده: دلار، گرم ۱۸ عیار، امامی و بیت‌کوین",
     "Persian theme price block over the pattern background": "بلوک قیمت با تم فارسی روی پس‌زمینهٔ نقش‌دار",
     "Close": "بستن",
     "Main": "اصلی",
@@ -411,6 +412,7 @@ ATTRS = {
         "Converter card turning US dollars into toman": "Umrechner, der US-Dollar in Toman umrechnet",
         "Today's brief card with an AI badge": "Heutiges Briefing mit KI-Kennzeichnung",
         "Ask about any rate input bar with a send button": "Eingabezeile „Zu jedem Kurs fragen“ mit Senden-Taste",
+        "Price alerts list with four rules: dollar, gram 18k, Emami and Bitcoin": "Liste der Preiswarnungen mit vier Regeln: Dollar, Gramm 18k, Emami und Bitcoin",
         "Persian theme price block over the pattern background": "Preisblock im persischen Thema über dem Musterhintergrund",
         "Close": "Schließen",
         "Main": "Hauptnavigation",
@@ -465,6 +467,7 @@ ATTRS = {
         "Converter card turning US dollars into toman": "Convertisseur qui transforme des dollars US en toman",
         "Today's brief card with an AI badge": "Carte du brief du jour avec badge IA",
         "Ask about any rate input bar with a send button": "Champ « Poser une question sur un cours » avec bouton d'envoi",
+        "Price alerts list with four rules: dollar, gram 18k, Emami and Bitcoin": "Liste d'alertes de prix avec quatre règles : dollar, gramme 18k, Emami et bitcoin",
         "Persian theme price block over the pattern background": "Bloc de prix du thème persan sur le motif de fond",
         "Close": "Fermer",
         "Main": "Navigation principale",
@@ -519,6 +522,7 @@ ATTRS = {
         "Converter card turning US dollars into toman": "Conversor de dólares estadounidenses a toman",
         "Today's brief card with an AI badge": "Tarjeta del resumen de hoy con distintivo de IA",
         "Ask about any rate input bar with a send button": "Campo «Pregunta por cualquier tipo» con botón de enviar",
+        "Price alerts list with four rules: dollar, gram 18k, Emami and Bitcoin": "Lista de alertas de precio con cuatro reglas: dólar, gramo 18k, Emami y bitcoin",
         "Persian theme price block over the pattern background": "Bloque de precio del tema persa sobre el fondo de patrón",
         "Close": "Cerrar",
         "Main": "Navegación principal",
@@ -573,6 +577,7 @@ ATTRS = {
         "Converter card turning US dollars into toman": "Convertitore da dollari USA a toman",
         "Today's brief card with an AI badge": "Scheda del brief di oggi con badge IA",
         "Ask about any rate input bar with a send button": "Campo «Chiedi di qualsiasi cambio» con pulsante invio",
+        "Price alerts list with four rules: dollar, gram 18k, Emami and Bitcoin": "Elenco di avvisi di prezzo con quattro regole: dollaro, grammo 18k, Emami e bitcoin",
         "Persian theme price block over the pattern background": "Blocco prezzo del tema persiano sopra lo sfondo a motivi",
         "Close": "Chiudi",
         "Main": "Navigazione principale",
@@ -627,6 +632,7 @@ ATTRS = {
         "Converter card turning US dollars into toman": "Omrekenen van Amerikaanse dollars naar toman",
         "Today's brief card with an AI badge": "Kaart van de dagelijkse brief met AI-label",
         "Ask about any rate input bar with a send button": "Invoerveld 'Vraag naar elke koers' met verzendknop",
+        "Price alerts list with four rules: dollar, gram 18k, Emami and Bitcoin": "Lijst met prijsmeldingen met vier regels: dollar, gram 18k, Emami en bitcoin",
         "Persian theme price block over the pattern background": "Prijsblok van het Perzische thema over het patroon",
         "Close": "Sluiten",
         "Main": "Hoofdnavigatie",
@@ -681,6 +687,7 @@ ATTRS = {
         "Converter card turning US dollars into toman": "ABD dolarını tomana çeviren çevirici",
         "Today's brief card with an AI badge": "Yapay zeka rozetli günün özeti kartı",
         "Ask about any rate input bar with a send button": "Herhangi bir kur hakkında sorma alanı ve gönder düğmesi",
+        "Price alerts list with four rules: dollar, gram 18k, Emami and Bitcoin": "Dört kuralı olan fiyat uyarıları listesi: dolar, gram 18k, Emami ve bitcoin",
         "Persian theme price block over the pattern background": "Desen arka planının üzerinde Pers temalı fiyat bloğu",
         "Close": "Kapat",
         "Main": "Ana gezinme",
@@ -1086,7 +1093,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=120">')
+    a('<link rel="stylesheet" href="/styles.css?v=121">')
     return "\n".join(L) + "\n"
 
 
