@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.41 — 2026-12-16
+
+### Changed
+- Compare pages: the comparison table has centred app columns, a header row set apart from the rows, and green ticks, so it is easier to scan.
+- Data API page: the quick start command is split over two lines.
+
 ## 2.0.40 — 2026-12-16
 
 ### Changed
