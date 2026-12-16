@@ -359,10 +359,13 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 .wstage { margin-top: 28px; padding: clamp(20px, 4vw, 44px); border-radius: 32px; background: var(--card); display: grid; grid-template-columns: 1.75fr 1fr 1.6fr; gap: clamp(16px, 3vw, 36px); align-items: center; }
 .wg { margin: 0; text-align: center; min-width: 0; } .wg img { display: block; width: 100%; height: auto; }
 /* Home Screen widget captures share the card colour in dark: a hairline keeps their edge (radii measured from the captures) */
-.wg img { border-radius: 7.5% / 15.9%; box-shadow: 0 0 0 1px var(--raisedLine); } .wg.small img { border-radius: 16%; }
+.wg img { border-radius: 6.5% / 14.2%; box-shadow: 0 0 0 1px var(--raisedLine); } .wg.small img { border-radius: 13.9% / 14.2%; }
 /* Lock Screen widgets drawn in HTML: iOS accessory style, monochrome on a wallpaper tile, with real insets */
-.wg .lock { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 16px; border-radius: 24px; background: linear-gradient(160deg, #26324a, #141a26 60%, #0d1018); color: #fff; }
-.lock .lc, .lock .lr { background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-variant-numeric: tabular-nums; }
+.wg .lock { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 16px; border-radius: 24px; background: var(--lockBg); color: var(--lockInk); }
+.wg .lock { --lockBg: linear-gradient(160deg, #e8edf6, #f3f5fa 60%, #fbfcfe); --lockInk: #0a0a0b; --lockGlass: rgba(10,10,11,.07); box-shadow: 0 0 0 1px var(--raisedLine); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wg .lock { --lockBg: linear-gradient(160deg, #26324a, #141a26 60%, #0d1018); --lockInk: #fff; --lockGlass: rgba(255,255,255,.16); } }
+:root[data-theme="dark"] .wg .lock { --lockBg: linear-gradient(160deg, #26324a, #141a26 60%, #0d1018); --lockInk: #fff; --lockGlass: rgba(255,255,255,.16); }
+.lock .lc, .lock .lr { background: var(--lockGlass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-variant-numeric: tabular-nums; }
 .lock .lc { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-content: center; text-align: center; line-height: 1.1; }
 .lock .lc small { font-size: 11px; font-weight: 500; opacity: .8; } .lock .lc b { font-size: 14px; font-weight: 600; }
 .lock .lr { min-width: 0; flex: 0 1 158px; height: 64px; border-radius: 16px; padding: 8px 12px; display: grid; align-content: center; text-align: start; line-height: 1.2; }
@@ -496,6 +499,10 @@ html[dir="rtl"] .cbar span { animation-name: cbar-rtl; }
 }
 :root[data-theme="dark"] img.on-dark { display: block; }
 :root[data-theme="dark"] img.on-light { display: none; }
+
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) picture:has(> img.on-dark) { display: none; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) picture:has(> img.on-light) { display: none; } }
+:root[data-theme="light"] picture:has(> img.on-dark), :root[data-theme="dark"] picture:has(> img.on-light) { display: none; }
 
 html[lang="fa"] ol { list-style-type: persian; }
 
@@ -786,8 +793,14 @@ dialog.mdlg.pglass::backdrop { background: color-mix(in srgb, var(--dialogDim) 6
 .fcard .fts-pro { align-self: flex-start; }
 .fcard h3 { margin: 0; font-size: 18px; font-weight: 600; }
 .fcard p { margin: 0; color: var(--sec); font-size: 15px; line-height: 1.5; }
-.fcard, .fts-feat { --shotGround: #0e0e10; --ink: #f5f5f7; --sec: #a1a1a6; --raised: #1a1a1d; color-scheme: dark; }
-.fcard.g0, .fts-feat.g0 { --shotGround: #0a0a0b; }
-:is(.fcard-img, .fts-feat) img[src*="fx/favourites"], :is(.fcard-img, .fts-feat) img[src*="fx/convert"], :is(.fcard-img, .fts-feat) img[src*="fx/ask"], :is(.fcard-img, .fts-feat) img[src*="fx/themes"], :is(.fcard-img, .fts-feat) img[src*="fx/history"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+.fcard, .fts-feat { --shotGround: #f7f7fa; }
+.fcard.g0, .fts-feat.g0 { --shotGround: #f2f2f7; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.fcard, .fts-feat) { --shotGround: #0e0e10; }
+  :root:not([data-theme="light"]) :is(.fcard.g0, .fts-feat.g0) { --shotGround: #0a0a0b; }
+}
+:root[data-theme="dark"] :is(.fcard, .fts-feat) { --shotGround: #0e0e10; }
+:root[data-theme="dark"] :is(.fcard.g0, .fts-feat.g0) { --shotGround: #0a0a0b; }
+:is(.fcard-img, .fts-feat) img:is([src*="fx/favourites."], [src*="fx/light/favourites."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/convert."], [src*="fx/light/convert."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/ask."], [src*="fx/light/ask."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/themes."], [src*="fx/light/themes."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/history."], [src*="fx/light/history."]) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
 .fcards-more { display: flex; justify-content: center; margin: 28px 0 0; }
 html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }

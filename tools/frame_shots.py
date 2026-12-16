@@ -12,6 +12,9 @@ FA_RAW = Path("/Users/mohsen/StudioProjects/Gheymat-Android/docs/play/graphics/r
 AND_RAW = Path("/Users/mohsen/StudioProjects/Gheymat-Android/docs/play/graphics/raw/en-US")
 BEZEL_HOLE = (75, 66, 1395, 2934)
 OUT_W = 600
+LIGHT_RAW = Path("/Users/mohsen/Documents/gheymat-captures/site-light-2026-12-16")
+BAR_SRC = EN_RAW / "v2-alerts-dark.png"
+BAR_ROWS = (40, 150)
 MAC_RAW = Path("/Users/mohsen/StudioProjects/Gheymat/build/raw-mac-1.9.1")
 MAC = {"mac-prices-dark": "08-prices-dark", "mac-prices-light": "01-prices-light"}
 MAC_EDGE = 4
@@ -83,15 +86,31 @@ def fix_battery(raw):
     return raw
 
 
-def iphone(raw_path, frame, screen):
-    raw = fix_battery(Image.open(raw_path).convert("RGB"))
+def light_bar(raw):
+    top, bottom = BAR_ROWS
+    raw = raw.copy()
+    px = raw.load()
+    for x in range(raw.width):
+        fill = px[x, top - 1]
+        for y in range(top, bottom):
+            px[x, y] = fill
+    glyphs = Image.open(BAR_SRC).convert("RGB").crop((0, top, raw.width, bottom))
+    alpha = glyphs.point(lambda v: max(0, min(255, round((v - 12) * 255 / 243)))).convert("L", (1 / 3, 1 / 3, 1 / 3, 0))
+    alpha = ImageChops.lighter(alpha, glyphs.split()[1].point(lambda v: max(0, min(255, round((v - 12) * 255 / 243)))))
+    raw.paste((0, 0, 0), (0, top), alpha)
+    return raw
+
+
+def iphone(raw_path, frame, screen, light=False):
+    raw = Image.open(raw_path).convert("RGB")
+    raw = light_bar(raw) if light else fix_battery(raw)
     canvas = Image.new("RGBA", frame.size, (0, 0, 0, 0))
     canvas.paste(raw.crop((0, 0, screen.width, screen.height)), BEZEL_HOLE[:2], screen)
     canvas.alpha_composite(frame)
     return canvas.crop(canvas.getbbox())
 
 
-def neutral(raw_path, size):
+def neutral(raw_path, size, light=False):
     ss = 3
     w, h = size[0] * ss, size[1] * ss
     body_r = round(w * 0.125)
@@ -104,7 +123,8 @@ def neutral(raw_path, size):
     d.rounded_rectangle((edge, edge, w - 1 - edge, h - 1 - edge), radius=body_r - edge, fill=(10, 10, 11, 255))
     inset = edge + bezel_w
     sw, sh = w - 2 * inset, h - 2 * inset
-    screen = Image.open(raw_path).convert("RGB").resize((sw, sh), Image.LANCZOS)
+    screen = Image.open(raw_path).convert("RGB")
+    screen = (light_bar(screen) if light else screen).resize((sw, sh), Image.LANCZOS)
     mask = Image.new("L", (sw, sh), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw - 1, sh - 1), radius=screen_r, fill=255)
     canvas.paste(screen, (inset, inset), mask)
@@ -120,10 +140,10 @@ def window(raw_path):
     return im.resize((MAC_W, round(im.height * MAC_W / im.width)), Image.LANCZOS)
 
 
-def save(im, stem, directory):
+def save(im, stem, directory, exact=False):
     directory.mkdir(parents=True, exist_ok=True)
     png = directory / (stem + ".png")
-    im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(png, optimize=True)
+    (im if exact else im.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)).save(png, optimize=True)
     im.save(png.with_suffix(".webp"), "WEBP", quality=82, method=6)
     print(png.relative_to(REPO), im.width, im.height, png.stat().st_size // 1024, png.with_suffix(".webp").stat().st_size // 1024)
 
@@ -181,6 +201,18 @@ FX = {
 }
 
 
+FX_LIGHT = {
+    "themes": ("v2-prices-light", (0, 340, 1320, 860)),
+    "favourites": ("v2-prices-light", (0, 2110, 1320, 2600)),
+    "history": ("v2-detail-usd-light", (0, 790, 1320, 2280)),
+    "alerts": ("v2-alerts-light", (48, 582, 1272, 1352)),
+    "markets": ("v2-markets-light", (48, 488, 1272, 1402)),
+    "convert": ("v2-convert-light", (48, 350, 1272, 1159)),
+    "ask": ("v2-ask-light", (48, 2600, 1272, 2775)),
+    "insights": ("v2-insights-light", (48, 356, 1272, 672)),
+}
+
+
 def fx(raw_path, box):
     im = Image.open(raw_path).convert("RGBA").crop(box)
     mask = Image.new("L", im.size, 0)
@@ -194,7 +226,57 @@ def fxs():
         save(fx(EN_RAW / (name + ".png"), box), stem, REPO / "public/img/fx")
 
 
+def light():
+    frame, screen = bezel()
+    names = {stem: name.replace("-dark", "-light") for stem, name in EN.items()}
+    size = None
+    for stem, name in names.items():
+        im = iphone(LIGHT_RAW / (name + ".png"), frame, screen, light=True)
+        im = im.resize((OUT_W, round(im.height * OUT_W / im.width)), Image.LANCZOS)
+        size = im.size
+        if stem != "09-favourites":
+            save(im, stem, OUT / "light")
+        for band_stem, spec in BANDS.items():
+            if spec[0] == stem:
+                save(band(im, *spec[1:]), band_stem + "-band", OUT / "light")
+    for stem, name in names.items():
+        raw = neutral(LIGHT_RAW / "fa" / (name + ".png"), size, light=True)
+        if stem != "09-favourites":
+            save(raw, stem, OUT / "fa" / "light")
+        for band_stem, spec in BANDS_FA.items():
+            if spec[0] == stem:
+                save(band(raw, *spec[1:]), band_stem + "-band", OUT / "fa" / "light")
+    for lang, directory in (("en", OUT / "light"), ("fa", OUT / "fa" / "light")):
+        raw = neutral(LIGHT_RAW / "android" / ("01_hero_" + lang + ".png"), size)
+        save(raw, "10-android", directory)
+        save(band(raw, *ANDROID_BAND), "10-android-band", directory)
+    for stem, (name, box) in FX_LIGHT.items():
+        save(fx(LIGHT_RAW / (name + ".png"), box), stem, REPO / "public/img/fx/light")
+
+
+WIDGETS = {"wg-small": ("widgets-small", (48, 303, 522, 769)), "wg-medium": ("widgets-medium", (48, 303, 1062, 769))}
+WIDGET_RADIUS = 66
+
+
+def widget(raw_path, box):
+    im = Image.open(raw_path).convert("RGBA").crop(box)
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=WIDGET_RADIUS, fill=255)
+    im.putalpha(mask)
+    return im
+
+
+def widgets():
+    for stem, (name, box) in WIDGETS.items():
+        save(widget(EN_RAW / (name + "-dark.png"), box), stem, REPO / "public/img", exact=True)
+        save(widget(LIGHT_RAW / "widgets" / (name + "-light.png"), box), stem, REPO / "public/img/light", exact=True)
+
+
 def main():
+    if sys.argv[1:] == ["widgets"]:
+        return widgets()
+    if sys.argv[1:] == ["light"]:
+        return light()
     if sys.argv[1:] == ["band"]:
         return bands()
     if sys.argv[1:] == ["android"]:
