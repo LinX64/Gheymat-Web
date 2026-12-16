@@ -807,6 +807,20 @@ html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
 .api.pg { padding: clamp(32px, 6vw, 64px) 0 80px; }
 .api.pg .wrap > * { max-width: 720px; }
 .api.pg .wrap > .tbl { max-width: 720px; }
+.api.pg .wrap > .grid { max-width: none; }
+.api.pg h2 { margin-top: clamp(40px, 7vw, 72px); }
+.api.pg .api-hero h1 { margin-top: 16px; }
+.api.pg .api-hero .cta { margin-top: 28px; }
+.api.pg .grid { margin-top: 24px; }
+.api.pg .grid.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .api.pg .grid.three { grid-template-columns: 1fr; } }
+.api.pg .grid .card .ico { margin-inline: 0; }
+.api.pg .card p { margin: 8px 0 0; font-size: 15px; line-height: 20px; }
+.api.pg .card code { font-size: .92em; }
+.api.pg h3 { margin-top: 24px; }
+.api.pg .card h3 { margin-top: 2px; }
+.api.pg .faq details p { margin: 0; padding: 0 0 18px; font-size: 16px; line-height: 1.6; }
+.api.pg .sub { margin-top: 12px; }
 .api.pg h1 { margin: 0; }
 .api.pg p, .api.pg li { font-size: 17px; line-height: 1.7; }
 .api.pg p { margin: 14px 0 0; }

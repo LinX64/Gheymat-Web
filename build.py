@@ -103,8 +103,8 @@ META = {
         "fa": {"title": "قیمت: سیاست حریم خصوصی", "desc": "اپ «قیمت» با داده‌های شما چطور رفتار می‌کند: اپ و این سایت چه چیزی جمع می‌کنند، چه چیزی روی دستگاه شما می‌ماند و چطور با ما تماس بگیرید."},
     },
     "api": {
-        "en": {"title": "Gheymat data API: Iran rates, history and forecasts", "desc": "A key-protected JSON API with Gheymat's combined rates, cross-rates, history and next-week estimates. Three tiers with daily request limits and card checkout."},
-        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با کلید اختصاصی و خروجی JSON برای نرخ‌های ترکیبی، نرخ‌های متقاطع، تاریخچه و برآورد هفته بعد «قیمت». سه پلن با سقف درخواست روزانه و پرداخت با کارت."},
+        "en": {"title": "Gheymat data API: Iran rates, history, forecasts", "desc": "JSON API for 107 rate codes: combined rates, cross-rates, daily history and next-week estimates, refreshed in Tehran market hours. Card checkout."},
+        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای ۱۰۷ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفته بعد، به‌روز در ساعت بازار تهران. پرداخت با کارت."},
     },
     "api-success": {
         "en": {"title": "Your Gheymat API key", "desc": "Your payment is confirmed. Copy your Gheymat data API key now: it is shown only once."},
@@ -183,7 +183,7 @@ TRANSLATED_META = {
         "widgets": {"title": "Gheymat KI: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
         "about": {"title": "Über Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat KI gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
         "privacy": {"title": "Gheymat KI Datenschutzerklärung", "desc": "Wie Gheymat KI mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
-        "api": {"title": "Gheymat Daten-API: Kurse, Verlauf, Prognosen", "desc": "Schlüsselgeschützte JSON-API mit kombinierten Kursen, Kreuzkursen, Verlauf und Prognosen für die nächste Woche. Drei Stufen mit Tageslimit, Zahlung per Karte."},
+        "api": {"title": "Gheymat Daten-API: Kurse, Verlauf, Prognosen", "desc": "JSON-API mit 107 Kurscodes: kombinierte Kurse, Kreuzkurse, Tagesverlauf und Wochenprognosen, aktuell zu Teheraner Marktzeiten. Zahlung per Karte."},
         "api-success": {"title": "Ihr Gheymat-API-Schlüssel", "desc": "Ihre Zahlung ist bestätigt. Kopieren Sie jetzt Ihren Schlüssel für die Gheymat-Daten-API: Er wird nur einmal angezeigt."},
         "terms": {"title": "Gheymat KI Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat KI und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
         "support": {"title": "Gheymat KI Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat KI: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
@@ -208,7 +208,7 @@ TRANSLATED_META = {
         "widgets": {"title": "Gheymat AI: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
         "about": {"title": "Gheymat AI hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat AI neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
         "privacy": {"title": "Gheymat AI Gizlilik Politikası", "desc": "Gheymat AI verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
-        "api": {"title": "Gheymat veri API'si: kurlar, geçmiş, tahminler", "desc": "Gheymat'ın birleşik kurlarını, çapraz kurlarını, geçmişini ve gelecek hafta tahminlerini sunan anahtarlı JSON API. Günlük istek sınırlı üç plan ve kartla ödeme."},
+        "api": {"title": "Gheymat veri API'si: kurlar, geçmiş, tahminler", "desc": "107 kur kodu için JSON API: birleşik kurlar, çapraz kurlar, günlük geçmiş ve gelecek hafta tahminleri, Tahran piyasa saatlerinde güncel. Kartla ödeme."},
         "api-success": {"title": "Gheymat API anahtarınız", "desc": "Ödemeniz onaylandı. Gheymat veri API anahtarınızı şimdi kopyalayın: yalnızca bir kez gösterilir."},
         "terms": {"title": "Gheymat AI Kullanım Koşulları", "desc": "Gheymat AI ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
         "support": {"title": "Gheymat AI destek: yardım, SSS ve iletişim", "desc": "Gheymat AI yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destek iletişimi."},
@@ -483,7 +483,7 @@ POST = "how-to-read-the-ai-brief"
 NOINDEX = ("api-success",)
 ROUTES = {"api-success": "api/success"}
 INDEXED = [p for p in PAGES if p not in NOINDEX]
-FAQ_PAGES = ("faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
+FAQ_PAGES = ("api", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
 
 
 def build_tag(name, attrs, selfclose=False):
@@ -798,7 +798,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=135">')
+    a('<link rel="stylesheet" href="/styles.css?v=136">')
     return "\n".join(L) + "\n"
 
 
