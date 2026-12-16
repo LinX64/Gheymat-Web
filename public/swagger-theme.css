@@ -71,6 +71,7 @@
 .swg .swagger-ui .auth-container input[type="text"] { width: 100%; min-width: 0; max-width: 420px; min-height: 44px; margin: 0; border-radius: 12px; }
 .swg .swagger-ui .auth-btn-wrapper { justify-content: flex-start; gap: 8px; padding-top: 16px; }
 .swg .swagger-ui button { color: var(--sec); }
+.swg .swagger-ui .models-control { color: var(--ink); }
 .swg .swagger-ui .btn.authorize svg, .swg .swagger-ui .btn.authorize svg path { fill: var(--ink); }
 .swg .swagger-ui .opblock-body pre.microlight, .swg .swagger-ui .highlight-code > .microlight, .swg .swagger-ui .curl-command .microlight { background: #0e0e10 !important; }
 .swg .swagger-ui .btn.cancel { background: var(--ground); }
