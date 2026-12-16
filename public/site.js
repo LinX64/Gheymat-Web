@@ -70,23 +70,6 @@
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; nd.forEach(function (d) { if (d.open) { e.preventDefault(); d.open = false; d.querySelector('summary').focus(); } }); });
   if (dd) dd.addEventListener('toggle', function () { if (dd.open) nd.forEach(function (d) { d.open = false; }); });
 
-  var strip = document.querySelector('.feats');
-  if (strip) {
-    var navBtns = document.querySelectorAll('[data-feats]');
-    var sync = function () {
-      var max = strip.scrollWidth - strip.clientWidth - 2, x = Math.abs(strip.scrollLeft);
-      navBtns.forEach(function (b) { b.disabled = b.getAttribute('data-feats') === '-1' ? x <= 2 : x >= max; });
-    };
-    navBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var card = strip.querySelector('.feat-card');
-        var dir = Number(b.getAttribute('data-feats')) * (root.dir === 'rtl' ? -1 : 1);
-        strip.scrollBy({ left: dir * (card ? card.offsetWidth + 16 : 300) * 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      });
-    });
-    strip.addEventListener('scroll', sync, { passive: true });
-    sync();
-  }
   var nav = document.querySelector('.nav');
   if (nav) {
     var lastY = window.scrollY, ticking = false, step = 8;
