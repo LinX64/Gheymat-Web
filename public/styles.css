@@ -812,5 +812,7 @@ html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
 .pg .tbl, .pg .faq, .doc .faq, .pg .steps, .pg .card ol, .pg .pro-grid, .pg .tool-group, .pg .fts-tx, .pg .ftxt, .doc .cform { text-align: start; }
 .pg .cta { justify-content: center; }
 .pg .grid.two > :only-child { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
-.fts-card .ico { margin-inline: auto; }
+.blk .fcard .fts-pro { align-self: center; }
+.pg pre { text-align: start; }
+@media (min-width: 1048px) { .pg .grid:not(.two):not(.four) > :last-child:nth-child(4n+1):not(:only-child) { grid-column: 2 / 4; justify-self: center; width: calc(50% - 8px); } }
 @media (min-width: 900px) { .fts .fts-why { grid-template-columns: repeat(3, 1fr); } }
