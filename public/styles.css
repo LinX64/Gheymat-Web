@@ -637,6 +637,13 @@ html[lang="fa"] .hc-bc { transform: scaleX(-1); }
 .card h3 a { text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
 .tips { margin: 12px 0 0; padding-inline-start: 22px; }
 .story.lede { color: var(--sec); font-weight: 400; }
+.about .story.lede { max-width: 760px; margin: 32px auto 0; padding: 24px; border-radius: var(--r-card); background: var(--card); }
+.about .devs { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 28px; }
+.about .devs .card { flex: 0 1 180px; display: grid; justify-items: center; gap: 14px; padding: 24px 12px; }
+.about .devs h3 { margin: 0; }
+.about .hello { display: grid; justify-items: center; gap: 16px; width: min(100%, 560px); margin: 28px auto 0; }
+.about .hello p { margin: 0; font-size: 17px; line-height: 24px; }
+@media (max-width: 600px) { .about .devs .card { flex-basis: calc(50% - 8px); } }
 .feats.c { --edge: 20px; } .feats.c > :first-child { margin-inline-start: auto; } .feats.c > :last-child { margin-inline-end: auto; }
 .tbl .appi { display: block; width: 40px; height: 40px; border-radius: 10px; margin-bottom: 8px; }
 .tbl td.y::before, .tbl td.n::before { font-weight: 600; }
