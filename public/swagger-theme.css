@@ -24,7 +24,7 @@
 .swg .swagger-ui .opblock-section-header .btn { color: var(--ink); border-color: var(--ink); }
 .swg .swagger-ui .tab li, .swg .swagger-ui .tab li button.tablinks { color: var(--ink); font-family: inherit; }
 .swg .swagger-ui table thead tr td, .swg .swagger-ui table thead tr th, .swg .swagger-ui .parameter__name, .swg .swagger-ui .parameter__type, .swg .swagger-ui .parameter__in, .swg .swagger-ui .parameter__extension, .swg .swagger-ui .parameter__deprecated, .swg .swagger-ui .response-col_status, .swg .swagger-ui .response-col_description, .swg .swagger-ui .response-col_links, .swg .swagger-ui .responses-table .response-col_description__inner, .swg .swagger-ui .responses-table .col_header { color: var(--ink); font-family: inherit; border-bottom-color: var(--hair); }
-.swg .swagger-ui .parameter__name.required span, .swg .swagger-ui .parameter__name.required::after { color: var(--down); }
+.swg .swagger-ui .parameter__name.required span, .swg .swagger-ui .parameter__name.required::after { color: var(--errTx); }
 .swg .swagger-ui .parameter__type, .swg .swagger-ui .prop-format { color: var(--sec); }
 .swg .swagger-ui .markdown p, .swg .swagger-ui .markdown li, .swg .swagger-ui .renderedMarkdown p, .swg .swagger-ui .renderedMarkdown li { color: var(--ink); font-family: inherit; }
 .swg .swagger-ui .markdown code, .swg .swagger-ui .renderedMarkdown code { background: var(--raised); color: var(--ink); }
@@ -36,7 +36,7 @@
 .swg .swagger-ui .btn.execute { background: var(--ink); color: var(--ground); border-color: var(--ink); }
 .swg .swagger-ui .btn.authorize { color: var(--ink); border-color: var(--ink); }
 .swg .swagger-ui .btn.authorize svg { fill: var(--ink); }
-.swg .swagger-ui .btn.cancel { color: var(--down); border-color: var(--down); }
+.swg .swagger-ui .btn.cancel { color: var(--errTx); border-color: var(--down); }
 .swg .swagger-ui .btn:focus-visible, .swg .swagger-ui select:focus-visible, .swg .swagger-ui input:focus-visible, .swg .swagger-ui textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .swg .swagger-ui select, .swg .swagger-ui input[type="text"], .swg .swagger-ui input[type="password"], .swg .swagger-ui input[type="search"], .swg .swagger-ui textarea { font-family: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--hair); box-shadow: none; }
 .swg .swagger-ui .dialog-ux .modal-ux { background: var(--dialogSurface); color: var(--ink); border: 1px solid var(--hair); box-shadow: none; }
