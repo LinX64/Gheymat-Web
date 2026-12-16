@@ -1,0 +1,57 @@
+.swg { margin-top: clamp(32px, 5vw, 56px); text-align: left; }
+.swg .swagger-ui { font-family: inherit; color: var(--ink); }
+.swg .swagger-ui .wrapper { padding: 0; max-width: none; }
+.swg .swagger-ui .info { margin: 0 0 24px; }
+.swg .swagger-ui .info .title, .swg .swagger-ui .info h1, .swg .swagger-ui .info h2, .swg .swagger-ui .info h3, .swg .swagger-ui .info h4, .swg .swagger-ui .info h5, .swg .swagger-ui .info p, .swg .swagger-ui .info li, .swg .swagger-ui .info table, .swg .swagger-ui .info a { font-family: inherit; color: var(--ink); }
+.swg .swagger-ui .info .title small { background: var(--raised); }
+.swg .swagger-ui .info .title small pre { color: var(--ink); }
+.swg .swagger-ui .info a { text-decoration: underline; }
+.swg .swagger-ui .scheme-container { margin: 0 0 24px; padding: 16px; border-radius: var(--r-card); background: var(--card); box-shadow: none; }
+.swg .swagger-ui .scheme-container .schemes > label, .swg .swagger-ui .servers > label { color: var(--sec); }
+.swg .swagger-ui .opblock-tag { font-family: inherit; color: var(--ink); border-bottom: 1px solid var(--hair); }
+.swg .swagger-ui .opblock-tag:hover { background: var(--card); }
+.swg .swagger-ui .opblock-tag small, .swg .swagger-ui .opblock-tag-section .opblock-tag svg { color: var(--sec); fill: var(--sec); }
+.swg .swagger-ui .opblock { margin: 0 0 12px; border-radius: var(--r-card); box-shadow: none; }
+.swg .swagger-ui .opblock.opblock-get { border: 1px solid var(--hair); background: var(--card); }
+.swg .swagger-ui .opblock.opblock-get .opblock-summary { border-bottom: 0; }
+.swg .swagger-ui .opblock.opblock-get .opblock-summary-method { background: var(--ink); color: var(--ground); font-family: inherit; border-radius: var(--r-pill); }
+.swg .swagger-ui .opblock .opblock-summary-path, .swg .swagger-ui .opblock .opblock-summary-path__deprecated, .swg .swagger-ui .opblock .opblock-summary-description, .swg .swagger-ui .opblock .opblock-summary-operation-id { color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.swg .swagger-ui .opblock .opblock-summary-description { font-family: inherit; color: var(--sec); }
+.swg .swagger-ui .opblock .opblock-summary svg, .swg .swagger-ui .opblock .opblock-summary .arrow { fill: var(--ink); }
+.swg .swagger-ui .opblock-body, .swg .swagger-ui .opblock-description-wrapper, .swg .swagger-ui .opblock-external-docs-wrapper, .swg .swagger-ui .opblock-title_normal { color: var(--ink); font-family: inherit; }
+.swg .swagger-ui .opblock-description-wrapper p, .swg .swagger-ui .opblock-external-docs-wrapper p, .swg .swagger-ui .opblock-title_normal p, .swg .swagger-ui .opblock-section-header h4, .swg .swagger-ui .opblock-section-header label, .swg .swagger-ui .opblock-tag-section h4, .swg .swagger-ui .responses-inner h4, .swg .swagger-ui .responses-inner h5 { color: var(--ink); font-family: inherit; }
+.swg .swagger-ui .opblock .opblock-section-header { background: var(--raised); box-shadow: none; }
+.swg .swagger-ui .opblock-section-header .btn { color: var(--ink); border-color: var(--ink); }
+.swg .swagger-ui .tab li, .swg .swagger-ui .tab li button.tablinks { color: var(--ink); font-family: inherit; }
+.swg .swagger-ui table thead tr td, .swg .swagger-ui table thead tr th, .swg .swagger-ui .parameter__name, .swg .swagger-ui .parameter__type, .swg .swagger-ui .parameter__in, .swg .swagger-ui .parameter__extension, .swg .swagger-ui .parameter__deprecated, .swg .swagger-ui .response-col_status, .swg .swagger-ui .response-col_description, .swg .swagger-ui .response-col_links, .swg .swagger-ui .responses-table .response-col_description__inner, .swg .swagger-ui .responses-table .col_header { color: var(--ink); font-family: inherit; border-bottom-color: var(--hair); }
+.swg .swagger-ui .parameter__name.required span, .swg .swagger-ui .parameter__name.required::after { color: var(--down); }
+.swg .swagger-ui .parameter__type, .swg .swagger-ui .prop-format { color: var(--sec); }
+.swg .swagger-ui .markdown p, .swg .swagger-ui .markdown li, .swg .swagger-ui .renderedMarkdown p, .swg .swagger-ui .renderedMarkdown li { color: var(--ink); font-family: inherit; }
+.swg .swagger-ui .markdown code, .swg .swagger-ui .renderedMarkdown code { background: var(--raised); color: var(--ink); }
+.swg .swagger-ui .model, .swg .swagger-ui .model-title, .swg .swagger-ui .model-toggle, .swg .swagger-ui .prop-type, .swg .swagger-ui .prop-name, .swg .swagger-ui section.models h4, .swg .swagger-ui section.models .model-container { color: var(--ink); font-family: inherit; }
+.swg .swagger-ui section.models { border: 1px solid var(--hair); border-radius: var(--r-card); }
+.swg .swagger-ui section.models.is-open h4 { border-bottom-color: var(--hair); }
+.swg .swagger-ui section.models .model-container { background: var(--card); }
+.swg .swagger-ui .btn { font-family: inherit; color: var(--ink); border-color: var(--ink); background: transparent; box-shadow: none; border-radius: var(--r-pill); }
+.swg .swagger-ui .btn.execute { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.swg .swagger-ui .btn.authorize { color: var(--ink); border-color: var(--ink); }
+.swg .swagger-ui .btn.authorize svg { fill: var(--ink); }
+.swg .swagger-ui .btn.cancel { color: var(--down); border-color: var(--down); }
+.swg .swagger-ui .btn:focus-visible, .swg .swagger-ui select:focus-visible, .swg .swagger-ui input:focus-visible, .swg .swagger-ui textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.swg .swagger-ui select, .swg .swagger-ui input[type="text"], .swg .swagger-ui input[type="password"], .swg .swagger-ui input[type="search"], .swg .swagger-ui textarea { font-family: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--hair); box-shadow: none; }
+.swg .swagger-ui .dialog-ux .modal-ux { background: var(--dialogSurface); color: var(--ink); border: 1px solid var(--hair); box-shadow: none; }
+.swg .swagger-ui .dialog-ux .modal-ux-header { border-bottom-color: var(--hair); }
+.swg .swagger-ui .dialog-ux .modal-ux-header h3, .swg .swagger-ui .dialog-ux .modal-ux-content h4, .swg .swagger-ui .dialog-ux .modal-ux-content p, .swg .swagger-ui .dialog-ux .modal-ux-content label, .swg .swagger-ui .auth-container h4, .swg .swagger-ui .auth-container h6, .swg .swagger-ui .auth-container .wrapper code { color: var(--ink); font-family: inherit; }
+.swg .swagger-ui .dialog-ux .backdrop-ux { background: var(--dialogDim); }
+.swg .swagger-ui .loading-container .loading::after { color: var(--sec); }
+.swg .swagger-ui .errors-wrapper { background: var(--downBg); border: 1px solid var(--down); }
+.swg .swagger-ui .errors-wrapper .errors h4, .swg .swagger-ui .errors-wrapper .errors small { color: var(--errTx); }
+.swg .swagger-ui .copy-to-clipboard { background: var(--raised); }
+.swg .swagger-ui .highlight-code > .microlight, .swg .swagger-ui .curl-command .microlight { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; border-radius: 12px; }
+.swg .swagger-ui .response-controls, .swg .swagger-ui .responses-inner { color: var(--ink); }
+@media (max-width: 600px) {
+  .swg .swagger-ui .opblock .opblock-summary { flex-wrap: wrap; gap: 6px; }
+  .swg .swagger-ui .opblock .opblock-summary-path { max-width: 100%; word-break: break-all; }
+  .swg .swagger-ui .scheme-container { padding: 12px; }
+  .swg .swagger-ui .table-container { overflow-x: auto; }
+}

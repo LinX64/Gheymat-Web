@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC_PATH = os.path.join(HERE, "public", "openapi.json")
 METHODS = ("get",)
 PLACEHOLDER = "YOUR_API_KEY"
+SWAGGER_VERSION = "5.36.0"
 
 UI = {
     "title": ("API reference", "مرجع API", "API-Referenz", "API başvurusu"),
@@ -19,21 +20,35 @@ UI = {
     ),
     "getkey": ("Get an API key", "کلید API بگیرید", "API-Schlüssel erhalten", "API anahtarı alın"),
     "overview": ("Overview and plans", "نمای کلی و پلن‌ها", "Überblick und Stufen", "Genel bakış ve planlar"),
+    "swtitle": ("Interactive API docs", "مستندات تعاملی API", "Interaktive API-Doku", "Etkileşimli API belgeleri"),
+    "swlead": (
+        "Browse every endpoint and send live requests from this page: choose Authorize, paste your key, then Try it out. The key stays in this tab and is never stored. The OpenAPI 3.1 spec is open at",
+        "همهٔ نقاط دسترسی را ببینید و از همین صفحه درخواست زنده بفرستید: Authorize را بزنید، کلیدتان را بچسبانید و بعد Try it out را بزنید. کلید فقط در همین زبانه می‌ماند و ذخیره نمی‌شود. مشخصات OpenAPI 3.1 در این نشانی باز است:",
+        "Sehen Sie alle Endpunkte an und senden Sie Live-Anfragen von dieser Seite: Authorize wählen, Schlüssel einfügen, dann Try it out. Der Schlüssel bleibt in diesem Tab und wird nicht gespeichert. Die OpenAPI-3.1-Spezifikation ist offen unter",
+        "Tüm uç noktalara göz atın ve bu sayfadan canlı istek gönderin: Authorize'a basın, anahtarınızı yapıştırın, sonra Try it out'a basın. Anahtar yalnızca bu sekmede kalır ve saklanmaz. OpenAPI 3.1 şartnamesi şu adreste açıktır:",
+    ),
+    "swstatic": ("Static reference", "مرجع ایستا", "Statische Referenz", "Statik başvuru"),
+    "swnojs": (
+        "The interactive docs need JavaScript. Read the static API reference instead.",
+        "مستندات تعاملی به جاوااسکریپت نیاز دارد. به‌جایش مرجع ایستای API را بخوانید.",
+        "Die interaktive Doku braucht JavaScript. Lesen Sie stattdessen die statische API-Referenz.",
+        "Etkileşimli belgeler JavaScript gerektirir. Bunun yerine statik API başvurusunu okuyun.",
+    ),
     "contents": ("Contents", "فهرست", "Inhalt", "İçindekiler"),
     "auth": ("Authentication", "احراز هویت", "Authentifizierung", "Kimlik doğrulama"),
     "authp": (
-        "Every data request needs your key as a Bearer token in the Authorization header. Keys start with gdk_ followed by 43 characters from A-Z, a-z, 0-9, underscore and hyphen. Keep the key on your servers: the data endpoints send no browser CORS headers, so a browser cannot call them, and a key in a website or an app is exposed to everyone.",
-        "هر درخواست داده باید کلیدتان را به‌صورت Bearer token در هدر Authorization داشته باشد. کلیدها با gdk_ شروع می‌شوند و بعد از آن ۴۳ نویسه از A-Z، a-z، 0-9، زیرخط و خط تیره می‌آید. کلید را روی سرورهای خودتان نگه دارید: نقاط دسترسی داده هدر CORS برای مرورگر نمی‌فرستند، پس مرورگر نمی‌تواند صدایشان بزند و کلیدی که در وب‌سایت یا اپ باشد برای همه آشکار است.",
-        "Jede Datenanfrage braucht Ihren Schlüssel als Bearer-Token im Authorization-Header. Schlüssel beginnen mit gdk_ und enden mit 43 Zeichen aus A-Z, a-z, 0-9, Unterstrich und Bindestrich. Halten Sie den Schlüssel auf Ihren Servern: Die Datenendpunkte senden keine CORS-Header für Browser, ein Browser kann sie also nicht aufrufen, und ein Schlüssel in einer Website oder App ist für alle sichtbar.",
-        "Her veri isteği anahtarınızı Authorization başlığında Bearer token olarak içermelidir. Anahtarlar gdk_ ile başlar ve ardından A-Z, a-z, 0-9, alt çizgi ve tire karakterlerinden 43 karakter gelir. Anahtarı sunucularınızda tutun: veri uç noktaları tarayıcı için CORS başlığı göndermez, bu yüzden tarayıcı onları çağıramaz; bir web sitesindeki ya da uygulamadaki anahtar herkese açıktır.",
+        "Every data request needs your key as a Bearer token in the Authorization header. Keys start with gdk_ followed by 43 characters from A-Z, a-z, 0-9, underscore and hyphen. Keep the key on your servers: browsers may call the data endpoints only from gheymatapp.com, for the interactive docs, and a key in your own website or app is exposed to everyone.",
+        "هر درخواست داده باید کلیدتان را به‌صورت Bearer token در هدر Authorization داشته باشد. کلیدها با gdk_ شروع می‌شوند و بعد از آن ۴۳ نویسه از A-Z، a-z، 0-9، زیرخط و خط تیره می‌آید. کلید را روی سرورهای خودتان نگه دارید: مرورگر فقط از gheymatapp.com و برای مستندات تعاملی می‌تواند نقاط دسترسی داده را صدا بزند، و کلیدی که در وب‌سایت یا اپ خودتان باشد برای همه آشکار است.",
+        "Jede Datenanfrage braucht Ihren Schlüssel als Bearer-Token im Authorization-Header. Schlüssel beginnen mit gdk_ und enden mit 43 Zeichen aus A-Z, a-z, 0-9, Unterstrich und Bindestrich. Halten Sie den Schlüssel auf Ihren Servern: Browser dürfen die Datenendpunkte nur von gheymatapp.com aus aufrufen, für die interaktive Doku, und ein Schlüssel in Ihrer eigenen Website oder App ist für alle sichtbar.",
+        "Her veri isteği anahtarınızı Authorization başlığında Bearer token olarak içermelidir. Anahtarlar gdk_ ile başlar ve ardından A-Z, a-z, 0-9, alt çizgi ve tire karakterlerinden 43 karakter gelir. Anahtarı sunucularınızda tutun: tarayıcılar veri uç noktalarını yalnızca gheymatapp.com üzerinden, etkileşimli belgeler için çağırabilir; kendi web sitenizdeki ya da uygulamanızdaki anahtar herkese açıktır.",
     ),
     "base": ("Base URL", "نشانی پایه", "Basis-URL", "Temel URL"),
     "tryh": ("Copy-ready request", "درخواست آمادهٔ کپی", "Kopierfertige Anfrage", "Kopyalamaya hazır istek"),
     "tryp": (
-        "Replace YOUR_API_KEY with your key and run the request from your server. A browser cannot send it, so there is no in-page console here.",
-        "YOUR_API_KEY را با کلیدتان جایگزین کنید و درخواست را از سرور خودتان اجرا کنید. مرورگر نمی‌تواند آن را بفرستد، برای همین اینجا کنسول درون‌صفحه‌ای نیست.",
-        "Ersetzen Sie YOUR_API_KEY durch Ihren Schlüssel und senden Sie die Anfrage von Ihrem Server. Ein Browser kann sie nicht senden, deshalb gibt es hier keine Konsole auf der Seite.",
-        "YOUR_API_KEY yerine anahtarınızı yazın ve isteği sunucunuzdan çalıştırın. Tarayıcı bunu gönderemez, bu yüzden burada sayfa içi konsol yok.",
+        "Replace YOUR_API_KEY with your key and run the request from your server. To send a request from the browser, use the interactive API docs.",
+        "YOUR_API_KEY را با کلیدتان جایگزین کنید و درخواست را از سرور خودتان اجرا کنید. برای فرستادن درخواست از مرورگر، از مستندات تعاملی API استفاده کنید.",
+        "Ersetzen Sie YOUR_API_KEY durch Ihren Schlüssel und senden Sie die Anfrage von Ihrem Server. Für eine Anfrage aus dem Browser nutzen Sie die interaktive API-Doku.",
+        "YOUR_API_KEY yerine anahtarınızı yazın ve isteği sunucunuzdan çalıştırın. Tarayıcıdan istek göndermek için etkileşimli API belgelerini kullanın.",
     ),
     "endpoints": ("Endpoints", "نقاط دسترسی", "Endpunkte", "Uç noktalar"),
     "params": ("Parameters", "پارامترها", "Parameter", "Parametreler"),
@@ -380,3 +395,22 @@ def page(api_source):
     _, tail = rest.split("</main>", 1)
     head = head.replace(' aria-current="page"', "")
     return head + main_html(spec) + tail
+
+
+def swagger_main():
+    out = ['<main id="main">\n  <section class="api pg docs">\n    <div class="wrap">']
+    out.append('<div class="api-hero"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span data-l="en">OpenAPI 3.1</span><span data-l="fa">OpenAPI 3.1</span><span data-l="de">OpenAPI 3.1</span><span data-l="tr">OpenAPI 3.1</span></span>')
+    out.append('<h1>%s</h1><p class="lead">%s <code dir="ltr">%s</code></p>' % (ui("swtitle"), ui("swlead"), "https://gheymatapp.com/openapi.json"))
+    out.append('<div class="cta"><a class="btn" href="/api#get-key"><span>%s</span></a><a class="btn ghost" href="/api/reference"><span>%s</span></a></div></div>' % (ui("getkey"), ui("swstatic")))
+    out.append('<div id="swagger-ui" class="swg" dir="ltr"></div>')
+    out.append('<noscript><p class="fine">%s <a href="/api/reference">%s</a></p></noscript>' % (ui("swnojs"), ui("swstatic")))
+    out.append("</div>\n  </section>\n</main>")
+    return "".join(out)
+
+
+def swagger_page(api_source):
+    head, rest = api_source.split('<main id="main">', 1)
+    _, tail = rest.split("</main>", 1)
+    head = head.replace(' aria-current="page"', "")
+    tail = tail.replace('<script src="/api.js?v=8"></script>', '<script src="/vendor/swagger-ui/%s/swagger-ui-bundle.js"></script>\n<script src="/swagger-init.js?v=1"></script>' % SWAGGER_VERSION)
+    return head + swagger_main() + tail

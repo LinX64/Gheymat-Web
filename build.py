@@ -109,6 +109,10 @@ META = {
         "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای بیش از ۵۰ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفته بعد، به‌روز در ساعت بازار تهران. پرداخت با کارت."},
     },
     "api-docs": {
+        "en": {"title": "Gheymat data API docs: try it out (Swagger)", "desc": "Interactive Swagger UI for the Gheymat data API: browse every endpoint, add your key and send live requests from the page. OpenAPI 3.1."},
+        "fa": {"title": "مستندات API داده قیمت: امتحان زنده (Swagger)", "desc": "Swagger UI تعاملی برای API داده «قیمت»: همهٔ نقاط دسترسی را ببینید، کلیدتان را بگذارید و درخواست زنده بفرستید. OpenAPI 3.1."},
+    },
+    "api-reference": {
         "en": {"title": "Gheymat data API reference (OpenAPI)", "desc": "Endpoints, fields, errors and rate limits of the Gheymat data API, with curl, Python and JavaScript examples and an OpenAPI 3.1 spec."},
         "fa": {"title": "مرجع API داده قیمت (OpenAPI)", "desc": "نقاط دسترسی، فیلدها، خطاها و سقف درخواست API داده «قیمت» با نمونه‌های curl، Python و JavaScript و مشخصات OpenAPI 3.1."},
     },
@@ -190,7 +194,8 @@ TRANSLATED_META = {
         "about": {"title": "Über Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat KI gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
         "privacy": {"title": "Gheymat KI Datenschutzerklärung", "desc": "Wie Gheymat KI mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
         "api": {"title": "Gheymat Daten-API: Kurse, Verlauf, Prognosen", "desc": "JSON-API mit über 50 Kurscodes: kombinierte Kurse, Kreuzkurse, Tagesverlauf und Wochenprognosen, aktuell zu Teheraner Marktzeiten. Zahlung per Karte."},
-        "api-docs": {"title": "Gheymat Daten-API: Referenz (OpenAPI)", "desc": "Endpunkte, Felder, Fehler und Limits der Gheymat-Daten-API mit Beispielen in curl, Python und JavaScript sowie einer OpenAPI-3.1-Spezifikation."},
+        "api-docs": {"title": "Gheymat Daten-API: Doku zum Ausprobieren (Swagger)", "desc": "Interaktive Swagger UI für die Gheymat-Daten-API: alle Endpunkte ansehen, Schlüssel eintragen und Live-Anfragen von der Seite senden. OpenAPI 3.1."},
+        "api-reference": {"title": "Gheymat Daten-API: Referenz (OpenAPI)", "desc": "Endpunkte, Felder, Fehler und Limits der Gheymat-Daten-API mit Beispielen in curl, Python und JavaScript sowie einer OpenAPI-3.1-Spezifikation."},
         "api-success": {"title": "Ihr Gheymat-API-Schlüssel", "desc": "Ihre Zahlung ist bestätigt. Kopieren Sie jetzt Ihren Schlüssel für die Gheymat-Daten-API: Er wird nur einmal angezeigt."},
         "terms": {"title": "Gheymat KI Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat KI und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
         "support": {"title": "Gheymat KI Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat KI: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
@@ -216,7 +221,8 @@ TRANSLATED_META = {
         "about": {"title": "Gheymat AI hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat AI neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
         "privacy": {"title": "Gheymat AI Gizlilik Politikası", "desc": "Gheymat AI verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
         "api": {"title": "Gheymat veri API'si: kurlar, geçmiş, tahminler", "desc": "50'den fazla kur kodu için JSON API: birleşik kurlar, çapraz kurlar, günlük geçmiş ve gelecek hafta tahminleri, Tahran piyasa saatlerinde güncel. Kartla ödeme."},
-        "api-docs": {"title": "Gheymat veri API'si başvurusu (OpenAPI)", "desc": "Gheymat veri API'sinin uç noktaları, alanları, hataları ve istek sınırları; curl, Python ve JavaScript örnekleri ile OpenAPI 3.1 şartnamesi."},
+        "api-docs": {"title": "Gheymat veri API belgeleri: canlı deneme (Swagger)", "desc": "Gheymat veri API için etkileşimli Swagger UI: tüm uç noktalara göz atın, anahtarınızı girin ve sayfadan canlı istek gönderin. OpenAPI 3.1."},
+        "api-reference": {"title": "Gheymat veri API'si başvurusu (OpenAPI)", "desc": "Gheymat veri API'sinin uç noktaları, alanları, hataları ve istek sınırları; curl, Python ve JavaScript örnekleri ile OpenAPI 3.1 şartnamesi."},
         "api-success": {"title": "Gheymat API anahtarınız", "desc": "Ödemeniz onaylandı. Gheymat veri API anahtarınızı şimdi kopyalayın: yalnızca bir kez gösterilir."},
         "terms": {"title": "Gheymat AI Kullanım Koşulları", "desc": "Gheymat AI ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
         "support": {"title": "Gheymat AI destek: yardım, SSS ve iletişim", "desc": "Gheymat AI yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destek iletişimi."},
@@ -237,7 +243,7 @@ for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("api", "api-docs", "api-success", "features", "pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
+for _p in ("api", "api-docs", "api-reference", "api-success", "features", "pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -456,6 +462,8 @@ def out_file(lang, page):
 
 def read(path):
     if path == "api-docs.html":
+        return apidocs.swagger_page(read("api.html"))
+    if path == "api-reference.html":
         return apidocs.page(read("api.html"))
     with open(os.path.join(PAGES_DIR, path), encoding="utf-8", newline="") as f:
         return f.read()
@@ -488,10 +496,10 @@ def have_widgets():
     return all(os.path.exists(os.path.join(PUBLIC, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "api", "api-docs", "api-success", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
+PAGES = ["index", "pro", "api", "api-docs", "api-reference", "api-success", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
 POST = "how-to-read-the-ai-brief"
 NOINDEX = ("api-success",)
-ROUTES = {"api-success": "api/success", "api-docs": "api/docs"}
+ROUTES = {"api-success": "api/success", "api-docs": "api/docs", "api-reference": "api/reference"}
 INDEXED = [p for p in PAGES if p not in NOINDEX]
 FAQ_PAGES = ("api", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
 
@@ -809,6 +817,9 @@ def head_html(lang, page, faq):
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
     a('<link rel="stylesheet" href="/styles.css?v=139">')
+    if page == "api-docs":
+        a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
+        a('<link rel="stylesheet" href="/swagger-theme.css?v=1">')
     return "\n".join(L) + "\n"
 
 
@@ -826,9 +837,9 @@ def render(lang, page, widgets):
 
 
 def lastmod(path):
-    if path == "pages/api-docs.html":
+    if path in ("pages/api-docs.html", "pages/api-reference.html"):
         try:
-            r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "apidocs.py", "public/openapi.json", "pages/api.html"], cwd=ROOT, capture_output=True, text=True)
+            r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "apidocs.py", "public/openapi.json", "pages/api.html", "public/swagger-init.js"], cwd=ROOT, capture_output=True, text=True)
             if r.returncode == 0 and r.stdout.strip():
                 return r.stdout.strip()
         except OSError:
@@ -875,7 +886,7 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
-    for name in ("site.js", "api.js", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("site.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
     with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
         css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
@@ -893,6 +904,7 @@ def build(out):
         f.write(notfound)
     shutil.copytree(os.path.join(PUBLIC, "img"), os.path.join(out, "img"))
     shutil.copytree(os.path.join(PUBLIC, "fonts"), os.path.join(out, "fonts"))
+    shutil.copytree(os.path.join(PUBLIC, "vendor"), os.path.join(out, "vendor"))
     shutil.copytree(os.path.join(PUBLIC, ".well-known"), os.path.join(out, ".well-known"))
     shutil.copytree(os.path.join(PUBLIC, "social"), os.path.join(out, "social"))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
@@ -1109,7 +1121,7 @@ def check(out):
                     errs.append("sitemap.xml: missing " + page_url(lang, page))
     else:
         errs.append("sitemap.xml missing")
-    for name in ("styles.css", "site.js", "api.js", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("styles.css", "site.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
     if errs:
