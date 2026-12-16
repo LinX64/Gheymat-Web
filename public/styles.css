@@ -804,3 +804,13 @@ dialog.mdlg.pglass::backdrop { background: color-mix(in srgb, var(--dialogDim) 6
 :is(.fcard-img, .fts-feat) img:is([src*="fx/favourites."], [src*="fx/light/favourites."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/convert."], [src*="fx/light/convert."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/ask."], [src*="fx/light/ask."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/themes."], [src*="fx/light/themes."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/history."], [src*="fx/light/history."]) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
 .fcards-more { display: flex; justify-content: center; margin: 28px 0 0; }
 html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
+.pg, .doc, .blk { text-align: center; }
+.doc > * { margin-inline: auto; }
+.doc > p, .doc > ul, .doc > ol { max-width: 720px; margin-inline: auto; text-align: start; }
+.doc.support > p, .doc > .meta { text-align: center; }
+.pg .tips, .pg .sec > ol, .pg .sec > ul:not([class]) { width: fit-content; max-width: 100%; margin-inline: auto; text-align: start; }
+.pg .tbl, .pg .faq, .doc .faq, .pg .steps, .pg .card ol, .pg .pro-grid, .pg .tool-group, .pg .fts-tx, .pg .ftxt, .doc .cform { text-align: start; }
+.pg .cta { justify-content: center; }
+.pg .grid.two > :only-child { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
+.fts-card .ico { margin-inline: auto; }
+@media (min-width: 900px) { .fts .fts-why { grid-template-columns: repeat(3, 1fr); } }
