@@ -819,7 +819,7 @@ def head_html(lang, page, faq):
     a('<link rel="stylesheet" href="/styles.css?v=141">')
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
-        a('<link rel="stylesheet" href="/swagger-theme.css?v=1">')
+        a('<link rel="stylesheet" href="/swagger-theme.css?v=2">')
     return "\n".join(L) + "\n"
 
 
@@ -1029,6 +1029,8 @@ def check(out):
             with open(f, encoding="utf-8") as fh:
                 s = fh.read()
             n += 1
+            if page == "api-docs" and any(x not in s for x in ("swagger-ui-bundle.js", "swagger-init.js", "swagger-ui.css")):
+                errs.append(name + ": Swagger assets missing")
             if re.search(r"\bdata-l\s*=", s) or "data-lang-set" in s:
                 errs.append(name + ": data-l or data-lang-set remains")
             exp = '<html lang="%s" dir="%s" data-lang="%s">' % (lang, "rtl" if lang == "fa" else "ltr", lang)
@@ -1124,6 +1126,16 @@ def check(out):
     for name in ("styles.css", "site.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
+    versions = {}
+    for root, _, files in os.walk(out):
+        for fn in files:
+            if fn.endswith(".html"):
+                with open(os.path.join(root, fn), encoding="utf-8") as fh:
+                    for path, v in re.findall(r'"(/[\w./-]+\.(?:css|js))\?v=(\d+)"', fh.read()):
+                        versions.setdefault(path, set()).add(v)
+    for path, vs in sorted(versions.items()):
+        if len(vs) > 1:
+            errs.append("%s: loaded under more than one version (%s)" % (path, ", ".join(sorted(vs))))
     if errs:
         print("CHECK FAILED (%d):" % len(errs))
         for e in errs:

@@ -2,6 +2,14 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.35 — 2026-12-16
+
+### Fixed
+- Interactive API docs: the response headers table, the Example Value and Schema tabs, the lock and arrow icons and the key dialog are readable and aligned in light and dark, and code no longer breaks mid-word on phones.
+
+### Changed
+- The build fails if the API docs lose their Swagger UI files or if one stylesheet or script is loaded under two version numbers.
+
 ## 2.0.34 — 2026-12-16
 
 ### Fixed

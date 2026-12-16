@@ -49,7 +49,30 @@
 .swg .swagger-ui .copy-to-clipboard { background: var(--raised); }
 .swg .swagger-ui .highlight-code > .microlight, .swg .swagger-ui .curl-command .microlight { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; border-radius: 12px; }
 .swg .swagger-ui .response-controls, .swg .swagger-ui .responses-inner { color: var(--ink); }
+.swg .swagger-ui section { padding-block: 0; }
+.swg .swagger-ui section.response-controls { padding-block-start: 12px; }
+.swg .swagger-ui table.headers td.header-col { padding-block: 8px; vertical-align: top; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 400; line-height: 1.45; }
+.swg .swagger-ui table.headers td.header-col:nth-child(2), .swg .swagger-ui table.headers td.header-col:nth-child(2) * { margin: 0; color: var(--ink); font-family: var(--font); font-size: 14px; font-weight: 400; line-height: 1.45; }
+.swg .swagger-ui table.headers td.header-col:last-child, .swg .swagger-ui .headers-wrapper .headers__title, .swg .swagger-ui .response-col_links, .swg .swagger-ui .response-control-media-type__accept-message { color: var(--sec); }
+.swg .swagger-ui .headers-wrapper .headers__title { font-family: inherit; }
+.swg .swagger-ui .response-control-media-type__accept-message code { background: var(--raised); color: var(--ink); }
+.swg .swagger-ui .tab { align-items: baseline; margin: 16px 0 8px; padding: 0; }
+.swg .swagger-ui .tab li { min-width: 0; padding: 0 12px; font-size: 13px; line-height: 20px; }
+.swg .swagger-ui .tab li:first-of-type { padding-inline-start: 0; }
+.swg .swagger-ui .tab li.active { font-weight: 600; }
+.swg .swagger-ui .tab li:not(.active), .swg .swagger-ui .tab li:not(.active) button.tablinks { color: var(--sec); }
+.swg .swagger-ui .tab li:first-of-type::after { background: var(--hair); }
+.swg .swagger-ui .tab li button.tablinks { padding: 0; font-size: inherit; }
+.swg .swagger-ui .opblock .opblock-summary .authorization__btn svg, .swg .swagger-ui .opblock .opblock-summary .opblock-control-arrow svg { fill: var(--sec); opacity: 1; }
+.swg .swagger-ui .opblock .opblock-section-header .tab-header .tab-item.active h4 span::after { background: var(--ink); }
+.swg .swagger-ui .dialog-ux .modal-ux-content { padding: 16px 20px; }
+.swg .swagger-ui .auth-container .wrapper { margin: 0; padding: 0; }
+.swg .swagger-ui .auth-container label { display: block; margin-top: 12px; font-size: 14px; }
+.swg .swagger-ui .auth-container input[type="text"] { width: 100%; min-width: 0; max-width: 420px; min-height: 44px; margin: 0; border-radius: 12px; }
+.swg .swagger-ui .auth-btn-wrapper { justify-content: flex-start; gap: 8px; padding-top: 16px; }
 @media (max-width: 600px) {
+  .swg .swagger-ui .response-col_links { display: none; }
+  .swg .swagger-ui .opblock-body pre.microlight, .swg .swagger-ui .highlight-code > .microlight code { word-break: normal; overflow-wrap: anywhere; }
   .swg .swagger-ui .opblock .opblock-summary { flex-wrap: wrap; gap: 6px; }
   .swg .swagger-ui .opblock .opblock-summary-path { max-width: 100%; word-break: break-all; }
   .swg .swagger-ui .scheme-container { padding: 12px; }
