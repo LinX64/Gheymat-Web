@@ -29,6 +29,7 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - Home: https://gheymatapp.com/
 - Persian home: https://gheymatapp.com/fa/
 - Gheymat Pro: https://gheymatapp.com/pro
+- Features: https://gheymatapp.com/features
 - Widgets: https://gheymatapp.com/widgets
 - Apple Watch: https://gheymatapp.com/watch
 - FAQ: https://gheymatapp.com/faq

@@ -2,6 +2,17 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.26 — 2026-12-16
+
+### Added
+- Features page at /features with a Liquid Glass card for each reason and a close-up of each feature, plus an Alerts feature.
+- Home feature cards with an All features button under the grid; the top menu and footer link to All features.
+- Download dialog as Liquid Glass with one QR code and an App Store / Google Play switch.
+
+### Changed
+- Revolut-inspired look: frosted header, proof strip, and a Liquid Glass download card. Feature cards are solid and close-ups blend into their cards.
+- The site is in four languages: English, Persian, Turkish and German. The French, Spanish, Italian and Dutch pages redirect to the English pages.
+
 ## 2.0.25 — 2026-12-15
 
 ### Changed

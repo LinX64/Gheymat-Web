@@ -15,7 +15,7 @@ Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudfl
 
 ## Architecture
 
-- `pages/*.html` holds one source file per page that contains all 8 languages (en fa de fr es it nl tr). Every visible text is a run of sibling `<span data-l="xx">` spans. `build.py` keeps only the target language's span and writes one page per language: English at `/`, the others under `/<lang>/`. A new or edited text needs all 8 spans. fa uses the brand «قیمت»; the other languages use "Gheymat AI", with localized forms such as "Gheymat KI" and "Gheymat IA".
+- `pages/*.html` holds one source file per page that contains all 4 languages (en fa de tr). Every visible text is a run of sibling `<span data-l="xx">` spans. `build.py` keeps only the target language's span and writes one page per language: English at `/`, the others under `/<lang>/`. A new or edited text needs all 4 spans. fa uses the brand «قیمت»; the other languages use "Gheymat AI", with localized forms such as "Gheymat KI".
 - Per-language head data lives in `build.py`, not in the pages:
   - `META` / `TRANSLATED_META`: title ≤60 and description ≤160;
   - `ATTRS` / `FA_ATTR`: translated alt and aria-label values;

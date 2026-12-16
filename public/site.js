@@ -70,23 +70,6 @@
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; nd.forEach(function (d) { if (d.open) { e.preventDefault(); d.open = false; d.querySelector('summary').focus(); } }); });
   if (dd) dd.addEventListener('toggle', function () { if (dd.open) nd.forEach(function (d) { d.open = false; }); });
 
-  var strip = document.querySelector('.feats');
-  if (strip) {
-    var navBtns = document.querySelectorAll('[data-feats]');
-    var sync = function () {
-      var max = strip.scrollWidth - strip.clientWidth - 2, x = Math.abs(strip.scrollLeft);
-      navBtns.forEach(function (b) { b.disabled = b.getAttribute('data-feats') === '-1' ? x <= 2 : x >= max; });
-    };
-    navBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var card = strip.querySelector('.feat-card');
-        var dir = Number(b.getAttribute('data-feats')) * (root.dir === 'rtl' ? -1 : 1);
-        strip.scrollBy({ left: dir * (card ? card.offsetWidth + 16 : 300) * 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      });
-    });
-    strip.addEventListener('scroll', sync, { passive: true });
-    sync();
-  }
   var nav = document.querySelector('.nav');
   if (nav) {
     var lastY = window.scrollY, ticking = false, step = 8;
@@ -120,10 +103,6 @@
       en: { sending: 'Sending…', ok: 'Sent. Thank you.', needMessage: 'Write your message.', short: 'Please write a little more.', needEmail: 'Enter your email so we can reply.', email: 'That email looks wrong.', limit: 'Too many messages. Try again later.', fail: 'Something went wrong. Please try again.' },
       fa: { sending: 'در حال ارسال…', ok: 'ارسال شد. سپاس.', needMessage: 'پیام‌تان را بنویسید.', short: 'کمی بیشتر بنویسید.', needEmail: 'ایمیل‌تان را وارد کنید تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌های زیاد. بعداً دوباره تلاش کنید.', fail: 'مشکلی پیش آمد. دوباره تلاش کنید.' },
       de: { sending: 'Wird gesendet…', ok: 'Gesendet. Danke dir.', needMessage: 'Schreib deine Nachricht.', short: 'Schreib bitte etwas mehr.', needEmail: 'Gib deine E-Mail-Adresse an, damit wir antworten können.', email: 'Die E-Mail-Adresse sieht falsch aus.', limit: 'Zu viele Nachrichten. Versuch es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal.' },
-      fr: { sending: 'Envoi en cours…', ok: 'Envoyé. Merci.', needMessage: 'Écris ton message.', short: 'Écris un peu plus, s\'il te plaît.', needEmail: 'Indique ton e-mail pour que nous puissions répondre.', email: 'Cette adresse e-mail semble incorrecte.', limit: 'Trop de messages. Réessaie plus tard.', fail: 'Un problème est survenu. Réessaie, s\'il te plaît.' },
-      es: { sending: 'Enviando…', ok: 'Enviado. Gracias.', needMessage: 'Escribe tu mensaje.', short: 'Escribe un poco más, por favor.', needEmail: 'Indica tu correo para que podamos responderte.', email: 'Ese correo electrónico parece incorrecto.', limit: 'Demasiados mensajes. Inténtalo más tarde.', fail: 'Algo salió mal. Inténtalo de nuevo, por favor.' },
-      it: { sending: 'Invio in corso…', ok: 'Inviato. Grazie.', needMessage: 'Scrivi il tuo messaggio.', short: 'Scrivi un po\' di più, per favore.', needEmail: 'Inserisci la tua email così possiamo risponderti.', email: 'Questo indirizzo email sembra sbagliato.', limit: 'Troppi messaggi. Riprova più tardi.', fail: 'Qualcosa è andato storto. Riprova, per favore.' },
-      nl: { sending: 'Bezig met verzenden…', ok: 'Verzonden. Bedankt.', needMessage: 'Schrijf je bericht.', short: 'Schrijf wat meer, alsjeblieft.', needEmail: 'Vul je e-mailadres in, dan kunnen we antwoorden.', email: 'Dat e-mailadres lijkt niet te kloppen.', limit: 'Te veel berichten. Probeer het later opnieuw.', fail: 'Er ging iets mis. Probeer het opnieuw.' },
       tr: { sending: 'Gönderiliyor…', ok: 'Gönderildi. Teşekkürler.', needMessage: 'Mesajınızı yazın.', short: 'Lütfen biraz daha uzun yazın.', needEmail: 'Size yanıt verebilmemiz için e-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', limit: 'Çok fazla mesaj. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.' }
     };
     function say(kind, text) { status.textContent = text; status.className = 'cstatus' + (kind ? ' ' + kind : ''); }
@@ -194,21 +173,13 @@
   var COUNTRY_LANG = {
     IR: 'fa', AF: 'fa', TJ: 'fa',
     DE: 'de', AT: 'de', CH: 'de', LI: 'de',
-    FR: 'fr', LU: 'fr', MC: 'fr', SN: 'fr', CI: 'fr', ML: 'fr', BF: 'fr', NE: 'fr', TG: 'fr', BJ: 'fr', GA: 'fr', CG: 'fr', CD: 'fr', CM: 'fr', MG: 'fr', HT: 'fr',
-    ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es', HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es', AD: 'es',
-    IT: 'it', SM: 'it', VA: 'it',
-    NL: 'nl', BE: 'nl', SR: 'nl', CW: 'nl', AW: 'nl', SX: 'nl',
     TR: 'tr', AZ: 'tr', TM: 'tr'
   };
-  var MULTI = { BE: ['nl', 'fr', 'de'], CH: ['de', 'fr', 'it'], LU: ['fr', 'de'] };
+  var MULTI = { CH: ['de'], LU: ['de'] };
   var HINT = {
     en: ['This page is also in English.', 'View in English', 'Close'],
     fa: ['این صفحه به فارسی هم هست.', 'نمایش به فارسی', 'بستن'],
     de: ['Diese Seite gibt es auch auf Deutsch.', 'Auf Deutsch ansehen', 'Schließen'],
-    fr: ['Cette page existe aussi en français.', 'Voir en français', 'Fermer'],
-    es: ['Esta página también está en español.', 'Ver en español', 'Cerrar'],
-    it: ['Questa pagina è disponibile anche in italiano.', 'Vedi in italiano', 'Chiudi'],
-    nl: ['Deze pagina is er ook in het Nederlands.', 'Bekijk in het Nederlands', 'Sluiten'],
     tr: ['Bu sayfa Türkçe olarak da var.', 'Türkçe görüntüle', 'Kapat']
   };
   function twin(lang) {
@@ -362,10 +333,59 @@
     hc.parentNode.classList.add('live-on');
   })();
 
-  var items = document.querySelectorAll('.reveal');
+  var fmt = new Intl.NumberFormat(document.documentElement.lang);
+  function countUp(el) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var to = Number(el.getAttribute('data-to')), t0 = performance.now();
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
+    requestAnimationFrame(function step(now) {
+      var p = Math.min(1, (now - t0) / 900);
+      el.textContent = fmt.format(p < 1 ? Math.round(to * (1 - Math.pow(1 - p, 3))) : to);
+      if (p < 1) requestAnimationFrame(step); else el.style.minWidth = '';
+    });
+  }
+
+  var items = document.querySelectorAll('.reveal, .cnt[data-to]');
   if (!('IntersectionObserver' in window)) { items.forEach(function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (e.target.hasAttribute('data-to')) countUp(e.target); else e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
   }, { threshold: 0.12 });
   items.forEach(function (e) { io.observe(e); });
+})();
+
+(function () {
+  var fan = document.querySelector('.fan');
+  if (!fan || !window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) return;
+  var phones = fan.querySelectorAll('.phone');
+  var ticking = false;
+  function move() {
+    ticking = false;
+    var r = fan.getBoundingClientRect();
+    var p = Math.max(-1, Math.min(1, (window.innerHeight / 2 - (r.top + r.height / 2)) / window.innerHeight));
+    phones.forEach(function (ph) { ph.style.translate = '0 ' + (p * (ph.classList.contains('c') ? 12 : 24)).toFixed(1) + 'px'; });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+  move();
+})();
+(function () {
+  var dlg = document.getElementById('dlDlg');
+  var open = document.getElementById('dlOpen');
+  if (!dlg || !open || !dlg.showModal) return;
+  var wide = window.matchMedia('(min-width: 961px)');
+  open.addEventListener('click', function (e) {
+    if (!wide.matches) return;
+    e.preventDefault();
+    dlg.showModal();
+    dlg.focus();
+  });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) dlg.close();
+  });
+  dlg.querySelector('[data-dlg-close]').addEventListener('click', function () {
+    dlg.close();
+  });
 })();

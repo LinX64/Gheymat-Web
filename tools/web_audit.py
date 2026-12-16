@@ -15,7 +15,7 @@ TITLE_MAX = 60
 MAX_STYLESHEETS = 2
 BLOCKING_OK = ("/theme.js",)
 VOID = {"img", "meta", "link", "br", "hr", "input", "source", "area", "base", "col", "embed", "track", "wbr"}
-LANGS = ["en", "fa", "de", "fr", "es", "it", "nl", "tr"]
+LANGS = ["en", "fa", "de", "tr"]
 
 
 class Page(HTMLParser):
