@@ -11,6 +11,8 @@ import subprocess
 import sys
 from html.parser import HTMLParser
 
+import apidocs
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGES_DIR = os.path.join(ROOT, "pages")
 PUBLIC = os.path.join(ROOT, "public")
@@ -103,8 +105,12 @@ META = {
         "fa": {"title": "قیمت: سیاست حریم خصوصی", "desc": "اپ «قیمت» با داده‌های شما چطور رفتار می‌کند: اپ و این سایت چه چیزی جمع می‌کنند، چه چیزی روی دستگاه شما می‌ماند و چطور با ما تماس بگیرید."},
     },
     "api": {
-        "en": {"title": "Gheymat data API: Iran rates, history, forecasts", "desc": "JSON API for 107 rate codes: combined rates, cross-rates, daily history and next-week estimates, refreshed in Tehran market hours. Card checkout."},
-        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای ۱۰۷ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفته بعد، به‌روز در ساعت بازار تهران. پرداخت با کارت."},
+        "en": {"title": "Gheymat data API: Iran rates, history, forecasts", "desc": "JSON API for 50+ rate codes: combined rates, cross-rates, daily history and next-week estimates, refreshed in Tehran market hours. Card checkout."},
+        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای بیش از ۵۰ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفته بعد، به‌روز در ساعت بازار تهران. پرداخت با کارت."},
+    },
+    "api-docs": {
+        "en": {"title": "Gheymat data API reference (OpenAPI)", "desc": "Endpoints, fields, errors and rate limits of the Gheymat data API, with curl, Python and JavaScript examples and an OpenAPI 3.1 spec."},
+        "fa": {"title": "مرجع API داده قیمت (OpenAPI)", "desc": "نقاط دسترسی، فیلدها، خطاها و سقف درخواست API داده «قیمت» با نمونه‌های curl، Python و JavaScript و مشخصات OpenAPI 3.1."},
     },
     "api-success": {
         "en": {"title": "Your Gheymat API key", "desc": "Your payment is confirmed. Copy your Gheymat data API key now: it is shown only once."},
@@ -183,7 +189,8 @@ TRANSLATED_META = {
         "widgets": {"title": "Gheymat KI: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
         "about": {"title": "Über Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat KI gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
         "privacy": {"title": "Gheymat KI Datenschutzerklärung", "desc": "Wie Gheymat KI mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
-        "api": {"title": "Gheymat Daten-API: Kurse, Verlauf, Prognosen", "desc": "JSON-API mit 107 Kurscodes: kombinierte Kurse, Kreuzkurse, Tagesverlauf und Wochenprognosen, aktuell zu Teheraner Marktzeiten. Zahlung per Karte."},
+        "api": {"title": "Gheymat Daten-API: Kurse, Verlauf, Prognosen", "desc": "JSON-API mit über 50 Kurscodes: kombinierte Kurse, Kreuzkurse, Tagesverlauf und Wochenprognosen, aktuell zu Teheraner Marktzeiten. Zahlung per Karte."},
+        "api-docs": {"title": "Gheymat Daten-API: Referenz (OpenAPI)", "desc": "Endpunkte, Felder, Fehler und Limits der Gheymat-Daten-API mit Beispielen in curl, Python und JavaScript sowie einer OpenAPI-3.1-Spezifikation."},
         "api-success": {"title": "Ihr Gheymat-API-Schlüssel", "desc": "Ihre Zahlung ist bestätigt. Kopieren Sie jetzt Ihren Schlüssel für die Gheymat-Daten-API: Er wird nur einmal angezeigt."},
         "terms": {"title": "Gheymat KI Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat KI und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
         "support": {"title": "Gheymat KI Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat KI: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
@@ -208,7 +215,8 @@ TRANSLATED_META = {
         "widgets": {"title": "Gheymat AI: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
         "about": {"title": "Gheymat AI hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat AI neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
         "privacy": {"title": "Gheymat AI Gizlilik Politikası", "desc": "Gheymat AI verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
-        "api": {"title": "Gheymat veri API'si: kurlar, geçmiş, tahminler", "desc": "107 kur kodu için JSON API: birleşik kurlar, çapraz kurlar, günlük geçmiş ve gelecek hafta tahminleri, Tahran piyasa saatlerinde güncel. Kartla ödeme."},
+        "api": {"title": "Gheymat veri API'si: kurlar, geçmiş, tahminler", "desc": "50'den fazla kur kodu için JSON API: birleşik kurlar, çapraz kurlar, günlük geçmiş ve gelecek hafta tahminleri, Tahran piyasa saatlerinde güncel. Kartla ödeme."},
+        "api-docs": {"title": "Gheymat veri API'si başvurusu (OpenAPI)", "desc": "Gheymat veri API'sinin uç noktaları, alanları, hataları ve istek sınırları; curl, Python ve JavaScript örnekleri ile OpenAPI 3.1 şartnamesi."},
         "api-success": {"title": "Gheymat API anahtarınız", "desc": "Ödemeniz onaylandı. Gheymat veri API anahtarınızı şimdi kopyalayın: yalnızca bir kez gösterilir."},
         "terms": {"title": "Gheymat AI Kullanım Koşulları", "desc": "Gheymat AI ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
         "support": {"title": "Gheymat AI destek: yardım, SSS ve iletişim", "desc": "Gheymat AI yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destek iletişimi."},
@@ -229,7 +237,7 @@ for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("api", "api-success", "features", "pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
+for _p in ("api", "api-docs", "api-success", "features", "pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -447,6 +455,8 @@ def out_file(lang, page):
 
 
 def read(path):
+    if path == "api-docs.html":
+        return apidocs.page(read("api.html"))
     with open(os.path.join(PAGES_DIR, path), encoding="utf-8", newline="") as f:
         return f.read()
 
@@ -478,10 +488,10 @@ def have_widgets():
     return all(os.path.exists(os.path.join(PUBLIC, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "api", "api-success", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
+PAGES = ["index", "pro", "api", "api-docs", "api-success", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
 POST = "how-to-read-the-ai-brief"
 NOINDEX = ("api-success",)
-ROUTES = {"api-success": "api/success"}
+ROUTES = {"api-success": "api/success", "api-docs": "api/docs"}
 INDEXED = [p for p in PAGES if p not in NOINDEX]
 FAQ_PAGES = ("api", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
 
@@ -798,7 +808,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=138">')
+    a('<link rel="stylesheet" href="/styles.css?v=139">')
     return "\n".join(L) + "\n"
 
 
@@ -816,6 +826,14 @@ def render(lang, page, widgets):
 
 
 def lastmod(path):
+    if path == "pages/api-docs.html":
+        try:
+            r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "apidocs.py", "public/openapi.json", "pages/api.html"], cwd=ROOT, capture_output=True, text=True)
+            if r.returncode == 0 and r.stdout.strip():
+                return r.stdout.strip()
+        except OSError:
+            pass
+        return datetime.date.today().isoformat()
     try:
         r = subprocess.run(["git", "log", "-1", "-L", "/<main/,/<\\/main>/:" + path, "--format=%cs", "-s"], cwd=ROOT, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
