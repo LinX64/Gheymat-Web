@@ -2,6 +2,13 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.44 — 2026-12-16
+
+- Data API key dialog: the payment note sits above the button, with no empty space under it.
+- Dialogs: stronger background blur.
+- Interactive docs: the single server shows as plain text, clicked endpoint rows no longer get a square focus box, and the section header is rounded.
+- Data API form: usable again after going back from the Stripe page.
+
 ## 2.0.43 — 2026-12-16
 
 - Data API page: "Get an API key" goes to the tiers, and the key form opens in a dialog from the Starter and Pro cards with the tier preselected.

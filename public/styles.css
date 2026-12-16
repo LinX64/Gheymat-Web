@@ -779,7 +779,7 @@ dialog.mdlg::backdrop { background: var(--dialogDim); -webkit-backdrop-filter: b
 .nav .tools .dd[open] > summary.pill { background: var(--raised); }
 .pglass { position: relative; isolation: isolate; overflow: hidden; border-radius: 32px; background: color-mix(in srgb, var(--ground) 58%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 40%, transparent), inset 0 0 0 1px var(--glassBorder), 0 20px 60px rgba(0,0,0,.10); }
 .pglass::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 5%, transparent), transparent 45%, color-mix(in srgb, var(--ink) 3%, transparent)); }
-dialog.mdlg.pglass { position: fixed; overflow: hidden; background: color-mix(in srgb, var(--dialogSurface) 52%, transparent); -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent), inset 0 0 0 1px color-mix(in srgb, #fff 22%, transparent), 0 24px 64px rgba(0,0,0,.22); }
+dialog.mdlg.pglass { position: fixed; overflow: hidden; background: color-mix(in srgb, var(--dialogSurface) 52%, transparent); -webkit-backdrop-filter: blur(56px) saturate(1.8); backdrop-filter: blur(56px) saturate(1.8); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent), inset 0 0 0 1px color-mix(in srgb, #fff 22%, transparent), 0 24px 64px rgba(0,0,0,.22); }
 dialog.mdlg.pglass::backdrop { background: color-mix(in srgb, var(--dialogDim) 60%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (prefers-reduced-transparency: reduce) { dialog.mdlg.pglass { background: var(--dialogSurface); } }
 .dlc { max-width: 880px; margin-inline: auto; padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 48px); }
@@ -865,6 +865,8 @@ html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
 .api.pg .tbl td:last-child { color: var(--sec); }
 .api.pg .apiform { max-width: 560px; margin-top: 16px; }
 .api.pg .apiform textarea { min-height: 88px; }
+.api.pg .apiform .cstatus:empty { min-height: 0; margin: 0; }
+.api.pg .apiform .fine { margin: 0; }
 .cform select { -webkit-appearance: none; appearance: none; padding-inline-end: 48px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; cursor: pointer; }
 :root[dir="rtl"] .cform select { background-position: left 16px center; }
 dialog.mdlg.tdlg { width: min(640px, calc(100vw - 32px)); }
