@@ -810,7 +810,7 @@ def head_html(lang, page, faq):
     a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b">')
     a('<meta name="apple-itunes-app" content="app-id=6823214886">')
     a('<link rel="icon" href="/favicon.ico" sizes="32x32">')
-    a('<link rel="icon" href="%s" type="image/png">' % img_url("img/icon.png"))
+    a('<link rel="icon" href="%s" type="image/png">' % img_url("img/favicon.png"))
     a('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
     a('<link rel="manifest" href="/manifest.webmanifest">')
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
@@ -922,7 +922,7 @@ def build(out):
     with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="") as f:
         f.write(manifest)
     with open(os.path.join(PAGES_DIR, "404.html"), encoding="utf-8") as f:
-        notfound = f.read().replace('="/img/icon.png"', '="%s"' % img_url("img/icon.png")).replace('="/img/icon-96.png"', '="%s"' % img_url("img/icon-96.png"))
+        notfound = f.read().replace('="/img/favicon.png"', '="%s"' % img_url("img/favicon.png")).replace('="/img/icon-96.png"', '="%s"' % img_url("img/icon-96.png"))
     with open(os.path.join(out, "404.html"), "w", encoding="utf-8", newline="") as f:
         f.write(notfound)
     shutil.copytree(os.path.join(PUBLIC, "img"), os.path.join(out, "img"))
