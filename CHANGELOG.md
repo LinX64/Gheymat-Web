@@ -2,6 +2,10 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.0.45 — 2026-12-17
+
+- Favicon: the browser tab icon is now the app icon in a circle.
+
 ## 2.0.44 — 2026-12-16
 
 - Data API key dialog: the payment note sits above the button, with no empty space under it.
