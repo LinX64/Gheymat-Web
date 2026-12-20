@@ -33,7 +33,11 @@ def main():
     made = 0
     for d, _, files in os.walk(ROOT):
         for f in sorted(files):
-            if not f.endswith(".webp") or VARIANT.search(f):
+            if not f.endswith(".webp"):
+                continue
+            if VARIANT.search(f):
+                if not os.path.isfile(VARIANT.sub(".webp", os.path.join(d, f))):
+                    os.remove(os.path.join(d, f))
                 continue
             path = os.path.join(d, f)
             width = webp_width(path)

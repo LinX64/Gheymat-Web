@@ -623,6 +623,7 @@ class Rewriter(HTMLParser):
             if src.startswith("img/") and os.path.isfile(os.path.join(PUBLIC, webp)):
                 lazy = d.get("loading") == "lazy"
                 source = webp_srcset(webp, "auto, %dpx" % width if lazy else d.get("sizes"), w)
+                new = [(k, v) for k, v in new if k != "sizes"]
                 if lazy and " sizes=" in source:
                     new.append(("sizes", "auto"))
                 return '<picture><source type="image/webp"%s>%s</picture>' % (source, build_tag(tag, new, selfclose))
