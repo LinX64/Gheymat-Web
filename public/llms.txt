@@ -20,30 +20,30 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 
 ## Download
 
-- App Store (iPhone, iPad, Mac, Apple Watch): https://apps.apple.com/app/apple-store/id6823214886?pt=129247156&ct=llms&mt=8
-- Google Play (Android): https://play.google.com/store/apps/details?id=com.gheymat.app
+- [App Store (iPhone, iPad, Mac, Apple Watch)](https://apps.apple.com/app/apple-store/id6823214886?pt=129247156&ct=llms&mt=8)
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.gheymat.app)
 - Not the same app: other apps named Gheymat, such as the Android app today.gheymat.app (gheymat.today), come from other developers. Gheymat AI on Android is only com.gheymat.app.
 
 ## Pages
 
-- Home: https://gheymatapp.com/
-- Persian home: https://gheymatapp.com/fa/
-- Data API (JSON rates, history, estimates; paid Starter and Pro plans by card checkout): https://gheymatapp.com/api, docs https://gheymatapp.com/api/docs, reference https://gheymatapp.com/api/reference
-- Gheymat Pro: https://gheymatapp.com/pro
-- Features: https://gheymatapp.com/features
-- Widgets: https://gheymatapp.com/widgets
-- Apple Watch: https://gheymatapp.com/watch
-- FAQ: https://gheymatapp.com/faq
-- About: https://gheymatapp.com/about
-- Toman vs rial: https://gheymatapp.com/toman-vs-rial
-- Dollar rate in Tehran, free market vs official: https://gheymatapp.com/dollar-rate-tehran
-- Free-market vs official rate in Iran: https://gheymatapp.com/free-market-vs-official-rate
-- Toman and rial to UAE dirham (Dubai): https://gheymatapp.com/rial-to-aed
-- Toman and rial to Turkish lira (Istanbul): https://gheymatapp.com/rial-to-try
-- Gheymat AI compared with Mesghal, Alanchand and Chand: https://gheymatapp.com/compare
-- Gheymat AI as a Mesghal alternative: https://gheymatapp.com/mesghal-alternative
-- Blog: https://gheymatapp.com/blog
-- How to read the AI brief and the next-week estimate: https://gheymatapp.com/how-to-read-the-ai-brief
-- Support: https://gheymatapp.com/support
-- Download (App Store, Google Play): https://gheymatapp.com/download
-- Delete your account: https://gheymatapp.com/delete-account
+- [Home](https://gheymatapp.com/)
+- [Persian home](https://gheymatapp.com/fa/)
+- [Data API](https://gheymatapp.com/api): JSON rates, history, estimates; paid Starter and Pro plans by card checkout. [Docs](https://gheymatapp.com/api/docs), [reference](https://gheymatapp.com/api/reference)
+- [Gheymat Pro](https://gheymatapp.com/pro)
+- [Features](https://gheymatapp.com/features)
+- [Widgets](https://gheymatapp.com/widgets)
+- [Apple Watch](https://gheymatapp.com/watch)
+- [FAQ](https://gheymatapp.com/faq)
+- [About](https://gheymatapp.com/about)
+- [Toman vs rial](https://gheymatapp.com/toman-vs-rial)
+- [Dollar rate in Tehran, free market vs official](https://gheymatapp.com/dollar-rate-tehran)
+- [Free-market vs official rate in Iran](https://gheymatapp.com/free-market-vs-official-rate)
+- [Toman and rial to UAE dirham (Dubai)](https://gheymatapp.com/rial-to-aed)
+- [Toman and rial to Turkish lira (Istanbul)](https://gheymatapp.com/rial-to-try)
+- [Gheymat AI compared with Mesghal, Alanchand and Chand](https://gheymatapp.com/compare)
+- [Gheymat AI as a Mesghal alternative](https://gheymatapp.com/mesghal-alternative)
+- [Blog](https://gheymatapp.com/blog)
+- [How to read the AI brief and the next-week estimate](https://gheymatapp.com/how-to-read-the-ai-brief)
+- [Support](https://gheymatapp.com/support)
+- [Download (App Store, Google Play)](https://gheymatapp.com/download)
+- [Delete your account](https://gheymatapp.com/delete-account)

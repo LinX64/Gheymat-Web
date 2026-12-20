@@ -37,6 +37,23 @@ def img_url(rel):
     return "/%s?h=%s" % (rel, _IMG_HASH[rel])
 
 
+def webp_srcset(webp, sizes, full):
+    folder, stem = os.path.split(webp[:-5])
+    found = [re.fullmatch(re.escape(stem) + r"\.(\d+)w\.webp", f) for f in os.listdir(os.path.join(PUBLIC, folder))]
+    variants = sorted((int(m.group(1)), "%s/%s" % (folder, m.group(0))) for m in found if m)
+    if not sizes or not variants:
+        return ' srcset="%s"' % img_url(webp)
+    cands = ["%s %dw" % (img_url(rel), w) for w, rel in variants] + ["%s %dw" % (img_url(webp), full)]
+    return ' srcset="%s" sizes="%s"' % (", ".join(cands), sizes)
+
+
+def minify_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r" ?([{};]) ?", r"\1", css)
+    return css.replace(";}", "}").strip() + "\n"
+
+
 WIDGET_IMAGES = ["img/wg-small.png", "img/wg-medium.png", "img/wg-lock-circle.png", "img/wg-lock-rect.png"]
 FA_RE = re.compile(r"[؀-ۿ]")
 LATIN_RE = re.compile(r"[A-Za-z]")
@@ -604,7 +621,12 @@ class Rewriter(HTMLParser):
             changed = True
             webp = os.path.splitext(src)[0] + ".webp"
             if src.startswith("img/") and os.path.isfile(os.path.join(PUBLIC, webp)):
-                return '<picture><source type="image/webp" srcset="%s">%s</picture>' % (img_url(webp), build_tag(tag, new, selfclose))
+                lazy = d.get("loading") == "lazy"
+                source = webp_srcset(webp, "auto, %dpx" % width if lazy else d.get("sizes"), w)
+                new = [(k, v) for k, v in new if k != "sizes"]
+                if lazy and " sizes=" in source:
+                    new.append(("sizes", "auto"))
+                return '<picture><source type="image/webp"%s>%s</picture>' % (source, build_tag(tag, new, selfclose))
         return build_tag(tag, new, selfclose) if changed else raw
 
     def _start(self, tag, attrs, selfclose):
@@ -816,7 +838,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=151">')
+    a('<link rel="stylesheet" href="/styles.css?v=152">')
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')
@@ -914,7 +936,7 @@ def build(out):
     with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
         css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
     with open(os.path.join(out, "styles.css"), "w", encoding="utf-8", newline="") as f:
-        f.write(css)
+        f.write(minify_css(css))
     with open(os.path.join(PUBLIC, "manifest.webmanifest"), encoding="utf-8") as f:
         manifest = f.read()
     for rel in ("img/icon-192.png", "img/icon-512.png"):
@@ -961,6 +983,9 @@ class Text(HTMLParser):
         for k in ("href", "src"):
             if k in d and tag != "html":
                 self.links.append((tag, k, d[k]))
+        for c in d.get("srcset", "").split(","):
+            if c.strip():
+                self.links.append((tag, "srcset", c.split()[0]))
         if tag == "img":
             self.imgs.append(d)
         if tag in VOID:

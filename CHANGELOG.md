@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.1.0 — 2026-12-20
+
+- Faster pages: phone screenshots load in a smaller size where they are shown small, and the stylesheet is minified.
+- llms.txt: page links are Markdown links, so AI tools can follow them.
+
 ## 2.0.45 — 2026-12-17
 
 - Favicon: the browser tab icon is now the app icon in a circle.
