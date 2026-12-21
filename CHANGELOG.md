@@ -2,6 +2,10 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.1.3 — 2026-12-21
+
+- Feature screenshots on the compare and other pages are no longer squashed.
+
 ## 2.1.2 — 2026-12-21
 
 - Price pages for the dollar, euro, UAE dirham, 18k gold and Emami coin, with time, 30-day range, chart and converter.
