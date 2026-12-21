@@ -251,8 +251,8 @@ def block(slug, code, amount, days):
 
 def snippet():
     urls = ["https://gheymatapp.com/embed/dollar%s" % ("" if lang == "en" else "-" + lang) for lang in LANGS]
-    code = '&lt;iframe src="%s" width="320" height="150" loading="lazy" title="Gheymat AI"&gt;&lt;/iframe&gt;'
-    code = [c + '\n&lt;a href="https://gheymatapp.com/"&gt;Gheymat AI&lt;/a&gt;' for c in [code % url for url in urls]]
+    code = '&lt;iframe src="%s" width="320" height="170" loading="lazy" title="Gheymat AI"&gt;&lt;/iframe&gt;'
+    code = [code % url + '\n&lt;a href="https://gheymatapp.com%s/%s"&gt;Gheymat AI&lt;/a&gt;' % ("" if lang == "en" else "/" + lang, GUIDE) for lang, url in zip(LANGS, urls)]
     return '<pre class="rembed" dir="ltr"><code>%s</code></pre>' % spans(code)
 
 
