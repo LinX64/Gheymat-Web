@@ -12,6 +12,7 @@ import sys
 from html.parser import HTMLParser
 
 import apidocs
+import rates
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGES_DIR = os.path.join(ROOT, "pages")
@@ -482,8 +483,11 @@ def read(path):
         return apidocs.swagger_page(read("api.html"))
     if path == "api-reference.html":
         return apidocs.page(read("api.html"))
+    if rates.DATA and path[:-5] in rates.PAGES:
+        return rates.article(path[:-5], read("rial-to-aed.html").replace("web-rial-to-aed", "web-" + path[:-5]))
     with open(os.path.join(PAGES_DIR, path), encoding="utf-8", newline="") as f:
-        return f.read()
+        source = f.read()
+    return rates.guide(source) if rates.DATA and path == rates.GUIDE + ".html" else source
 
 
 def image_size(path):
@@ -513,7 +517,11 @@ def have_widgets():
     return all(os.path.exists(os.path.join(PUBLIC, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "api", "api-docs", "api-reference", "api-success", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"]
+PAGES = ["index", "pro", "api", "api-docs", "api-reference", "api-success", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"] + (list(rates.PAGES) if rates.DATA else [])
+if rates.DATA:
+    for _slug, _page in rates.PAGES.items():
+        META[_slug] = {l: {"title": t, "desc": d, "ogt": t.split(" | ")[0], "ogd": d} for l, t, d in zip(LANGS, _page["title"], _page["desc"])}
+    META[rates.GUIDE] = {l: {"title": t, "desc": d, "ogt": t.split(" | ")[0], "ogd": d} for l, t, d in zip(LANGS, rates.GUIDE_TITLE, rates.GUIDE_DESC)}
 POST = "how-to-read-the-ai-brief"
 NOINDEX = ("api-success",)
 ROUTES = {"api-success": "api/success", "api-docs": "api/docs", "api-reference": "api/reference"}
@@ -838,7 +846,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=154">')
+    a('<link rel="stylesheet" href="/styles.css?v=155">')
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')
@@ -882,6 +890,8 @@ def render(lang, page, widgets):
 
 
 def lastmod(path):
+    if rates.DATA and path[len("pages/"):-len(".html")] in list(rates.PAGES) + [rates.GUIDE]:
+        return rates.DATA["updatedAt"][:10]
     if path in ("pages/api-docs.html", "pages/api-reference.html"):
         try:
             r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "apidocs.py", "public/openapi.json", "pages/api.html", "public/swagger-init.js"], cwd=ROOT, capture_output=True, text=True)
@@ -952,6 +962,11 @@ def build(out):
     shutil.copytree(os.path.join(PUBLIC, "vendor"), os.path.join(out, "vendor"))
     shutil.copytree(os.path.join(PUBLIC, ".well-known"), os.path.join(out, ".well-known"))
     shutil.copytree(os.path.join(PUBLIC, "social"), os.path.join(out, "social"))
+    if rates.DATA:
+        os.makedirs(os.path.join(out, "embed"))
+        for lang in LANGS:
+            with open(os.path.join(out, "embed", "dollar%s.html" % ("" if lang == "en" else "-" + lang)), "w", encoding="utf-8", newline="") as f:
+                f.write(rates.widget(lang))
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="") as f:
         f.write(sitemap())
     print("built %d pages%s into %s" % (len(LANGS) * len(PAGES), " (with widgets)" if widgets else "", out))
