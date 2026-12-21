@@ -250,6 +250,12 @@
     if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
   })();
 
+  document.querySelectorAll('.rconv').forEach(function (box) {
+    var input = box.querySelector('input'), out = box.querySelector('output'), rate = Number(box.getAttribute('data-rate'));
+    var format = new Intl.NumberFormat(document.documentElement.lang === 'fa' ? 'fa-IR' : document.documentElement.lang, { maximumFractionDigits: 0 });
+    input.addEventListener('input', function () { out.textContent = format.format(Math.max(0, Number(input.value) || 0) * rate); });
+  });
+
   var hc = document.getElementById('hc');
   if (hc) (function () {
     var lang = root.lang || 'en', fa = lang === 'fa', END = 265200, W = 560, H = 262, X1 = 546;
