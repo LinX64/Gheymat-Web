@@ -22,6 +22,7 @@ Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudfl
   - `OG_ALT`, `APP_DESC`, `LANG_NAME`.
   - `PAGES` lists every page, `FAQ_PAGES` decides which pages emit FAQPage JSON-LD from their `div.faq`, and `POST` marks the BlogPosting page.
 - `ld_json()` builds the single JSON-LD block per page. `check()` rejects unexpected types and any rating or review data (no aggregateRating).
+- `rates.py` generates the price pages, the dollar history page and the `/embed/dollar*` widget, only when `data/rates.json` exists. CI fetches it with the `GHEYMAT_API_KEY` secret; locally pass a fixture with `RATES_JSON=<file>`.
 - `public/` is copied to the site root: `styles.css`, `site.js`, `theme.js`, `img/`, `fonts/`, `robots.txt`, `llms.txt`, and the IndexNow key `fe45005bf86cd602f4d2011ae7089699.txt` (keep it).
 - Image `src` must be relative (`img/...`). `img_url()` rewrites it to `/img/...?h=<content hash>`. Never add `?v=` to images.
 - Asset versions are bumped by hand when a file changes: `styles.css?v=` and `theme.js?v=` in `build.py` `head_html()` plus `pages/404.html`; `site.js?v=` in the `<script>` near the end of each `pages/*.html` (not 404). Page `<head>`s are replaced at build time, so `?v=` there does nothing. Parallel branches each bump them: resolve merge conflicts to one new number above all of them.

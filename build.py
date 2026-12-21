@@ -521,6 +521,7 @@ PAGES = ["index", "pro", "api", "api-docs", "api-reference", "api-success", "wat
 if rates.DATA:
     for _slug, _page in rates.PAGES.items():
         META[_slug] = {l: {"title": t, "desc": d, "ogt": t.split(" | ")[0], "ogd": d} for l, t, d in zip(LANGS, _page["title"], _page["desc"])}
+    META[rates.GUIDE] = {l: {"title": t, "desc": d, "ogt": t.split(" | ")[0], "ogd": d} for l, t, d in zip(LANGS, rates.GUIDE_TITLE, rates.GUIDE_DESC)}
 POST = "how-to-read-the-ai-brief"
 NOINDEX = ("api-success",)
 ROUTES = {"api-success": "api/success", "api-docs": "api/docs", "api-reference": "api/reference"}

@@ -9,7 +9,7 @@ on:
 
 concurrency:
   group: deploy-${{ github.event_name == 'schedule' && 'master' || github.ref_name }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 permissions:
   contents: read
@@ -27,15 +27,17 @@ jobs:
           ref: ${{ github.event_name == 'schedule' && 'master' || '' }}
 
       - name: Fetch rates
+        id: rates
         env:
           GHEYMAT_API_KEY: ${{ secrets.GHEYMAT_API_KEY }}
         run: |
-          if [ -n "$GHEYMAT_API_KEY" ] && [ -f rates.py ]; then python3 rates.py; fi
+          if [ -n "$GHEYMAT_API_KEY" ] && [ -f rates.py ]; then python3 rates.py; echo "ready=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Build
         run: python3 build.py out
 
       - name: Deploy
+        if: github.event_name != 'schedule' || steps.rates.outputs.ready == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

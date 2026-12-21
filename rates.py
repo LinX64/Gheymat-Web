@@ -10,6 +10,9 @@ LANGS = ("en", "fa", "de", "tr")
 CODES = ("usd", "eur", "aed", "gram", "emami")
 GUIDE = "dollar-rate-tehran"
 AMOUNTS = (1, 10, 100, 1000)
+GUIDE_H1 = ("Dollar price in Tehran today", "قیمت دلار امروز در تهران", "Dollarkurs heute in Teheran", "Tahran'da bugün dolar kuru")
+GUIDE_TITLE = ("Dollar price in Tehran today, chart | Gheymat AI", "قیمت دلار امروز، بازار آزاد تهران | قیمت", "Dollarkurs heute in Teheran | Gheymat AI", "Tahran'da bugün dolar kuru | Gheymat AI")
+GUIDE_DESC = ("Today's free-market dollar price in toman with its time, 30-day high and low, chart and converter, and how buy and sell differ.", "قیمت امروز دلار بازار آزاد تهران به تومان همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل‌گر.", "Dollarkurs heute auf dem freien Markt in Toman mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Bugünkü serbest piyasa dolar kuru (toman): saati, 30 günlük en yüksek ve en düşük, grafik ve çevirici.")
 
 NAMES = {
     "usd": ("US dollar", "دلار آمریکا", "US-Dollar", "ABD doları"),
@@ -59,7 +62,8 @@ PAGES = {
 }
 
 LABELS = {
-    "kicker": ("Live price", "قیمت روز", "Aktueller Preis", "Güncel fiyat"),
+    "kicker": ("Today's price", "قیمت روز", "Tagespreis", "Günün fiyatı"),
+    "per1": ("Per 1 dollar", "برای هر ۱ دلار", "Je 1 Dollar", "1 dolar için"),
     "toman": ("toman", "تومان", "Toman", "toman"),
     "asof": ("As of", "به‌روز در", "Stand", "Güncelleme"),
     "tehran": ("Tehran time", "به وقت تهران", "Teheraner Zeit", "Tahran saati"),
@@ -165,7 +169,8 @@ def current(code):
 
 
 def series(code, days):
-    return [(datetime.date.fromisoformat(d), p) for d, p in DATA["history"][code][-days:]]
+    since = updated().date() - datetime.timedelta(days=days)
+    return [(datetime.date.fromisoformat(d), p) for d, p in DATA["history"][code] if datetime.date.fromisoformat(d) > since]
 
 
 def chart(points):
@@ -194,24 +199,27 @@ def stats(code, days):
 
 
 def converter(code, amount):
-    price = current(code) / (DATA["rates"][code].get("unit") or 1)
+    price = current(code)
     return ('<div class="rconv" data-rate="%r"><label><span>%s</span><input type="number" min="0" step="any" inputmode="decimal" value="%d"></label>' % (price, label("amount"), amount)
             + '<p><output>%s</output> %s</p></div>' % (numbers(amount * price), label("toman")))
 
 
 def amounts(code, amount):
-    price = current(code) / (DATA["rates"][code].get("unit") or 1)
+    price = current(code)
     values = sorted(set(AMOUNTS) | {amount})
     body = "".join(row(numbers(a), a * price) for a in values)
     return '<table class="rtable"><tbody>%s</tbody></table>' % body
 
 
 def monthly(code):
-    last = {}
-    for d, p in series(code, 365):
-        last[(d.year, d.month)] = (d, p)
-    body = "".join(row(dates(d), p) for d, p in reversed(list(last.values())))
-    return '<table class="rtable"><tbody>%s</tbody></table>' % body
+    tables = []
+    for lang in LANGS:
+        last = {}
+        for d, p in series(code, 365):
+            last[jalali(d.year, d.month, d.day)[:2] if lang == "fa" else (d.year, d.month)] = (d, p)
+        body = "".join(row(dates(d), p) for d, p in reversed(list(last.values())))
+        tables.append('<table class="rtable"><tbody>%s</tbody></table>' % body)
+    return spans(tables)
 
 
 def section(key, inner):
@@ -230,7 +238,7 @@ def block(slug, code, amount, days):
     parts = [
         '<p class="rprice"><b>%s</b> %s</p>' % (numbers(price * amount if slug == "100-dollars-to-toman" else price), label("toman")),
         '<p class="rtime">%s %s (%s)</p>' % (label("asof"), clock(), label("tehran")),
-        stats(code, days),
+        ('<p class="rtime">%s</p>' % label("per1") if slug == "100-dollars-to-toman" else "") + stats(code, days),
         section("chart30" if days == 30 else "chart365", chart(series(code, days))),
         section("conv", converter(code, amount)),
         section("table", amounts(code, amount)),
@@ -244,7 +252,8 @@ def block(slug, code, amount, days):
 def snippet():
     urls = ["https://gheymatapp.com/embed/dollar%s" % ("" if lang == "en" else "-" + lang) for lang in LANGS]
     code = '&lt;iframe src="%s" width="320" height="150" loading="lazy" title="Gheymat AI"&gt;&lt;/iframe&gt;'
-    return '<pre class="rembed" dir="ltr"><code>%s</code></pre>' % spans([code % url for url in urls])
+    code = [c + '\n&lt;a href="https://gheymatapp.com/"&gt;Gheymat AI&lt;/a&gt;' for c in [code % url for url in urls]]
+    return '<pre class="rembed" dir="ltr"><code>%s</code></pre>' % spans(code)
 
 
 def article(slug, template):
@@ -253,13 +262,17 @@ def article(slug, template):
             + block(slug, page["code"], page["amount"], page["days"])
             + section("more", links(slug))
             + "</div></section>\n</main>")
+    final = re.search(r'<section class="final">.*?</section>', template, flags=re.S).group(0)
+    main = main.replace("</main>", final + "\n</main>")
     out = re.sub(r'<main id="main">.*</main>', lambda _: main, template, flags=re.S)
     return out
 
 
 def guide(template):
     inner = block(GUIDE, "usd", 100, 30) + section("more", links(GUIDE)) + section("embed", snippet())
-    return re.sub(r"</h1>", lambda _: "</h1>" + inner, template, count=1)
+    head = '<h1>%s</h1>' % spans(GUIDE_H1)
+    template = re.sub(r'<div class="kicker">.*?</div>', lambda _: '<div class="kicker">%s</div>' % label("kicker"), template, count=1, flags=re.S)
+    return re.sub(r"<h1>.*?</h1>", lambda _: head + inner, template, count=1, flags=re.S)
 
 
 def widget(lang):
@@ -267,7 +280,8 @@ def widget(lang):
     name = NAMES["usd"][i]
     t = updated()
     stamp = "%s, %02d:%02d" % (date(t, lang), t.hour, t.minute)
-    stamp = stamp.translate(FA_DIGITS) if lang == "fa" else stamp
+    stamp = stamp.replace(",", "،").translate(FA_DIGITS) if lang == "fa" else stamp
+    stamp = "%s (%s)" % (stamp, LABELS["tehran"][i])
     home = "https://gheymatapp.com/%s" % ("" if lang == "en" else lang + "/")
     return ('<!DOCTYPE html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>%s</title>'
             "<style>:root{color-scheme:light dark}body{margin:0;padding:16px;font:16px system-ui,sans-serif;text-align:center}b{font-size:32px}p{margin:4px 0}a{color:inherit}</style></head>"
@@ -283,12 +297,12 @@ def get(url, key):
 
 def fetch(key):
     latest = get(API + "/rates", key)
-    if latest["stale"]:
-        raise SystemExit("rates feed is stale, keeping the last deploy")
     by_code = {r["code"]: r for r in latest["rates"]}
+    if any(by_code[c]["quote"] != "toman" or by_code[c]["unit"] not in (None, 1) for c in CODES):
+        raise SystemExit("unexpected quote or unit, refusing to publish")
     data = {
         "updatedAt": latest["updatedAt"],
-        "rates": {c: {k: by_code[c].get(k) for k in ("buy", "sell", "price", "unit")} for c in CODES},
+        "rates": {c: {k: by_code[c].get(k) for k in ("buy", "sell", "price")} for c in CODES},
         "history": {c: [[p["date"], p["price"]] for p in get("%s/history/%s?days=365" % (API, c), key)["points"]] for c in CODES},
     }
     os.makedirs(os.path.dirname(path()), exist_ok=True)
