@@ -804,21 +804,23 @@ dialog.mdlg.pglass::backdrop { background: color-mix(in srgb, var(--dialogDim) 6
 .fts .fts-pts li { display: flex; align-items: flex-start; gap: 8px; color: var(--sec); font-size: 15px; line-height: 1.5; }
 .fts .fts-pts .lu { flex: none; width: 16px; height: 16px; margin-block-start: 3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; list-style: none; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; }
-.fcard { display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: 100%; box-sizing: border-box; padding: 20px; border-radius: 32px; background: var(--shotGround); color: var(--ink); }
-.fcard-img { display: block; }
-.fcard-img img { display: block; width: 100%; height: auto; max-height: 200px; object-fit: contain; object-position: 50% 0; }
-.fcard .fts-pro { align-self: flex-start; }
+.fcard { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: 100%; box-sizing: border-box; padding: 20px; border-radius: 32px; background: var(--shotGround); color: var(--ink); }
+.fcard-img { display: flex; align-items: center; justify-content: center; height: 200px; }
+.fcard-img picture { display: contents; }
+.fcard-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fcard .fts-pro { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; }
 .fcard h3 { margin: 0; font-size: 18px; font-weight: 600; }
 .fcard p { margin: 0; color: var(--sec); font-size: 15px; line-height: 1.5; }
-.fcard, .fts-feat { --shotGround: #f7f7fa; }
-.fcard.g0, .fts-feat.g0 { --shotGround: #f2f2f7; }
+.fcard, .fts-feat { --shotGround: #f2f2f7; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) :is(.fcard, .fts-feat) { --shotGround: #0e0e10; }
-  :root:not([data-theme="light"]) :is(.fcard.g0, .fts-feat.g0) { --shotGround: #0a0a0b; }
+  :root:not([data-theme="light"]) .fts-feat.g0 { --shotGround: #0a0a0b; }
 }
 :root[data-theme="dark"] :is(.fcard, .fts-feat) { --shotGround: #0e0e10; }
-:root[data-theme="dark"] :is(.fcard.g0, .fts-feat.g0) { --shotGround: #0a0a0b; }
+:root[data-theme="dark"] .fts-feat.g0 { --shotGround: #0a0a0b; }
 :is(.fcard-img, .fts-feat) img:is([src*="fx/favourites."], [src*="fx/light/favourites."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/convert."], [src*="fx/light/convert."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/ask."], [src*="fx/light/ask."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/themes."], [src*="fx/light/themes."]), :is(.fcard-img, .fts-feat) img:is([src*="fx/history."], [src*="fx/light/history."]) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+:is(.fcard-img, .fts-feat) img:is([src*="fx/light/history."], [src*="fx/light/themes."]) { mix-blend-mode: multiply; }
+:is(.fcard-img, .fts-feat) img:is([src*="fx/history."], [src*="fx/themes."]) { mix-blend-mode: lighten; }
 .fcards-more { display: flex; justify-content: center; margin: 28px 0 0; }
 html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
 .pg, .doc, .blk { text-align: center; }
@@ -830,7 +832,6 @@ html[dir="rtl"] .fcards-more .lu { transform: scaleX(-1); }
 .pg .cta { justify-content: center; }
 .pg .pro-grid .cta { justify-content: flex-start; }
 .pg .grid.two > :only-child { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
-.blk .fcard .fts-pro { align-self: center; }
 .pg pre { text-align: start; }
 @media (min-width: 1080px) { .pg .grid:not(.two):not(.three):not(.four) > :last-child:nth-child(4n+1):not(:only-child) { grid-column: 2 / 4; justify-self: center; width: calc(50% - 8px); } }
 @media (min-width: 900px) { .fts .fts-why { grid-template-columns: repeat(3, 1fr); } }
