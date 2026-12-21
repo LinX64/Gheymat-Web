@@ -196,15 +196,15 @@ FX_RADIUS = 96
 FX = {
     "themes": ("theme-persian-dark", (0, 340, 1320, 860)),
     "favourites": ("theme-persian-dark", (0, 2110, 1320, 2600)),
-    "history": ("v2-detail-usd-dark", (0, 790, 1320, 2280)),
+    "history": ("v2-detail-usd-dark", (0, 800, 1320, 2110)),
     "alerts": ("v2-alerts-dark", (48, 582, 1272, 1352)),
 }
 
 
 FX_LIGHT = {
     "themes": ("v2-prices-light", (0, 340, 1320, 860)),
-    "favourites": ("v2-prices-light", (0, 2110, 1320, 2600)),
-    "history": ("v2-detail-usd-light", (0, 790, 1320, 2280)),
+    "favourites": ("v2-prices-light", (0, 2030, 1320, 2520)),
+    "history": ("v2-detail-usd-light", (0, 800, 1320, 2190)),
     "alerts": ("v2-alerts-light", (48, 582, 1272, 1352)),
     "markets": ("v2-markets-light", (48, 488, 1272, 1402)),
     "convert": ("v2-convert-light", (48, 350, 1272, 1159)),
