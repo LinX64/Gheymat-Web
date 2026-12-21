@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.1.2 — 2026-12-21
+
+- Price pages for the dollar, euro, UAE dirham, 18k gold and Emami coin, with time, 30-day range, chart and converter.
+- "100 dollars in toman" and a one-year dollar history page, plus an embeddable dollar widget.
+- The home hero says its prices are examples and no longer shows "Live"; fewer background lines.
+
 ## 2.1.1 — 2026-12-21
 
 - Home feature cards: equal image height, aligned titles, matching backgrounds, Pro badge in the corner.
