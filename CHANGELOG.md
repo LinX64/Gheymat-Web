@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.1.1 — 2026-12-21
+
+- Home feature cards: equal image height, aligned titles, matching backgrounds, Pro badge in the corner.
+- Light theme: Favourites and History screenshots are no longer cut off.
+
 ## 2.1.0 — 2026-12-20
 
 - Faster pages: phone screenshots load in a smaller size where they are shown small, and the stylesheet is minified.
