@@ -10,3 +10,4 @@ worker/.wrangler/
 !.env.example
 graphify-out/
 __pycache__/
+data/
