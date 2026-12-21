@@ -535,6 +535,9 @@ html[lang="fa"] ol { list-style-type: persian; }
 .fan .phone.a { z-index: 1; inset-inline-start: 8.5%; top: 11%; transform: rotate(-5deg); }
 .fan .phone.b { z-index: 2; inset-inline-end: 8.5%; top: 13%; transform: rotate(5deg); }
 html[lang="fa"] .fan .phone.a { transform: rotate(5deg); } html[lang="fa"] .fan .phone.b { transform: rotate(-5deg); }
+.fan-col { width: 100%; }
+.fan-col .fan { margin-inline: auto; }
+.fan-note { margin: 8px 0 0; font-size: 14px; color: var(--ter); text-align: center; }
 .fan .wpiece { position: absolute; z-index: 4; inset-inline-start: 2%; bottom: 24%; width: 24%; height: auto; margin: 0; }
 .live { position: absolute; inset: 3.6cqw; z-index: 1; border-radius: 13cqw; overflow-x: hidden; overflow-y: auto; overscroll-behavior-x: contain; scrollbar-width: none; visibility: hidden; display: flex; flex-direction: column; align-items: center; background: var(--ground); color: var(--ink); --u: .1657cqw; font-size: calc(20 * var(--u)); line-height: 1.2; text-align: start; }
 .live::-webkit-scrollbar { display: none; }
