@@ -509,7 +509,7 @@ html[lang="fa"] ol { list-style-type: persian; }
 /* Apple Watch Ultra-style case (CSS only). .ultra = size container + crown guard and crown on the right;
    picture = titanium case with a raised flat lip, side button and action button; img = bare screen (content pre-centred) on black. */
 .ultra { container-type: inline-size; isolation: isolate; position: relative; width: min(100%, 220px); margin-inline: auto; }
-.ultra picture { position: relative; display: block; margin: 0 6cqw 0 2.5cqw; padding: 6cqw; border-radius: 24cqw / 21cqw;
+.ultra picture, .ultra .wcase { position: relative; display: block; margin: 0 6cqw 0 2.5cqw; padding: 6cqw; border-radius: 24cqw / 21cqw;
   background: linear-gradient(150deg, var(--frameA) 0%, var(--frameB) 45%, var(--frameA) 70%, var(--frameB) 100%);
   box-shadow: 0 0 0 1px var(--rim), inset 0 0 0 1.3cqw var(--frameB), inset 0 0 0 2cqw var(--frameA); }
 .ultra img { display: block; width: 100%; height: auto; box-sizing: border-box; padding: 2.5cqw; border-radius: 16cqw / 14cqw; background: #000; box-shadow: 0 0 0 1.6cqw #000; }
@@ -520,8 +520,8 @@ html[lang="fa"] ol { list-style-type: persian; }
 .ultra::after { content: ""; position: absolute; right: 0; top: 27%; width: 5.5%; height: 16%; border-radius: 2px 4px 4px 2px;
   background: repeating-linear-gradient(0deg, var(--frameA) 0 2px, var(--frameB) 2px 4px); box-shadow: 0 0 0 1px var(--rim); }
 /* side button (right, in the guard) and action button (left) */
-.ultra picture::before { content: ""; position: absolute; right: -6.5cqw; top: 54%; width: 4cqw; height: 15%; border-radius: 0 3px 3px 0; background: var(--frameB); box-shadow: 0 0 0 1px var(--rim); }
-.ultra picture::after { content: ""; position: absolute; left: -2.8cqw; top: 28%; width: 2.8cqw; height: 16%; border-radius: 3px 0 0 3px; background: var(--frameB); box-shadow: 0 0 0 1px var(--rim); }
+.ultra picture::before, .ultra .wcase::before { content: ""; position: absolute; right: -6.5cqw; top: 54%; width: 4cqw; height: 15%; border-radius: 0 3px 3px 0; background: var(--frameB); box-shadow: 0 0 0 1px var(--rim); }
+.ultra picture::after, .ultra .wcase::after { content: ""; position: absolute; left: -2.8cqw; top: 28%; width: 2.8cqw; height: 16%; border-radius: 3px 0 0 3px; background: var(--frameB); box-shadow: 0 0 0 1px var(--rim); }
 
 /* strip scrolls by swipe and the prev/next buttons; no native scrollbar */
 .feats { scrollbar-width: none; } .feats::-webkit-scrollbar { display: none; }
@@ -1072,7 +1072,7 @@ html[lang="fa"] .p-tip, html[lang="fa"] .p-days span, html[lang="fa"] .p-age tim
 .wface .w-px { align-items: baseline; gap: 2cqw; margin-top: 5cqw; font-size: 5.6cqw; color: #a1a1a6; }
 .wface .w-px b { font-size: 15cqw; line-height: 1; color: #fff; font-weight: 600; }
 .wface .w-chg { margin-top: 3cqw; }
-.wface .p-d { font-size: 6.4cqw; line-height: 1.6; }
+.wface .p-d { font-style: normal; font-size: 6.4cqw; line-height: 1.6; }
 .wface .p-d.u { color: #34D399; } .wface .p-d.d { color: #FF6B5E; }
 .wface svg { width: 100%; height: auto; margin-top: 4cqw; fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
 .wface .w-per { gap: 2cqw; margin-top: 4cqw; font-size: 6cqw; }

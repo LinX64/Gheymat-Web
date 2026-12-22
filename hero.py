@@ -75,7 +75,7 @@ HEADLINES = {
 
 
 def sample():
-    base = {"usd": (265200, 0.9, 191000), "eur": (294800, 0.5, 236000), "aed": (72200, 0.6, 52000), "gbp": (341600, -0.3, 270000), "try": (7520, -0.8, 7900), "gram": (26136940, 0.4, 15400000), "emami": (261000000, 0.7, 160000000), "btc": (98400, 0.7, 61000), "eth": (3840, 1.6, 2500)}
+    base = {"usd": (265200, 0.9, 191000), "eur": (294800, 0.5, 236000), "aed": (72200, 0.6, 52000), "gbp": (341600, -0.3, 270000), "try": (7520, -0.8, 7900), "gram": (26136940, 0.4, 15400000), "emami": (261000000, 0.7, 160000000), "btc": (98400, 0.7, 61000), "eth": (600379000, 1.6, 420000000)}
     end = datetime.date(2026, 12, 15)
     data = {"updatedAt": "2026-12-15T12:00:00Z", "rates": {}, "history": {}}
     for code, (price, change, start) in base.items():
@@ -260,7 +260,6 @@ def side(data, key):
 
 
 def watch(data):
-    real = data is not None
     data = data or sample()
     moved = change(data, "usd", 30)
     values = [p for _, p in data["history"]["usd"][-30:]] + [value(data, "usd")]
@@ -269,8 +268,8 @@ def watch(data):
     moment = today(data)
     clock = "%02d:%02d" % (moment.hour, moment.minute)
     price = spans([rates.number(value(data, "usd"), lang if lang == "fa" else "en") for lang in LANGS])
-    return ('<picture><span class="wface" aria-hidden="true" dir="ltr"><span class="w-top"><bdi>%s</bdi><span><img class="w-fl" src="img/flags/us.png" alt="" width="128" height="128">USD</span></span><span class="w-px"><b>%s</b>%s</span><span class="w-chg">%s</span><svg viewBox="0 0 260 72"><polyline points="%s"/></svg><span class="w-per"><span>%s</span><span class="on">%s</span><span>%s</span></span></span></picture>'
-            % (spans([clock.translate(FA_DIGITS) if lang == "fa" else clock for lang in LANGS]), price, t("toman"), delta(moved), line, t("1W"), t("1M"), t("1Y")))
+    return ('<span class="wcase"><span class="sr">%s</span><span class="wface" aria-hidden="true" dir="ltr"><span class="w-top"><bdi>%s</bdi><span><img class="w-fl" src="img/flags/us.png" alt="" width="128" height="128">USD</span></span><span class="w-px"><b>%s</b>%s</span><span class="w-chg">%s</span><svg viewBox="0 0 260 72"><polyline points="%s"/></svg><span class="w-per"><span><bdi>%s</bdi></span><span class="on"><bdi>%s</bdi></span><span><bdi>%s</bdi></span></span></span></span>'
+            % (spans(("Gheymat AI on Apple Watch", "قیمت روی اپل واچ", "Gheymat AI auf der Apple Watch", "Apple Watch'ta Gheymat AI")), spans([clock.translate(FA_DIGITS) if lang == "fa" else clock for lang in LANGS]), price, t("toman"), delta(moved), line, t("1W"), t("1M"), t("1Y")))
 
 
 def card(data):
