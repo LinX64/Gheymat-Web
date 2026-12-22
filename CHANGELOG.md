@@ -2,6 +2,10 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.1.6 — 2026-12-22
+
+- The market map keeps countries whose price did not change.
+
 ## 2.1.5 — 2026-12-22
 
 - The price time sits on its own line and the chart ends on the price date.
