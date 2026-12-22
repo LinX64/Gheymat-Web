@@ -12,6 +12,7 @@ import sys
 from html.parser import HTMLParser
 
 import apidocs
+import hero
 import rates
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -487,9 +488,14 @@ def read(path):
         return rates.article(path[:-5], read("rial-to-aed.html").replace("web-rial-to-aed", "web-" + path[:-5]))
     with open(os.path.join(PAGES_DIR, path), encoding="utf-8", newline="") as f:
         source = f.read()
-    if rates.DATA and path == "index.html":
-        return rates.hero(source)
+    if path == "index.html":
+        source = source.replace("<!--hero-->", hero.card(rates.DATA))
+        return source.replace("<!--fan-note-->", spans_note())
     return rates.guide(source) if rates.DATA and path == rates.GUIDE + ".html" else source
+
+
+def spans_note():
+    return rates.spans(("Prices on the side screens are examples", "قیمت‌های تصویرهای کناری نمونه هستند", "Die Preise auf den seitlichen Bildern sind Beispiele", "Yandaki görsellerdeki fiyatlar örnektir") if rates.DATA else ("Prices shown in these screens are examples", "قیمت‌های این تصویرها نمونه هستند", "Die Preise auf diesen Bildern sind Beispiele", "Bu görsellerdeki fiyatlar örnektir"))
 
 
 def image_size(path):
