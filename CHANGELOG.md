@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.1.5 — 2026-12-22
+
+- The price time sits on its own line and the chart ends on the price date.
+- The side phones and watch show the same prices as the main phone; Ethereum is listed.
+
 ## 2.1.4 — 2026-12-22
 
 - The home phone follows the latest app design, shows real prices and has working Prices, Markets, Insights and Convert tabs.
