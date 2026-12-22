@@ -1,4 +1,5 @@
 import datetime
+import html
 import json
 import math
 
@@ -251,4 +252,4 @@ def card(data):
     body = "".join('<div class="p-v p-%s-v" data-v="%s"%s>%s</div>' % (key, key, "" if key == "prices" else " hidden", make(data, real)) for key, make in views)
     tabs = "".join('<button type="button" data-v="%s" aria-pressed="%s">%s<span>%s</span></button>' % (key, "true" if key == "prices" else "false", ICONS[key], t(key)) for key, _ in views)
     return ('<div class="live" id="hc" tabindex="0" role="region" aria-label="Scrollable prices screen preview" data-series="%s">%s%s<div class="p-tabs">%s</div><span class="p-home" aria-hidden="true"></span><span class="sr" id="hcCap">%s</span><span class="sr" id="hcSay" aria-live="polite"></span></div>'
-            % (json.dumps(series, separators=(",", ":")).replace('"', "&quot;"), status, body, tabs, t("chart")))
+            % (html.escape(json.dumps(series, separators=(",", ":"))), status, body, tabs, t("chart")))
