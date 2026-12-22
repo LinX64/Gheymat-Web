@@ -952,7 +952,7 @@ html[data-theme="light"] .live { --ground: #F2F2F7; --card: #FFFFFF; --raised: #
 .p-chip { padding: calc(3 * var(--u)) calc(10 * var(--u)); border-radius: calc(99 * var(--u)); background: var(--upBg); color: var(--up); font-weight: 500; }
 .live[data-dir="dn"] .p-chip { background: var(--downBg); color: var(--down); }
 .p-age { display: flex; justify-content: center; align-items: center; gap: calc(6 * var(--u)); font-size: calc(14 * var(--u)); color: var(--ter); }
-.p-age svg { width: calc(14 * var(--u)); height: calc(14 * var(--u)); color: var(--up); }
+.p-age svg { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
 .p-chart { position: relative; height: calc(200 * var(--u)); color: var(--up); touch-action: pan-y; cursor: crosshair; }
 .live[data-dir="dn"] .p-chart { color: var(--down); }
 .p-chart > svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -1040,7 +1040,7 @@ html[data-theme="light"] .p-tile { color: #0A0A0B; }
 .p-side { display: flex; align-items: center; gap: calc(8 * var(--u)); }
 .live .p-side img.p-fl { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
 .p-val { display: flex; align-items: baseline; gap: calc(6 * var(--u)); direction: ltr; }
-.p-val input, .p-val output { font-size: calc(36 * var(--u)); line-height: calc(44 * var(--u)); font-weight: 600; min-width: 0; }
+.p-val input, .p-val output { padding-bottom: calc(6 * var(--u)); font-size: calc(36 * var(--u)); line-height: calc(44 * var(--u)); font-weight: 600; min-width: 0; }
 .p-val input { field-sizing: content; max-width: 75%; }
 .p-unit { font-size: calc(15 * var(--u)); color: var(--sec); }
 .live button.p-swap { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: 50%; background: var(--card); box-shadow: 0 0 0 calc(4 * var(--u)) var(--ground); font-size: calc(20 * var(--u)); z-index: 1; }
@@ -1060,3 +1060,5 @@ html[data-theme="light"] .p-tile { color: #0A0A0B; }
 @keyframes hcShine { 0%, 60% { transform: translateX(-100%); } 90%, 100% { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .live.go .p-ln, .p-pulse-dot, .p-brief::after { animation: none; } .p-pulse-dot, .p-brief::after { opacity: 0; } }
 .live .p-brief > svg, .live .p-brief > svg * { stroke: #0A0A0B; color: #0A0A0B; }
+html[lang="fa"] .p-tip, html[lang="fa"] .p-days span, html[lang="fa"] .p-age time { unicode-bidi: plaintext; }
+.p-d.z { color: var(--ter); }

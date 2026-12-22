@@ -341,12 +341,12 @@
 
     var find = el('hcFind'), filters = all('.p-filter button'), lists = all('.p-list'), cat = '';
     function search() {
-      var q = find.value.trim().toLowerCase();
+      var q = find.value.trim().toLocaleLowerCase(lang);
       find.nextElementSibling.hidden = !!find.value;
       lists.forEach(function (card) {
         var shown = 0;
         Array.prototype.forEach.call(card.querySelectorAll('.p-row'), function (r) {
-          r.hidden = !!q && r.textContent.toLowerCase().indexOf(q) < 0;
+          r.hidden = !!q && r.textContent.toLocaleLowerCase(lang).indexOf(q) < 0;
           if (!r.hidden) shown++;
         });
         card.hidden = !shown || (!!cat && card.getAttribute('data-cat') !== cat);
@@ -364,15 +364,15 @@
     });
 
     var conv = el('hcConv'), amt = el('hcAmt'), out = el('hcOutput'), usd = Number(conv.getAttribute('data-usd')), from = 'toman';
-    function digits(t) { return Math.min(1e12, Number(t.replace(/[\u06f0-\u06f9]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/\D/g, '')) || 0); }
+    function digits(t) { return Math.min(1e12, Number(t.replace(/[\u06f0-\u06f9]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/\u066b/g, '.').replace(from === 'usd' ? /[^0-9.]/g : /\D/g, '')) || 0); }
     function short(v) { return num(v, v >= 100 || !v ? 0 : v >= 1 ? 2 : 6); }
     function convert(v) {
       var toman = from === 'toman' ? v : v * usd;
-      amt.value = v ? num(v) : '';
+      amt.value = v ? num(v, 2) : '';
       out.textContent = short(from === 'toman' ? v / usd : toman);
       all('.p-outs .p-row').forEach(function (r) { r.querySelector('.p-pr b').textContent = short(toman / Number(r.getAttribute('data-rate'))); });
     }
-    amt.addEventListener('input', function () { convert(digits(amt.value)); });
+    amt.addEventListener('input', function () { var typed = amt.value; convert(digits(typed)); if (from === 'usd' && /[.\u066b]\d{0,2}$/.test(typed)) amt.value = typed; });
     all('.p-quick button').forEach(function (b) {
       b.addEventListener('click', function () { if (from !== 'toman') swap(); convert(Number(b.getAttribute('data-v'))); });
     });
