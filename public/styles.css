@@ -1013,7 +1013,7 @@ html[data-theme="light"] .p-tile { color: #0A0A0B; }
 .p-world .p-age { justify-content: flex-start; padding: 0 calc(16 * var(--u)); }
 .p-map { display: block; width: calc(100% - calc(24 * var(--u))); height: auto; margin: calc(4 * var(--u)) calc(12 * var(--u)); fill: none; stroke-width: 2.6; stroke-linecap: round; }
 .live .p-map path { fill: none; stroke-width: 2.6; }
-.p-map .m-n { stroke: var(--ink); stroke-opacity: .2; } .p-map .m-u { stroke: var(--up); } .p-map .m-d { stroke: var(--down); }
+.p-map .m-n, .p-map .m-z { stroke: var(--ink); stroke-opacity: .2; } .p-map .m-u { stroke: var(--up); } .p-map .m-d { stroke: var(--down); }
 .p-stats { display: flex; gap: calc(28 * var(--u)); padding: calc(4 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u)); text-align: start; }
 .p-stats > span { display: flex; flex-direction: column; font-size: calc(14 * var(--u)); color: var(--sec); }
 .p-stats b { font-size: calc(20 * var(--u)); line-height: calc(26 * var(--u)); }
