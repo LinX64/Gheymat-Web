@@ -12,6 +12,7 @@ import sys
 from html.parser import HTMLParser
 
 import apidocs
+import hero
 import rates
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -487,7 +488,14 @@ def read(path):
         return rates.article(path[:-5], read("rial-to-aed.html").replace("web-rial-to-aed", "web-" + path[:-5]))
     with open(os.path.join(PAGES_DIR, path), encoding="utf-8", newline="") as f:
         source = f.read()
+    if path == "index.html":
+        source = source.replace("<!--hero-->", hero.card(rates.DATA))
+        return source.replace("<!--fan-note-->", spans_note())
     return rates.guide(source) if rates.DATA and path == rates.GUIDE + ".html" else source
+
+
+def spans_note():
+    return rates.spans(("Prices on the side screens are examples", "قیمت‌های تصویرهای کناری نمونه هستند", "Die Preise auf den seitlichen Bildern sind Beispiele", "Yandaki görsellerdeki fiyatlar örnektir") if rates.DATA else ("Prices shown in these screens are examples", "قیمت‌های این تصویرها نمونه هستند", "Die Preise auf diesen Bildern sind Beispiele", "Bu görsellerdeki fiyatlar örnektir"))
 
 
 def image_size(path):
@@ -844,7 +852,7 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=156">')
+    a('<link rel="stylesheet" href="/styles.css?v=157">')
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')

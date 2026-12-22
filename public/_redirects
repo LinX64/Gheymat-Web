@@ -6,3 +6,7 @@
 /it/* /:splat 301
 /nl /  301
 /nl/* /:splat 301
+/euro-price / 301
+/fa/euro-price /fa/ 301
+/de/euro-price /de/ 301
+/tr/euro-price /tr/ 301
