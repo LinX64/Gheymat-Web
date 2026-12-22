@@ -258,71 +258,64 @@
 
   var hc = document.getElementById('hc');
   if (hc) (function () {
-    var lang = root.lang || 'en', fa = lang === 'fa', END = 265200, W = 560, H = 262, X1 = 546;
-    var P = {
-      '1D': { n: 96, span: 864e5, a: 262830, vol: .006, t: 1 },
-      '1W': { n: 84, span: 6048e5, a: 259300, vol: .012 },
-      '1M': { n: 60, span: 2592e6, a: 268500, vol: .02 },
-      '3M': { n: 90, span: 7776e6, a: 249800, vol: .035 },
-      '1Y': { n: 120, span: 31536e6, a: 191000, vol: .08, y: 1 },
-      'All': { n: 150, span: 252288e6, a: 7900, vol: .25, y: 1 }
-    };
+    var lang = root.lang || 'en', fa = lang === 'fa', loc = fa ? 'fa' : lang;
+    var real = JSON.parse(hc.getAttribute('data-series')), END = real[real.length - 1][1];
+    var DAYS = { '1W': 7, '1M': 30, '3M': 90, '1Y': 366 }, W = 440, X1 = 430, TOP = 22, BOTTOM = 182;
     var el = function (id) { return document.getElementById(id); };
-    var ln = el('hcLn'), ar = el('hcAr'), cl = el('hcCl'), dot = el('hcDot'), tip = el('hcTip'), ch = el('hcCh'), say = el('hcSay');
-    var chips = hc.querySelectorAll('.hc-chips button'), ax = el('hcAx').children;
-    var now = Date.now(), cur = '1D', ser = {}, idx = -1, endY = 0, loc = fa ? 'fa' : lang;
-    function fmt(o) { try { return new Intl.DateTimeFormat(loc, o).format.bind(new Intl.DateTimeFormat(loc, o)); } catch (e) { return String; } }
-    var fT = fmt({ hour: '2-digit', minute: '2-digit', hour12: false });
-    var fD = fmt({ day: 'numeric', month: 'short' });
-    var fDT = fmt({ day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
-    var fM = fmt({ month: 'short', year: 'numeric' });
+    var all = function (s) { return Array.prototype.slice.call(hc.querySelectorAll(s)); };
+    var ln = el('hcLn'), ar = el('hcAr'), cl = el('hcCl'), dot = el('hcDot'), pulse = el('hcPulse'), tip = el('hcTip'), ch = el('hcCh'), say = el('hcSay');
+    var chips = all('.p-per button'), ax = el('hcAx').children;
+    var cur = '1M', pts = [], xy = [], idx = -1;
+    function fmt(o) { o.timeZone = 'UTC'; var f = new Intl.DateTimeFormat(loc, o); return f.format.bind(f); }
+    var fD = fmt({ day: 'numeric', month: 'short' }), fM = fmt({ month: 'short', year: 'numeric' });
+    function when(i) { var d = Date.parse(pts[i][0]); return cur === '1Y' ? fM(d) : fD(d); }
     function num(v, d) {
-      var s = Math.abs(v).toLocaleString('en-US', { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
-      return fa ? s.replace(/\d/g, function (c) { return '\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'.charAt(c); }).replace(/,/g, '\u066c').replace('.', '\u066b') : s;
+      var s = Math.abs(v).toLocaleString('en-US', { maximumFractionDigits: d || 0 });
+      return fa ? s.replace(/\d/g, function (c) { return String.fromCharCode(1776 + Number(c)); }).replace(/,/g, '\u066c').replace('.', '\u066b') : s;
     }
-    function sgn(v) { return v < 0 ? '\u2212' : '+'; }
-    function build(k) {
-      var p = P[k], seed = 7 + k.length * 131 + k.charCodeAt(0), w = 0, ws = [], i, t;
-      function rnd() { seed = (seed + 0x6D2B79F5) | 0; t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
-      for (i = 0; i < p.n; i++) { ws.push(w); w += (rnd() + rnd() + rnd() - 1.5) * 2 * p.vol / Math.sqrt(p.n); }
-      var wl = ws[p.n - 1];
-      return ws.map(function (x, j) { var f = j / (p.n - 1); return p.a * Math.pow(END / p.a, f) * Math.exp(x - wl * f); });
+    function place(node, x, y) { node.setAttribute('cx', x); node.setAttribute('cy', y); }
+    function mark(node, i) {
+      var p = xy[i];
+      node.style.left = p[0] / W * 100 + '%';
+      node.style.top = 'calc(' + p[1] / 2 + '% - ' + (node.id === 'hcLow' ? -2 : 20) + ' * var(--u))';
+      node.classList.toggle('end', p[0] > W / 2);
+      node.querySelector('b').textContent = num(pts[i][1]);
     }
-    function when(k, i) {
-      var p = P[k], d = now - p.span * (1 - i / (p.n - 1));
-      return k === '1D' ? fDT(d) : p.y ? fM(d) : fD(d);
-    }
-    function pos(v, lo, hi) { return 40 + (1 - (v - lo) / (hi - lo)) * (H - 56); }
     function show(k, announce) {
-      var p = P[k], s = ser[k] || (ser[k] = build(k)), lo = Math.min.apply(0, s), hi = Math.max.apply(0, s), d = '', i;
-      cur = k; idx = -1; hide(); el('hcPx').textContent = num(END);
-      for (i = 0; i < s.length; i++) d += (i ? 'L' : 'M') + (i / (s.length - 1) * X1).toFixed(1) + ' ' + pos(s[i], lo, hi).toFixed(1);
+      cur = k; idx = -1; hide();
+      var from = Date.parse(real[real.length - 1][0]) - DAYS[k] * 864e5;
+      pts = real.filter(function (x) { return Date.parse(x[0]) >= from; });
+      if (pts.length < 2) pts = real.slice(-2);
+      var values = pts.map(function (x) { return x[1]; }), lo = Math.min.apply(0, values), hi = Math.max.apply(0, values), n = pts.length;
+      xy = values.map(function (v, i) { return [i / (n - 1) * X1, hi === lo ? (TOP + BOTTOM) / 2 : BOTTOM - (v - lo) / (hi - lo) * (BOTTOM - TOP)]; });
+      var d = xy.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
       ln.setAttribute('d', d);
-      ar.setAttribute('d', d + 'L' + X1 + ' ' + H + 'L0 ' + H + 'Z');
-      endY = pos(END, lo, hi).toFixed(1); dot.setAttribute('cx', X1); dot.setAttribute('cy', endY);
-      var diff = END - s[0], pct = diff / s[0] * 100;
+      ar.setAttribute('d', d + 'L' + X1 + ' 200L0 200Z');
+      place(dot, X1, xy[n - 1][1]); place(pulse, X1, xy[n - 1][1]);
+      var diff = END - values[0];
       hc.setAttribute('data-dir', diff < 0 ? 'dn' : 'up');
-      el('hcPct').textContent = num(pct, Math.abs(pct) < 100 ? 1 : 0) + (fa ? '\u066a' : '%');
-      el('hcAbs').textContent = sgn(diff) + num(diff);
-      hc.querySelectorAll('.pl').forEach(function (e) { e.hidden = e.getAttribute('data-p') !== k; });
-      [.28, .64, .93].forEach(function (f, j) { var i2 = Math.round(f * (p.n - 1)); ax[j].textContent = k === '1D' ? fT(now - p.span * (1 - i2 / (p.n - 1))) : when(k, i2); });
+      el('hcPct').textContent = (diff < 0 ? '\u25bc ' : '\u25b2 ') + num(diff / values[0] * 100, 1) + (fa ? '\u066a' : '%');
+      el('hcAbs').textContent = (diff < 0 ? '\u2212' : '+') + num(diff);
+      all('.pl').forEach(function (e) { e.hidden = e.getAttribute('data-p') !== k; });
+      mark(el('hcHigh'), values.indexOf(hi)); mark(el('hcLow'), values.indexOf(lo));
+      [.14, .5, .9].forEach(function (f, j) { ax[j].textContent = when(Math.round(f * (n - 1))); });
       chips.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === k ? 'true' : 'false'); });
       hc.classList.remove('go'); void hc.offsetWidth; hc.classList.add('go');
-      if (announce) say.textContent = el('hcPx').textContent + ' ' + hc.querySelector('.hc-tm').textContent + (fa ? '\u060c ' : ', ') + sgn(diff) + num(diff) + ' (' + el('hcPct').textContent + ') ' + hc.querySelector('.pl:not([hidden])').textContent;
+      if (announce) say.textContent = el('hcPx').textContent + ', ' + el('hcPct').textContent;
     }
     function hide() { cl.toggleAttribute('hidden', true); tip.hidden = true; }
     function scrub(i, announce) {
-      var s = ser[cur], n = s.length, lo = Math.min.apply(0, s), hi = Math.max.apply(0, s), x = i / (n - 1) * X1;
+      var p = xy[i];
       idx = i;
-      cl.setAttribute('d', 'M' + x + ' 36V' + H);
-      dot.setAttribute('cx', x); dot.setAttribute('cy', pos(s[i], lo, hi).toFixed(1));
-      tip.textContent = num(s[i]) + ' \u00b7 ' + when(cur, i);
-      tip.style.left = Math.min(78, Math.max(22, x / W * 100)) + '%';
+      cl.setAttribute('d', 'M' + p[0] + ' 0V200');
+      place(dot, p[0], p[1]);
+      tip.textContent = num(pts[i][1]) + ' \u00b7 ' + when(i);
+      tip.style.left = Math.min(78, Math.max(22, p[0] / W * 100)) + '%';
       cl.toggleAttribute('hidden', false); tip.hidden = false;
       if (announce) say.textContent = tip.textContent;
     }
-    function at(e) { var r = ch.getBoundingClientRect(), n = ser[cur].length; return Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width * W / X1)) * (n - 1)); }
-    function reset() { idx = -1; hide(); dot.setAttribute('cx', X1); dot.setAttribute('cy', endY); }
+    function at(e) { var r = ch.getBoundingClientRect(); return Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width * W / X1)) * (xy.length - 1)); }
+    function reset() { idx = -1; hide(); place(dot, X1, xy[xy.length - 1][1]); }
     ch.addEventListener('pointermove', function (e) { scrub(at(e)); });
     ch.addEventListener('pointerdown', function (e) { scrub(at(e)); });
     ch.addEventListener('pointerleave', reset);
@@ -330,12 +323,67 @@
     ch.addEventListener('pointercancel', reset);
     ch.addEventListener('blur', reset);
     ch.addEventListener('keydown', function (e) {
-      var n = ser[cur].length, k = e.key, i = idx < 0 ? n - 1 : idx;
+      var n = xy.length, k = e.key, i = idx < 0 ? n - 1 : idx;
       if (k === 'ArrowLeft') i--; else if (k === 'ArrowRight') i++; else if (k === 'Home') i = 0; else if (k === 'End') i = n - 1; else if (k === 'Escape') { reset(); return; } else return;
       e.preventDefault(); scrub(Math.min(n - 1, Math.max(0, i)), true);
     });
     chips.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-p'), true); }); });
-    show('1D');
+
+    function press(list, on) { list.forEach(function (x) { x.setAttribute('aria-pressed', x === on ? 'true' : 'false'); }); }
+    var tabs = all('.p-tabs button'), views = all('.p-v');
+    function open(v) {
+      views.forEach(function (x) { x.hidden = x.getAttribute('data-v') !== v; });
+      press(tabs, tabs.filter(function (x) { return x.getAttribute('data-v') === v; })[0]);
+      hc.scrollTop = 0;
+    }
+    tabs.forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-v')); }); });
+    all('[data-go]').forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-go')); }); });
+
+    var find = el('hcFind'), filters = all('.p-filter button'), lists = all('.p-list'), cat = '';
+    function search() {
+      var q = find.value.trim().toLocaleLowerCase(lang);
+      find.nextElementSibling.hidden = !!find.value;
+      lists.forEach(function (card) {
+        var shown = 0;
+        Array.prototype.forEach.call(card.querySelectorAll('.p-row'), function (r) {
+          r.hidden = !!q && r.textContent.toLocaleLowerCase(lang).indexOf(q) < 0;
+          if (!r.hidden) shown++;
+        });
+        card.hidden = !shown || (!!cat && card.getAttribute('data-cat') !== cat);
+      });
+    }
+    find.addEventListener('input', search);
+    filters.forEach(function (b) { b.addEventListener('click', function () { cat = b.getAttribute('data-cat'); press(filters, b); search(); }); });
+
+    var ranges = all('.p-seg button');
+    ranges.forEach(function (b) {
+      b.addEventListener('click', function () {
+        press(ranges, b);
+        all('.p-mv').forEach(function (g) { g.hidden = g.getAttribute('data-range') !== b.getAttribute('data-range'); });
+      });
+    });
+
+    var conv = el('hcConv'), amt = el('hcAmt'), out = el('hcOutput'), usd = Number(conv.getAttribute('data-usd')), from = 'toman';
+    function digits(t) { return Math.min(1e12, Number(t.replace(/[\u06f0-\u06f9]/g, function (c) { return c.charCodeAt(0) - 1776; }).replace(/\u066b/g, '.').replace(from === 'usd' ? /[^0-9.]/g : /\D/g, '')) || 0); }
+    function short(v) { return num(v, v >= 100 || !v ? 0 : v >= 1 ? 2 : 6); }
+    function convert(v) {
+      var toman = from === 'toman' ? v : v * usd;
+      amt.value = v ? num(v, 2) : '';
+      out.textContent = short(from === 'toman' ? v / usd : toman);
+      all('.p-outs .p-row').forEach(function (r) { r.querySelector('.p-pr b').textContent = short(toman / Number(r.getAttribute('data-rate'))); });
+    }
+    amt.addEventListener('input', function () { var typed = amt.value; convert(digits(typed)); if (from === 'usd' && /[.\u066b]\d{0,2}$/.test(typed)) amt.value = typed; });
+    all('.p-quick button').forEach(function (b) {
+      b.addEventListener('click', function () { if (from !== 'toman') swap(); convert(Number(b.getAttribute('data-v'))); });
+    });
+    function swap() {
+      from = from === 'toman' ? 'usd' : 'toman';
+      all('#hcConv [data-u]').forEach(function (x) { x.hidden = x.getAttribute('data-u') !== from; });
+    }
+    el('hcSwap').addEventListener('click', function () { swap(); convert(from === 'usd' ? 100 : 100000000); });
+    convert(100000000);
+
+    show(cur);
     hc.parentNode.classList.add('live-on');
   })();
 

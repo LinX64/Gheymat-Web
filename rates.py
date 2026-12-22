@@ -1,4 +1,5 @@
 import datetime
+import http.client
 import json
 import os
 import re
@@ -10,6 +11,7 @@ LANGS = ("en", "fa", "de", "tr")
 CODES = ("usd", "eur", "aed", "gram", "emami")
 GUIDE = "dollar-rate-tehran"
 AMOUNTS = (1, 10, 100, 1000)
+HERO = {"usd": "toman", "eur": "toman", "aed": "toman", "gbp": "toman", "try": "toman", "gram": "toman", "emami": "toman", "btc": "usd", "eth": "usd"}
 GUIDE_H1 = ("Dollar price in Tehran today", "قیمت دلار امروز در تهران", "Dollarkurs heute in Teheran", "Tahran'da bugün dolar kuru")
 GUIDE_TITLE = ("Dollar price in Tehran today, chart | Gheymat AI", "قیمت دلار امروز، بازار آزاد تهران | قیمت", "Dollarkurs heute in Teheran | Gheymat AI", "Tahran'da bugün dolar kuru | Gheymat AI")
 GUIDE_DESC = ("Today's free-market dollar price in toman with its time, 30-day high and low, chart and converter, and how buy and sell differ.", "قیمت امروز دلار بازار آزاد تهران به تومان همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل‌گر.", "Dollarkurs heute auf dem freien Markt in Toman mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Bugünkü serbest piyasa dolar kuru (toman): saati, 30 günlük en yüksek ve en düşük, grafik ve çevirici.")
@@ -23,12 +25,6 @@ NAMES = {
 }
 
 PAGES = {
-    "euro-price": {
-        "code": "eur", "amount": 100, "days": 30,
-        "h1": ("Euro price in toman today", "قیمت یورو امروز", "Eurokurs heute in Toman", "Bugün euro kuru (toman)"),
-        "title": ("Euro price in Tehran today, in toman | Gheymat AI", "قیمت یورو امروز، بازار آزاد | قیمت", "Eurokurs heute in Teheran (Toman) | Gheymat AI", "Tahran'da bugün euro kuru (toman) | Gheymat AI"),
-        "desc": ("Today's free-market euro price in Tehran with the time it is from, 30-day high and low, chart and toman converter.", "قیمت امروز یورو در بازار آزاد تهران همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل به تومان.", "Aktueller Eurokurs auf dem freien Markt in Teheran mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Tahran serbest piyasasında güncel euro kuru: saati, 30 günlük en yüksek ve en düşük, grafik ve toman çevirici."),
-    },
     "dirham-price": {
         "code": "aed", "amount": 100, "days": 30,
         "h1": ("UAE dirham price in toman today", "قیمت درهم امارات امروز", "Dirhamkurs heute in Toman", "Bugün dirhem kuru (toman)"),
@@ -289,6 +285,14 @@ def widget(lang):
             % (lang, "rtl" if lang == "fa" else "ltr", name, name, number(current("usd"), lang), LABELS["toman"][i], stamp, home, "قیمت" if lang == "fa" else "Gheymat AI"))
 
 
+def clean(points):
+    return [[datetime.date.fromisoformat(p["date"]).isoformat(), p["price"]] for p in points if positive(p.get("price"))]
+
+
+def positive(value):
+    return type(value) in (int, float) and 0 < value < float("inf")
+
+
 def get(url, key):
     request = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "User-Agent": "gheymat-site-build"})
     with urllib.request.urlopen(request, timeout=30) as response:
@@ -302,13 +306,30 @@ def fetch(key):
         raise SystemExit("unexpected quote or unit, refusing to publish")
     data = {
         "updatedAt": latest["updatedAt"],
-        "rates": {c: {k: by_code[c].get(k) for k in ("buy", "sell", "price")} for c in CODES},
-        "history": {c: [[p["date"], p["price"]] for p in get("%s/history/%s?days=365" % (API, c), key)["points"]] for c in CODES},
+        "rates": {c: {k: by_code[c].get(k) if positive(by_code[c].get(k)) else None for k in ("buy", "sell", "price")} for c in CODES},
+        "history": {c: clean(get("%s/history/%s?days=365" % (API, c), key)["points"]) for c in CODES},
     }
+    oldest = (datetime.date.fromisoformat(data["updatedAt"][:10]) - datetime.timedelta(days=20)).isoformat()
+    for code, quote in HERO.items():
+        row = by_code.get(code)
+        if code in CODES or not row or row.get("quote") != quote or row.get("unit") not in (None, 1):
+            continue
+        if not positive(row.get("sell") if row.get("sell") is not None else row.get("price")):
+            continue
+        try:
+            points = clean(get("%s/history/%s?days=365" % (API, code), key)["points"])
+        except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
+            continue
+        if points and points[0][0] < data["updatedAt"][:10] and points[-1][0] >= oldest:
+            data["rates"][code] = {k: row.get(k) if positive(row.get(k)) else None for k in ("buy", "sell", "price")}
+            data["history"][code] = points
+    datetime.datetime.strptime(data["updatedAt"], "%Y-%m-%dT%H:%M:%SZ")
+    if not all(data["history"][c] and positive(data["rates"][c]["sell"] or data["rates"][c]["price"]) for c in CODES):
+        raise SystemExit("missing price or history, refusing to publish")
     os.makedirs(os.path.dirname(path()), exist_ok=True)
     with open(path(), "w", encoding="utf-8") as f:
         json.dump(data, f)
-    print("fetched %d codes, updated %s" % (len(CODES), data["updatedAt"]))
+    print("fetched %d codes, updated %s" % (len(data["rates"]), data["updatedAt"]))
 
 
 if __name__ == "__main__":
