@@ -10,6 +10,8 @@ LANGS = ("en", "fa", "de", "tr")
 CODES = ("usd", "eur", "aed", "gram", "emami")
 GUIDE = "dollar-rate-tehran"
 AMOUNTS = (1, 10, 100, 1000)
+HERO = {"usd": "toman", "eur": "toman", "aed": "toman", "gbp": "toman", "try": "toman", "gram": "toman", "emami": "toman", "btc": "usd", "eth": "usd"}
+HERO_ROWS = {"USD": "usd", "EUR": "eur", "AED": "aed", "GBP": "gbp", "TRY": "try", "18K": "gram", "EMAMI": "emami", "BTC": "btc", "ETH": "eth"}
 GUIDE_H1 = ("Dollar price in Tehran today", "قیمت دلار امروز در تهران", "Dollarkurs heute in Teheran", "Tahran'da bugün dolar kuru")
 GUIDE_TITLE = ("Dollar price in Tehran today, chart | Gheymat AI", "قیمت دلار امروز، بازار آزاد تهران | قیمت", "Dollarkurs heute in Teheran | Gheymat AI", "Tahran'da bugün dolar kuru | Gheymat AI")
 GUIDE_DESC = ("Today's free-market dollar price in toman with its time, 30-day high and low, chart and converter, and how buy and sell differ.", "قیمت امروز دلار بازار آزاد تهران به تومان همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل‌گر.", "Dollarkurs heute auf dem freien Markt in Toman mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Bugünkü serbest piyasa dolar kuru (toman): saati, 30 günlük en yüksek ve en düşük, grafik ve çevirici.")
@@ -23,12 +25,6 @@ NAMES = {
 }
 
 PAGES = {
-    "euro-price": {
-        "code": "eur", "amount": 100, "days": 30,
-        "h1": ("Euro price in toman today", "قیمت یورو امروز", "Eurokurs heute in Toman", "Bugün euro kuru (toman)"),
-        "title": ("Euro price in Tehran today, in toman | Gheymat AI", "قیمت یورو امروز، بازار آزاد | قیمت", "Eurokurs heute in Teheran (Toman) | Gheymat AI", "Tahran'da bugün euro kuru (toman) | Gheymat AI"),
-        "desc": ("Today's free-market euro price in Tehran with the time it is from, 30-day high and low, chart and toman converter.", "قیمت امروز یورو در بازار آزاد تهران همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل به تومان.", "Aktueller Eurokurs auf dem freien Markt in Teheran mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Tahran serbest piyasasında güncel euro kuru: saati, 30 günlük en yüksek ve en düşük, grafik ve toman çevirici."),
-    },
     "dirham-price": {
         "code": "aed", "amount": 100, "days": 30,
         "h1": ("UAE dirham price in toman today", "قیمت درهم امارات امروز", "Dirhamkurs heute in Toman", "Bugün dirhem kuru (toman)"),
@@ -81,7 +77,15 @@ LABELS = {
     "months": ("Month by month", "ماه به ماه", "Monat für Monat", "Ay ay"),
     "more": ("More prices", "قیمت‌های دیگر", "Weitere Preise", "Diğer fiyatlar"),
     "note": ("A reference price, not an offer to trade. This page is rebuilt during the day, so check the time above.", "این قیمت فقط مرجع است، نه پیشنهاد معامله. این صفحه در طول روز بازسازی می‌شود؛ ساعت بالا را ببینید.", "Ein Referenzpreis, kein Handelsangebot. Die Seite wird tagsüber neu erstellt; beachten Sie die Uhrzeit oben.", "Referans fiyattır, işlem teklifi değildir. Sayfa gün içinde yenilenir; yukarıdaki saate bakın."),
+    "caption": ("US dollar price chart", "نمودار قیمت دلار آمریکا", "Preisdiagramm US-Dollar", "ABD doları grafiği"),
+    "sides": ("Prices on the side screens are examples", "قیمت‌های تصویرهای کناری نمونه هستند", "Die Preise auf den seitlichen Bildern sind Beispiele", "Yandaki görsellerdeki fiyatlar örnektir"),
     "embed": ("Show this price on your site", "این قیمت را در سایت خود نشان دهید", "Diesen Preis auf Ihrer Seite zeigen", "Bu fiyatı sitenizde gösterin"),
+}
+
+HERO_BRIEF = {
+    "up": ("Dollar is up today.", "دلار امروز بالا رفته.", "Der Dollar steigt heute.", "Dolar bugün yükselişte."),
+    "down": ("Dollar is down today.", "دلار امروز پایین آمده.", "Der Dollar fällt heute.", "Dolar bugün düşüşte."),
+    "steady": ("Dollar is steady today.", "دلار امروز ثابت مانده.", "Der Dollar ist heute stabil.", "Dolar bugün sabit."),
 }
 
 GREGORIAN = {
@@ -289,6 +293,66 @@ def widget(lang):
             % (lang, "rtl" if lang == "fa" else "ltr", name, name, number(current("usd"), lang), LABELS["toman"][i], stamp, home, "قیمت" if lang == "fa" else "Gheymat AI"))
 
 
+def day_change(code):
+    today = updated().date().isoformat()
+    previous = [p for d, p in DATA["history"][code] if d < today][-1]
+    return (current(code) - previous) / previous * 100
+
+
+def card_values(code, value):
+    sign = "$" if HERO[code] == "usd" else ""
+    return spans([sign + (number(value, "fa") if lang == "fa" else number(value, "en")) for lang in LANGS])
+
+
+def percents(value):
+    text = "%.1f%%" % abs(value)
+    return spans([text.translate(FA_DIGITS).replace("%", "\u066a") if lang == "fa" else text for lang in LANGS])
+
+
+def spark(code):
+    values = [p for _, p in series(code, 30)] + [current(code)]
+    low = min(values)
+    span = max(values) - low or 1
+    return "M" + "L".join("%.1f %.1f" % (i * 80 / (len(values) - 1), 27 - (v - low) * 24 / span) for i, v in enumerate(values))
+
+
+def hero_row(match):
+    row = match.group(0)
+    name = re.search(r'<span class="hc-nm"><b>([A-Z0-9]+)</b>|<span>([A-Z0-9]+)</span></span><span class="hc-pr">', row)
+    code = HERO_ROWS[name.group(1) or name.group(2)]
+    if code not in DATA["rates"]:
+        return ""
+    change = day_change(code)
+    way = "d" if round(change, 1) < 0 else "u"
+    price = '<span class="hc-pr"><b>%s</b><i class="%s"><svg viewBox="0 0 10 8"><path d="M5 0 10 8H0z"/></svg>%s</i></span></div>' % (card_values(code, current(code)), way, percents(change))
+    row = re.sub(r'<svg class="hc-sp [ud]"(.*?)<path d="[^"]*"/>', lambda m: '<svg class="hc-sp %s"%s<path d="%s"/>' % (way, m.group(1), spark(code)), row)
+    return re.sub(r'<span class="hc-pr">.*</div>', lambda _: price, row)
+
+
+def hero(source):
+    usd = current("usd")
+    today = updated().date().isoformat()
+    points = [[d, p] for d, p in DATA["history"]["usd"] if d < today] + [[today, usd]]
+    change = round(day_change("usd"), 1)
+    brief = "up" if change > 0 else "down" if change < 0 else "steady"
+    stamp = '<span>%s %s (%s)</span>' % (label("asof"), clock(), label("tehran"))
+    swaps = (
+        (r'<div class="live" id="hc"', '<div class="live" id="hc" data-series="%s"' % json.dumps(points, separators=(",", ":")).replace('"', "&quot;")),
+        (r'(<b id="hcPx">)[^<]*(</b>)', r"\g<1>%s\g<2>" % number(usd, "en")),
+        (r'(<div class="hc-lv"><svg.*?</svg>)<span>.*?</span></span>(?=</div>)', lambda m: m.group(1) + stamp),
+        (r'<button type="button" data-p="(1D|All)".*?</button>', ""),
+        (r'data-p="1M" aria-pressed="false"', 'data-p="1M" aria-pressed="true"'),
+        (r'<span data-l="en">Dollar firm on steady dealer demand\.</span>.*?</span>(?=</span></span><svg)', spans(HERO_BRIEF[brief])),
+        (r'<span class="sr" id="hcCap">.*?</span></span>(?=<span class="sr")', '<span class="sr" id="hcCap">%s</span>' % label("caption")),
+        (r'(<p class="fan-note">).*?(</p>)', lambda m: m.group(1) + label("sides") + m.group(2)),
+    )
+    for pattern, new in swaps:
+        source, found = re.subn(pattern, new, source, flags=re.S)
+        if not found:
+            raise SystemExit("hero card markup changed: %s" % pattern)
+    return re.sub(r'<div class="hc-row[^"]*">.*?</div>', hero_row, source, flags=re.S)
+
+
 def get(url, key):
     request = urllib.request.Request(url, headers={"Authorization": "Bearer " + key, "User-Agent": "gheymat-site-build"})
     with urllib.request.urlopen(request, timeout=30) as response:
@@ -305,10 +369,21 @@ def fetch(key):
         "rates": {c: {k: by_code[c].get(k) for k in ("buy", "sell", "price")} for c in CODES},
         "history": {c: [[p["date"], p["price"]] for p in get("%s/history/%s?days=365" % (API, c), key)["points"]] for c in CODES},
     }
+    for code, quote in HERO.items():
+        row = by_code.get(code)
+        if code in CODES or not row or row["quote"] != quote or row["unit"] not in (None, 1):
+            continue
+        try:
+            points = [[p["date"], p["price"]] for p in get("%s/history/%s?days=365" % (API, code), key)["points"]]
+        except OSError:
+            continue
+        if points and points[0][0] < data["updatedAt"][:10]:
+            data["rates"][code] = {k: row.get(k) for k in ("buy", "sell", "price")}
+            data["history"][code] = points
     os.makedirs(os.path.dirname(path()), exist_ok=True)
     with open(path(), "w", encoding="utf-8") as f:
         json.dump(data, f)
-    print("fetched %d codes, updated %s" % (len(CODES), data["updatedAt"]))
+    print("fetched %d codes, updated %s" % (len(data["rates"]), data["updatedAt"]))
 
 
 if __name__ == "__main__":
