@@ -298,7 +298,7 @@
       el('hcAbs').textContent = (diff < 0 ? '\u2212' : '+') + num(diff);
       all('.pl').forEach(function (e) { e.hidden = e.getAttribute('data-p') !== k; });
       mark(el('hcHigh'), values.indexOf(hi)); mark(el('hcLow'), values.indexOf(lo));
-      [.14, .5, .9].forEach(function (f, j) { ax[j].textContent = when(Math.round(f * (n - 1))); });
+      [0, .5, 1].forEach(function (f, j) { ax[j].textContent = when(Math.round(f * (n - 1))); });
       chips.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === k ? 'true' : 'false'); });
       hc.classList.remove('go'); void hc.offsetWidth; hc.classList.add('go');
       if (announce) say.textContent = el('hcPx').textContent + ', ' + el('hcPct').textContent;
@@ -383,6 +383,7 @@
     el('hcSwap').addEventListener('click', function () { swap(); convert(from === 'usd' ? 100 : 100000000); });
     convert(100000000);
 
+    hc.addEventListener('scroll', function () { hc.classList.toggle('scrolled', hc.scrollTop > 4); }, { passive: true });
     show(cur);
     hc.parentNode.classList.add('live-on');
   })();
