@@ -2,6 +2,7 @@ import datetime
 import html
 import json
 import math
+import re
 
 import rates
 from rates import FA_DIGITS, LANGS, spans
@@ -177,7 +178,7 @@ def prices(data, real):
     return (top('<span class="p-grow"></span>', True)
             + '<div class="p-cur"><img class="p-fl" src="img/flags/us.png" alt="" width="128" height="128"><span>%s</span></div>' % name("usd")
             + '<div class="p-px"><b id="hcPx">%s</b><span>%s</span></div>' % (spans([rates.number(value(data, "usd"), lang if lang == "fa" else "en") for lang in LANGS]), t("toman"))
-            + '<div class="p-line"><span class="p-chip"><bdi id="hcPct"></bdi> · <bdi id="hcAbs"></bdi> %s</span><span class="p-age">%s%s</span></div>' % (words, ICONS["pulse"], stamp(data, real))
+            + '<div class="p-line"><span class="p-chip"><bdi id="hcPct"></bdi> · <bdi id="hcAbs"></bdi> %s</span></div><p class="p-age">%s%s</p>' % (words, ICONS["pulse"], stamp(data, real))
             + '<div class="p-chart" id="hcCh" tabindex="0" role="group" aria-labelledby="hcCap hcSay" dir="ltr"><svg viewBox="0 0 440 200" aria-hidden="true"><defs><linearGradient id="hcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".6"/><stop offset=".55" stop-color="currentColor" stop-opacity=".22"/><stop offset=".93" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="p-grid" d="M0 126H440M0 98H440M0 70H440"/><path id="hcAr" fill="url(#hcg)"/><path class="p-ln" id="hcLn" pathLength="1"/><path class="p-cl" id="hcCl" hidden/><circle class="p-pulse-dot" id="hcPulse" r="4"/><circle class="p-dot" id="hcDot" r="4"/></svg>'
             + "".join('<span class="p-mark" id="hc%s"><i></i><span>%s <b></b></span></span>' % (k.title(), t(k)) for k in ("high", "low"))
             + '<div class="p-tip" id="hcTip" hidden></div></div><div class="p-days" id="hcAx" dir="ltr" aria-hidden="true"><span></span><span></span><span></span></div>'
@@ -214,7 +215,7 @@ def markets(data, real):
 
 def movers(data, days):
     codes = sorted(data["rates"], key=lambda c: -abs(change(data, c, days)))[:8]
-    return "".join('<span>%s<b>%s</b>%s</span>' % (icon(c), ROWS[c][1], delta(change(data, c, days))) for c in codes)
+    return "".join('<span>%s<b>%s</b>%s</span>' % (icon(c), name(c) if c == "gram" else ROWS[c][1], delta(change(data, c, days))) for c in codes)
 
 
 def insights(data, real):
@@ -222,7 +223,7 @@ def insights(data, real):
     headline = HEADLINES["up" if round(moved, 1) > 0 else "down" if round(moved, 1) < 0 else "steady"]
     others = "".join(delta(change(data, c), ROWS[c][1]) for c in ("gram", "eur") if c in data["rates"])
     return (top(title("insights"))
-            + '<div class="p-gold"><div class="p-head"><span>%s</span><em>AI</em></div><b>%s</b><div>%s</div></div>' % (t("brief"), spans(headline), others)
+            + '<div class="p-gold"><div class="p-head"><span>%s</span><em>AI</em></div><b>%s</b><div>%s</div></div><p class="p-age">%s%s</p>' % (t("brief"), spans(headline), others, ICONS["pulse"], stamp(data, real))
             + '<div class="p-card p-movers"><p>%s ›</p><div class="p-seg"><button type="button" data-range="1" aria-pressed="true">%s</button><button type="button" data-range="7" aria-pressed="false">%s</button></div><div class="p-mv" data-range="1">%s</div><div class="p-mv" data-range="7" hidden>%s</div></div>' % (t("movers"), t("tabtoday"), t("tabweek"), movers(data, 1), movers(data, 7))
             + '<div class="p-card"><a class="p-row p-money" href="/pro"><span>%s</span><i class="p-tag">Pro</i></a><a class="p-row p-money" href="/pro"><span>%s</span><i class="p-tag">Pro</i></a></div>' % (t("news"), t("nextweek")))
 
@@ -242,14 +243,42 @@ def convert(data, real):
             + '<div class="p-card">%s</div>' % action("plus", "add"))
 
 
+def status():
+    return '<div class="p-status" aria-hidden="true" dir="ltr"><span>9:41</span><span>%s%s%s</span></div>' % (ICONS["sig"], ICONS["wifi"], ICONS["batt"])
+
+
+def tab_bar(current):
+    return "".join('<button type="button" data-v="%s" aria-pressed="%s">%s<span>%s</span></button>' % (key, "true" if key == current else "false", ICONS[key], t(key)) for key in ("prices", "markets", "insights", "convert"))
+
+
+def side(data, key):
+    real = data is not None
+    data = data or sample()
+    view = {"markets": markets, "insights": insights}[key](data, real)
+    screen = '<div class="live" aria-hidden="true" inert>%s<div class="p-v p-%s-v">%s</div><div class="p-tabs">%s</div><span class="p-home"></span></div>' % (status(), key, view, tab_bar(key))
+    return re.sub(r' id="[^"]*"', "", screen)
+
+
+def watch(data):
+    real = data is not None
+    data = data or sample()
+    moved = change(data, "usd", 30)
+    values = [p for _, p in data["history"]["usd"][-30:]] + [value(data, "usd")]
+    low, span = min(values), (max(values) - min(values)) or 1
+    line = " ".join("%.1f,%.1f" % (i * 260 / (len(values) - 1), 66 - (v - low) * 60 / span) for i, v in enumerate(values))
+    moment = today(data)
+    clock = "%02d:%02d" % (moment.hour, moment.minute)
+    price = spans([rates.number(value(data, "usd"), lang if lang == "fa" else "en") for lang in LANGS])
+    return ('<picture><span class="wface" aria-hidden="true" dir="ltr"><span class="w-top"><bdi>%s</bdi><span><img class="w-fl" src="img/flags/us.png" alt="" width="128" height="128">USD</span></span><span class="w-px"><b>%s</b>%s</span><span class="w-chg">%s</span><svg viewBox="0 0 260 72"><polyline points="%s"/></svg><span class="w-per"><span>%s</span><span class="on">%s</span><span>%s</span></span></span></picture>'
+            % (spans([clock.translate(FA_DIGITS) if lang == "fa" else clock for lang in LANGS]), price, t("toman"), delta(moved), line, t("1W"), t("1M"), t("1Y")))
+
+
 def card(data):
     real = data is not None
     data = data or sample()
     now = today(data).date().isoformat()
     series = [[d, p] for d, p in data["history"]["usd"] if d < now] + [[now, value(data, "usd")]]
     views = (("prices", prices), ("markets", markets), ("insights", insights), ("convert", convert))
-    status = '<div class="p-status" aria-hidden="true" dir="ltr"><span>9:41</span><span>%s%s%s</span></div>' % (ICONS["sig"], ICONS["wifi"], ICONS["batt"])
     body = "".join('<div class="p-v p-%s-v" data-v="%s"%s>%s</div>' % (key, key, "" if key == "prices" else " hidden", make(data, real)) for key, make in views)
-    tabs = "".join('<button type="button" data-v="%s" aria-pressed="%s">%s<span>%s</span></button>' % (key, "true" if key == "prices" else "false", ICONS[key], t(key)) for key, _ in views)
     return ('<div class="live" id="hc" tabindex="0" role="region" aria-label="Scrollable prices screen preview" data-series="%s">%s%s<div class="p-tabs">%s</div><span class="p-home" aria-hidden="true"></span><span class="sr" id="hcCap">%s</span><span class="sr" id="hcSay" aria-live="polite"></span></div>'
-            % (html.escape(json.dumps(series, separators=(",", ":"))), status, body, tabs, t("chart")))
+            % (html.escape(json.dumps(series, separators=(",", ":"))), status(), body, tab_bar("prices"), t("chart")))
