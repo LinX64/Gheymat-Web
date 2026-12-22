@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.1.4 — 2026-12-22
+
+- The home phone follows the latest app design, shows real prices and has working Prices, Markets, Insights and Convert tabs.
+- The euro price page is removed; its address redirects to the home page.
+
 ## 2.1.3 — 2026-12-21
 
 - Feature screenshots on the compare and other pages are no longer squashed.
