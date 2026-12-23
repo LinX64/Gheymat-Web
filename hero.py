@@ -57,7 +57,8 @@ def daily(points, last):
 
 
 def feed(data):
-    return {"updatedAt": data["updatedAt"], "rates": {code: value(data, code) for code in data["rates"]}}
+    return {"updatedAt": data["updatedAt"], "rates": {code: value(data, code) for code in data["rates"]},
+            "buy": {code: row["buy"] for code, row in data["rates"].items() if row.get("buy") is not None and row.get("sell") is not None}}
 
 
 def store(data, image):

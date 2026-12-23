@@ -181,6 +181,7 @@
     box.className = 'codebox';
     pre.parentNode.insertBefore(box, pre);
     box.appendChild(pre);
+    if (pre.scrollWidth > pre.clientWidth) pre.tabIndex = 0;
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'copybtn';

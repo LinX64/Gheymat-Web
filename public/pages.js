@@ -43,6 +43,19 @@
     return self;
   });
 
+  function figures(box, v, buy) {
+    if (!box) return;
+    box.querySelectorAll('[data-times]').forEach(function (e) { e.textContent = show(v * Number(e.dataset.times)); });
+    var paired = !box.querySelector('[data-stat="buy"]') || buy > 0;
+    box.querySelectorAll('[data-stat]').forEach(function (e) {
+      var kind = e.dataset.stat, old = Number(e.dataset.value);
+      var now = kind === 'high' ? Math.max(old, v) : kind === 'low' ? Math.min(old, v) : !paired ? old : kind === 'buy' ? buy : v;
+      if (now === old) return;
+      e.dataset.value = now;
+      e.textContent = show(now);
+    });
+  }
+
   function pull() {
     if (document.hidden) return;
     fetch('/live/rates.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (next) {
@@ -54,6 +67,7 @@
         if (!c.el.hasAttribute('data-live') || !time || typeof v !== 'number' || !(v > 0) || at <= Date.parse(time.dateTime)) return;
         time.dateTime = next.updatedAt;
         time.textContent = stamp.format(at);
+        figures(c.el.closest('.rate'), v, next.buy && next.buy[c.el.dataset.code]);
         if (v === c.price) return;
         c.price = v;
         c.draw();

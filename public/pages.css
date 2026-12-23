@@ -91,7 +91,6 @@ html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 .in .guide .sec > ol.story li + li { margin-top: 14px; }
 .in .guide .sec > ol.story + .sub { margin-top: 32px; }
 .in .guide .story { color: var(--sec); }
-.in .guide .feats { margin-block: clamp(40px, 4vw, 64px); }
 .in .guide .sec + .sec { padding-top: clamp(72px, 7.5vw, 120px); }
 .in .guide .sec > .faq { margin-top: 32px; }
 .in .rate { margin: 0; }
@@ -152,7 +151,6 @@ html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 .in .tool-groups { gap: 16px; margin-top: clamp(24px, 2.8vw, 40px); }
 .in .tool-group { padding: 32px; border-radius: 32px; background: var(--hue3); color: #fff; } .in .tool-group:nth-child(2) { background: var(--hue1); }
 .in .tool-group :is(h3, b) { color: inherit; } .in .tool-group h3 { font-size: 30px; letter-spacing: -.02em; margin-bottom: 18px; } .in .tool-group li { padding: 14px 0; border-color: rgba(255,255,255,.22); color: inherit; font-size: 17px; line-height: 1.45; } .in .tool-group li b { font-size: 18px; }
-.in .tool-shots { max-width: 860px; margin-top: clamp(32px, 4vw, 56px); }
 @media (max-width: 960px) { .in .pro-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .in .cmp .tbl { margin-top: 28px; border-radius: 32px; }

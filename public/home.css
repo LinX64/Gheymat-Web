@@ -455,6 +455,7 @@ html[lang="fa"] .p-head a svg { transform: scaleX(-1); }
 .live .p-tabs::before { content: ""; position: absolute; inset: 100% calc(-24 * var(--u)) calc(-22 * var(--u)); background: var(--ground); }
 .live :is(.p-filter button, .p-per button, .p-seg button, .p-cur, .p-round) { position: relative; }
 .live :is(.p-filter button, .p-per button, .p-seg button, .p-cur, .p-round)::before { content: ""; position: absolute; inset: 50% 0 auto; height: max(100%, 26px); transform: translateY(-50%); }
+.live button.p-round::before { inset-inline: min(0px, (100% - 26px) / 2); }
 .hm [hidden] { display: none; }
 @media (max-width: 360px) { .h-in .h-cta { flex-wrap: nowrap; gap: 8px; } .h-in .h-cta .btn { flex: 1 1 0; min-width: 0; font-size: 15px; gap: 6px; padding: 0 6px; } }
 .hm { --drop: rgba(20,20,40,.32); --floor: radial-gradient(closest-side, rgba(20,20,40,.34), rgba(20,20,40,.12) 55%, transparent); }
