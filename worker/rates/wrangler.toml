@@ -1,0 +1,9 @@
+name = "gheymat-live-rates"
+main = "index.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["global_fetch_strictly_public"]
+workers_dev = false
+routes = [
+  { pattern = "gheymatapp.com/live/rates.json", zone_name = "gheymatapp.com" },
+  { pattern = "www.gheymatapp.com/live/rates.json", zone_name = "gheymatapp.com" }
+]

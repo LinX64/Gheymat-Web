@@ -12,6 +12,8 @@ import sys
 from html.parser import HTMLParser
 
 import apidocs
+import cards
+import zoom
 import hero
 import rates
 
@@ -63,7 +65,7 @@ LATIN_RE = re.compile(r"[A-Za-z]")
 META = {
     "features": {
         "en": {"title": "Gheymat AI features: prices, charts and Pro AI", "desc": "Gheymat AI features: 36 currencies, gold and coins with the time of each rate, history since 2018, a converter and Pro AI. Free on iPhone and Android."},
-        "fa": {"title": "امکانات «قیمت»: نرخ، نمودار و هوش مصنوعی پرو", "desc": "امکانات «قیمت»: ۳۶ ارز، طلا و سکه با ساعت هر نرخ، تاریخچه از ۲۰۱۸، مبدل و هوش مصنوعی پرو. رایگان برای آیفون و اندروید."},
+        "fa": {"title": "امکانات «قیمت»: نرخ، نمودار و هوش مصنوعی پرو", "desc": "امکانات «قیمت»: ۳۶ ارز، طلا و سکه با ساعت هر نرخ، تاریخچه از ۱۳۹۷، مبدل و هوش مصنوعی پرو. رایگان برای آیفون و اندروید."},
     },
     "index": {
         "en": {
@@ -74,19 +76,19 @@ META = {
         },
         "fa": {
             "title": "قیمت دلار، طلا و سکه امروز | اپ قیمت",
-            "desc": "اپ قیمت: نرخ ارز و دلار آزاد تهران، طلا و سکه به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید، آفلاین هم کار می‌کنه.",
+            "desc": "اپ قیمت: نرخ ارز و دلار آزاد تهران، طلا و سکه به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید، آفلاین هم کار می‌کند.",
             "ogt": "قیمت",
-            "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه جدید، با ساعت آپدیت.",
+            "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه به‌روز، هر قیمت با ساعتش.",
         },
     },
     "pro": {
         "en": {
             "title": "Gheymat AI Pro: price estimates, news and Pro tools",
-            "desc": "Next-week estimates with a likely range, news that moves prices, Ask Gheymat and Pro tools like Holdings, Market map and Coin bubble.",
+            "desc": "Next-week estimates with a likely range, news that moves prices, Ask Gheymat and Pro tools like Records, Market map and Coin bubble.",
         },
         "fa": {
             "title": "قیمت پرو: پیش‌بینی قیمت دلار و حباب سکه",
-            "desc": "برآورد هفته بعد با بازه محتمل، خبرهایی که روی قیمت اثر دارن، دارایی‌ها، نقشه بازار و حباب سکه. همه‌ش تو قیمت پرو، با اشتراک ماهانه یا سالانه.",
+            "desc": "برآورد هفتهٔ بعد با بازهٔ محتمل، خبرهایی که روی قیمت اثر می‌گذارند، رکوردها، نقشهٔ بازار و حباب سکه. همه در قیمت پرو، با اشتراک ماهانه یا سالانه.",
         },
     },
     "watch": {
@@ -95,8 +97,8 @@ META = {
             "desc": "Your favourites, the rate and chart for any range up to a year, and complications on the watch face. The watch app is free.",
         },
         "fa": {
-            "title": "قیمت ارز روی اپل واچ: نرخ‌ها رو مچت",
-            "desc": "علاقه‌مندی‌هات، نرخ و نمودار هر بازه تا یک سال و کامپلیکیشن صفحه ساعت، همه روی مچت. اپ ساعت قیمت رایگانه و ساعت هر نرخ رو هم نشون می‌ده.",
+            "title": "قیمت ارز روی اپل واچ: نرخ‌ها روی مچت",
+            "desc": "علاقه‌مندی‌هایت، نرخ و نمودار هر بازه تا یک سال و کامپلیکیشن صفحهٔ ساعت، همه روی مچت. اپ ساعت قیمت رایگان است و ساعت هر نرخ را هم نشان می‌دهد.",
         },
     },
     "about": {
@@ -106,7 +108,7 @@ META = {
         },
         "fa": {
             "title": "قیمت: درباره اپ قیمت دلار، طلا و سکه تهران",
-            "desc": "چرا «قیمت» ساخته شد: اپ قیمت دلار، طلا و سکه تهران با ساعت کنار هر قیمت، ساخته یه سازنده مستقل. داستانش رو بخون.",
+            "desc": "چرا «قیمت» ساخته شد: اپ قیمت دلار، طلا و سکه تهران با ساعت کنار هر قیمت، ساختهٔ یک سازندهٔ مستقل. داستانش را بخوان.",
         },
     },
     "widgets": {
@@ -116,7 +118,7 @@ META = {
         },
         "fa": {
             "title": "قیمت: ویجت قیمت دلار برای آیفون، اندروید، مک و اپل واچ",
-            "desc": "ویجت قیمت ارز برای آیفون، آیپد، مک، اپل واچ و اندروید، با ساعت هر نرخ. راهنمای اضافه کردن ویجت و رفع مشکل آپدیت هم هست.",
+            "desc": "ویجت قیمت ارز برای آیفون، آیپد، مک، اپل واچ و اندروید، با ساعت هر نرخ. با راهنمای اضافه کردن ویجت و رفع مشکل به‌روزرسانی.",
         },
     },
     "privacy": {
@@ -125,7 +127,7 @@ META = {
     },
     "api": {
         "en": {"title": "Gheymat data API: Iran rates, history, forecasts", "desc": "JSON API for 80+ rate codes: combined rates, cross-rates, daily history and next-week estimates, refreshed in Tehran market hours."},
-        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای بیش از ۸۰ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفته بعد، به‌روز در ساعت بازار تهران."},
+        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای بیش از ۸۰ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفتهٔ بعد، به‌روز در ساعت بازار تهران."},
     },
     "api-docs": {
         "en": {"title": "Gheymat data API docs: try it out (Swagger)", "desc": "Interactive Swagger UI for the Gheymat data API: browse every endpoint, add your key and send live requests from the page. OpenAPI 3.1."},
@@ -150,12 +152,12 @@ META = {
         },
         "fa": {
             "title": "دانلود قیمت برای آیفون، آیپد، ساعت، مک و اندروید",
-            "desc": "قیمت رو از اپ استور یا گوگل پلی بگیر: آیفون، آیپد، اپل واچ، مک و اندروید. نرخ دلار، طلا و سکه تهران، بدون تبلیغ.",
+            "desc": "«قیمت» را از اپ‌استور یا گوگل‌پلی بگیر: آیفون، آیپد، اپل واچ، مک و اندروید. نرخ دلار، طلا و سکه تهران، بدون تبلیغ.",
         },
     },
     "support": {
         "en": {"title": "Gheymat AI support: write to us", "desc": "Contact Gheymat AI support: send a question, feedback or a bug report about the app, widgets, the Apple Watch app or Gheymat Pro, and get a reply by email."},
-        "fa": {"title": "قیمت: پشتیبانی و تماس", "desc": "تماس با پشتیبانی اپ «قیمت»: سوال، پیشنهاد یا گزارش مشکل درباره اپ، ویجت، اپل واچ یا قیمت پرو رو بفرست و جوابش رو با ایمیل بگیر."},
+        "fa": {"title": "قیمت: پشتیبانی و تماس", "desc": "تماس با پشتیبانی اپ «قیمت»: سؤال، پیشنهاد یا گزارش مشکل دربارهٔ اپ، ویجت، اپل واچ یا قیمت پرو را بفرست و جوابش را با ایمیل بگیر."},
     },
     "delete-account": {
         "en": {"title": "Delete your Gheymat AI account", "desc": "How to delete your Gheymat AI account and its data: in the app under Profile, or by a request on the web. What is deleted, what is kept and how long it takes."},
@@ -163,27 +165,27 @@ META = {
     },
     "faq": {
         "en": {"title": "Gheymat AI FAQ: questions and answers", "desc": "Answers to common questions about Gheymat AI: where prices come from, Gheymat Pro and subscriptions, deleting your account, widgets and the Apple Watch app."},
-        "fa": {"title": "قیمت: سوال‌های پرتکرار", "desc": "جواب سوال‌های پرتکرار درباره اپ «قیمت»: منبع قیمت‌ها، قیمت پرو و اشتراک، حذف حساب، ویجت و اپل واچ. اگه جوابت نبود، برامون بنویس."},
+        "fa": {"title": "قیمت: سؤال‌های پرتکرار", "desc": "جواب سؤال‌های پرتکرار دربارهٔ اپ «قیمت»: منبع قیمت‌ها، قیمت پرو و اشتراک، حذف حساب، ویجت و اپل واچ. اگر جوابت نبود، برایمان بنویس."},
     },
     "toman-vs-rial": {
         "en": {"title": "Toman vs rial: what's the difference? | Gheymat AI", "desc": "Toman vs rial explained: 1 toman equals 10 rials. Learn how to convert in seconds, and switch between toman and rial in the free Gheymat AI app."},
-        "fa": {"title": "تومان و ریال چه فرقی دارن؟ | قیمت", "desc": "فرق تومان و ریال رو ساده بدون: ۱ تومان = ۱۰ ریال. یاد بگیر سریع تبدیل کنی و تو اپ رایگان «قیمت» بین تومان و ریال جابه‌جا شی."},
+        "fa": {"title": "تومان و ریال چه فرقی دارند؟ | قیمت", "desc": "فرق تومان و ریال به زبان ساده: ۱ تومان = ۱۰ ریال. یاد بگیر سریع تبدیل کنی و در اپ رایگان «قیمت» بین تومان و ریال جابه‌جا شوی."},
     },
     "dollar-rate-tehran": {
         "en": {"title": "Dollar rate in Tehran: free market vs official | Gheymat AI", "desc": "What the free-market dollar rate in Tehran is, buy vs sell price, why it differs from the official rate, and how Gheymat AI shows it with its time."},
-        "fa": {"title": "قیمت دلار بازار آزاد تهران | قیمت", "desc": "نرخ دلار بازار آزاد تهران چیه؟ قیمت خرید و فروش، فرقش با نرخ رسمی و اینکه «قیمت» چطور دلار رو با ساعتش، نمودار و ویجت نشون می‌ده."},
+        "fa": {"title": "قیمت دلار بازار آزاد تهران | قیمت", "desc": "نرخ دلار بازار آزاد تهران چیست؟ قیمت خرید و فروش، فرقش با نرخ رسمی و اینکه «قیمت» چطور دلار را با ساعت، نمودار و ویجت نشان می‌دهد."},
     },
     "free-market-vs-official-rate": {
         "en": {"title": "Free-market vs official rate in Iran | Gheymat AI", "desc": "Why Iran has a free-market rate and an official rate, which one families and traders abroad use, and where Gheymat AI's numbers come from."},
-        "fa": {"title": "نرخ بازار آزاد و نرخ رسمی ایران | قیمت", "desc": "چرا ایران هم نرخ بازار آزاد داره هم نرخ رسمی، خانواده‌ها و تاجرهای خارج از ایران کدوم رو استفاده می‌کنن و عددهای «قیمت» از کجا میان."},
+        "fa": {"title": "نرخ بازار آزاد و نرخ رسمی ایران | قیمت", "desc": "چرا ایران هم نرخ بازار آزاد دارد هم نرخ رسمی، خانواده‌ها و تاجرهای خارج از ایران از کدام استفاده می‌کنند و عددهای «قیمت» از کجا می‌آیند."},
     },
     "rial-to-aed": {
         "en": {"title": "Toman and rial to UAE dirham (AED) | Gheymat AI", "desc": "How to read toman and rial and convert to the UAE dirham (AED) for people and firms in Dubai, and how to do it in the free Gheymat AI app."},
-        "fa": {"title": "تبدیل تومان و ریال به درهم امارات (AED) | قیمت", "desc": "چطور تومان و ریال رو بخونیم و به درهم امارات (AED) تبدیل کنیم، مخصوص آدم‌ها و شرکت‌های دبی، و چطور تو اپ رایگان «قیمت» انجامش بدیم."},
+        "fa": {"title": "تبدیل تومان و ریال به درهم امارات (AED) | قیمت", "desc": "چطور تومان و ریال را بخوانیم و به درهم امارات (AED) تبدیل کنیم، برای آدم‌ها و شرکت‌های دبی، و چطور در اپ رایگان «قیمت» انجامش بدهیم."},
     },
     "rial-to-try": {
         "en": {"title": "Toman and rial to Turkish lira (TRY) | Gheymat AI", "desc": "How to read toman and rial and convert to the Turkish lira (TRY) for people and firms in Istanbul, and how to do it in the free Gheymat AI app."},
-        "fa": {"title": "تبدیل تومان و ریال به لیر ترکیه (TRY) | قیمت", "desc": "چطور تومان و ریال رو بخونیم و به لیر ترکیه (TRY) تبدیل کنیم، مخصوص آدم‌ها و شرکت‌های استانبول، و چطور تو اپ رایگان «قیمت» انجامش بدیم."},
+        "fa": {"title": "تبدیل تومان و ریال به لیر ترکیه (TRY) | قیمت", "desc": "چطور تومان و ریال را بخوانیم و به لیر ترکیه (TRY) تبدیل کنیم، برای آدم‌ها و شرکت‌های استانبول، و چطور در اپ رایگان «قیمت» انجامش بدهیم."},
     },
     "compare": {
         "en": {"title": "Gheymat AI vs Mesghal, Alanchand and Chand | Compare", "desc": "Compare Iran price apps: Gheymat AI, Mesghal, Alanchand and Chand. AI estimates, ads, widgets, Apple Watch, history and price, side by side."},
@@ -191,22 +193,22 @@ META = {
     },
     "mesghal-alternative": {
         "en": {"title": "Mesghal alternative with AI and no ads | Gheymat AI", "desc": "Looking for a Mesghal alternative? Gheymat AI adds AI price estimates, AI news and Ask Gheymat, with no ads. Compare the features side by side."},
-        "fa": {"title": "جایگزین مثقال با هوش مصنوعی و بدون تبلیغ | قیمت", "desc": "دنبال جایگزین مثقالی؟ «قیمت» برآورد قیمت با هوش مصنوعی، خلاصه خبر و «از قیمت بپرس» رو داره، بدون تبلیغ. امکانات رو کنار هم ببین."},
+        "fa": {"title": "جایگزین مثقال با هوش مصنوعی و بدون تبلیغ | قیمت", "desc": "دنبال جایگزین مثقال هستی؟ «قیمت» برآورد قیمت با هوش مصنوعی، خلاصهٔ خبر و «از قیمت بپرس» دارد، بدون تبلیغ. امکانات را کنار هم ببین."},
     },
     "blog": {
         "en": {"title": "Gheymat AI blog: reading Iran's prices", "desc": "Guides and notes from Gheymat AI: how to read the AI brief, the next-week estimate and Tehran's free-market prices."},
-        "fa": {"title": "وبلاگ قیمت: خوندن قیمت‌های ایران", "desc": "راهنماها و یادداشت‌های «قیمت»: چطور خلاصه هوش مصنوعی، برآورد هفته بعد و قیمت‌های بازار آزاد تهران رو بخونیم."},
+        "fa": {"title": "وبلاگ قیمت: خواندن قیمت‌های ایران", "desc": "راهنماها و یادداشت‌های «قیمت»: چطور خلاصهٔ هوش مصنوعی، برآورد هفتهٔ بعد و قیمت‌های بازار آزاد تهران را بخوانیم."},
     },
     "how-to-read-the-ai-brief": {
         "en": {"title": "How to read the AI brief and next-week estimate | Gheymat AI", "desc": "What Gheymat AI's brief, AI news lines, next-week range and hit rate mean, how to check past estimates, and how to use them without over-reading."},
-        "fa": {"title": "خلاصه هوش مصنوعی و برآورد هفته بعد رو چطور بخونیم | قیمت", "desc": "خلاصه، خبرهای یک‌خطی با هوش مصنوعی، بازه هفته بعد و نرخ موفقیت تو «قیمت» یعنی چی، چطور برآوردهای قبلی رو چک کنیم و زیادی بهشون تکیه نکنیم."},
+        "fa": {"title": "خلاصهٔ هوش مصنوعی و برآورد هفتهٔ بعد را چطور بخوانیم | قیمت", "desc": "خلاصه، خبرهای یک‌خطی با هوش مصنوعی، بازهٔ هفتهٔ بعد و نرخ موفقیت در «قیمت» یعنی چه، چطور برآوردهای قبلی را چک کنیم و زیادی به آن‌ها تکیه نکنیم."},
     },
 }
 TRANSLATED_META = {
     "de": {
         "features": {"title": "Gheymat KI Funktionen: Preise, Diagramme und Pro-KI", "desc": "Funktionen von Gheymat KI: 36 Währungen, Gold und Münzen mit Uhrzeit jedes Kurses, Verlauf seit 2018, Umrechner und Pro-KI. Kostenlos auf iPhone und Android."},
         "index": {"title": "Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran heute", "desc": "Dollarkurs in Teheran, Gold- und Münzpreise in Toman oder Rial, mit der Uhrzeit bei jedem Preis. Kostenlos für iPhone und Android, auch offline nutzbar.", "ogt": "Gheymat KI", "ogd": "Dollar-, Gold- und Münzpreise in Teheran. Immer aktuell, immer mit Uhrzeit."},
-        "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie Bestände und Market map."},
+        "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie Rekorde und Market map."},
         "download": {"title": "Gheymat KI herunterladen: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat KI im App Store oder bei Google Play laden: iPhone, iPad, Apple Watch, Mac und Android. Dollar-, Gold- und Münzpreise in Teheran, ohne Werbung."},
         "watch": {"title": "Gheymat KI für Apple Watch: Kurse am Handgelenk", "desc": "Deine Favoriten, Kurs und Diagramm für jeden Zeitraum bis zu einem Jahr und Komplikationen auf dem Ziffernblatt. Die Watch-App ist kostenlos."},
         "widgets": {"title": "Gheymat KI: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
@@ -233,7 +235,7 @@ TRANSLATED_META = {
     "tr": {
         "features": {"title": "Gheymat AI özellikleri: fiyat, grafik ve Pro AI", "desc": "Gheymat AI özellikleri: 36 para birimi, altın ve sikke, her kurun saatiyle; 2018'den beri geçmiş, çevirici ve Pro AI. iPhone ve Android'de ücretsiz."},
         "index": {"title": "Gheymat AI: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat AI", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
-        "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Varlıklar, Market map ve Coin bubble gibi Pro araçları."},
+        "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Rekorlar, Market map ve Coin bubble gibi Pro araçları."},
         "download": {"title": "Gheymat AI'ı indirin: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat AI'ı App Store veya Google Play'den edinin: iPhone, iPad, Apple Watch, Mac ve Android. Tahran dolar, altın ve sikke fiyatları, reklamsız."},
         "watch": {"title": "Gheymat AI Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
         "widgets": {"title": "Gheymat AI: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
@@ -290,6 +292,10 @@ LANG_NAME = {
 }
 
 FA_ATTR = {
+    "Interactive app preview": "پیش‌نمایش زندهٔ اپ",
+    "Markets": "بازارها",
+    "Price history chart": "نمودار تاریخچهٔ قیمت",
+    "Questions": "سؤال‌ها",
     "Today around the world card with a world map and market stats": "کارت «امروز در جهان» با نقشهٔ جهان و آمار بازار",
     "Favourites list with EUR and AED rates and sparklines": "فهرست علاقه‌مندی‌ها با نرخ یورو و درهم و نمودارهای کوچک",
     "US dollar chart with range tabs from 1D to All": "نمودار دلار با برگه‌های بازه از ۱ روز تا همه",
@@ -335,24 +341,28 @@ FA_ATTR = {
     "Insights with a daily brief, news mood and a next-week estimate range": "بینش‌ها با خلاصهٔ امروز، حال‌وهوای خبرها و بازهٔ برآورد هفتهٔ بعد",
     "AI brief card with the next-week estimate": "کارت خلاصهٔ امروز با برآورد هفتهٔ بعد",
     "US dollar price with an interactive chart": "قیمت دلار آمریکا با نمودار تعاملی",
-    "Insights screen with the daily AI brief": "بخش تحلیل با بریف روزانهٔ هوش مصنوعی",
+    "Insights screen with the daily AI brief": "بینش‌ها با خلاصهٔ روزانهٔ هوش مصنوعی",
     "Ask Gheymat answering a price question": "پاسخ «از قیمت بپرس» به یک سؤال قیمتی",
     "Price alert set on a currency": "هشدار قیمت تنظیم‌شده برای یک ارز",
     "Holdings screen with values in toman": "بخش دارایی‌ها با ارزش به تومان",
-    "Dollar price chart with daily history since 2018": "نمودار قیمت دلار با تاریخچهٔ روزانه از ۲۰۱۸",
+    "Dollar price chart with daily history since 2018": "نمودار قیمت دلار با تاریخچهٔ روزانه از ۱۳۹۷",
     "Markets list with currencies, gold and coins": "فهرست بازارها با ارز، طلا و سکه",
     "Converter screen with amounts in two currencies": "صفحهٔ مبدل با مبلغ در دو ارز",
-    "Favourites list with pinned prices": "فهرست موردعلاقه‌ها با قیمت‌های سنجاق‌شده",
+    "Favourites list with pinned prices": "فهرست علاقه‌مندی‌ها با قیمت‌های سنجاق‌شده",
     "Features": "ویژگی‌ها",
-    "Alert when a rate crosses your level": "هشدار وقتی نرخ به عددی که تعیین کردی می‌رسه",
+    "Alert when a rate crosses your level": "هشدار وقتی نرخ به عددی که تعیین کرده‌ای می‌رسد",
     "Prices with an AI brief and a dollar chart": "قیمت‌ها با خلاصهٔ هوش مصنوعی و نمودار دلار",
     "Holdings valued at today's rates, with a total value": "دارایی‌ها با ارزش کل به نرخ امروز",
-    "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "جواب «از قیمت بپرس» به این سؤال که دلار این هفته بالا می‌ره یا نه، با بازهٔ هفتهٔ بعد",
+    "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "جواب «از قیمت بپرس» به این سؤال که دلار این هفته بالا می‌رود یا نه، با بازهٔ هفتهٔ بعد",
 }
 
 ATTRS = {
     "fa": FA_ATTR,
     "de": {
+        "Interactive app preview": "Interaktive App-Vorschau",
+        "Markets": "Märkte",
+        "Price history chart": "Preisverlauf als Diagramm",
+        "Questions": "Fragen",
         "Today around the world card with a world map and market stats": "Karte „Heute weltweit“ mit Weltkarte und Marktwerten",
         "Favourites list with EUR and AED rates and sparklines": "Favoriten-Liste mit EUR- und AED-Kursen und Minikurven",
         "US dollar chart with range tabs from 1D to All": "Dollar-Diagramm mit Zeitraumtabs von 1T bis Alle",
@@ -408,6 +418,10 @@ ATTRS = {
         "Screenshots": "Bildschirmfotos aus der App",
     },
     "tr": {
+        "Interactive app preview": "Etkileşimli uygulama önizlemesi",
+        "Markets": "Piyasalar",
+        "Price history chart": "Fiyat geçmişi grafiği",
+        "Questions": "Sorular",
         "Today around the world card with a world map and market stats": "Dünya genelinde bugün kartı, dünya haritası ve piyasa verileriyle",
         "Favourites list with EUR and AED rates and sparklines": "EUR ve AED kurlu favoriler listesi ve mini grafikler",
         "US dollar chart with range tabs from 1D to All": "1G'den Tümü'ne dönem sekmeli dolar grafiği",
@@ -480,6 +494,10 @@ def out_file(lang, page):
 
 
 def read(path):
+    return zoom.fill(cards.fill(source(path)))
+
+
+def source(path):
     if path == "api-docs.html":
         return apidocs.swagger_page(read("api.html"))
     if path == "api-reference.html":
@@ -494,12 +512,7 @@ def read(path):
 
 
 def home(source):
-    source = source.replace("<!--hero-->", hero.card(rates.DATA))
-    for key in ("markets", "insights"):
-        source = source.replace("<!--side-%s-->" % key, hero.side(rates.DATA, key))
-    source = source.replace("<!--watch-->", hero.watch(rates.DATA))
-    note = "" if rates.DATA else '<p class="fan-note">%s</p>' % rates.spans(("Prices shown in these screens are examples", "قیمت‌های این تصویرها نمونه هستند", "Die Preise auf diesen Bildern sind Beispiele", "Bu görsellerdeki fiyatlar örnektir"))
-    return source.replace("<!--fan-note-->", note)
+    return source.replace("<!--home-prices-->", hero.prices(rates.DATA)).replace("<!--home-data-->", hero.store(rates.DATA, img_url))
 
 
 def image_size(path):
@@ -756,7 +769,7 @@ class Rewriter(HTMLParser):
         self.out.append("<!%s>" % decl)
 
 
-APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; interactive charts; Markets; offline; widgets; Apple Watch; themes and app icons"
+APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; interactive charts; converter; price alerts; Markets; offline; widgets; Apple Watch; themes and app icons"
 APP_SHOTS_IOS = ["img/feat/09-favourites.png", "img/feat/02-markets.png", "img/feat/03-detail.png", "img/feat/04-convert.png"]
 APP_SHOTS = ["img/feat/09-favourites.png", "img/feat/03-detail.png", "img/feat/02-markets.png", "img/feat/04-convert.png"]
 
@@ -766,7 +779,7 @@ def app_node(lang, os_name, store, shots=APP_SHOTS):
             "applicationCategory": "FinanceApplication", "applicationSubCategory": "Currency exchange rates",
             "url": store, "downloadUrl": store, "image": SITE + "/img/icon.png",
             "screenshot": [SITE + img_url(x) for x in shots],
-            "featureList": APP_FEATURES, "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
+            "featureList": APP_FEATURES if "watchOS" in os_name else APP_FEATURES.replace("; Apple Watch", ""), "description": APP_DESC[lang], "inLanguage": list(LANGS),
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}
 
 
@@ -856,7 +869,8 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=159">')
+    a('<link rel="stylesheet" href="/styles.css?v=161">')
+    a('<link rel="stylesheet" href="/%s.css?v=4">' % ("home" if page == "index" else "pages"))
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')
@@ -886,6 +900,21 @@ def colour_code(m):
     return m.group(1) + "".join(out) + m.group(3)
 
 
+def ribbon():
+    points = [(-0.08, 0.9), (0.16, 0.93), (0.36, 0.84), (0.52, 0.9), (0.68, 0.55), (0.82, 0.62), (1.1, 0.12)]
+    points = [(x * 1440, 330 + (y - 0.93) * 420) for x, y in points]
+    path = "M%.0f %.0f" % points[0]
+    for i in range(len(points) - 1):
+        a, b, c, d = points[max(i - 1, 0)], points[i], points[i + 1], points[min(i + 2, len(points) - 1)]
+        path += "C%.0f %.0f %.0f %.0f %.0f %.0f" % (b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1])
+    bands = "".join('<path d="%s" transform="translate(0 %d)"/>' % (path, i * 33) for i in range(5))
+    return '<div class="rib" aria-hidden="true"><svg viewBox="0 0 1440 560" preserveAspectRatio="none">%s</svg></div>\n' % bands
+
+
+def finish(page):
+    return page.replace("<body>", '<body class="gh in">', 1).replace("<footer", ribbon() + "<footer", 1)
+
+
 def render(lang, page, widgets):
     p = Rewriter(lang, page, widgets)
     src = CODE_BLOCK.sub(colour_code, read(page + ".html"))
@@ -896,7 +925,11 @@ def render(lang, page, widgets):
         raise ValueError("%s: unclosed %r" % (page, p.stack[-1][0]))
     if page in FAQ_PAGES and not p.faq:
         raise ValueError("no FAQ found")
-    return "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
+    out = "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
+    if page == "index":
+        return out
+    out = finish(out)
+    return out.replace("</body>", '<script src="/pages.js?v=3" defer></script>\n</body>', 1) if 'class="cv ' in out else out
 
 
 def lastmod(path):
@@ -951,12 +984,17 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
-    for name in ("site.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("site.js", "home.js", "pages.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
     with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
         css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
     with open(os.path.join(out, "styles.css"), "w", encoding="utf-8", newline="") as f:
         f.write(minify_css(css))
+    for name in ("home.css", "pages.css"):
+        with open(os.path.join(PUBLIC, name), encoding="utf-8") as f:
+            css = f.read()
+        with open(os.path.join(out, name), "w", encoding="utf-8", newline="") as f:
+            f.write(minify_css(css))
     with open(os.path.join(PUBLIC, "manifest.webmanifest"), encoding="utf-8") as f:
         manifest = f.read()
     for rel in ("img/icon-192.png", "img/icon-512.png"):
@@ -973,6 +1011,9 @@ def build(out):
     shutil.copytree(os.path.join(PUBLIC, ".well-known"), os.path.join(out, ".well-known"))
     shutil.copytree(os.path.join(PUBLIC, "social"), os.path.join(out, "social"))
     if rates.DATA:
+        os.makedirs(os.path.join(out, "live"))
+        with open(os.path.join(out, "live", "rates.json"), "w", encoding="utf-8") as f:
+            json.dump(hero.feed(rates.DATA), f, separators=(",", ":"))
         os.makedirs(os.path.join(out, "embed"))
         for lang in LANGS:
             with open(os.path.join(out, "embed", "dollar%s.html" % ("" if lang == "en" else "-" + lang)), "w", encoding="utf-8", newline="") as f:
@@ -1196,7 +1237,7 @@ def check(out):
                     errs.append("sitemap.xml: missing " + page_url(lang, page))
     else:
         errs.append("sitemap.xml missing")
-    for name in ("styles.css", "site.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("styles.css", "home.css", "pages.css", "site.js", "home.js", "pages.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
     versions = {}

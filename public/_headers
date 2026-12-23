@@ -45,6 +45,16 @@
   Cache-Control: public, max-age=31536000, immutable
 /site.js
   Cache-Control: public, max-age=31536000, immutable
+/home.js
+  Cache-Control: public, max-age=31536000, immutable
+/home.css
+  Cache-Control: public, max-age=31536000, immutable
+/pages.js
+  Cache-Control: public, max-age=31536000, immutable
+/pages.css
+  Cache-Control: public, max-age=31536000, immutable
+/live/*
+  Cache-Control: public, max-age=60
 /api.js
   Cache-Control: public, max-age=31536000, immutable
 /theme.js
