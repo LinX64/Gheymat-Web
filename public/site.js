@@ -72,16 +72,17 @@
 
   var nav = document.querySelector('.nav');
   if (nav) {
-    var lastY = window.scrollY, ticking = false, step = 8;
+    var lastY = window.scrollY, turnY = lastY, down = true, ticking = false;
     var setHidden = function (hide) { nav.classList.toggle('nav-hidden', hide); };
     var update = function () {
       ticking = false;
-      var y = Math.max(0, window.scrollY), dy = y - lastY, h = nav.offsetHeight;
+      var y = Math.max(0, window.scrollY), h = nav.offsetHeight;
       var locked = !!nav.querySelector(':focus-visible') || (dd && dd.open) || nav.querySelector(".ndd[open]") || nav.classList.contains('menu-open');
       nav.classList.toggle('scrolled', y > 4);
-      if (locked || y <= h) { setHidden(false); lastY = y; return; }
-      if (Math.abs(dy) < step) return;
-      setHidden(dy > 0);
+      if (locked || y <= h) { setHidden(false); lastY = turnY = y; return; }
+      if (y === lastY) return;
+      if (y > lastY !== down) { down = !down; turnY = lastY; }
+      if (Math.abs(y - turnY) >= (down ? 24 : 80)) setHidden(down);
       lastY = y;
     };
     var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
