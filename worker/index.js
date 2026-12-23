@@ -147,7 +147,7 @@ export default {
     if (v.error) return reply(400, { error: v.error }, origin);
 
     const who = visitor(request.headers.get("cf-connecting-ip"));
-    if (limited(who, now) || !(await allowed(env.PER_VISITOR, who)) || !(await allowed(env.ALL_VISITORS, "all"))) return reply(429, { error: "rate_limited" }, origin);
+    if (!(await allowed(env.PER_VISITOR, who)) || !(await allowed(env.ALL_VISITORS, "all")) || limited(who, now)) return reply(429, { error: "rate_limited" }, origin);
 
     const id = crypto.randomUUID();
     try {
