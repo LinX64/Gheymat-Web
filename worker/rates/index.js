@@ -29,7 +29,11 @@ export default {
     if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
     const key = new Request("https://gheymatapp.com/live/rates.json");
     const cached = await caches.default.match(key);
-    if (cached) return new Response(request.method === "HEAD" ? null : cached.body, cached);
+    if (cached) {
+      const hit = new Response(request.method === "HEAD" ? null : cached.body, cached);
+      hit.headers.set("Cache-Control", "public, max-age=60");
+      return hit;
+    }
     let body = null;
     if (env.GHEYMAT_API_KEY) body = await latest(env.GHEYMAT_API_KEY).catch(() => null);
     const fresh = body !== null;
