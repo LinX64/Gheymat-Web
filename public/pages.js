@@ -3,6 +3,7 @@
   var L = Math.max(0, ['en', 'fa', 'de', 'tr'].indexOf(document.documentElement.lang));
   var locale = ['en-US', 'fa-IR', 'de-DE', 'tr-TR'][L];
   var format = [0, 2].reduce(function (all, d) { all[d] = new Intl.NumberFormat(locale, { maximumFractionDigits: d }); return all; }, {});
+  var stamp = new Intl.DateTimeFormat(['en-GB', 'fa-IR', 'de-DE', 'tr-TR'][L], { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tehran' });
   var cards = [].slice.call(document.querySelectorAll('.cv'));
   if (!cards.length) return;
 
@@ -45,10 +46,15 @@
   function pull() {
     if (document.hidden) return;
     fetch('/live/rates.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (next) {
-      if (!next || !next.rates) return;
+      var at = next && Date.parse(next.updatedAt);
+      if (!next || !next.rates || !(at > 0) || at > Date.now() + 6e5) return;
       all.forEach(function (c) {
         var v = next.rates[c.el.dataset.code];
-        if (!c.el.hasAttribute('data-live') || typeof v !== 'number' || !(v > 0) || v === c.price) return;
+        var time = c.el.querySelector('.cv-when time');
+        if (!c.el.hasAttribute('data-live') || !time || typeof v !== 'number' || !(v > 0) || at <= Date.parse(time.dateTime)) return;
+        time.dateTime = next.updatedAt;
+        time.textContent = stamp.format(at);
+        if (v === c.price) return;
         c.price = v;
         c.draw();
       });

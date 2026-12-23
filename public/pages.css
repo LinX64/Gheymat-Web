@@ -95,6 +95,7 @@ html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 .in .guide .sec + .sec:not(:has(> .faq)) { padding-top: clamp(32px, 3.6vw, 52px); }
 .in .rate { margin: 0; }
 .in .rstats { gap: 16px; margin: 16px 0 0; } .in .rstats > div { padding: 24px 28px; border-radius: 28px; background: var(--card); text-align: start; } .in .rstats dd { font-size: 28px; letter-spacing: -.02em; } .in .rstats dt { color: var(--sec); font-size: 16px; }
+@media (max-width: 699px) { .in .rstats { grid-template-columns: 1fr; } .in .rstats > div { padding: 16px 24px; } }
 .in .rate .sec { margin-top: 16px; padding: clamp(24px, 3vw, 40px); border-radius: 32px; background: var(--card); text-align: start; } .in .rate .sec + .sec:not(:has(> .faq)) { padding-top: clamp(24px, 3vw, 40px); }
 .in .rtable { width: 100%; margin-top: 16px; font-size: 18px; } .in .rtable :is(th, td) { padding: 14px 0; border-color: var(--hair); text-align: start; font-weight: 500; } .in .rtable td { text-align: end; }
 .in .rchart { height: 260px; margin-top: 20px; }
