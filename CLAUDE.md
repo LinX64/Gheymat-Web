@@ -60,7 +60,7 @@ Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudfl
   - 36 currencies, gold, coins and 7 cryptocurrencies;
   - daily history since 2018, the dollar since 1978;
   - AI news one-liners; the brief headline is a template;
-  - no ads, no analytics or tracking SDKs, as `pages/privacy.html` says.
+  - no ads; from 2.2 the apps use Google Analytics for Firebase behind the "Share usage data" switch (off by default in the EEA, UK and Switzerland, on elsewhere), so never write "no tracking" or "no analytics" about the apps; the website itself has none.
 - Competitor cells on `compare` and `mesghal-alternative` must come from the store listings.
 - Screenshots are device frames only (owner rule): never add a background, card fill, ground, glow or shadow behind or under a frame; outside the device is transparent so the page background shows. Feature close-ups are transparent outside the UI element. Dotted connectors only between side-by-side frames. Build them with `tools/frame_shots.py`. The `.phone` CSS frame is for raw screens.
 - Every app screenshot except Apple Watch (watchOS is always dark) has a light twin in a `light/` folder beside it (`img/feat/light/`, `img/feat/fa/light/`, `img/fx/light/`, `img/light/`); `build.py` emits both with `on-dark`/`on-light` so the shot matches the page theme. Rebuild twins with `tools/frame_shots.py light` (and `widgets`) from the raws in `~/Documents/gheymat-captures/site-light-2026-12-16`.
