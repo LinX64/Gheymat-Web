@@ -83,11 +83,11 @@ META = {
     "pro": {
         "en": {
             "title": "Gheymat AI Pro: price estimates, news and Pro tools",
-            "desc": "Next-week estimates with a likely range, news that moves prices, Ask Gheymat and Pro tools like Holdings, Market map and Coin bubble.",
+            "desc": "Next-week estimates with a likely range, news that moves prices, Ask Gheymat and Pro tools like Records, Market map and Coin bubble.",
         },
         "fa": {
             "title": "قیمت پرو: پیش‌بینی قیمت دلار و حباب سکه",
-            "desc": "برآورد هفتهٔ بعد با بازهٔ محتمل، خبرهایی که روی قیمت اثر می‌گذارند، دارایی‌ها، نقشهٔ بازار و حباب سکه. همه در قیمت پرو، با اشتراک ماهانه یا سالانه.",
+            "desc": "برآورد هفتهٔ بعد با بازهٔ محتمل، خبرهایی که روی قیمت اثر می‌گذارند، رکوردها، نقشهٔ بازار و حباب سکه. همه در قیمت پرو، با اشتراک ماهانه یا سالانه.",
         },
     },
     "watch": {
@@ -207,7 +207,7 @@ TRANSLATED_META = {
     "de": {
         "features": {"title": "Gheymat KI Funktionen: Preise, Diagramme und Pro-KI", "desc": "Funktionen von Gheymat KI: 36 Währungen, Gold und Münzen mit Uhrzeit jedes Kurses, Verlauf seit 2018, Umrechner und Pro-KI. Kostenlos auf iPhone und Android."},
         "index": {"title": "Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran heute", "desc": "Dollarkurs in Teheran, Gold- und Münzpreise in Toman oder Rial, mit der Uhrzeit bei jedem Preis. Kostenlos für iPhone und Android, auch offline nutzbar.", "ogt": "Gheymat KI", "ogd": "Dollar-, Gold- und Münzpreise in Teheran. Immer aktuell, immer mit Uhrzeit."},
-        "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie Bestände und Market map."},
+        "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie Records und Market map."},
         "download": {"title": "Gheymat KI herunterladen: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat KI im App Store oder bei Google Play laden: iPhone, iPad, Apple Watch, Mac und Android. Dollar-, Gold- und Münzpreise in Teheran, ohne Werbung."},
         "watch": {"title": "Gheymat KI für Apple Watch: Kurse am Handgelenk", "desc": "Deine Favoriten, Kurs und Diagramm für jeden Zeitraum bis zu einem Jahr und Komplikationen auf dem Ziffernblatt. Die Watch-App ist kostenlos."},
         "widgets": {"title": "Gheymat KI: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
@@ -234,7 +234,7 @@ TRANSLATED_META = {
     "tr": {
         "features": {"title": "Gheymat AI özellikleri: fiyat, grafik ve Pro AI", "desc": "Gheymat AI özellikleri: 36 para birimi, altın ve sikke, her kurun saatiyle; 2018'den beri geçmiş, çevirici ve Pro AI. iPhone ve Android'de ücretsiz."},
         "index": {"title": "Gheymat AI: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat AI", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
-        "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Varlıklar, Market map ve Coin bubble gibi Pro araçları."},
+        "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Rekorlar, Market map ve Coin bubble gibi Pro araçları."},
         "download": {"title": "Gheymat AI'ı indirin: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat AI'ı App Store veya Google Play'den edinin: iPhone, iPad, Apple Watch, Mac ve Android. Tahran dolar, altın ve sikke fiyatları, reklamsız."},
         "watch": {"title": "Gheymat AI Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
         "widgets": {"title": "Gheymat AI: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
@@ -768,7 +768,7 @@ class Rewriter(HTMLParser):
         self.out.append("<!%s>" % decl)
 
 
-APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; interactive charts; Markets; offline; widgets; Apple Watch; themes and app icons"
+APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; interactive charts; converter; price alerts; Markets; offline; widgets; Apple Watch; themes and app icons"
 APP_SHOTS_IOS = ["img/feat/09-favourites.png", "img/feat/02-markets.png", "img/feat/03-detail.png", "img/feat/04-convert.png"]
 APP_SHOTS = ["img/feat/09-favourites.png", "img/feat/03-detail.png", "img/feat/02-markets.png", "img/feat/04-convert.png"]
 
@@ -778,7 +778,7 @@ def app_node(lang, os_name, store, shots=APP_SHOTS):
             "applicationCategory": "FinanceApplication", "applicationSubCategory": "Currency exchange rates",
             "url": store, "downloadUrl": store, "image": SITE + "/img/icon.png",
             "screenshot": [SITE + img_url(x) for x in shots],
-            "featureList": APP_FEATURES, "description": APP_DESC[lang], "inLanguage": ["en", "fa"],
+            "featureList": APP_FEATURES if "watchOS" in os_name else APP_FEATURES.replace("; Apple Watch", ""), "description": APP_DESC[lang], "inLanguage": list(LANGS),
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}
 
 

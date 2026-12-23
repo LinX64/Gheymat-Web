@@ -60,6 +60,7 @@ Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudfl
   - 36 currencies, gold, coins and 7 cryptocurrencies;
   - daily history since 2018, the dollar since 1978;
   - AI news one-liners; the brief headline is a template;
+  - both apps are described the same way, with iOS as the reference: no "iPhone only" or "Android only" labels (owner 2026-12-23);
   - no ads; from 2.2 the apps use Google Analytics for Firebase behind the "Share usage data" switch (off by default in the EEA, UK and Switzerland, on elsewhere), so never write "no tracking" or "no analytics" about the apps; the website itself has none.
 - Competitor cells on `compare` and `mesghal-alternative` must come from the store listings.
 - Screenshots are device frames only (owner rule): never add a background, card fill, ground, glow or shadow behind or under a frame; outside the device is transparent so the page background shows. Feature close-ups are transparent outside the UI element. Dotted connectors only between side-by-side frames. Build them with `tools/frame_shots.py`. The `.phone` CSS frame is for raw screens.
