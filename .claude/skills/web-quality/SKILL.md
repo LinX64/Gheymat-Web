@@ -5,7 +5,7 @@ description: Web quality rules (performance, SEO, accessibility, best practices)
 
 # Gheymat web quality
 
-Static site, 8 languages (en fa de fr es it nl tr), built by `build.py`, served by Cloudflare Pages. Conventions live in `README.md`; this skill is the checklist.
+Static site, 4 languages (en fa de tr), built by `build.py`, served by Cloudflare Pages. Conventions live in `README.md`; this skill is the checklist.
 
 ## Workflow (in order, once at the end)
 1. `python3 build.py out` builds `out/` and runs `check()` (h1, heading order, meta length, img size attrs, JSON-LD types, hreflang, canonical, sitemap, links, Persian/Latin rules). Fix everything it prints.
@@ -14,7 +14,7 @@ Static site, 8 languages (en fa de fr es it nl tr), built by `build.py`, served 
 4. Never prefetch `site.js?v=N` before the deploy for that SHA has finished.
 
 ## Performance
-- Targets (mobile, 75th percentile): LCP under 2.5s, INP under 200ms, CLS under 0.1. Keep JS and CSS small; today `styles.css` ~57 KB (11 KB gz), `site.js` ~17 KB.
+- Targets (mobile, 75th percentile): LCP under 2.5s, INP under 200ms, CLS under 0.1. Keep JS and CSS small; today `styles.css` ~65 KB (13 KB gz), `site.js` ~16 KB; `api.css` loads only on the API pages.
 - Images: under 200 KB each (audit warns at 200, fails at 400), webp with a jpg fallback in `<picture>`, numeric `width`/`height` on every `<img>` (CLS), `loading="lazy"` below the fold, `fetchpriority="high"` plus `loading="eager"` on the LCP image only. Never lazy and fetchpriority together (`check()` fails it).
 - `build.py` adds content hashes (`?h=`) to image URLs; never hand-bump images. Bump `styles.css?v=` and `theme.js?v=` in `build.py` `head_html()` plus `pages/404.html`, and `site.js?v=` in the closing `<script>` of each `pages/*.html` (not 404), whenever those files change.
 - No third-party scripts, no Google Fonts, no CDN CSS. Fonts are self-hosted woff2 in `public/fonts/` (Lexend, Vazirmatn), `font-display: swap`, the latin subset is preloaded in `head_html()`.
@@ -23,7 +23,7 @@ Static site, 8 languages (en fa de fr es it nl tr), built by `build.py`, served 
 
 ## SEO
 - Per page and language, title at most 60 chars and description at most 160, in `META` and `TRANSLATED_META` in `build.py`. One h1 per page. Unique text per language, not machine echoes of English.
-- hreflang for all 8 languages plus `x-default` (en), self-canonical, absolute `https://gheymatapp.com` URLs. `check()` enforces these; new pages go into `PAGES` so the sitemap and hreflang include them.
+- hreflang for all 4 languages plus `x-default` (en), self-canonical, absolute `https://gheymatapp.com` URLs. `check()` enforces these; new pages go into `PAGES` so the sitemap and hreflang include them.
 - JSON-LD: one `@graph` per page via `ld_json()`. Allowed types: Organization, WebSite, MobileApplication on index; FAQPage, BlogPosting, BreadcrumbList, AboutPage, WebPage elsewhere. No `aggregateRating`, no `Review`: the app has too few ratings, and fake or thin rating markup risks a manual action. `check()` fails it.
 - Sitemap `lastmod` comes from `lastmod()` (git history), so `deploy.yml` needs full history. Do not hand-edit dates.
 - `public/llms.txt` summarises the site for AI crawlers; update it when pages or product claims change.
@@ -40,7 +40,7 @@ Static site, 8 languages (en fa de fr es it nl tr), built by `build.py`, served 
 
 ## Best practices
 - Persian alt text and aria-labels contain no Latin letters; Persian letters never appear on non-fa pages (`check()`; brand name goes through `قیمت`). Alt text per language lives in `ATTRS` in `build.py`.
-- Every user-visible string has all 8 `data-l` spans in `pages/*.html`; `data-l` never survives into `out/`.
+- Every user-visible string has all 4 `data-l` spans in `pages/*.html`; `data-l` never survives into `out/`.
 - CSS is scoped per page class (for example `.cmp ...`) so one page's rules do not leak into another. Reuse existing tokens; no hard-coded colours.
 - Internal links are root-relative; external are `https://`. No inline event handlers.
 - Do not add dependencies or build steps; `build.py` and the tools are Python 3 stdlib.

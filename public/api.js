@@ -2,7 +2,7 @@
   'use strict';
   var API = 'https://data.gheymatapp.com';
   var root = document.documentElement;
-  var emailRe = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+  var emailRe = /^(?=.{6,120}$)(?=[^@]{1,64}@)[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+([A-Za-z]{2,63})$/;
   var msgs = {
     en: { sending: 'Opening checkout…', needEmail: 'Enter your email.', email: 'That email looks wrong.', consent: 'Accept the terms to continue.', limit: 'Too many attempts. Try again later.', fail: 'Something went wrong. Please try again.', claiming: 'Creating your key…', ready: 'Your key is ready.', copied: 'Copied.', copyFail: 'Copy failed. Select the key and copy it by hand.', used: 'This key was already shown. If you lost it, contact support.', unpaid: 'Payment is not confirmed yet. Wait a moment and reload this page.', canceled: 'This subscription is cancelled, so no key was issued.', bad: 'This link is not valid.', failClaim: 'We could not create your key. Reload this page, or contact support.', badInput: 'Check your email and plan, then try again.', origin: 'Open this page on gheymatapp.com to continue.', tooLong: 'Your note is too long. Shorten it and try again.', unavailable: 'The service is temporarily unavailable. Try again in a few minutes.', unknown: 'We could not find this payment. Check the link or contact support.', forbidden: 'This key can only be shown in the browser where you started checkout. If you switched browsers, contact support.' },
     fa: { sending: 'در حال باز کردن صفحه پرداخت…', needEmail: 'ایمیل‌تان را وارد کنید.', email: 'ایمیل درست نیست.', consent: 'برای ادامه شرایط را بپذیرید.', limit: 'تلاش‌های زیاد. بعداً دوباره امتحان کنید.', fail: 'مشکلی پیش آمد. دوباره تلاش کنید.', claiming: 'در حال ساخت کلید شما…', ready: 'کلید شما آماده است.', copied: 'کپی شد.', copyFail: 'کپی نشد. کلید را انتخاب و دستی کپی کنید.', used: 'این کلید قبلاً نشان داده شده. اگر گمش کرده‌اید، با پشتیبانی تماس بگیرید.', unpaid: 'پرداخت هنوز تأیید نشده. کمی صبر کنید و صفحه را دوباره باز کنید.', canceled: 'این اشتراک لغو شده، پس کلیدی صادر نشد.', bad: 'این پیوند معتبر نیست.', failClaim: 'نتوانستیم کلید شما را بسازیم. صفحه را دوباره باز کنید یا با پشتیبانی تماس بگیرید.', badInput: 'ایمیل و پلن را بررسی کنید و دوباره تلاش کنید.', origin: 'برای ادامه این صفحه را در gheymatapp.com باز کنید.', tooLong: 'توضیحتان خیلی بلند است. کوتاهش کنید و دوباره تلاش کنید.', unavailable: 'سرویس موقتاً در دسترس نیست. چند دقیقه بعد دوباره تلاش کنید.', unknown: 'این پرداخت پیدا نشد. پیوند را بررسی کنید یا با پشتیبانی تماس بگیرید.', forbidden: 'این کلید فقط در مرورگری نشان داده می‌شود که پرداخت را در آن شروع کرده‌اید. اگر مرورگر را عوض کرده‌اید، با پشتیبانی تماس بگیرید.' },
@@ -181,6 +181,10 @@
     box.className = 'codebox';
     pre.parentNode.insertBefore(box, pre);
     box.appendChild(pre);
+    if (window.ResizeObserver) new ResizeObserver(function () {
+      if (pre.scrollWidth > pre.clientWidth) pre.tabIndex = 0;
+      else pre.removeAttribute('tabindex');
+    }).observe(pre);
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'copybtn';

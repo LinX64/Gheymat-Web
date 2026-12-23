@@ -9,3 +9,13 @@ routes = [
 
 [[send_email]]
 name = "MAIL"
+
+[[ratelimits]]
+name = "PER_VISITOR"
+namespace_id = "7101"
+simple = { limit = 3, period = 60 }
+
+[[ratelimits]]
+name = "ALL_VISITORS"
+namespace_id = "7102"
+simple = { limit = 20, period = 60 }
