@@ -2,6 +2,16 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.0 — 2026-12-23
+
+- The whole site has a new design around a live home page.
+- Feature pages show animated close-ups of the important parts instead of whole phones.
+- iPhone and Android are described the same way, with all three Pro plans: yearly, monthly and Lifetime.
+- Shorter copy, centred text and one text style on every page.
+- One button for light and dark, and a separate language menu.
+- Opening a card no longer changes the page width.
+- The converter and price pages keep working when a rate is missing.
+
 ## 2.1.6 — 2026-12-22
 
 - The market map keeps countries whose price did not change.
