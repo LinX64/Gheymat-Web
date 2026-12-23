@@ -176,8 +176,8 @@ META = {
         "fa": {"title": "قیمت دلار بازار آزاد تهران | قیمت", "desc": "نرخ دلار بازار آزاد تهران چیست؟ قیمت خرید و فروش، فرقش با نرخ رسمی و اینکه «قیمت» چطور دلار را با ساعت، نمودار و ویجت نشان می‌دهد."},
     },
     "free-market-vs-official-rate": {
-        "en": {"title": "Free-market vs official rate in Iran | Gheymat AI", "desc": "Why Iran has a free-market rate and an official rate, which one families and traders abroad use, and where Gheymat AI's numbers come from."},
-        "fa": {"title": "نرخ بازار آزاد و نرخ رسمی ایران | قیمت", "desc": "چرا ایران هم نرخ بازار آزاد دارد هم نرخ رسمی، خانواده‌ها و تاجرهای خارج از ایران از کدام استفاده می‌کنند و عددهای «قیمت» از کجا می‌آیند."},
+        "en": {"title": "Free-market vs official rate in Iran | Gheymat AI", "desc": "Why Iran has a free-market rate and an official rate, which one families and traders abroad use, and which one Gheymat AI shows."},
+        "fa": {"title": "نرخ بازار آزاد و نرخ رسمی ایران | قیمت", "desc": "چرا ایران هم نرخ بازار آزاد دارد هم نرخ رسمی، خانواده‌ها و تاجرهای خارج از ایران از کدام استفاده می‌کنند و «قیمت» کدام را نشان می‌دهد."},
     },
     "rial-to-aed": {
         "en": {"title": "Toman and rial to UAE dirham (AED) | Gheymat AI", "desc": "How to read toman and rial and convert to the UAE dirham (AED) for people and firms in Dubai, and how to do it in the free Gheymat AI app."},
@@ -224,7 +224,7 @@ TRANSLATED_META = {
         "faq": {"title": "Gheymat KI FAQ: Fragen und Antworten", "desc": "Antworten auf häufige Fragen zu Gheymat KI: woher die Preise kommen, Gheymat Pro und Abos, Konto löschen, Widgets und die Apple-Watch-App."},
         "toman-vs-rial": {"title": "Toman und Rial: Was ist der Unterschied? | Gheymat KI", "desc": "Toman und Rial erklärt: 1 Toman sind 10 Rial. So rechnest du in Sekunden um und wechselst in der kostenlosen Gheymat KI-App zwischen Toman und Rial."},
         "dollar-rate-tehran": {"title": "Dollarkurs in Teheran: freier Markt und offiziell", "desc": "Was der Dollarkurs auf dem freien Markt in Teheran ist, Kauf- und Verkaufspreis, warum er vom offiziellen Kurs abweicht und wie Gheymat KI ihn zeigt."},
-        "free-market-vs-official-rate": {"title": "Freier Markt und offizieller Kurs im Iran | Gheymat KI", "desc": "Warum der Iran einen freien Marktkurs und einen offiziellen Kurs hat, welchen Familien und Händler im Ausland nutzen und woher die Zahlen von Gheymat KI kommen."},
+        "free-market-vs-official-rate": {"title": "Freier Markt und offizieller Kurs im Iran | Gheymat KI", "desc": "Warum der Iran einen freien Marktkurs und einen offiziellen Kurs hat, welchen Familien und Händler im Ausland nutzen und welchen Gheymat KI zeigt."},
         "rial-to-aed": {"title": "Toman und Rial in VAE-Dirham (AED) | Gheymat KI", "desc": "So liest du Toman und Rial und rechnest sie für Menschen und Firmen in Dubai in VAE-Dirham (AED) um, auch in der kostenlosen Gheymat KI-App."},
         "rial-to-try": {"title": "Toman und Rial in türkische Lira (TRY) | Gheymat KI", "desc": "So liest du Toman und Rial und rechnest sie für Menschen und Firmen in Istanbul in türkische Lira (TRY) um, auch in der kostenlosen Gheymat KI-App."},
         "compare": {"title": "Gheymat KI vs Mesghal, Alanchand, Chand | Vergleich", "desc": "Iran-Preis-Apps im Vergleich: Gheymat KI, Mesghal, Alanchand und Chand. KI-Prognosen, Werbung, Widgets, Apple Watch, Verlauf und Preis."},
@@ -251,7 +251,7 @@ TRANSLATED_META = {
         "faq": {"title": "Gheymat AI SSS: sorular ve yanıtlar", "desc": "Gheymat AI hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
         "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat AI", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat AI uygulamasında toman ile rial arasında geçin."},
         "dollar-rate-tehran": {"title": "Tahran'da dolar kuru: serbest piyasa ve resmi", "desc": "Tahran serbest piyasa dolar kuru nedir, alış ve satış fiyatı, resmi kurdan neden farklı olduğu ve Gheymat AI'ın doları saatiyle nasıl gösterdiği."},
-        "free-market-vs-official-rate": {"title": "İran'da serbest piyasa ve resmi kur | Gheymat AI", "desc": "İran'ın neden hem serbest piyasa hem resmi kuru olduğu, yurt dışındaki aileler ve tüccarların hangisini kullandığı ve Gheymat AI rakamlarının nereden geldiği."},
+        "free-market-vs-official-rate": {"title": "İran'da serbest piyasa ve resmi kur | Gheymat AI", "desc": "İran'ın neden hem serbest piyasa hem resmi kuru olduğu, yurt dışındaki aileler ve tüccarların hangisini kullandığı ve Gheymat AI'ın hangisini gösterdiği."},
         "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat AI", "desc": "Dubai'deki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; ücretsiz Gheymat AI uygulamasında nasıl yapılır."},
         "rial-to-try": {"title": "Toman ve rial'den Türk lirası (TRY) | Gheymat AI", "desc": "İstanbul'daki kişi ve firmalar için toman ve rial nasıl okunur, Türk lirası (TRY) karşılığına nasıl çevrilir; ücretsiz Gheymat AI uygulamasında nasıl yapılır."},
         "compare": {"title": "Gheymat AI, Mesghal, Alanchand ve Chand karşılaştırması", "desc": "İran fiyat uygulamalarını karşılaştırın: Gheymat AI, Mesghal, Alanchand ve Chand. Yapay zeka tahmini, reklam, widget, Apple Watch, geçmiş ve fiyat."},
