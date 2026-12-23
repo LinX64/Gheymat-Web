@@ -2,6 +2,10 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.5 — 2026-12-23
+
+- The privacy page explains how Near you uses approximate location on Android.
+
 ## 2.2.4 — 2026-12-23
 
 - The top bar no longer slides in and out on small scroll movements.
