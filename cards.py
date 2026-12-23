@@ -7,6 +7,7 @@ from rates import label, numbers, spans
 MARKER = re.compile(r"<!--card:(\w+):(\d+)-->")
 AMOUNTS = {"gram": (1, 5, 10, 50), "emami": (1, 2, 5, 10), "rial": (1000, 10000, 100000, 1000000)}
 RIAL = ("Rial", "ریال", "Rial", "Rial")
+FLAG = {"try": ' class="cv-flag"><img src="img/flags/tr.png" alt="" width="36" height="36">'}
 EXAMPLE = ("Example price", "قیمت نمونه", "Beispielpreis", "Örnek fiyat")
 SWAP = ("Swap", "جابه‌جا کن", "Tauschen", "Değiştir")
 TOMAN = ("Toman", "تومان", "Toman", "Toman")
@@ -35,7 +36,7 @@ def card(code, amount):
         price, name = hero.value(data, code), hero.ROWS[code][3]
         points = hero.daily(data["history"][code], hero.today(data) - hero.datetime.timedelta(days=1)) + [price]
         when = "%s %s (%s)" % (label("asof"), rates.clock(), label("tehran")) if rates.DATA else spans(EXAMPLE)
-        side = '<div class="cv-now"><p>%s</p><p class="cv-price"><b data-now>%s</b> %s</p><p class="cv-when">%s</p></div>' % (spans(name), numbers(price), label("toman"), when)
+        side = '<div class="cv-now"><p%s</p><p class="cv-price"><b data-now>%s</b> %s</p><p class="cv-when">%s</p></div>' % (FLAG.get(code, ">") + spans(name), numbers(price), label("toman"), when)
         chart = spark(points) if len(points) > 1 else ""
     chips = "".join('<button type="button" data-amount="%d">%s</button>' % (a, numbers(a)) for a in AMOUNTS.get(code, rates.AMOUNTS))
     form = ('<div class="cv-form">' + field(name, '<input type="text" inputmode="decimal" autocomplete="off" value="%d" data-from>' % amount)

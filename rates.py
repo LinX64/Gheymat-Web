@@ -14,7 +14,7 @@ AMOUNTS = (1, 10, 100, 1000)
 HERO = {"usd": "toman", "eur": "toman", "aed": "toman", "gbp": "toman", "try": "toman", "gram": "toman", "emami": "toman", "btc": "usd", "eth": "toman"}
 GUIDE_H1 = ("Dollar price in Tehran today", "قیمت دلار امروز در تهران", "Dollarkurs heute in Teheran", "Tahran'da bugün dolar kuru")
 GUIDE_TITLE = ("Dollar price in Tehran today, chart | Gheymat AI", "قیمت دلار امروز، بازار آزاد تهران | قیمت", "Dollarkurs heute in Teheran | Gheymat AI", "Tahran'da bugün dolar kuru | Gheymat AI")
-GUIDE_DESC = ("Today's free-market dollar price in toman with its time, 30-day high and low, chart and converter, and how buy and sell differ.", "قیمت امروز دلار بازار آزاد تهران به تومان همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل‌گر.", "Dollarkurs heute auf dem freien Markt in Toman mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Bugünkü serbest piyasa dolar kuru (toman): saati, 30 günlük en yüksek ve en düşük, grafik ve çevirici.")
+GUIDE_DESC = ("Today's free-market dollar price in toman with its time, 30-day high and low, chart and converter.", "قیمت امروز دلار بازار آزاد تهران به تومان همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل‌گر.", "Dollarkurs heute auf dem freien Markt in Toman mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Bugünkü serbest piyasa dolar kuru (toman): saati, 30 günlük en yüksek ve en düşük, grafik ve çevirici.")
 
 NAMES = {
     "usd": ("US dollar", "دلار آمریکا", "US-Dollar", "ABD doları"),
