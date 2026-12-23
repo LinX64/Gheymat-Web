@@ -64,7 +64,7 @@ LATIN_RE = re.compile(r"[A-Za-z]")
 META = {
     "features": {
         "en": {"title": "Gheymat AI features: prices, charts and Pro AI", "desc": "Gheymat AI features: 36 currencies, gold and coins with the time of each rate, history since 2018, a converter and Pro AI. Free on iPhone and Android."},
-        "fa": {"title": "امکانات «قیمت»: نرخ، نمودار و هوش مصنوعی پرو", "desc": "امکانات «قیمت»: ۳۶ ارز، طلا و سکه با ساعت هر نرخ، تاریخچه از ۲۰۱۸، مبدل و هوش مصنوعی پرو. رایگان برای آیفون و اندروید."},
+        "fa": {"title": "امکانات «قیمت»: نرخ، نمودار و هوش مصنوعی پرو", "desc": "امکانات «قیمت»: ۳۶ ارز، طلا و سکه با ساعت هر نرخ، تاریخچه از ۱۳۹۷، مبدل و هوش مصنوعی پرو. رایگان برای آیفون و اندروید."},
     },
     "index": {
         "en": {
@@ -75,9 +75,9 @@ META = {
         },
         "fa": {
             "title": "قیمت دلار، طلا و سکه امروز | اپ قیمت",
-            "desc": "اپ قیمت: نرخ ارز و دلار آزاد تهران، طلا و سکه به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید، آفلاین هم کار می‌کنه.",
+            "desc": "اپ قیمت: نرخ ارز و دلار آزاد تهران، طلا و سکه به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید، آفلاین هم کار می‌کند.",
             "ogt": "قیمت",
-            "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه جدید، با ساعت آپدیت.",
+            "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه به‌روز، هر قیمت با ساعتش.",
         },
     },
     "pro": {
@@ -87,7 +87,7 @@ META = {
         },
         "fa": {
             "title": "قیمت پرو: پیش‌بینی قیمت دلار و حباب سکه",
-            "desc": "برآورد هفته بعد با بازه محتمل، خبرهایی که روی قیمت اثر دارن، دارایی‌ها، نقشه بازار و حباب سکه. همه‌ش تو قیمت پرو، با اشتراک ماهانه یا سالانه.",
+            "desc": "برآورد هفتهٔ بعد با بازهٔ محتمل، خبرهایی که روی قیمت اثر می‌گذارند، دارایی‌ها، نقشهٔ بازار و حباب سکه. همه در قیمت پرو، با اشتراک ماهانه یا سالانه.",
         },
     },
     "watch": {
@@ -96,8 +96,8 @@ META = {
             "desc": "Your favourites, the rate and chart for any range up to a year, and complications on the watch face. The watch app is free.",
         },
         "fa": {
-            "title": "قیمت ارز روی اپل واچ: نرخ‌ها رو مچت",
-            "desc": "علاقه‌مندی‌هات، نرخ و نمودار هر بازه تا یک سال و کامپلیکیشن صفحه ساعت، همه روی مچت. اپ ساعت قیمت رایگانه و ساعت هر نرخ رو هم نشون می‌ده.",
+            "title": "قیمت ارز روی اپل واچ: نرخ‌ها روی مچت",
+            "desc": "علاقه‌مندی‌هایت، نرخ و نمودار هر بازه تا یک سال و کامپلیکیشن صفحهٔ ساعت، همه روی مچت. اپ ساعت قیمت رایگان است و ساعت هر نرخ را هم نشان می‌دهد.",
         },
     },
     "about": {
@@ -107,7 +107,7 @@ META = {
         },
         "fa": {
             "title": "قیمت: درباره اپ قیمت دلار، طلا و سکه تهران",
-            "desc": "چرا «قیمت» ساخته شد: اپ قیمت دلار، طلا و سکه تهران با ساعت کنار هر قیمت، ساخته یه سازنده مستقل. داستانش رو بخون.",
+            "desc": "چرا «قیمت» ساخته شد: اپ قیمت دلار، طلا و سکه تهران با ساعت کنار هر قیمت، ساختهٔ یک سازندهٔ مستقل. داستانش را بخوان.",
         },
     },
     "widgets": {
@@ -117,7 +117,7 @@ META = {
         },
         "fa": {
             "title": "قیمت: ویجت قیمت دلار برای آیفون، اندروید، مک و اپل واچ",
-            "desc": "ویجت قیمت ارز برای آیفون، آیپد، مک، اپل واچ و اندروید، با ساعت هر نرخ. راهنمای اضافه کردن ویجت و رفع مشکل آپدیت هم هست.",
+            "desc": "ویجت قیمت ارز برای آیفون، آیپد، مک، اپل واچ و اندروید، با ساعت هر نرخ. با راهنمای اضافه کردن ویجت و رفع مشکل به‌روزرسانی.",
         },
     },
     "privacy": {
@@ -126,7 +126,7 @@ META = {
     },
     "api": {
         "en": {"title": "Gheymat data API: Iran rates, history, forecasts", "desc": "JSON API for 80+ rate codes: combined rates, cross-rates, daily history and next-week estimates, refreshed in Tehran market hours."},
-        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای بیش از ۸۰ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفته بعد، به‌روز در ساعت بازار تهران."},
+        "fa": {"title": "API داده قیمت: نرخ‌ها، تاریخچه و پیش‌بینی", "desc": "API با خروجی JSON برای بیش از ۸۰ کد نرخ: نرخ‌های ترکیبی، متقاطع، تاریخچهٔ روزانه و برآورد هفتهٔ بعد، به‌روز در ساعت بازار تهران."},
     },
     "api-docs": {
         "en": {"title": "Gheymat data API docs: try it out (Swagger)", "desc": "Interactive Swagger UI for the Gheymat data API: browse every endpoint, add your key and send live requests from the page. OpenAPI 3.1."},
@@ -151,12 +151,12 @@ META = {
         },
         "fa": {
             "title": "دانلود قیمت برای آیفون، آیپد، ساعت، مک و اندروید",
-            "desc": "قیمت رو از اپ استور یا گوگل پلی بگیر: آیفون، آیپد، اپل واچ، مک و اندروید. نرخ دلار، طلا و سکه تهران، بدون تبلیغ.",
+            "desc": "«قیمت» را از اپ‌استور یا گوگل‌پلی بگیر: آیفون، آیپد، اپل واچ، مک و اندروید. نرخ دلار، طلا و سکه تهران، بدون تبلیغ.",
         },
     },
     "support": {
         "en": {"title": "Gheymat AI support: write to us", "desc": "Contact Gheymat AI support: send a question, feedback or a bug report about the app, widgets, the Apple Watch app or Gheymat Pro, and get a reply by email."},
-        "fa": {"title": "قیمت: پشتیبانی و تماس", "desc": "تماس با پشتیبانی اپ «قیمت»: سوال، پیشنهاد یا گزارش مشکل درباره اپ، ویجت، اپل واچ یا قیمت پرو رو بفرست و جوابش رو با ایمیل بگیر."},
+        "fa": {"title": "قیمت: پشتیبانی و تماس", "desc": "تماس با پشتیبانی اپ «قیمت»: سؤال، پیشنهاد یا گزارش مشکل دربارهٔ اپ، ویجت، اپل واچ یا قیمت پرو را بفرست و جوابش را با ایمیل بگیر."},
     },
     "delete-account": {
         "en": {"title": "Delete your Gheymat AI account", "desc": "How to delete your Gheymat AI account and its data: in the app under Profile, or by a request on the web. What is deleted, what is kept and how long it takes."},
@@ -164,27 +164,27 @@ META = {
     },
     "faq": {
         "en": {"title": "Gheymat AI FAQ: questions and answers", "desc": "Answers to common questions about Gheymat AI: where prices come from, Gheymat Pro and subscriptions, deleting your account, widgets and the Apple Watch app."},
-        "fa": {"title": "قیمت: سوال‌های پرتکرار", "desc": "جواب سوال‌های پرتکرار درباره اپ «قیمت»: منبع قیمت‌ها، قیمت پرو و اشتراک، حذف حساب، ویجت و اپل واچ. اگه جوابت نبود، برامون بنویس."},
+        "fa": {"title": "قیمت: سؤال‌های پرتکرار", "desc": "جواب سؤال‌های پرتکرار دربارهٔ اپ «قیمت»: منبع قیمت‌ها، قیمت پرو و اشتراک، حذف حساب، ویجت و اپل واچ. اگر جوابت نبود، برایمان بنویس."},
     },
     "toman-vs-rial": {
         "en": {"title": "Toman vs rial: what's the difference? | Gheymat AI", "desc": "Toman vs rial explained: 1 toman equals 10 rials. Learn how to convert in seconds, and switch between toman and rial in the free Gheymat AI app."},
-        "fa": {"title": "تومان و ریال چه فرقی دارن؟ | قیمت", "desc": "فرق تومان و ریال رو ساده بدون: ۱ تومان = ۱۰ ریال. یاد بگیر سریع تبدیل کنی و تو اپ رایگان «قیمت» بین تومان و ریال جابه‌جا شی."},
+        "fa": {"title": "تومان و ریال چه فرقی دارند؟ | قیمت", "desc": "فرق تومان و ریال به زبان ساده: ۱ تومان = ۱۰ ریال. یاد بگیر سریع تبدیل کنی و در اپ رایگان «قیمت» بین تومان و ریال جابه‌جا شوی."},
     },
     "dollar-rate-tehran": {
         "en": {"title": "Dollar rate in Tehran: free market vs official | Gheymat AI", "desc": "What the free-market dollar rate in Tehran is, buy vs sell price, why it differs from the official rate, and how Gheymat AI shows it with its time."},
-        "fa": {"title": "قیمت دلار بازار آزاد تهران | قیمت", "desc": "نرخ دلار بازار آزاد تهران چیه؟ قیمت خرید و فروش، فرقش با نرخ رسمی و اینکه «قیمت» چطور دلار رو با ساعتش، نمودار و ویجت نشون می‌ده."},
+        "fa": {"title": "قیمت دلار بازار آزاد تهران | قیمت", "desc": "نرخ دلار بازار آزاد تهران چیست؟ قیمت خرید و فروش، فرقش با نرخ رسمی و اینکه «قیمت» چطور دلار را با ساعت، نمودار و ویجت نشان می‌دهد."},
     },
     "free-market-vs-official-rate": {
         "en": {"title": "Free-market vs official rate in Iran | Gheymat AI", "desc": "Why Iran has a free-market rate and an official rate, which one families and traders abroad use, and where Gheymat AI's numbers come from."},
-        "fa": {"title": "نرخ بازار آزاد و نرخ رسمی ایران | قیمت", "desc": "چرا ایران هم نرخ بازار آزاد داره هم نرخ رسمی، خانواده‌ها و تاجرهای خارج از ایران کدوم رو استفاده می‌کنن و عددهای «قیمت» از کجا میان."},
+        "fa": {"title": "نرخ بازار آزاد و نرخ رسمی ایران | قیمت", "desc": "چرا ایران هم نرخ بازار آزاد دارد هم نرخ رسمی، خانواده‌ها و تاجرهای خارج از ایران از کدام استفاده می‌کنند و عددهای «قیمت» از کجا می‌آیند."},
     },
     "rial-to-aed": {
         "en": {"title": "Toman and rial to UAE dirham (AED) | Gheymat AI", "desc": "How to read toman and rial and convert to the UAE dirham (AED) for people and firms in Dubai, and how to do it in the free Gheymat AI app."},
-        "fa": {"title": "تبدیل تومان و ریال به درهم امارات (AED) | قیمت", "desc": "چطور تومان و ریال رو بخونیم و به درهم امارات (AED) تبدیل کنیم، مخصوص آدم‌ها و شرکت‌های دبی، و چطور تو اپ رایگان «قیمت» انجامش بدیم."},
+        "fa": {"title": "تبدیل تومان و ریال به درهم امارات (AED) | قیمت", "desc": "چطور تومان و ریال را بخوانیم و به درهم امارات (AED) تبدیل کنیم، برای آدم‌ها و شرکت‌های دبی، و چطور در اپ رایگان «قیمت» انجامش بدهیم."},
     },
     "rial-to-try": {
         "en": {"title": "Toman and rial to Turkish lira (TRY) | Gheymat AI", "desc": "How to read toman and rial and convert to the Turkish lira (TRY) for people and firms in Istanbul, and how to do it in the free Gheymat AI app."},
-        "fa": {"title": "تبدیل تومان و ریال به لیر ترکیه (TRY) | قیمت", "desc": "چطور تومان و ریال رو بخونیم و به لیر ترکیه (TRY) تبدیل کنیم، مخصوص آدم‌ها و شرکت‌های استانبول، و چطور تو اپ رایگان «قیمت» انجامش بدیم."},
+        "fa": {"title": "تبدیل تومان و ریال به لیر ترکیه (TRY) | قیمت", "desc": "چطور تومان و ریال را بخوانیم و به لیر ترکیه (TRY) تبدیل کنیم، برای آدم‌ها و شرکت‌های استانبول، و چطور در اپ رایگان «قیمت» انجامش بدهیم."},
     },
     "compare": {
         "en": {"title": "Gheymat AI vs Mesghal, Alanchand and Chand | Compare", "desc": "Compare Iran price apps: Gheymat AI, Mesghal, Alanchand and Chand. AI estimates, ads, widgets, Apple Watch, history and price, side by side."},
@@ -192,15 +192,15 @@ META = {
     },
     "mesghal-alternative": {
         "en": {"title": "Mesghal alternative with AI and no ads | Gheymat AI", "desc": "Looking for a Mesghal alternative? Gheymat AI adds AI price estimates, AI news and Ask Gheymat, with no ads. Compare the features side by side."},
-        "fa": {"title": "جایگزین مثقال با هوش مصنوعی و بدون تبلیغ | قیمت", "desc": "دنبال جایگزین مثقالی؟ «قیمت» برآورد قیمت با هوش مصنوعی، خلاصه خبر و «از قیمت بپرس» رو داره، بدون تبلیغ. امکانات رو کنار هم ببین."},
+        "fa": {"title": "جایگزین مثقال با هوش مصنوعی و بدون تبلیغ | قیمت", "desc": "دنبال جایگزین مثقال هستی؟ «قیمت» برآورد قیمت با هوش مصنوعی، خلاصهٔ خبر و «از قیمت بپرس» دارد، بدون تبلیغ. امکانات را کنار هم ببین."},
     },
     "blog": {
         "en": {"title": "Gheymat AI blog: reading Iran's prices", "desc": "Guides and notes from Gheymat AI: how to read the AI brief, the next-week estimate and Tehran's free-market prices."},
-        "fa": {"title": "وبلاگ قیمت: خوندن قیمت‌های ایران", "desc": "راهنماها و یادداشت‌های «قیمت»: چطور خلاصه هوش مصنوعی، برآورد هفته بعد و قیمت‌های بازار آزاد تهران رو بخونیم."},
+        "fa": {"title": "وبلاگ قیمت: خواندن قیمت‌های ایران", "desc": "راهنماها و یادداشت‌های «قیمت»: چطور خلاصهٔ هوش مصنوعی، برآورد هفتهٔ بعد و قیمت‌های بازار آزاد تهران را بخوانیم."},
     },
     "how-to-read-the-ai-brief": {
         "en": {"title": "How to read the AI brief and next-week estimate | Gheymat AI", "desc": "What Gheymat AI's brief, AI news lines, next-week range and hit rate mean, how to check past estimates, and how to use them without over-reading."},
-        "fa": {"title": "خلاصه هوش مصنوعی و برآورد هفته بعد رو چطور بخونیم | قیمت", "desc": "خلاصه، خبرهای یک‌خطی با هوش مصنوعی، بازه هفته بعد و نرخ موفقیت تو «قیمت» یعنی چی، چطور برآوردهای قبلی رو چک کنیم و زیادی بهشون تکیه نکنیم."},
+        "fa": {"title": "خلاصهٔ هوش مصنوعی و برآورد هفتهٔ بعد را چطور بخوانیم | قیمت", "desc": "خلاصه، خبرهای یک‌خطی با هوش مصنوعی، بازهٔ هفتهٔ بعد و نرخ موفقیت در «قیمت» یعنی چه، چطور برآوردهای قبلی را چک کنیم و زیادی به آن‌ها تکیه نکنیم."},
     },
 }
 TRANSLATED_META = {
@@ -340,19 +340,19 @@ FA_ATTR = {
     "Insights with a daily brief, news mood and a next-week estimate range": "بینش‌ها با خلاصهٔ امروز، حال‌وهوای خبرها و بازهٔ برآورد هفتهٔ بعد",
     "AI brief card with the next-week estimate": "کارت خلاصهٔ امروز با برآورد هفتهٔ بعد",
     "US dollar price with an interactive chart": "قیمت دلار آمریکا با نمودار تعاملی",
-    "Insights screen with the daily AI brief": "بخش تحلیل با بریف روزانهٔ هوش مصنوعی",
+    "Insights screen with the daily AI brief": "بینش‌ها با خلاصهٔ روزانهٔ هوش مصنوعی",
     "Ask Gheymat answering a price question": "پاسخ «از قیمت بپرس» به یک سؤال قیمتی",
     "Price alert set on a currency": "هشدار قیمت تنظیم‌شده برای یک ارز",
     "Holdings screen with values in toman": "بخش دارایی‌ها با ارزش به تومان",
-    "Dollar price chart with daily history since 2018": "نمودار قیمت دلار با تاریخچهٔ روزانه از ۲۰۱۸",
+    "Dollar price chart with daily history since 2018": "نمودار قیمت دلار با تاریخچهٔ روزانه از ۱۳۹۷",
     "Markets list with currencies, gold and coins": "فهرست بازارها با ارز، طلا و سکه",
     "Converter screen with amounts in two currencies": "صفحهٔ مبدل با مبلغ در دو ارز",
-    "Favourites list with pinned prices": "فهرست موردعلاقه‌ها با قیمت‌های سنجاق‌شده",
+    "Favourites list with pinned prices": "فهرست علاقه‌مندی‌ها با قیمت‌های سنجاق‌شده",
     "Features": "ویژگی‌ها",
-    "Alert when a rate crosses your level": "هشدار وقتی نرخ به عددی که تعیین کردی می‌رسه",
+    "Alert when a rate crosses your level": "هشدار وقتی نرخ به عددی که تعیین کرده‌ای می‌رسد",
     "Prices with an AI brief and a dollar chart": "قیمت‌ها با خلاصهٔ هوش مصنوعی و نمودار دلار",
     "Holdings valued at today's rates, with a total value": "دارایی‌ها با ارزش کل به نرخ امروز",
-    "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "جواب «از قیمت بپرس» به این سؤال که دلار این هفته بالا می‌ره یا نه، با بازهٔ هفتهٔ بعد",
+    "Ask Gheymat answering whether the dollar will go up this week, with a next-week range": "جواب «از قیمت بپرس» به این سؤال که دلار این هفته بالا می‌رود یا نه، با بازهٔ هفتهٔ بعد",
 }
 
 ATTRS = {

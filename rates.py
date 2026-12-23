@@ -76,8 +76,8 @@ LABELS = {
     "table": ("At the current price", "با قیمت فعلی", "Zum aktuellen Preis", "Güncel fiyatla"),
     "months": ("Month by month", "ماه به ماه", "Monat für Monat", "Ay ay"),
     "more": ("More prices", "قیمت‌های دیگر", "Weitere Preise", "Diğer fiyatlar"),
-    "note": ("A reference price, not an offer to trade. This page is rebuilt during the day, so check the time above.", "این قیمت فقط مرجع است، نه پیشنهاد معامله. این صفحه در طول روز بازسازی می‌شود؛ ساعت بالا را ببینید.", "Ein Referenzpreis, kein Handelsangebot. Die Seite wird tagsüber neu erstellt; beachten Sie die Uhrzeit oben.", "Referans fiyattır, işlem teklifi değildir. Sayfa gün içinde yenilenir; yukarıdaki saate bakın."),
-    "embed": ("Show this price on your site", "این قیمت را در سایت خود نشان دهید", "Diesen Preis auf Ihrer Seite zeigen", "Bu fiyatı sitenizde gösterin"),
+    "note": ("A reference price, not an offer to trade. This page is rebuilt during the day, so check the time above.", "این قیمت فقط مرجع است، نه پیشنهاد معامله. این صفحه در طول روز بازسازی می‌شود؛ ساعت بالا را ببین.", "Ein Referenzpreis, kein Handelsangebot. Die Seite wird tagsüber neu erstellt; beachten Sie die Uhrzeit oben.", "Referans fiyattır, işlem teklifi değildir. Sayfa gün içinde yenilenir; yukarıdaki saate bakın."),
+    "embed": ("Show this price on your site", "این قیمت را در سایت خودت نشان بده", "Diesen Preis auf Ihrer Seite zeigen", "Bu fiyatı sitenizde gösterin"),
 }
 
 GREGORIAN = {
