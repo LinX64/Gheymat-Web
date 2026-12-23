@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.6 — 2026-12-24
+
+- The rate guides are shorter: the extra sections are gone and the questions stay.
+- The Turkish lira card is red and shows the flag.
+
 ## 2.2.5 — 2026-12-23
 
 - The privacy page explains how Near you uses approximate location on Android.
