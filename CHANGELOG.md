@@ -5,7 +5,8 @@ Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follo
 ## 2.2.6 — 2026-12-24
 
 - The rate guides are shorter: the extra sections are gone and the questions stay.
-- The Turkish lira card is red and shows the flag.
+- The dollar, dirham and lira cards have their own colour and a flag that fades into the corner.
+- The converter shows one line between its fields while you type.
 
 ## 2.2.5 — 2026-12-23
 
