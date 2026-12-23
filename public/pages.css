@@ -232,7 +232,8 @@ html[dir="rtl"] .zg + .zs { flex-direction: row-reverse; }
 .zooms { display: grid; gap: 16px; align-content: center; } .zooms .zoom { max-width: 480px; margin: 0 auto; }
 .zooms-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; margin-top: 16px; } .zooms-3 .zoom { display: grid; max-width: none; }
 @media (max-width: 960px) { .zooms { margin-top: 16px; } .zooms-3 { grid-template-columns: minmax(0, 1fr); } .zooms-3 .zoom { max-width: 480px; } }
-.in .cmp .zoom { max-width: none; margin: 0; } .in .cmp .z .zv { font-size: 28px; line-height: 1.3; } .cmp .z { --zp: 20px; }
+.in .cmp .zoom { max-width: none; margin: 0; } .in .cmp .z .zv { font-size: 28px; line-height: 1.3; } .cmp .z { --zp: 20px; } .z .zv { white-space: nowrap; }
+@media (max-width: 400px) { .in .cmp .z .zv { font-size: 22px; } }
 .in .steps-on .sec > .ico { display: grid; margin: 0 auto 20px; } .in .steps-on .sec:nth-of-type(2n) > .ico { background: var(--hue2); } .in .steps-on .sec:nth-of-type(3n) > .ico { background: var(--hue3); } .in .steps-on .sec:nth-of-type(4n) > .ico { background: var(--hue4); }
 @media (max-width: 400px) { .z { --zp: 18px; } .z .zv { font-size: 24px; } .zr { gap: 10px; } .z-conv .ze { font-size: 19px; } .z .zf, .zc { width: 34px; height: 34px; } }
 
