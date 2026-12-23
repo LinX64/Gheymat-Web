@@ -416,7 +416,8 @@
     }
     el.addEventListener('pointermove', function (e) { if (!resting(e)) track(e); });
     window.addEventListener('scroll', unscrub, { passive: true });
-    el.addEventListener('pointerdown', function (e) { el.classList.add('on'); track(e); });
+    el.addEventListener('pointerdown', track);
+    el.addEventListener('click', function () { el.classList.add('on'); });
     el.addEventListener('pointerleave', unscrub);
     document.addEventListener('pointerdown', function (e) { if (!el.contains(e.target)) el.classList.remove('on'); });
     listeners.push(function (source) {
@@ -427,7 +428,7 @@
     render();
   }
 
-  function resting(e) { return e.pointerType === 'mouse' && !e.movementX && !e.movementY; }
+  function resting(e) { return e.pointerType === 'mouse' && e.movementX === 0 && e.movementY === 0; }
   function css(k) { return getComputedStyle(body).getPropertyValue(k).trim(); }
   function fit(canvas) {
     var g = canvas.getContext('2d'), r = Math.min(2, window.devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
