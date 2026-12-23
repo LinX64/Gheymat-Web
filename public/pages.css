@@ -121,8 +121,8 @@ html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 .in .doc.support > :is(h1, h2, p) { max-width: 720px; margin-inline: auto; text-align: center; }
 .in .doc.support > h2 { margin-top: clamp(44px, 5vw, 72px); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
 .in .doc.support > .faq { max-width: 860px; margin: 24px auto 0; }
-.in .doc.support .cform .btn { margin-top: 32px; }
-.in .doc.support > .cform { max-width: 640px; margin: 28px auto 0; }
+.in .doc.support .cform .btn { margin-top: 20px; min-height: 48px; min-width: 140px; padding: 0 24px; } .in .doc.support .cform textarea { min-height: 128px; }
+.in .doc.support > .cform { max-width: 520px; margin: 28px auto 0; padding: clamp(20px, 2.4vw, 28px); border-radius: 28px; }
 @media (max-width: 899px) { .in .doc > h2 { margin-top: 44px; } }
 
 .in .fts-list { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
