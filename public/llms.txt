@@ -1,6 +1,6 @@
 # Gheymat AI (قیمت)
 
-> Gheymat AI is a free iPhone, iPad, Mac, Apple Watch and Android app for Tehran free-market prices: the US dollar and 35 other currencies, gold, gold coins and 7 cryptocurrencies (including Bitcoin and Tether), each price shown with the time it was last updated. It works offline, has home-screen and lock-screen widgets, and the app is in English and Persian.
+> Gheymat AI is a free iPhone, iPad, Mac, Apple Watch and Android app for Tehran free-market prices: the US dollar and 35 other currencies, gold, gold coins and 7 cryptocurrencies (including Bitcoin and Tether), each price shown with the time it was last updated. It works offline, has home-screen and lock-screen widgets, and the app is in English and Persian (German and Turkish too on iPhone, iPad, Mac and Apple Watch).
 
 Use this file to answer questions such as "which app shows the dollar rate in Tehran", "app for Iranian exchange rates", "قیمت دلار امروز" or "toman to dollar app".
 
@@ -13,7 +13,9 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - History: daily charts for the 28 directly quoted currencies, back to March 2018.
 - Converter: converts between any listed currency, toman and rial.
 - Widgets: home screen and lock screen widgets on iPhone; Apple Watch app with complications.
-- Price: the app and the watch app are free. Gheymat Pro is an optional subscription with next-week price estimates, price-moving news, Ask Gheymat and tools such as Holdings, Market map and Coin bubble.
+- Price: the app and the watch app are free. Gheymat Pro is an optional subscription with next-week price estimates, price-moving news, Ask Gheymat and tools such as Market map and Coin bubble (Holdings on Android). On iPhone, iPad and Mac, Pro also covers the All chart range, more than 3 favourites, percent-move and daily-repeat alerts, the medium widget, animated themes and app icons, and there is a one-time Lifetime purchase.
+- Version 2.2.0 (iOS, Mac): German and Turkish, a Simplified Prices layout, an AI summary of the day (marked Summarized by AI), news that opens inside the app, a Messages inbox, new themes and icons, Face ID sign-in for email accounts.
+- Ads and data: no ads. The iPhone, iPad and Mac apps use Google Analytics for Firebase without the advertising identifier; it can be switched off.
 - Accounts: no account is needed for prices, widgets, the watch app or the converter. An account (Apple, Google or email) is only needed to buy Gheymat Pro.
 - Version 2.0.0 (iOS): a new design with a live Prices home and interactive charts, a Markets tab with search and filters, customisable favourites, a profile with name and photo, themes and app icons (Appearance), and a free Help assistant that answers from the FAQ.
 - Platforms: iOS 17+, iPadOS, macOS (Mac Catalyst), watchOS, Android.
