@@ -2,6 +2,13 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.3 — 2026-12-23
+
+- The phones on the home page follow the scroll directly, with no delay and no dead stretch.
+- Charts no longer change while the page scrolls under a still mouse.
+- Swiping over a phone scrolls the page; tap it first to scroll inside.
+- The home page no longer jumps while it loads.
+
 ## 2.2.2 — 2026-12-23
 
 - The contact form card has no empty space under the Send button.
