@@ -194,12 +194,6 @@ def stats(code, days):
     return '<dl class="rstats">%s%s%s</dl>' % (split, stat("high" + kind, max(values)), stat("low" + kind, min(values)))
 
 
-def converter(code, amount):
-    price = current(code)
-    return ('<div class="rconv" data-rate="%r"><label><span>%s</span><input type="number" min="0" step="any" inputmode="decimal" value="%d"></label>' % (price, label("amount"), amount)
-            + '<p><output>%s</output> %s</p></div>' % (numbers(amount * price), label("toman")))
-
-
 def amounts(code, amount):
     price = current(code)
     values = sorted(set(AMOUNTS) | {amount})
@@ -230,13 +224,10 @@ def links(skip):
 
 
 def block(slug, code, amount, days):
-    price = current(code)
     parts = [
-        '<p class="rprice"><b>%s</b> %s</p>' % (numbers(price * amount if slug == "100-dollars-to-toman" else price), label("toman")),
-        '<p class="rtime">%s %s (%s)</p>' % (label("asof"), clock(), label("tehran")),
-        ('<p class="rtime">%s</p>' % label("per1") if slug == "100-dollars-to-toman" else "") + stats(code, days),
+        "<!--card:%s:%d-->" % (code, amount),
+        stats(code, days),
         section("chart30" if days == 30 else "chart365", chart(series(code, days))),
-        section("conv", converter(code, amount)),
         section("table", amounts(code, amount)),
     ]
     if days == 365:
@@ -254,19 +245,20 @@ def snippet():
 
 def article(slug, template):
     page = PAGES[slug]
-    main = ('<main id="main">\n<section class="pg"><div class="wrap"><div class="kicker">%s</div><h1>%s</h1>' % (label("kicker"), spans(page["h1"]))
+    main = ('<main id="main">\n<section class="pg guide"><div class="wrap"><div class="kicker">%s</div><h1>%s</h1>' % (label("kicker"), spans(page["h1"]))
             + block(slug, page["code"], page["amount"], page["days"])
             + section("more", links(slug))
             + "</div></section>\n</main>")
     final = re.search(r'<section class="final">.*?</section>', template, flags=re.S).group(0)
     main = main.replace("</main>", final + "\n</main>")
-    out = re.sub(r'<main id="main">.*</main>', lambda _: main, template, flags=re.S)
-    return out
+    template = template.replace(' aria-current="page"', "")
+    return re.sub(r'<main id="main">.*</main>', lambda _: main, template, flags=re.S)
 
 
 def guide(template):
     inner = block(GUIDE, "usd", 100, 30) + section("more", links(GUIDE)) + section("embed", snippet())
     head = '<h1>%s</h1>' % spans(GUIDE_H1)
+    template = re.sub(r"<!--card:.*?-->", "", template)
     template = re.sub(r'<div class="kicker">.*?</div>', lambda _: '<div class="kicker">%s</div>' % label("kicker"), template, count=1, flags=re.S)
     return re.sub(r"<h1>.*?</h1>", lambda _: head + inner, template, count=1, flags=re.S)
 

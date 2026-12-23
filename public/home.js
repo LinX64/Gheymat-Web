@@ -1,0 +1,852 @@
+(function () {
+  'use strict';
+  var store = document.getElementById('homeData');
+  if (!store) return;
+  var root = document.documentElement;
+  var body = document.body;
+  var LANGS = ['en', 'fa', 'de', 'tr'];
+  var LOCALES = ['en-US', 'fa-IR', 'de-DE', 'tr-TR'];
+  var L = Math.max(0, LANGS.indexOf(root.lang));
+  var fa = L === 1;
+  var PRO = (L ? '/' + root.lang : '') + '/pro';
+  var locale = LOCALES[L];
+  var DAY = 864e5;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var ICONS = {
+    "prices": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M4 3a1 1 0 0 1 1 1v14h15a1 1 0 0 1 0 2H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M7 16v-3l4-5 3 3 5-6v11z\"/></svg>",
+    "markets": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><rect x=\"3\" y=\"11\" width=\"5\" height=\"10\" rx=\"1.5\"/><rect x=\"9.5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1.5\"/><rect x=\"16\" y=\"8\" width=\"5\" height=\"13\" rx=\"1.5\"/></svg>",
+    "insights": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z\"/></svg>",
+    "convert": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M15 3l6 5-6 5v-3H4V6h11z\"/><path d=\"M9 11l-6 5 6 5v-3h11v-4H9z\"/></svg>",
+    "sig": "<svg width=\"19\" height=\"12\" viewBox=\"0 0 19 12\" fill=\"currentColor\"><rect x=\"0\" y=\"8\" width=\"3.4\" height=\"4\" rx=\"1\"></rect><rect x=\"5.2\" y=\"5.5\" width=\"3.4\" height=\"6.5\" rx=\"1\"></rect><rect x=\"10.4\" y=\"2.8\" width=\"3.4\" height=\"9.2\" rx=\"1\"></rect><rect x=\"15.6\" y=\"0\" width=\"3.4\" height=\"12\" rx=\"1\"></rect></svg>",
+    "wifi": "<svg width=\"17\" height=\"12\" viewBox=\"0 0 17 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M1.5 4.2a10 10 0 0 1 14 0\"></path><path d=\"M4 7a6.5 6.5 0 0 1 9 0\"></path><circle cx=\"8.5\" cy=\"10\" r=\"1\" fill=\"currentColor\"></circle></svg>",
+    "batt": "<svg width=\"27\" height=\"13\" viewBox=\"0 0 27 13\"><rect x=\"0.5\" y=\"0.5\" width=\"23\" height=\"12\" rx=\"3.5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".4\"></rect><rect x=\"2\" y=\"2\" width=\"20\" height=\"9\" rx=\"2.2\" fill=\"currentColor\"></rect><path d=\"M25 4.5v4a2 2 0 0 0 0-4z\" fill=\"currentColor\" fill-opacity=\".4\"></path></svg>",
+    "bell": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/></svg>",
+    "ask": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/></svg>",
+    "gold": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h12l4 6-10 13L2 9zM11 3 8 9l4 13 4-13-3-6M2 9h20\"/></svg>",
+    "pulse": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>",
+    "close": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>",
+    "user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M5 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1\"/></svg>",
+    "find": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/></svg>",
+    "drop": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m7 10 5 5 5-5\"/></svg>",
+    "next": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 5 7 7-7 7\"/></svg>",
+    "verdict": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8.5 12 2.5 2.5 4.5-5\"/></svg>",
+    "recap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",
+    "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>",
+    "back": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 5-7 7 7 7\"/></svg>",
+    "settings": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2\"/></svg>"
+  };
+  var MAP = "M98 2h0M102 2h0M106 2h0M110 2h0M114 2h0M118 2h0M122 2h0M126 2h0M130 2h0M134 2h0M138 2h0M102 6h0M106 6h0M110 6h0M114 6h0M118 6h0M122 6h0M126 6h0M130 6h0M134 6h0M138 6h0M234 6h0M238 6h0M242 6h0M246 6h0M250 6h0M254 6h0M258 6h0M262 6h0M266 6h0M270 6h0M274 6h0M278 6h0M14 10h0M18 10h0M22 10h0M110 10h0M114 10h0M118 10h0M122 10h0M126 10h0M130 10h0M134 10h0M138 10h0M182 10h0M186 10h0M6 14h0M10 14h0M14 14h0M18 14h0M22 14h0M26 14h0M110 14h0M114 14h0M118 14h0M122 14h0M126 14h0M130 14h0M174 14h0M178 14h0M182 14h0M186 14h0M6 18h0M10 18h0M14 18h0M18 18h0M22 18h0M26 18h0M110 18h0M114 18h0M118 18h0M122 18h0M166 18h0M170 18h0M174 18h0M178 18h0M182 18h0M186 18h0M170 22h0M174 22h0M178 22h0M182 22h0M186 22h0M170 26h0M174 26h0M178 26h0M182 26h0M186 26h0M178 30h0M182 30h0M186 30h0M190 30h0M194 30h0M198 30h0M202 30h0M206 30h0M210 30h0M214 30h0M218 30h0M222 30h0M226 30h0M230 30h0M234 30h0M238 30h0M242 30h0M246 30h0M250 30h0M254 30h0M258 30h0M262 30h0M266 30h0M270 30h0M274 30h0M278 30h0M282 30h0M286 30h0M290 30h0M98 34h0M102 34h0M178 34h0M182 34h0M186 34h0M190 34h0M194 34h0M198 34h0M202 34h0M206 34h0M210 34h0M214 34h0M218 34h0M222 34h0M226 34h0M230 34h0M286 34h0M178 38h0M182 38h0M186 38h0M190 38h0M194 38h0M198 38h0M202 38h0M206 38h0M210 38h0M214 38h0M218 38h0M222 38h0M226 38h0M230 38h0M286 38h0M182 42h0M206 42h0M210 42h0M214 42h0M218 42h0M222 42h0M226 42h0M230 42h0M290 42h0M158 46h0M162 46h0M166 46h0M194 46h0M198 46h0M222 46h0M226 46h0M230 46h0M286 46h0M290 46h0M154 50h0M158 50h0M162 50h0M166 50h0M170 50h0M174 50h0M178 50h0M194 50h0M198 50h0M222 50h0M226 50h0M230 50h0M150 54h0M154 54h0M158 54h0M162 54h0M166 54h0M170 54h0M174 54h0M178 54h0M182 54h0M186 54h0M190 54h0M194 54h0M198 54h0M222 54h0M226 54h0M230 54h0M62 58h0M66 58h0M150 58h0M154 58h0M158 58h0M162 58h0M166 58h0M170 58h0M174 58h0M178 58h0M182 58h0M186 58h0M190 58h0M198 58h0M202 58h0M206 58h0M222 58h0M66 62h0M70 62h0M78 62h0M146 62h0M150 62h0M154 62h0M158 62h0M162 62h0M166 62h0M170 62h0M174 62h0M178 62h0M182 62h0M186 62h0M190 62h0M194 62h0M198 62h0M202 62h0M206 62h0M210 62h0M70 66h0M74 66h0M78 66h0M146 66h0M150 66h0M154 66h0M158 66h0M162 66h0M166 66h0M170 66h0M174 66h0M178 66h0M182 66h0M186 66h0M190 66h0M194 66h0M202 66h0M206 66h0M250 66h0M254 66h0M258 66h0M262 66h0M78 70h0M146 70h0M150 70h0M154 70h0M158 70h0M162 70h0M166 70h0M170 70h0M174 70h0M178 70h0M182 70h0M186 70h0M190 70h0M194 70h0M198 70h0M250 70h0M254 70h0M258 70h0M90 74h0M94 74h0M98 74h0M102 74h0M150 74h0M154 74h0M158 74h0M162 74h0M166 74h0M170 74h0M174 74h0M178 74h0M182 74h0M186 74h0M190 74h0M194 74h0M198 74h0M202 74h0M90 78h0M94 78h0M98 78h0M102 78h0M106 78h0M154 78h0M158 78h0M162 78h0M166 78h0M170 78h0M174 78h0M178 78h0M182 78h0M186 78h0M190 78h0M194 78h0M198 78h0M202 78h0M90 82h0M170 82h0M174 82h0M178 82h0M182 82h0M186 82h0M190 82h0M194 82h0M198 82h0M86 86h0M90 86h0M174 86h0M178 86h0M182 86h0M186 86h0M190 86h0M194 86h0M198 86h0M86 90h0M90 90h0M174 90h0M178 90h0M182 90h0M186 90h0M190 90h0M194 90h0M198 90h0M90 94h0M174 94h0M178 94h0M182 94h0M186 94h0M190 94h0M194 94h0M174 98h0M178 98h0M182 98h0M186 98h0M190 98h0M194 98h0M174 102h0M178 102h0M182 102h0M186 102h0M190 102h0M194 102h0M174 106h0M178 106h0M182 106h0M186 106h0M190 106h0M194 106h0M178 110h0M182 110h0M186 110h0M190 110h0M178 114h0M182 114h0M186 114h0M94 118h0M98 118h0M102 118h0M106 118h0M110 118h0M178 118h0M182 118h0M94 122h0M98 122h0M102 122h0M106 122h0M94 126h0M98 126h0M94 130h0M98 130h0M94 134h0M98 134h0M202 46h0M206 46h0M210 46h0M214 46h0M218 46h0M202 50h0M206 50h0M210 50h0M214 50h0M218 50h0M202 54h0M206 54h0M210 54h0M214 54h0M218 54h0M34 10h0M38 10h0M42 10h0M46 10h0M50 10h0M54 10h0M58 10h0M62 10h0M66 10h0M70 10h0M74 10h0M78 10h0M82 10h0M106 10h0M30 14h0M34 14h0M38 14h0M42 14h0M46 14h0M50 14h0M54 14h0M58 14h0M62 14h0M66 14h0M70 14h0M74 14h0M78 14h0M82 14h0M86 14h0M90 14h0M30 18h0M34 18h0M38 18h0M42 18h0M46 18h0M50 18h0M54 18h0M58 18h0M62 18h0M66 18h0M70 18h0M74 18h0M78 18h0M82 18h0M86 18h0M90 18h0M94 18h0M98 18h0M30 22h0M34 22h0M38 22h0M42 22h0M46 22h0M50 22h0M54 22h0M58 22h0M62 22h0M66 22h0M70 22h0M74 22h0M78 22h0M82 22h0M86 22h0M90 22h0M94 22h0M98 22h0M102 22h0M38 26h0M42 26h0M46 26h0M50 26h0M54 26h0M58 26h0M62 26h0M66 26h0M70 26h0M74 26h0M78 26h0M82 26h0M86 26h0M90 26h0M94 26h0M98 26h0M102 26h0M106 26h0M42 30h0M46 30h0M50 30h0M54 30h0M58 30h0M62 30h0M66 30h0M70 30h0M74 30h0M78 30h0M82 30h0M86 30h0M90 30h0M94 30h0M98 30h0M102 30h0M106 30h0M166 30h0M170 30h0M174 30h0M46 34h0M50 34h0M54 34h0M58 34h0M62 34h0M66 34h0M70 34h0M74 34h0M78 34h0M82 34h0M86 34h0M90 34h0M94 34h0M158 34h0M162 34h0M166 34h0M170 34h0M174 34h0M234 34h0M238 34h0M242 34h0M246 34h0M250 34h0M254 34h0M258 34h0M262 34h0M266 34h0M270 34h0M274 34h0M278 34h0M282 34h0M46 38h0M50 38h0M54 38h0M58 38h0M62 38h0M66 38h0M70 38h0M74 38h0M78 38h0M82 38h0M86 38h0M90 38h0M94 38h0M158 38h0M162 38h0M166 38h0M234 38h0M238 38h0M242 38h0M246 38h0M250 38h0M254 38h0M258 38h0M262 38h0M266 38h0M270 38h0M274 38h0M278 38h0M282 38h0M46 42h0M50 42h0M54 42h0M58 42h0M62 42h0M66 42h0M70 42h0M74 42h0M78 42h0M82 42h0M86 42h0M90 42h0M154 42h0M158 42h0M174 42h0M234 42h0M238 42h0M242 42h0M246 42h0M250 42h0M254 42h0M258 42h0M262 42h0M266 42h0M270 42h0M278 42h0M50 46h0M54 46h0M58 46h0M62 46h0M66 46h0M70 46h0M74 46h0M78 46h0M82 46h0M86 46h0M90 46h0M234 46h0M238 46h0M242 46h0M246 46h0M250 46h0M254 46h0M258 46h0M262 46h0M266 46h0M270 46h0M278 46h0M54 50h0M58 50h0M62 50h0M66 50h0M70 50h0M74 50h0M78 50h0M82 50h0M86 50h0M234 50h0M238 50h0M242 50h0M246 50h0M250 50h0M254 50h0M258 50h0M262 50h0M266 50h0M270 50h0M58 54h0M62 54h0M66 54h0M70 54h0M74 54h0M234 54h0M238 54h0M242 54h0M246 54h0M250 54h0M254 54h0M258 54h0M262 54h0M266 54h0M270 54h0M210 58h0M226 58h0M230 58h0M234 58h0M238 58h0M242 58h0M246 58h0M250 58h0M254 58h0M258 58h0M262 58h0M266 58h0M270 58h0M226 62h0M230 62h0M234 62h0M238 62h0M246 62h0M250 62h0M254 62h0M258 62h0M262 62h0M230 66h0M234 66h0M234 70h0M218 10h0M222 10h0M226 10h0M230 10h0M234 10h0M238 10h0M242 10h0M246 10h0M250 10h0M254 10h0M258 10h0M262 10h0M266 10h0M270 10h0M274 10h0M278 10h0M282 10h0M286 10h0M290 10h0M294 10h0M298 10h0M302 10h0M306 10h0M310 10h0M314 10h0M190 14h0M194 14h0M198 14h0M202 14h0M206 14h0M210 14h0M214 14h0M218 14h0M222 14h0M226 14h0M230 14h0M234 14h0M238 14h0M242 14h0M246 14h0M250 14h0M254 14h0M258 14h0M262 14h0M266 14h0M270 14h0M274 14h0M278 14h0M282 14h0M286 14h0M290 14h0M294 14h0M298 14h0M302 14h0M306 14h0M310 14h0M314 14h0M318 14h0M322 14h0M326 14h0M190 18h0M194 18h0M198 18h0M202 18h0M206 18h0M210 18h0M214 18h0M218 18h0M222 18h0M226 18h0M230 18h0M234 18h0M238 18h0M242 18h0M246 18h0M250 18h0M254 18h0M258 18h0M262 18h0M266 18h0M270 18h0M274 18h0M278 18h0M282 18h0M286 18h0M290 18h0M294 18h0M298 18h0M302 18h0M306 18h0M310 18h0M314 18h0M318 18h0M190 22h0M194 22h0M198 22h0M202 22h0M206 22h0M210 22h0M214 22h0M218 22h0M222 22h0M226 22h0M230 22h0M234 22h0M238 22h0M242 22h0M246 22h0M250 22h0M254 22h0M258 22h0M262 22h0M266 22h0M270 22h0M274 22h0M278 22h0M282 22h0M286 22h0M290 22h0M294 22h0M298 22h0M302 22h0M306 22h0M310 22h0M158 26h0M190 26h0M194 26h0M198 26h0M202 26h0M206 26h0M210 26h0M214 26h0M218 26h0M222 26h0M226 26h0M230 26h0M234 26h0M238 26h0M242 26h0M246 26h0M250 26h0M254 26h0M258 26h0M262 26h0M266 26h0M270 26h0M274 26h0M278 26h0M282 26h0M286 26h0M290 26h0M294 26h0M298 26h0M158 30h0M186 42h0M190 42h0M194 42h0M198 42h0M202 42h0M94 82h0M98 82h0M102 82h0M106 82h0M110 82h0M94 86h0M98 86h0M102 86h0M106 86h0M110 86h0M114 86h0M118 86h0M94 90h0M98 90h0M102 90h0M106 90h0M110 90h0M114 90h0M118 90h0M122 90h0M126 90h0M94 94h0M98 94h0M102 94h0M106 94h0M110 94h0M114 94h0M118 94h0M122 94h0M94 98h0M98 98h0M102 98h0M106 98h0M110 98h0M114 98h0M118 98h0M122 98h0M282 98h0M286 98h0M290 98h0M98 102h0M102 102h0M106 102h0M110 102h0M114 102h0M118 102h0M278 102h0M282 102h0M286 102h0M290 102h0M294 102h0M98 106h0M102 106h0M106 106h0M110 106h0M114 106h0M118 106h0M270 106h0M274 106h0M278 106h0M282 106h0M286 106h0M290 106h0M294 106h0M298 106h0M94 110h0M98 110h0M102 110h0M106 110h0M110 110h0M114 110h0M270 110h0M274 110h0M278 110h0M282 110h0M286 110h0M290 110h0M294 110h0M298 110h0M302 110h0M94 114h0M98 114h0M102 114h0M106 114h0M110 114h0M270 114h0M274 114h0M278 114h0M282 114h0M286 114h0M290 114h0M294 114h0M298 114h0M302 114h0M270 118h0M286 118h0M290 118h0M294 118h0M298 118h0M294 122h0M298 122h0";
+  var REGIONS = [['usd', 28, 92, 34, 54], ['eur', 148, 180, 30, 50], ['gbp', 138, 148, 24, 36], ['try', 180, 198, 40, 50], ['aed', 202, 212, 58, 66]];
+  var ROWS = {
+    "usd": ["currencies", "USD", "us", ["US dollar", "دلار آمریکا", "US-Dollar", "ABD doları"]],
+    "eur": ["currencies", "EUR", "eu", ["Euro", "یورو", "Euro", "Euro"]],
+    "aed": ["currencies", "AED", "ae", ["UAE dirham", "درهم امارات", "VAE-Dirham", "BAE dirhemi"]],
+    "gbp": ["currencies", "GBP", "gb", ["British pound", "پوند انگلیس", "Britisches Pfund", "İngiliz sterlini"]],
+    "try": ["currencies", "TRY", "tr", ["Turkish lira", "لیر ترکیه", "Türkische Lira", "Türk lirası"]],
+    "gram": ["gold", "18K", null, ["Gold 18k", "طلای ۱۸ عیار", "Gold 18 Karat", "18 ayar altın"]],
+    "emami": ["coins", "EMAMI", null, ["Emami coin", "سکه امامی", "Emami-Münze", "Emami sikkesi"]],
+    "btc": ["crypto", "BTC", null, ["Bitcoin", "بیت‌کوین", "Bitcoin", "Bitcoin"]],
+    "eth": ["crypto", "ETH", null, ["Ethereum", "اتریوم", "Ethereum", "Ethereum"]]
+  };
+  var CATS = [["currencies", ["Currencies", "ارزها", "Währungen", "Dövizler"]], ["gold", ["Gold", "طلا", "Gold", "Altın"]], ["coins", ["Coins", "سکه", "Münzen", "Sikkeler"]], ["crypto", ["Crypto", "رمزارز", "Krypto", "Kripto"]]];
+  var GLYPHS = { btc: '₿', eth: 'Ξ' };
+  var AMOUNTS = { currencies: [100, 200, 500, 1000, 2000, 5000], gold: [1, 5, 10, 50, 100, 500], coins: [1, 2, 5, 10, 25, 50], crypto: [0.01, 0.1, 0.5, 1, 5, 10] };
+  var PERIODS = { '1W': 7, '1M': 30, '3M': 90, '1Y': 365 };
+  var SPANS = { '1W': 'w1', '1M': 'm1', '3M': 'm3', '1Y': 'y1' };
+  var T = {
+    "ai": ["AI", "هوش مصنوعی", "KI", "YZ"],
+    "pro": ["Pro", "پرو", "Pro", "Pro"],
+    "ask": ["Ask", "بپرس", "Fragen", "Sor"],
+    "toman": ["toman", "تومان", "Toman", "toman"],
+    "1W": ["1W", "۱ هفته", "1W", "1H"],
+    "1M": ["1M", "۱ ماه", "1M", "1A"],
+    "3M": ["3M", "۳ ماه", "3M", "3A"],
+    "1Y": ["1Y", "۱ سال", "1J", "1Y"],
+    "w1": ["this week", "این هفته", "diese Woche", "bu hafta"],
+    "m1": ["this month", "این ماه", "diesen Monat", "bu ay"],
+    "m3": ["past 3 months", "۳ ماه اخیر", "3 Monate", "3 ay"],
+    "y1": ["past year", "یک سال اخیر", "1 Jahr", "1 yıl"],
+    "high": ["High", "بالاترین", "Hoch", "En yüksek"],
+    "low": ["Low", "پایین‌ترین", "Tief", "En düşük"],
+    "example": ["Example data", "قیمت نمونه", "Beispieldaten", "Örnek veri"],
+    "fav": ["Favourites", "علاقه‌مندی‌ها", "Favoriten", "Favoriler"],
+    "brief": ["Today's AI brief", "خلاصهٔ هوشمند امروز", "Heutiger KI-Überblick", "Bugünün AI özeti"],
+    "map": ["Market map", "نقشهٔ بازار", "Marktkarte", "Piyasa haritası"],
+    "gainers": ["Gainers", "بیشترین رشد", "Gewinner", "Yükselenler"],
+    "losers": ["Losers", "بیشترین افت", "Verlierer", "Düşenler"],
+    "verdict": ["Verdict", "نتیجه", "Check", "Sonuç"],
+    "recap": ["Recap", "خلاصه", "Rückblick", "Haftalık"],
+    "youralerts": ["Your alerts", "هشدارهای من", "Deine Warnungen", "Uyarılarınız"],
+    "active1": ["active alert", "هشدار فعال", "aktive Warnung", "etkin uyarı"],
+    "active": ["active alerts", "هشدار فعال", "aktive Warnungen", "etkin uyarı"],
+    "tehran": ["Tehran", "تهران", "Teheran", "Tahran"],
+    "paused": ["Paused", "متوقف", "Pausiert", "Duraklatıldı"],
+    "pergram": ["Per gram", "هر گرم", "Pro Gramm", "Gram başına"],
+    "goldcoin": ["Gold coin", "سکهٔ طلا", "Goldmünze", "Altın sikke"],
+    "titleabove": ["{name} above {price}", "{name} بالاتر از {price}", "{name} über {price}", "{name}, {price} üstünde"],
+    "titlebelow": ["{name} below {price}", "{name} پایین‌تر از {price}", "{name} unter {price}", "{name}, {price} altında"],
+    "switch": ["Next price", "قیمت بعدی", "Nächster Preis", "Sonraki fiyat"],
+    "search": ["Search markets", "جستجوی بازارها", "Märkte suchen", "Piyasalarda ara"],
+    "world": ["Today around the world", "امروز در جهان", "Heute rund um die Welt", "Bugün dünyada"],
+    "up": ["up", "صعودی", "im Plus", "yükselen"],
+    "down": ["down", "نزولی", "im Minus", "düşen"],
+    "mover": ["Top mover", "بیشترین تغییر", "Top-Bewegung", "En çok oynayan"],
+    "all": ["All", "همه", "Alle", "Tümü"],
+    "insights": ["Insights", "بینش‌ها", "Insights", "Analizler"],
+    "movers": ["Movers", "پرتحرک‌ها", "Bewegungen", "Hareketliler"],
+    "tabtoday": ["Today", "امروز", "Heute", "Bugün"],
+    "tabweek": ["This week", "این هفته", "Diese Woche", "Bu hafta"],
+    "news": ["News moving prices", "خبرهای مهم بازار", "Nachrichten, die Preise bewegen", "Fiyatları oynatan haberler"],
+    "nextweek": ["Next week", "هفتهٔ آینده", "Nächste Woche", "Gelecek hafta"],
+    "convert": ["Convert", "تبدیل", "Umrechner", "Çevirici"],
+    "swap": ["Swap", "جابه‌جا کردن", "Tauschen", "Yer değiştir"],
+    "tomanname": ["Toman", "تومان", "Toman", "Toman"],
+    "prices": ["Prices", "قیمت‌ها", "Preise", "Fiyatlar"],
+    "markets": ["Markets", "بازارها", "Märkte", "Piyasalar"],
+    "headu": ["Dollar is up today", "دلار امروز گران‌تر شد", "Der Dollar steigt heute", "Dolar bugün yükselişte"],
+    "headd": ["Dollar is down today", "دلار امروز ارزان‌تر شد", "Der Dollar fällt heute", "Dolar bugün düşüşte"],
+    "headz": ["Dollar is steady today", "دلار امروز تغییر چندانی نداشت", "Der Dollar ist heute stabil", "Dolar bugün sabit"],
+    "brand": ["Gheymat", "قیمت", "Gheymat", "Gheymat"],
+    "settings": ["Settings", "تنظیمات", "Einstellungen", "Ayarlar"],
+    "dollars": ["US dollars", "دلار آمریکا", "US-Dollar", "ABD doları"],
+    "asof": ["As of {time}", "به‌روزرسانی: {time}", "Stand: {time}", "Güncelleme: {time}"],
+    "alerts": ["Alerts", "هشدارها", "Warnungen", "Uyarılar"],
+    "newalert": ["New alert", "هشدار جدید", "Neue Warnung", "Yeni uyarı"],
+    "savealert": ["Save alert", "ذخیرهٔ هشدار", "Warnung speichern", "Uyarıyı kaydet"],
+    "close": ["Close", "بستن", "Schließen", "Kapat"],
+    "back": ["Back", "برگشت", "Zurück", "Geri"],
+    "amount": ["Amount", "مقدار", "Betrag", "Tutar"],
+    "target": ["Target price", "قیمت هدف", "Zielpreis", "Hedef fiyat"],
+    "nothing": ["Nothing found", "چیزی پیدا نشد", "Nichts gefunden", "Sonuç yok"],
+    "reached": ["Reached", "به هدف رسید", "Erreicht", "Ulaşıldı"],
+    "above": ["above {price}", "بالاتر از {price}", "über {price}", "{price} üstü"],
+    "below": ["below {price}", "پایین‌تر از {price}", "unter {price}", "{price} altı"],
+    "away": ["{pct} away", "{pct} تا هدف", "noch {pct}", "{pct} kaldı"],
+    "over": ["{pct} above the price now", "{pct} بالاتر از قیمت فعلی", "{pct} über dem aktuellen Preis", "şu anki fiyatın {pct} üstünde"],
+    "under": ["{pct} below the price now", "{pct} پایین‌تر از قیمت فعلی", "{pct} unter dem aktuellen Preis", "şu anki fiyatın {pct} altında"],
+    "moved1u": ["{name} is up {pct} today.", "{name} امروز {pct} گران‌تر شده.", "{name}: heute {pct} im Plus.", "{name} bugün {pct} yükseldi."],
+    "moved1d": ["{name} is down {pct} today.", "{name} امروز {pct} ارزان‌تر شده.", "{name}: heute {pct} im Minus.", "{name} bugün {pct} düştü."],
+    "moved1z": ["{name} is steady today.", "{name} امروز تغییری نکرده.", "{name}: heute unverändert.", "{name} bugün değişmedi."],
+    "moved7u": ["{name} is up {pct} in 7 days.", "{name} در ۷ روز گذشته {pct} گران‌تر شده.", "{name}: in 7 Tagen {pct} im Plus.", "{name} 7 günde {pct} yükseldi."],
+    "moved7d": ["{name} is down {pct} in 7 days.", "{name} در ۷ روز گذشته {pct} ارزان‌تر شده.", "{name}: in 7 Tagen {pct} im Minus.", "{name} 7 günde {pct} düştü."],
+    "moved7z": ["{name} is steady over 7 days.", "{name} در ۷ روز گذشته تغییری نکرده.", "{name}: seit 7 Tagen unverändert.", "{name} 7 günde değişmedi."],
+    "moved30u": ["{name} is up {pct} in 30 days.", "{name} در ۳۰ روز گذشته {pct} گران‌تر شده.", "{name}: in 30 Tagen {pct} im Plus.", "{name} 30 günde {pct} yükseldi."],
+    "moved30d": ["{name} is down {pct} in 30 days.", "{name} در ۳۰ روز گذشته {pct} ارزان‌تر شده.", "{name}: in 30 Tagen {pct} im Minus.", "{name} 30 günde {pct} düştü."],
+    "moved30z": ["{name} is steady over 30 days.", "{name} در ۳۰ روز گذشته تغییری نکرده.", "{name}: seit 30 Tagen unverändert.", "{name} 30 günde değişmedi."],
+    "q1": ["How did gold do today?", "طلا امروز گران شد یا ارزان؟", "Wie lief Gold heute?", "Altın bugün nasıldı?"],
+    "q2": ["How much is 100 euros?", "۱۰۰ یورو چند تومان است؟", "Wie viel sind 100 Euro?", "100 euro ne kadar?"],
+    "q3": ["How has the dollar moved this month?", "دلار این ماه چقدر تغییر کرده؟", "Wie lief der Dollar diesen Monat?", "Dolar bu ay nasıl değişti?"],
+    "a1": ["One gram is {price} toman.", "هر گرم الان {price} تومان است.", "Ein Gramm kostet {price} Toman.", "Bir gram {price} toman."],
+    "a2": ["{price} toman at the latest rate.", "با قیمت فعلی، {price} تومان می‌شود.", "{price} Toman zum letzten Kurs.", "Son kurla {price} toman."],
+    "a3": ["It is now {price} toman.", "الان {price} تومان است.", "Jetzt {price} Toman.", "Şu an {price} toman."]
+  };
+
+  var $ = function (q, el) { return (el || document).querySelector(q); };
+  var $$ = function (q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); };
+  var t = function (k) { return T[k][L]; };
+  var say = function (k, values) { return t(k).replace(/\{(\w+)\}/g, function (_, name) { return values[name]; }); };
+  var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  var mix = function (a, b, k) { return a + (b - a) * k; };
+  var ease = function (x, a, b) { var k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+  var plain = [0, 2, 6].reduce(function (all, d) { all[d] = new Intl.NumberFormat(locale, { maximumFractionDigits: d }); return all; }, {});
+  var share = new Intl.NumberFormat(locale, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var num = function (v, d) { return plain[d || 0].format(v); };
+  var pct = function (v) { return share.format(Math.abs(v) / 100); };
+  var date = function (o) { return new Intl.DateTimeFormat(fa ? 'fa-IR' : L ? locale : 'en-GB', o); };
+  var dayLong = date({ day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  var dayShort = date({ day: 'numeric', month: 'short', timeZone: 'UTC' });
+  var month = date({ month: 'short', year: 'numeric', timeZone: 'UTC' });
+  var stampFormat = date({ day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tehran' });
+  var clock = date({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tehran' });
+
+  var data = JSON.parse(store.textContent);
+  var history = {};
+  Object.keys(data.history).forEach(function (c) {
+    var values = data.history[c], last = Date.parse(data.last);
+    history[c] = values.map(function (v, i) { return [last - (values.length - 1 - i) * DAY, v]; });
+  });
+  var codes = Object.keys(ROWS).filter(function (c) { return data.rates[c] && history[c] && history[c].length > 1; });
+  var listeners = [];
+  var changed = {};
+
+  function today() { return Math.floor((Date.parse(data.updatedAt) + 126e5) / DAY) * DAY; }
+  function price(c) { return data.rates[c]; }
+  function toman(c) { return c === 'btc' ? price(c) * price('usd') : price(c); }
+  function change(c, days) {
+    var since = today() - ((days || 1) - 1) * DAY;
+    var past = history[c].filter(function (p) { return p[0] < since; });
+    var base = (past.length ? past[past.length - 1] : history[c][0])[1];
+    return (price(c) - base) / base * 100;
+  }
+  function series(c, days) {
+    var now = today(), since = now - days * DAY;
+    var points = history[c].filter(function (p) { return p[0] >= since && p[0] < now; });
+    return (points.length ? points : history[c].slice(-1)).concat([[now, price(c)]]);
+  }
+  function name(c) { return ROWS[c][3][L]; }
+  var SHORT = { usd: 'دلار', eur: 'یورو', aed: 'درهم', gbp: 'پوند', 'try': 'لیر', gram: 'طلای ۱۸', emami: 'امامی', btc: 'بیت‌کوین', eth: 'اتریوم' };
+  function code(c) { return fa ? SHORT[c] : ROWS[c][1]; }
+  function sub(c) { return !fa ? ROWS[c][1] : c === 'gram' ? 'هر گرم' : c === 'emami' ? 'هر سکه' : ROWS[c][1]; }
+  function fav(c) { return c === 'gram' ? [name(c), t('pergram')] : c === 'emami' ? [name(c), t('goldcoin')] : fa || GLYPHS[c] ? [name(c), ROWS[c][1]] : [ROWS[c][1], name(c)]; }
+  function suffix(c) { return c === 'toman' ? t('toman') : c === 'gram' ? (fa ? 'گرم' : 'g') : c === 'emami' ? '' : code(c); }
+  function amount(c) { return (c === 'btc' ? '$' : '') + num(price(c)); }
+  function live(c) { return changed[c] ? '<span class="p-flash">' + amount(c) + '</span>' : amount(c); }
+  function unit(c) { return t(c === 'btc' ? 'dollars' : 'toman'); }
+  function way(v) { var r = Math.round(v * 10); return r < 0 ? 'd' : r > 0 ? 'u' : 'z'; }
+  function delta(v) { var k = way(v); return '<i class="p-d ' + k + '"><bdi>' + { d: '▼', u: '▲', z: '•' }[k] + ' ' + pct(v) + '</bdi></i>'; }
+  function flag(f) { return '<img class="p-fl" src="' + data.flags[f] + '" alt="" width="128" height="128">'; }
+  function icon(c) { return ROWS[c][2] ? flag(ROWS[c][2]) : '<span class="p-fl p-tile">' + (GLYPHS[c] || ICONS.gold) + '</span>'; }
+  function stamp() { return data.example ? t('example') : say('asof', { time: stampFormat.format(new Date(data.updatedAt)) }); }
+  function age() { return '<p class="p-age">' + ICONS.pulse + stamp() + '</p>'; }
+  function brief() { return data.example ? t('example') : (Date.now() - Date.parse(data.updatedAt) < DAY ? clock : stampFormat).format(new Date(data.updatedAt)); }
+  function step(v) { return Math.pow(10, Math.max(0, Math.floor(Math.log(v) / Math.LN10) - 2)); }
+  function near(c, k) { var s = step(price(c)); return Math.round(price(c) * k / s) * s; }
+  function moved(c, days) { return say('moved' + days + way(change(c, days)), { name: name(c), pct: '<bdi>' + pct(change(c, days)) + '</bdi>' }); }
+  function pressed(el, on) { el.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  function digits(text) {
+    var s = text.replace(/[۰-۹٠-٩]/g, function (c) { return c.charCodeAt(0) & 15; }).replace(/٬/g, '').replace(/٫/g, '.');
+    s = L > 1 ? s.replace(/\./g, '').replace(/,/g, '.') : s.replace(/,/g, '');
+    return Math.min(1e12, Number(s.replace(/[^\d.]/g, '')) || 0);
+  }
+  function halfTyped(text) { return (L > 1 ? /,\d{0,2}$/ : /[.٫][\d۰-۹]{0,2}$/).test(text); }
+  function scale(points, w, h, top, bottom) {
+    var values = points.map(function (p) { return p[1]; }), lo = Math.min.apply(0, values), hi = Math.max.apply(0, values), n = values.length;
+    var xy = values.map(function (v, i) { return [i / (n - 1) * w, hi === lo ? (top + h - bottom) / 2 : h - bottom - (v - lo) / (hi - lo) * (h - top - bottom)]; });
+    return { lo: lo, hi: hi, xy: xy, down: values[n - 1] < values[0], first: values[0], last: values[n - 1], line: 'M' + xy.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') };
+  }
+  function spark(c, days, area) {
+    var s = scale(series(c, days), 300, 70, 5, 5);
+    return '<svg class="h-spark ' + (s.down ? 'd' : 'u') + '" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">' + (area ? '<path class="f" d="' + s.line + 'V70H0Z"/>' : '') + '<path d="' + s.line + '"/></svg>';
+  }
+  function worldMap(selected) {
+    var groups = {};
+    MAP.split('M').slice(1).forEach(function (s) {
+      var at = s.split('h')[0].split(' ').map(Number);
+      var hit = REGIONS.filter(function (r) { return codes.indexOf(r[0]) >= 0 && at[0] >= r[1] && at[0] <= r[2] && at[1] >= r[3] && at[1] <= r[4]; })[0];
+      var k = hit ? hit[0] : '';
+      groups[k] = (groups[k] || '') + 'M' + s;
+    });
+    return Object.keys(groups).map(function (k) { return '<path class="m-' + (k ? way(change(k)) : 'n') + (k && k === selected ? ' sel' : '') + '" d="' + groups[k] + '"/>'; }).join('');
+  }
+  function emit(source) { listeners.forEach(function (f) { f(source); }); }
+
+  var alerts = [['usd', 1.018, true], ['gram', 1.014, true], ['emami', 1.015, true], ['eur', 0.984, false]].filter(function (a) { return codes.indexOf(a[0]) >= 0; }).map(function (a) {
+    return { c: a[0], x: near(a[0], a[1]), on: a[2], up: a[1] > 1 };
+  });
+  function rule(a) { return say(a.up ? 'above' : 'below', { price: num(a.x) }); }
+  function distance(a) {
+    var d = (a.x - price(a.c)) / price(a.c) * 100;
+    return (a.up ? d <= 0 : d >= 0) ? '<span class="p-hit">' + t('reached') + '</span>' : amount(a.c) + ' · ' + say('away', { pct: '<bdi>' + pct(d) + '</bdi>' });
+  }
+  function addAlert(c, x) { alerts.push({ c: c, x: x, on: true, up: x > price(c) }); }
+
+  function phone(el) {
+    var start = el.getAttribute('data-start');
+    var S = { view: start, code: 'usd', period: '1Y', cat: '', side: 'u', find: '', range: 1, from: 'usd', to: 'usd', amount: 100, add: false, pick: 'usd', target: null };
+    var caption = $('figcaption', el.parentNode);
+    var points = [], plot = null;
+
+    function row(c, words) {
+      words = Array.isArray(words) ? words : [name(c), sub(c)];
+      return '<button type="button" class="p-row" data-open="' + c + '">' + icon(c) + '<span class="p-nm"><b>' + words[0] + '</b><span>' + words[1] + '</span></span><span class="p-pr"><b>' + live(c) + '</b>' + delta(change(c)) + '</span></button>';
+    }
+    function top(middle, end) { return '<div class="p-top"><span class="p-round p-me" aria-hidden="true">' + ICONS.user + '</span>' + middle + (end || '') + '</div>'; }
+    function ask() { return '<a class="p-ask" href="' + PRO + '">' + ICONS.ask + '<span>' + t('ask') + '</span></a>'; }
+    function heading(k) { return '<b class="p-title">' + t(k) + '</b>'; }
+    function cells(list, days) { return '<div class="p-mv">' + list.map(function (c) { return '<button type="button" data-open="' + c + '">' + icon(c) + '<b>' + code(c) + '</b>' + delta(change(c, days)) + '</button>'; }).join('') + '</div>'; }
+    function segment(key, options) { return '<div class="p-seg">' + options.map(function (o) { return '<button type="button" data-' + key + '="' + o[0] + '" aria-pressed="' + (S[key] === o[0]) + '">' + t(o[1]) + '</button>'; }).join('') + '</div>'; }
+    function movers() {
+      var sign = S.side === 'u' ? 1 : -1;
+      return '<div class="p-card p-movers"><p>' + t('movers') + '</p>' + segment('side', [['u', 'gainers'], ['d', 'losers']]) + cells(codes.filter(function (c) { return way(change(c)) === S.side; }).sort(function (a, b) { return sign * (change(b) - change(a)); }).slice(0, 4)) + '</div>';
+    }
+    function lists() {
+      var q = S.find.toLocaleLowerCase(locale);
+      return (S.cat || q ? '' : movers()) + (CATS.filter(function (cat) { return !S.cat || S.cat === cat[0]; }).map(function (cat) {
+        var found = codes.filter(function (c) { return ROWS[c][0] === cat[0] && (!q || (ROWS[c][1] + ' ' + ROWS[c][3].join(' ')).toLocaleLowerCase(locale).indexOf(q) >= 0); });
+        return found.length ? '<div class="p-card p-list"><p>' + cat[1][L] + '</p>' + found.map(function (c) { return row(c); }).join('') + '</div>' : '';
+      }).join('') || '<p class="p-age">' + t('nothing') + '</p>');
+    }
+
+    var views = {
+      prices: function () {
+        var c = S.code, size = amount(c).length > 9 ? 38 : amount(c).length > 7 ? 46 : 56;
+        return top('<span class="p-grow"></span>', '<button type="button" class="p-round" data-v="alerts" aria-label="' + t('alerts') + '">' + ICONS.bell + '</button>' + ask()) + '<button type="button" class="p-cur" data-next="1" aria-label="' + name(c) + ', ' + t('switch') + '">' + icon(c) + '<span>' + name(c) + '</span>' + ICONS.drop + '</button><div class="p-px"><b style="font-size:calc(' + size + ' * var(--u))">' + live(c) + '</b><span>' + unit(c) + '</span></div><div class="p-line"><span class="p-chip"></span><span class="p-now">' + ICONS.pulse + brief() + '</span></div>'
+          + '<div class="p-chart" dir="ltr" tabindex="0" role="img" aria-label="' + name(c) + '"><svg viewBox="0 0 440 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fill-' + start + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".6"/><stop offset=".93" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="p-grid" d="M0 126H440M0 98H440M0 70H440"/><path class="p-area" fill="url(#fill-' + start + ')"/><path class="p-ln"/><path class="p-cl" hidden/><circle class="p-ring" r="4"/><circle class="p-ring" r="4"/><circle class="p-pulse-dot" r="4"/><circle class="p-dot" r="4"/></svg><span class="p-ext" dir="auto"></span><span class="p-ext" dir="auto"></span><div class="p-tip" hidden></div></div><div class="p-days" dir="ltr"><span></span><span></span><span></span></div>'
+          + '<div class="p-per">' + Object.keys(PERIODS).map(function (k) { return '<button type="button" data-p="' + k + '" aria-pressed="' + (k === S.period) + '">' + t(k) + '</button>'; }).join('') + '</div><div class="p-card p-list p-fav"><p>' + t('fav') + '</p>' + ['usd', 'eur', 'aed', 'gram'].filter(function (x) { return x !== c && codes.indexOf(x) >= 0; }).slice(0, 3).map(function (x) { return row(x, fav(x)); }).join('') + '</div><button type="button" class="p-teaser" data-v="insights">' + ICONS.ask + '<span><b>' + t('brief') + '</b><span>' + t('head' + way(change('usd'))) + '</span></span></button>';
+      },
+      markets: function () {
+        var up = codes.filter(function (c) { return way(change(c)) === 'u'; }).length, down = codes.filter(function (c) { return way(change(c)) === 'd'; }).length;
+        var best = codes.reduce(function (a, c) { return Math.abs(change(c)) > Math.abs(change(a)) ? c : a; });
+        return top('<label class="p-search">' + ICONS.find + '<span class="sr">' + t('search') + '</span><input type="search" autocomplete="off" placeholder="' + t('search') + '"></label>')
+          + '<div class="p-card p-world"><div class="p-head"><b>' + t('world') + '</b><a href="' + PRO + '">' + t('map') + ICONS.next + '</a></div>' + age() + '<svg class="p-map" viewBox="0 0 330 144" aria-hidden="true">' + worldMap() + '</svg><div class="p-stats"><span class="u"><b>' + num(up) + '</b><span>' + t('up') + '</span></span><span class="d"><b>' + num(down) + '</b><span>' + t('down') + '</span></span><span><b><bdi>' + code(best) + '</bdi> ' + delta(change(best)) + '</b><span>' + t('mover') + '</span></span></div></div>'
+          + '<div class="p-filter">' + [['', T.all]].concat(CATS).map(function (cat) { return '<button type="button" data-cat="' + cat[0] + '" aria-pressed="' + (S.cat === cat[0]) + '">' + cat[1][L] + '</button>'; }).join('') + '</div><div class="p-lists">' + lists() + '</div>';
+      },
+      insights: function () {
+        var most = codes.slice().sort(function (a, b) { return Math.abs(change(b, S.range)) - Math.abs(change(a, S.range)); }).slice(0, 8);
+        return top(heading('insights'), ask()) + '<div class="p-gold"><div class="p-head"><span>' + t('brief') + '</span><em>' + t('ai') + '</em></div><b>' + t('head' + way(change('usd'))) + '</b><div>' + ['gram', 'eur'].filter(function (c) { return codes.indexOf(c) >= 0; }).map(function (c) { return '<span>' + name(c) + ' ' + delta(change(c)) + '</span>'; }).join('') + '</div></div>' + age()
+          + '<div class="p-tools">' + ['verdict', 'recap'].map(function (k) { return '<a href="' + PRO + '"><span class="p-round">' + ICONS[k] + '</span>' + t(k) + '</a>'; }).join('') + '</div>'
+          + '<div class="p-card p-movers"><p>' + t('movers') + '</p>' + segment('range', [[1, 'tabtoday'], [7, 'tabweek']]) + cells(most, S.range) + '</div>'
+          + '<div class="p-card">' + ['news', 'nextweek'].map(function (k) { return '<a class="p-row p-money" href="' + PRO + '"><span>' + t(k) + '</span><i class="p-tag">' + t('pro') + '</i></a>'; }).join('') + '</div>';
+      },
+      convert: function () {
+        var from = S.from, to = from === 'toman' ? S.to : 'toman';
+        var side = function (c) { return '<span class="p-side">' + (c === 'toman' ? flag('ir') : icon(c)) + '<span>' + (c === 'toman' ? t('tomanname') : fa || ROWS[c][0] !== 'currencies' ? name(c) : code(c)) + '</span></span>'; };
+        var pair = S.from === 'toman' ? S.to : S.from;
+        return top(heading('convert'), '<span class="p-round p-none"></span>') + '<div class="p-conv"><label class="p-card p-amt">' + side(from) + '<span class="p-val"><input type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-label="' + t('amount') + '" value="' + num(S.amount, 2) + '"><span>' + suffix(from) + '</span></span></label><button type="button" class="p-swap" data-swap="1" aria-label="' + t('swap') + '">⇅</button><div class="p-card p-amt">' + side(to) + '<span class="p-val"><output dir="ltr"></output><span>' + suffix(to) + '</span></span></div></div><p class="p-age"><bdi>' + num(1) + ' ' + code(pair) + ' = ' + num(toman(pair)) + '</bdi> · ' + ICONS.pulse + brief() + '</p>'
+          + '<div class="p-quick" dir="ltr">' + (from === 'toman' ? [1e6, 1e7, 1e8] : AMOUNTS[ROWS[from][0]]).map(function (v) { return '<button type="button" data-amount="' + v + '" aria-pressed="' + (S.amount === v) + '">' + num(v, 2) + '</button>'; }).join('') + '</div><div class="p-card p-outs">' + codes.filter(function (c) { return c !== from && c !== to; }).slice(0, 5).map(function (c) { return '<button type="button" class="p-row" data-from="' + c + '">' + icon(c) + '<span class="p-nm"><b>' + name(c) + '</b></span><span class="p-pr"><b><span data-out="' + c + '"></span> <small>' + suffix(c) + '</small></b></span></button>'; }).join('') + '</div>';
+      },
+      alerts: function () {
+        var sheet = '';
+        if (S.add) {
+          if (S.target === null) S.target = near(S.pick, 1.02);
+          sheet = '<div class="p-dim"><div class="p-sheet"><div class="p-head"><b>' + t('newalert') + '</b><button type="button" class="p-round" data-cancel="1" aria-label="' + t('close') + '">' + ICONS.close + '</button></div><div class="p-filter">' + ['usd', 'eur', 'aed', 'gram'].filter(function (c) { return codes.indexOf(c) >= 0; }).map(function (c) { return '<button type="button" data-pick="' + c + '" aria-pressed="' + (c === S.pick) + '">' + code(c) + '</button>'; }).join('') + '</div><div class="p-new"><p>' + name(S.pick) + '</p><b>' + num(S.target) + '</b><p class="p-far">' + distance({ c: S.pick, x: S.target, up: S.target > price(S.pick) }) + '</p><input type="range" min="' + near(S.pick, 0.9) + '" max="' + near(S.pick, 1.1) + '" step="' + step(price(S.pick)) + '" value="' + S.target + '" aria-label="' + t('target') + '"></div><button type="button" class="p-go" data-save="1">' + t('savealert') + '</button></div></div>';
+        }
+        var on = alerts.filter(function (a) { return a.on; }).length;
+        return '<div class="p-top"><button type="button" class="p-round p-back" data-v="prices" aria-label="' + t('back') + '">' + ICONS.back + '</button></div><div class="p-count"><b>' + num(on) + '</b><span>' + t(on === 1 ? 'active1' : 'active') + '</span></div><button type="button" class="p-go" data-add="1">' + ICONS.plus + t('newalert') + '</button><div class="p-card p-list"><p>' + t('youralerts') + '</p>' + alerts.slice(-6).map(function (a) {
+          return '<button type="button" class="p-row p-al" data-flip="' + alerts.indexOf(a) + '" aria-pressed="' + a.on + '">' + icon(a.c) + '<span class="p-nm"><b>' + say(a.up ? 'titleabove' : 'titlebelow', { name: fa ? code(a.c) : name(a.c), price: num(a.x) }) + '</b><span>' + (a.on ? distance(a) : t('paused')) + '</span></span><span class="p-sw"></span></button>';
+        }).join('') + '</div>' + age() + sheet;
+      }
+    };
+
+    function dotAt(i) { $$('.p-dot, .p-pulse-dot', el).forEach(function (e) { e.setAttribute('cx', plot.xy[i][0]); e.setAttribute('cy', plot.xy[i][1]); }); }
+    function chart() {
+      points = series(S.code, PERIODS[S.period]);
+      plot = scale(points, 428, 200, 30, 34);
+      var diff = plot.last - plot.first, f = S.period === '1Y' ? month : dayShort, n = points.length;
+      $('.p-ln', el).setAttribute('d', plot.line);
+      $('.p-area', el).setAttribute('d', plot.line + 'V200H0Z');
+      el.setAttribute('data-dir', diff < 0 ? 'dn' : 'up');
+      $('.p-chip', el).innerHTML = '<bdi>' + (diff < 0 ? '▼ ' : '▲ ') + pct(diff / plot.first * 100) + '</bdi> · <bdi dir="ltr">' + (diff < 0 ? '−' : '+') + num(Math.abs(diff)) + '</bdi> ' + t(SPANS[S.period]);
+      $$('.p-days span', el).forEach(function (e, i) { e.textContent = f.format(points[Math.round(i / 2 * (n - 1))][0]); });
+      [['low', plot.lo], ['high', plot.hi]].forEach(function (x, k) {
+        var i = points.map(function (p) { return p[1]; }).indexOf(x[1]), ring = $$('.p-ring', el)[k], note = $$('.p-ext', el)[k], hide = i === n - 1;
+        ring.toggleAttribute('hidden', hide);
+        note.hidden = hide;
+        ring.setAttribute('cx', Math.max(5, plot.xy[i][0]));
+        ring.setAttribute('cy', plot.xy[i][1]);
+        note.innerHTML = t(x[0]) + ' <b>' + num(x[1]) + '</b>';
+        note.style.left = clamp(plot.xy[i][0] / 4.4, 18, 80) + '%';
+        note.style.top = (plot.xy[i][1] + (k ? -30 : 8)) / 2 + '%';
+      });
+      dotAt(n - 1);
+    }
+    function scrub(i) {
+      var tip = $('.p-tip', el), guide = $('.p-cl', el), x = plot.xy[i][0];
+      dotAt(i);
+      guide.toggleAttribute('hidden', false);
+      guide.setAttribute('d', 'M' + x + ' 0V200');
+      tip.hidden = false;
+      tip.style.left = clamp(x / 4.4, 26, 74) + '%';
+      tip.textContent = num(points[i][1]) + ' · ' + dayShort.format(points[i][0]);
+    }
+    function unscrub() {
+      if (!plot || !$('.p-chart', el)) return;
+      $('.p-tip', el).hidden = true;
+      $('.p-cl', el).toggleAttribute('hidden', true);
+      dotAt(points.length - 1);
+    }
+    function convert() {
+      var value = S.from === 'toman' ? S.amount : S.amount * toman(S.from);
+      var short = function (v) { return num(v, v >= 100 || !v ? 0 : v >= 1 ? 2 : 6); };
+      var out = $('output', el), text = short(S.from === 'toman' ? value / toman(S.to) : value);
+      out.textContent = text;
+      out.style.fontSize = 'calc(' + (text.length > 13 ? 25 : text.length > 10 ? 30 : 36) + ' * var(--u))';
+      $$('[data-out]', el).forEach(function (e) { e.textContent = short(value / toman(e.getAttribute('data-out'))); });
+    }
+    function render(keep) {
+      var y = el.scrollTop;
+      plot = null;
+      el.innerHTML = '<div class="p-status" aria-hidden="true" dir="ltr"><span>9:41</span><span>' + ICONS.sig + ICONS.wifi + ICONS.batt + '</span></div><div class="p-v p-' + S.view + '-v">' + views[S.view]() + '</div><div class="p-tabs">' + ['prices', 'markets', 'insights', 'convert'].map(function (k) { return '<button type="button" data-v="' + k + '" aria-pressed="' + (k === S.view) + '">' + ICONS[k] + '<span>' + t(k) + '</span></button>'; }).join('') + '</div><span class="p-home" aria-hidden="true"></span>';
+      el.scrollTop = keep ? y : 0;
+      caption.textContent = S.view === 'prices' ? name(S.code) : t(S.view);
+      if (S.view === 'prices') chart();
+      if (S.view === 'convert') convert();
+      if (S.view === 'markets' && S.find) $('input', el).value = S.find;
+    }
+
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var d = b.dataset, focused = document.activeElement === b, keep = 'cat' in d || d.range || d.side || d.next || d.p || d.flip || d.amount;
+      if (d.v) { S.view = d.v; S.add = false; }
+      else if (d.open) { S.code = d.open; S.view = 'prices'; }
+      else if (d.p) S.period = d.p;
+      else if (d.next) S.code = codes[(codes.indexOf(S.code) + 1) % codes.length];
+      else if (d.side) S.side = d.side;
+      else if ('cat' in d) S.cat = d.cat;
+      else if (d.range) S.range = Number(d.range);
+      else if (d.amount) S.amount = Number(d.amount);
+      else if (d.from) { S.from = S.to = d.from; S.amount = ['gram', 'emami', 'btc', 'eth'].indexOf(d.from) >= 0 ? 1 : 100; }
+      else if (d.swap) { if (S.from === 'toman') { S.from = S.to; S.amount = 100; } else { S.to = S.from; S.from = 'toman'; S.amount = 1e7; } }
+      else if (d.flip) alerts[d.flip].on = !alerts[d.flip].on;
+      else if (d.add) { S.add = true; S.pick = 'usd'; S.target = null; }
+      else if (d.cancel) S.add = false;
+      else if (d.pick) { S.pick = d.pick; S.target = null; }
+      else if (d.save) { addAlert(S.pick, S.target); S.add = false; }
+      else return;
+      render(keep);
+      if (focused) {
+        var key = Object.keys(d)[0], next = $('[data-' + key + '="' + d[key] + '"]', el) || (d.add ? $('.p-sheet button', el) : $('.p-go', el) || $('.p-round', el));
+        if (next) next.focus({ preventScroll: true });
+      }
+      if (d.flip || d.save) emit(el);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && S.add) { S.add = false; render(); $('.p-go', el).focus({ preventScroll: true }); return; }
+      if (!e.target.matches('.p-chart') || !/^Arrow(Left|Right)$/.test(e.key)) return;
+      e.preventDefault();
+      S.at = clamp((S.at === undefined ? points.length - 1 : S.at) + (e.key === 'ArrowRight' ? 1 : -1), 0, points.length - 1);
+      scrub(S.at);
+    });
+    el.addEventListener('focusout', function () { S.at = undefined; unscrub(); });
+    el.addEventListener('input', function (e) {
+      var x = e.target;
+      if (x.type === 'search') { S.find = x.value.trim(); $('.p-lists', el).innerHTML = lists(); return; }
+      if (x.type === 'range') { S.target = Number(x.value); $('.p-new > b', el).textContent = num(S.target); $('.p-far', el).innerHTML = distance({ c: S.pick, x: S.target, up: S.target > price(S.pick) }); return; }
+      S.amount = digits(x.value);
+      if (!halfTyped(x.value)) x.value = S.amount ? num(S.amount, 2) : '';
+      $$('[data-amount]', el).forEach(function (b) { pressed(b, Number(b.dataset.amount) === S.amount); });
+      convert();
+    });
+    function track(e) {
+      var box = e.target.closest('.p-chart');
+      if (!box || !plot) { unscrub(); return; }
+      var r = box.getBoundingClientRect();
+      scrub(Math.round(clamp((e.clientX - r.left) / r.width * 440 / 428, 0, 1) * (points.length - 1)));
+    }
+    el.addEventListener('pointermove', track);
+    el.addEventListener('pointerdown', function (e) { el.classList.add('on'); track(e); });
+    el.addEventListener('pointerleave', unscrub);
+    document.addEventListener('pointerdown', function (e) { if (!el.contains(e.target)) el.classList.remove('on'); });
+    listeners.push(function (source) {
+      if (source === el || (source && S.view !== 'alerts')) return;
+      if (!source && el.contains(document.activeElement)) return;
+      render(true);
+    });
+    render();
+  }
+
+  function css(k) { return getComputedStyle(body).getPropertyValue(k).trim(); }
+  function fit(canvas) {
+    var g = canvas.getContext('2d'), r = Math.min(2, window.devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * r;
+    canvas.height = h * r;
+    g.setTransform(r, 0, 0, r, 0, 0);
+    return { g: g, w: w, h: h };
+  }
+  var lineColours = [], bandColours = [];
+  function spline(points) {
+    var out = [], steps = 70;
+    for (var i = 0; i <= steps; i++) {
+      var u = i / steps * (points.length - 1), k = Math.min(points.length - 2, Math.floor(u)), s = u - k;
+      var at = function (j) { return points[clamp(j, 0, points.length - 1)]; };
+      out.push([0, 1].map(function (d) {
+        var a = at(k - 1)[d], b = at(k)[d], c = at(k + 1)[d], e = at(k + 2)[d];
+        return 0.5 * (2 * b + (c - a) * s + (2 * a - 5 * b + 4 * c - e) * s * s + (3 * b - a - 3 * c + e) * s * s * s);
+      }));
+    }
+    return out;
+  }
+  function lines(g, points, width, upto) {
+    bandColours.forEach(function (colour, j) {
+      var m = Math.max(2, Math.floor(points.length * clamp(upto * 1.25 - j * 0.06, 0, 1))), y = j - 2.5, i;
+      g.beginPath();
+      for (i = 0; i < m; i++) g.lineTo(points[i][0], points[i][1] + y * width);
+      for (i = m; i--;) g.lineTo(points[i][0], points[i][1] + (y + 1) * width + 1);
+      g.closePath();
+      g.fillStyle = colour;
+      g.fill();
+    });
+  }
+
+  var hero = $('.h-hero'), stage = $('.h-stage'), intro = $('.h-intro'), introBox = $('.h-in'), headline = $('.h-line'), phones = $$('.h-ph');
+  var captions = phones.map(function (p) { return $('figcaption', p); });
+  var FAN = [[-0.98, 0.05, -13, 0.8], [-0.55, 0.02, -7, 0.9], [0, 0, 0, 1], [0.55, 0.02, 7, 0.9], [0.98, 0.05, 13, 0.8]];
+  var stageArt, small, big, end, position = 0, started = 0, frame = 0;
+  function layout() {
+    stageArt = fit($('#hLines'));
+    small = stageArt.w <= 760;
+    big = small ? Math.min(stageArt.w * 0.5, (stageArt.h - 400) / 2) : Math.min(stageArt.w * 0.245, stageArt.h * 0.395);
+    end = small ? Math.min(stageArt.w * 0.74, (stageArt.h - 230) / 2.08) : Math.min(stageArt.w * 0.165, (stageArt.h - 270) / 2.08);
+    stage.style.setProperty('--pw', big + 'px');
+    stage.style.setProperty('--sb', end / big);
+  }
+  function curve() { return small ? [[-0.1, 0.93], [0.12, 0.95], [0.34, 0.8], [0.5, 0.86], [0.68, 0.66], [0.84, 0.72], [1.12, 0.44]] : [[-0.08, 0.9], [0.16, 0.93], [0.36, 0.84], [0.52, 0.9], [0.68, 0.55], [0.82, 0.62], [1.1, 0.12]]; }
+  function band(w, k) { return small ? 19 : mix(34, 40, k) * w / 1440; }
+  function draw(p) {
+    var W = stageArt.w, H = stageArt.h, s = fa ? -1 : 1, tall = big * 2.0717, arrive = calm.matches ? 1 : ease((performance.now() - started) / 1100, 0, 1);
+    var cx = small ? W / 2 : s > 0 ? W * 0.72 : W * 0.28, cy = small ? H - tall * 0.45 : H * 0.56, endY = small ? H * 0.56 : H * 0.58, rail = small ? mix(0, 4, ease(p, 0.42, 0.97)) : 2;
+    phones.forEach(function (e, i) {
+      var a = FAN[i], k = ease(p, 0.06 + Math.abs(i - 2) * 0.03, small ? 0.36 : 0.62), open = mix(0.12, 1, arrive), spread = small ? 0.62 : 0.7;
+      var x0 = cx + s * a[0] * big * spread * open, y0 = cy + a[1] * tall + (1 - arrive) * H * 0.12, x1 = W / 2 + s * (i - rail) * end * (small ? 1.1 : 1.17), arc = k * (1 - k) * 4 * (i - 2) * (i - 2) * H * 0.012;
+      e.style.transform = 'translate(' + (mix(x0, x1, k) - big / 2) + 'px,' + (mix(y0, endY, k) - tall / 2 + arc) + 'px) rotate(' + s * a[2] * open * (1 - k) + 'deg) scale(' + mix(a[3], end / big, k) + ')';
+      e.style.zIndex = 5 - Math.abs(i - 2);
+      e.inert = i !== 2 && k < 0.95 || small && k >= 0.95 && Math.abs(i - rail) > 0.6;
+      captions[i].style.opacity = ease(p, small ? 0.32 : 0.56, small ? 0.42 : 0.7);
+    });
+    var gone = ease(p, 0.04, 0.24), shown = ease(p, 0.3, 0.5), k = ease(p, 0.05, 0.75);
+    intro.style.opacity = 1 - gone;
+    intro.style.visibility = gone >= 1 ? 'hidden' : 'visible';
+    introBox.style.transform = 'translateY(' + -gone * 70 + 'px)';
+    headline.style.opacity = shown;
+    headline.style.visibility = shown ? 'visible' : 'hidden';
+    var from = curve();
+    var to = [[-0.1, 0.66], [0.12, 0.52], [0.32, 0.7], [0.5, 0.5], [0.68, 0.66], [0.86, 0.46], [1.1, 0.6]];
+    stageArt.g.clearRect(0, 0, W, H);
+    lines(stageArt.g, spline(from.map(function (a, i) { var x = mix(a[0], to[i][0], k); return [(s > 0 ? x : 1 - x) * W, mix(a[1], to[i][1], k) * H]; })), band(W, k), arrive);
+  }
+  function target() { return clamp((window.scrollY - hero.offsetTop) / Math.max(1, hero.offsetHeight - window.innerHeight), 0, 1); }
+  function tick() {
+    var to = target();
+    position = calm.matches || Math.abs(to - position) < 0.0004 ? to : position + (to - position) * 0.13;
+    draw(position);
+    frame = position !== to || performance.now() - started < 1200 ? requestAnimationFrame(tick) : 0;
+  }
+  function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+  function closing() {
+    var a = fit($('#hLinesEnd'));
+    var tall = stageArt.h * (small ? 0.6 : 0.62), base = a.h - (small ? 190 : 210);
+    lines(a.g, spline(curve().map(function (p) { return [(fa ? 1 - p[0] : p[0]) * a.w, base + (p[1] - 0.93) * tall]; })), band(a.w, 0), 1);
+  }
+
+  var chartBox = $('#hChart'), chartArt, chartCode = 'usd', chartDays = 365, chartAt = -1;
+  function drawChart() {
+    var g = chartArt.g, w = chartArt.w, h = chartArt.h, points = series(chartCode, chartDays), n = points.length, s = scale(points, w, h, h * 0.1, h * 0.08), i = chartAt < 0 ? n - 1 : Math.min(chartAt, n - 1);
+    var colour = css(s.down ? '--down' : '--up');
+    g.clearRect(0, 0, w, h);
+    g.save();
+    g.setLineDash([3, 5]);
+    g.strokeStyle = css('--ink');
+    g.globalAlpha = 0.1;
+    [0.2, 0.5, 0.8].forEach(function (f) { g.beginPath(); g.moveTo(0, h * f); g.lineTo(w, h * f); g.stroke(); });
+    g.restore();
+    [[0, i, 1], [i, n - 1, 0.3]].forEach(function (part) {
+      if (part[1] <= part[0]) return;
+      var path = new Path2D('M' + s.xy.slice(part[0], part[1] + 1).map(function (p) { return p.join(' '); }).join('L'));
+      var area = new Path2D(path), fill = g.createLinearGradient(0, 0, 0, h);
+      area.lineTo(s.xy[part[1]][0], h);
+      area.lineTo(s.xy[part[0]][0], h);
+      fill.addColorStop(0, colour + '88');
+      fill.addColorStop(1, colour + '00');
+      g.globalAlpha = part[2];
+      g.fillStyle = fill;
+      g.fill(area);
+      g.strokeStyle = colour;
+      g.lineWidth = 3;
+      g.lineJoin = 'round';
+      g.stroke(path);
+      g.globalAlpha = 1;
+    });
+    if (chartAt >= 0) { g.fillStyle = css('--ink'); g.globalAlpha = 0.5; g.fillRect(s.xy[i][0], 0, 1, h); g.globalAlpha = 1; }
+    if (chartAt >= 0) {
+      g.beginPath();
+      g.arc(s.xy[i][0], s.xy[i][1], 7, 0, 7);
+      g.fillStyle = colour;
+      g.fill();
+      g.lineWidth = 4;
+      g.strokeStyle = css('--card');
+      g.stroke();
+    }
+    $('#hChartPrice').textContent = (chartCode === 'btc' ? '$' : '') + num(points[i][1]);
+    $('#hChartDay').textContent = dayLong.format(points[i][0]);
+  }
+  function scrubChart(e) {
+    var r = chartBox.getBoundingClientRect();
+    chartAt = Math.round(clamp((e.clientX - r.left) / chartArt.w, 0, 1) * (series(chartCode, chartDays).length - 1));
+    drawChart();
+  }
+  function leaveChart() { chartAt = -1; drawChart(); }
+  chartBox.addEventListener('pointermove', scrubChart);
+  chartBox.addEventListener('pointerdown', scrubChart);
+  chartBox.addEventListener('pointerleave', leaveChart);
+  chartBox.addEventListener('blur', leaveChart);
+  chartBox.addEventListener('keydown', function (e) {
+    if (!/^Arrow(Left|Right)$/.test(e.key)) return;
+    var n = series(chartCode, chartDays).length;
+    e.preventDefault();
+    chartAt = clamp((chartAt < 0 ? n - 1 : chartAt) + (e.key === 'ArrowRight' ? 1 : -1), 0, n - 1);
+    drawChart();
+    $('#hChartSay').textContent = $('#hChartPrice').textContent + ', ' + $('#hChartDay').textContent;
+  });
+
+  var theme = 'lines';
+  function drawTheme() {
+    var a = fit($('#hTheme')), g = a.g, w = a.w, h = a.h, i, j, x, y;
+    g.strokeStyle = g.fillStyle = css('--ink');
+    if (theme === 'noir') {
+      var seed = 7, random = function () { return (seed = seed * 16807 % 2147483647) / 2147483647; };
+      for (i = 0; i < w * h * 0.0022; i++) {
+        y = random() * h;
+        g.globalAlpha = [0.16, 0.3, 0.5][Math.floor(random() * 3)] * (1 - y / h * 0.8);
+        g.beginPath();
+        g.arc(random() * w, y, [1, 1.4, 1.9][Math.floor(random() * 3)], 0, 7);
+        g.fill();
+      }
+    }
+    if (theme === 'lines') {
+      lineColours.forEach(function (colour, k) {
+        g.globalAlpha = 0.4;
+        g.strokeStyle = colour;
+        g.lineWidth = 3;
+        g.beginPath();
+        for (x = 0; x <= w; x += 6) g.lineTo(x, h * 0.3 + k * 26 + Math.sin(x * 0.012) * 26 + Math.sin(x * 0.03) * 12);
+        g.stroke();
+      });
+    }
+    if (theme === 'tiles') {
+      var z = 66;
+      g.lineWidth = 1.3;
+      for (x = 0; x <= w + z; x += z) for (y = 0; y <= h; y += z) {
+        g.globalAlpha = 0.3 * Math.max(0, 1 - y / h * 0.95);
+        g.beginPath();
+        for (j = 0; j <= 16; j++) { var q = j * Math.PI / 8, r = j % 2 ? z * 0.36 : z * 0.5; g.lineTo(x + Math.cos(q) * r, y + Math.sin(q) * r); }
+        g.stroke();
+      }
+    }
+  }
+
+  var RING = [
+    [107, 100, 72, 34, -40, 0.28, 5, 0],
+    [104.2, 103.6, 77.9, 42.6, -29.3, 0.35, 8, 1.2],
+    [98, 105, 74.6, 50.5, -18.6, 0.42, 6, 2.4],
+    [93.4, 103.3, 67.3, 57, -7.9, 0.48, 9, 0.8],
+    [94.1, 99.5, 67.4, 61.6, 2.9, 0.53, 7, 2],
+    [99.6, 96.1, 74.7, 63.8, 13.6, 0.57, 5, 0.4],
+    [105.3, 95.1, 77.8, 63.5, 24.3, 0.59, 8, 1.6],
+    [106.8, 97.1, 71.8, 60.7, 35, 0.6, 6, 0],
+    [102.8, 101, 66.1, 55.7, 45.7, 0.59, 9, 1.2],
+    [96.5, 104.2, 69.6, 48.8, 56.4, 0.57, 7, 2.4],
+    [93.1, 104.8, 76.8, 40.7, 67.1, 0.53, 5, 0.8],
+    [95.1, 102.5, 76.5, 36, 77.9, 0.48, 8, 2],
+    [101.1, 98.5, 69.2, 44.5, 88.6, 0.42, 6, 0.4],
+    [106.2, 95.5, 66.2, 52.2, 99.3, 0.35, 9, 1.6],
+    [106.7, 101.3, 74.6, 36.9, -36.4, 0.3, 6, 0.4],
+    [102.3, 104.4, 77.8, 45.4, -25.7, 0.37, 9, 1.6],
+    [96.1, 104.7, 71.9, 52.9, -15, 0.44, 7, 0],
+    [93, 102.1, 66.1, 58.8, -4.3, 0.5, 5, 1.2],
+    [95.6, 98.2, 69.5, 62.6, 6.4, 0.54, 8, 2.4],
+    [101.7, 95.4, 76.8, 64, 17.1, 0.58, 6, 0.8],
+    [106.5, 95.4, 76.6, 62.9, 27.9, 0.6, 9, 2],
+    [106, 98.3, 69.3, 59.3, 38.6, 0.6, 7, 0.4],
+    [100.7, 102.3, 66.2, 53.6, 49.3, 0.59, 5, 1.6],
+    [94.9, 104.8, 72.2, 46.2, 60, 0.56, 8, 0],
+    [93.1, 104.3, 77.9, 37.8, 70.7, 0.51, 6, 1.2],
+    [96.9, 101.2, 74.4, 38.9, 81.4, 0.46, 9, 2.4],
+    [103.2, 97.3, 67.1, 47.2, 92.1, 0.4, 7, 0.8],
+    [106.9, 95.1, 67.5, 54.4, 102.9, 0.33, 5, 2],
+    [105.7, 102.6, 76.7, 39.8, -32.9, 0.33, 7, 0.8],
+    [100.1, 104.9, 76.7, 48, -22.1, 0.4, 5, 2],
+    [94.5, 104.2, 69.3, 55.1, -11.4, 0.46, 8, 0.4],
+    [93.3, 100.9, 66.2, 60.3, -0.7, 0.51, 6, 1.6],
+    [97.5, 97, 72.1, 63.3, 10, 0.56, 9, 0],
+    [103.7, 95, 77.9, 63.9, 20.7, 0.59, 7, 1.2],
+    [107, 96.1, 74.5, 61.9, 31.4, 0.6, 5, 2.4],
+    [104.6, 99.6, 67.2, 57.6, 42.1, 0.6, 8, 0.8],
+    [98.6, 103.4, 67.4, 51.3, 52.9, 0.58, 6, 2],
+    [93.7, 105, 74.8, 43.5, 63.6, 0.54, 9, 0.4],
+    [93.8, 103.5, 77.8, 34.9, 74.3, 0.5, 7, 1.6],
+    [99, 99.9, 71.7, 41.8, 85, 0.44, 5, 0],
+    [104.9, 96.3, 66.1, 49.8, 95.7, 0.37, 8, 1.2],
+    [106.9, 95, 69.7, 56.4, 106.4, 0.3, 6, 2.4]
+  ];
+  var RING_PERIODS = [22, -30, 38];
+  var RING_COLOURS = { startFrom: [242, 179, 61], startTo: [254, 240, 138], endFrom: [253, 224, 71], endTo: [232, 155, 28], middle: [242, 179, 61], glow: [250, 204, 21] };
+  var ringBox = $('#hRing'), ringArt, ringOn = false, ringFrame = 0;
+  function rgb(c, a) { return 'rgba(' + c.map(Math.round).join(',') + ',' + (a === undefined ? 1 : a) + ')'; }
+  function wave(time, period) { return 0.5 - 0.5 * Math.cos(2 * Math.PI * time / period); }
+  function drawRing(time) {
+    var g = ringArt.g, C = RING_COLOURS, blend = function (a, b, k) { return a.map(function (v, i) { return mix(v, b[i], k); }); }, phase = wave(time, 9);
+    g.save();
+    g.clearRect(0, 0, ringArt.w, ringArt.h);
+    g.scale(ringArt.w / 200, ringArt.w / 200);
+    var glow = g.createRadialGradient(100, 100, 0, 100, 100, 96);
+    glow.addColorStop(0, rgb(C.glow, 0.22));
+    glow.addColorStop(0.7, rgb(C.middle, 0.06));
+    glow.addColorStop(1, rgb(C.middle, 0));
+    g.fillStyle = glow;
+    g.beginPath();
+    g.arc(100, 100, 100, 0, 7);
+    g.fill();
+    g.lineWidth = 0.9;
+    RING.forEach(function (o, i) {
+      var minor = o[3] * (1 - 0.28 * wave(time - o[7], o[6])), turn = o[4] * Math.PI / 180 + 2 * Math.PI * time / RING_PERIODS[Math.floor(i / 14)];
+      var cos = Math.cos(turn), sin = Math.sin(turn), dx = o[0] - 100, dy = o[1] - 100;
+      var local = function (x, y) { return [100 + (x - 100) * cos + (y - 100) * sin, 100 - (x - 100) * sin + (y - 100) * cos]; }, a = local(20, 30), b = local(180, 170);
+      var line = g.createLinearGradient(a[0], a[1], b[0], b[1]);
+      line.addColorStop(0, rgb(blend(C.startFrom, C.startTo, phase)));
+      line.addColorStop(0.5, rgb(C.middle));
+      line.addColorStop(1, rgb(blend(C.endFrom, C.endTo, phase)));
+      g.save();
+      g.globalAlpha = o[5];
+      g.translate(100, 100);
+      g.rotate(turn);
+      g.translate(-100, -100);
+      g.strokeStyle = line;
+      g.beginPath();
+      g.ellipse(100 + dx, 100 + dy, o[2], minor, 0, 0, 2 * Math.PI);
+      g.stroke();
+      g.restore();
+    });
+    g.restore();
+  }
+  function spin(now) {
+    drawRing(calm.matches ? 0 : now / 1000);
+    ringFrame = ringOn && !calm.matches ? requestAnimationFrame(spin) : 0;
+  }
+
+  var market = 'usd', lineCode = 'usd', lineDays = 1, alertCode = 'usd', alertAt = null, question = 0, convertCode = 'usd', watchPeriod = '1M', macCode = 'usd', macPeriod = '1M';
+  var amountBox = $('#hAmount');
+  function pick(id, key, value) { $$('#' + id + ' button').forEach(function (b) { pressed(b, b.dataset[key] === String(value)); }); }
+  function answers() {
+    return [[t('q1'), moved('gram', 1) + ' ' + say('a1', { price: amount('gram') })], [t('q2'), say('a2', { price: num(100 * price('eur')) })], [t('q3'), moved('usd', 30) + ' ' + say('a3', { price: amount('usd') })]];
+  }
+  function drawAlert() {
+    var p = price(alertCode), slider = $('#hAlertAt');
+    if (alertAt === null) alertAt = near(alertCode, 1.02);
+    slider.min = near(alertCode, 0.9);
+    slider.max = near(alertCode, 1.1);
+    slider.step = step(p);
+    alertAt = clamp(alertAt, Number(slider.min), Number(slider.max));
+    slider.value = alertAt;
+    slider.setAttribute('aria-label', t('target'));
+    slider.setAttribute('aria-valuetext', num(alertAt));
+    $('#hAlertPrice').textContent = num(alertAt);
+    $('#hAlertFar').innerHTML = say(alertAt < p ? 'under' : 'over', { pct: '<bdi>' + pct((alertAt - p) / p * 100) + '</bdi>' });
+    pick('hAlertPick', 'alert', alertCode);
+  }
+  function convertCard() { $('#hOut').textContent = num(digits(amountBox.value) * price(convertCode)); }
+  function widgetRow(c) { return '<li>' + icon(c) + '<b>' + code(c) + '</b><span>' + live(c) + '</span>' + delta(change(c)) + '</li>'; }
+  function put(id, html) { var e = $(id); if (e.lastHtml !== html) { e.lastHtml = html; e.innerHTML = html; } }
+  function cards() {
+    var time = clock.format(new Date(data.updatedAt)), first = codes.slice(0, 3).concat(codes.indexOf('gram') >= 0 ? ['gram'] : []);
+    $('#hMapArt').innerHTML = worldMap(market) + REGIONS.filter(function (r) { return codes.indexOf(r[0]) >= 0; }).map(function (r) { return '<rect data-market="' + r[0] + '" x="' + (r[1] - 3) + '" y="' + (r[3] - 3) + '" width="' + (r[2] - r[1] + 6) + '" height="' + (r[4] - r[3] + 6) + '"/>'; }).join('');
+    $('#hUp').textContent = num(codes.filter(function (c) { return way(change(c)) === 'u'; }).length);
+    $('#hDown').textContent = num(codes.filter(function (c) { return way(change(c)) === 'd'; }).length);
+    $('#hMarket').innerHTML = '<div>' + icon(market) + '<span><small>' + name(market) + '</small><b>' + live(market) + '</b> <small class="h-i">' + unit(market) + '</small><br>' + delta(change(market)) + '</span></div>' + spark(market, 30, true);
+    $('#hMarkets').innerHTML = codes.map(function (c) { return '<button type="button" data-market="' + c + '" aria-pressed="' + (c === market) + '">' + icon(c) + '<span>' + name(c) + '</span></button>'; }).join('');
+    $('#hAlerts').innerHTML = alerts.map(function (a, i) { return [a, i]; }).slice(-2).reverse().map(function (x) { return '<li>' + icon(x[0].c) + '<span class="h-n">' + name(x[0].c) + '<small>' + rule(x[0]) + '</small></span><button type="button" class="h-sw" data-alertflip="' + x[1] + '" role="switch" aria-checked="' + x[0].on + '" aria-label="' + name(x[0].c) + ', ' + rule(x[0]) + '"></button></li>'; }).join('');
+    $$('[data-price]').forEach(function (e) { e.innerHTML = live(e.dataset.price); });
+    $$('[data-change]').forEach(function (e) { e.innerHTML = delta(change(e.dataset.change)); });
+    $$('.h-src').forEach(function (e) { e.textContent = stamp() + (data.example ? '' : ' (' + t('tehran') + ')'); });
+    put('#hBrief', moved(lineCode, lineDays));
+    $('#hBriefLine').innerHTML = spark(lineCode, Math.max(30, lineDays), true);
+    put('#hAnswer', answers()[question][1]);
+    $$('#hAsk button').forEach(function (b, i) { b.textContent = answers()[i][0]; pressed(b, i === question); });
+    pick('hBriefPick', 'brief', lineCode);
+    pick('hBriefDays', 'days', lineDays);
+    pick('hChartPick', 'chart', chartCode);
+    var small = $('#hWidgetSmall'), medium = $('#hWidgetMedium');
+    if (small) small.innerHTML = '<span class="h-wh">' + icon('usd') + '<small>' + sub('usd') + '</small></span><b>' + name('usd') + '</b><strong>' + live('usd') + '</strong>' + delta(change('usd')) + '<small>' + say('asof', { time: time }) + '</small>';
+    if (medium) medium.innerHTML = '<p><b>' + t('brand') + '</b><small>' + say('asof', { time: time }) + '</small></p><ul>' + first.map(widgetRow).join('') + '</ul>';
+    $('#hWatchFav').innerHTML = '<p>' + time + '<br>' + t('fav') + '</p>' + codes.slice(0, 3).map(function (c) { return '<div>' + icon(c) + '<b>' + code(c) + '</b>' + delta(change(c)) + '<strong>' + live(c) + '</strong></div>'; }).join('');
+    $('#hWatchGold').innerHTML = '<p>' + time + '<br>' + name('gram') + '</p><strong>' + live('gram') + '</strong><small>' + t('toman') + '</small>' + delta(change('gram')) + spark('gram', 30);
+    var w = series('usd', PERIODS[watchPeriod]);
+    $('#hWatchMain').innerHTML = '<p>' + time + '<br>' + flag('us') + code('usd') + '</p><strong>' + live('usd') + ' <small>' + t('toman') + '</small></strong>' + delta((w[w.length - 1][1] - w[0][1]) / w[0][1] * 100) + spark('usd', PERIODS[watchPeriod]) + '<span class="h-wper">' + ['1W', '1M', '1Y'].map(function (k) { return '<button type="button" data-watch="' + k + '" aria-pressed="' + (k === watchPeriod) + '">' + t(k) + '</button>'; }).join('') + '</span>';
+    var m = series(macCode, PERIODS[macPeriod]), f = macPeriod === '1Y' ? month : dayShort;
+    $('#hMac').innerHTML = '<aside aria-hidden="true"><span class="h-dots"><i></i><i></i><i></i></span>' + ['prices', 'insights', 'convert', 'settings'].map(function (k, i) { return '<span' + (i ? '' : ' class="on"') + '>' + ICONS[k] + t(k) + '</span>'; }).join('') + '</aside><div><p class="h-mt"><b>' + t('prices') + '</b><small>' + stamp() + '</small></p><p class="h-mp">' + icon(macCode) + '<b>' + name(macCode) + '</b>' + delta(change(macCode)) + '</p><strong>' + live(macCode) + ' <small>' + unit(macCode) + '</small></strong>' + spark(macCode, PERIODS[macPeriod], true) + '<span class="h-mdays" dir="ltr"><span>' + f.format(m[0][0]) + '</span><span>' + f.format(m[m.length - 1][0]) + '</span></span><span class="h-mper">' + Object.keys(PERIODS).map(function (k) { return '<button type="button" data-mac="' + k + '" aria-pressed="' + (k === macPeriod) + '">' + t(k) + '</button>'; }).join('') + '</span><span class="h-mfav">' + ['usd', 'eur', 'aed', 'gram', 'btc'].filter(function (c) { return c !== macCode && codes.indexOf(c) >= 0; }).slice(0, 4).map(function (c) { return '<button type="button" data-macopen="' + c + '"><span>' + icon(c) + code(c) + '</span><b>' + live(c) + '</b>' + delta(change(c)) + '</button>'; }).join('') + '</span></div>';
+    drawAlert();
+    convertCard();
+    if (chartArt) drawChart();
+  }
+
+  var HOOKS = {
+    market: function (v) { market = v; },
+    chart: function (v) { chartCode = v; chartAt = -1; },
+    per: function (v, b) { chartDays = Number(v); chartAt = -1; $$('[data-per]').forEach(function (x) { pressed(x, x === b); }); },
+    brief: function (v) { lineCode = v; },
+    days: function (v) { lineDays = Number(v); },
+    alert: function (v) { alertCode = v; alertAt = null; },
+    alertadd: function () { addAlert(alertCode, alertAt); emit(body); },
+    alertflip: function (v) { alerts[v].on = !alerts[v].on; emit(body); },
+    ask: function (v) { question = Number(v); },
+    rate: function (v, b) { convertCode = v; amountBox.value = num(Number(b.dataset.amt)); $$('[data-rate]').forEach(function (x) { pressed(x, x === b); }); $('#hFrom').textContent = name(v); },
+    theme: function (v, b) { theme = v; $$('[data-theme-art]').forEach(function (x) { pressed(x, x === b); }); drawTheme(); },
+    watch: function (v) { watchPeriod = v; },
+    mac: function (v) { macPeriod = v; },
+    macopen: function (v) { macCode = v; },
+    star: function (v, b) { pressed(b, b.getAttribute('aria-pressed') !== 'true'); }
+  };
+  $('.hm').addEventListener('click', function (e) {
+    if (e.target.closest('.live')) return;
+    var b = e.target.closest('button, rect');
+    if (!b) return;
+    var key = b.hasAttribute('data-theme-art') ? 'theme' : Object.keys(b.dataset).filter(function (k) { return HOOKS[k]; })[0];
+    if (!key) return;
+    var value = key === 'theme' ? b.getAttribute('data-theme-art') : b.dataset[key], rail = $('#hMarkets'), x = rail.scrollLeft, focused = document.activeElement === b;
+    HOOKS[key](value, b);
+    cards();
+    rail.scrollLeft = x;
+    var next = !b.isConnected && $('button[data-' + key + '="' + value + '"]');
+    if (focused && next) next.focus({ preventScroll: true });
+    if (key === 'ask' && !calm.matches) $('#hAnswer').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+  });
+  $('#hAlertAt').addEventListener('input', function (e) { alertAt = Number(e.target.value); drawAlert(); });
+  amountBox.addEventListener('input', function () {
+    var v = Math.min(digits(amountBox.value), 1e6);
+    if (!halfTyped(amountBox.value)) amountBox.value = v ? num(v, 2) : '';
+    convertCard();
+  });
+  listeners.push(function () {
+    var active = document.activeElement, key = active && !active.closest('.live') && active.closest('.hm') && Object.keys(active.dataset || {}).filter(function (k) { return HOOKS[k]; })[0], value = key && active.dataset[key];
+    cards();
+    if (key && !active.isConnected) { var next = $('button[data-' + key + '="' + value + '"]'); if (next) next.focus({ preventScroll: true }); }
+  });
+
+  function art() {
+    lineColours = [css('--l1'), css('--l2'), css('--l3')];
+    bandColours = ['--b1', '--b2', '--b3', '--b4', '--l3'].map(css);
+    layout();
+    closing();
+    drawTheme();
+    chartArt = fit(chartBox);
+    drawChart();
+    ringArt = fit(ringBox);
+    drawRing(0);
+    draw(position);
+  }
+  function pull() {
+    if (document.hidden) return;
+    fetch('/live/rates.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (next) {
+      if (!next || !next.rates || !(Date.parse(next.updatedAt) > Date.parse(data.updatedAt)) || Date.parse(next.updatedAt) > Date.now() + 6e5) return;
+      changed = {};
+      var day = today(), later = Math.floor((Date.parse(next.updatedAt) + 126e5) / DAY) * DAY;
+      if (later > day) codes.forEach(function (c) { history[c].push([day, price(c)]); });
+      codes.forEach(function (c) {
+        var v = next.rates[c];
+        if (typeof v !== 'number' || !(v > 0)) return;
+        if (v !== data.rates[c]) changed[c] = true;
+        data.rates[c] = v;
+      });
+      data.updatedAt = next.updatedAt;
+      emit();
+      changed = {};
+    }).catch(function () {});
+  }
+
+  $$('.h-ph .live').forEach(phone);
+  amountBox.value = num(100);
+  cards();
+  body.classList.add('h-on');
+  art();
+  position = target();
+  started = performance.now();
+  wake();
+  window.addEventListener('scroll', function () { if (target() !== position) wake(); }, { passive: true });
+  var lastWidth = window.innerWidth, lastHeight = window.innerHeight;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastWidth && Math.abs(window.innerHeight - lastHeight) < 120) return;
+    lastWidth = window.innerWidth;
+    lastHeight = window.innerHeight;
+    art();
+    wake();
+  });
+  new MutationObserver(art).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  var dark = window.matchMedia('(prefers-color-scheme: dark)');
+  if (dark.addEventListener) dark.addEventListener('change', art);
+  new IntersectionObserver(function (e) { ringOn = e[e.length - 1].isIntersecting; if (ringOn && !ringFrame) ringFrame = requestAnimationFrame(spin); }).observe(ringBox);
+  if (!data.example) {
+    pull();
+    setInterval(pull, 60000);
+    document.addEventListener('visibilitychange', pull);
+  }
+})();

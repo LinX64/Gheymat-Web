@@ -12,6 +12,7 @@ import sys
 from html.parser import HTMLParser
 
 import apidocs
+import cards
 import hero
 import rates
 
@@ -290,6 +291,10 @@ LANG_NAME = {
 }
 
 FA_ATTR = {
+    "Interactive app preview": "پیش‌نمایش زندهٔ اپ",
+    "Markets": "بازارها",
+    "Price history chart": "نمودار تاریخچهٔ قیمت",
+    "Questions": "سؤال‌ها",
     "Today around the world card with a world map and market stats": "کارت «امروز در جهان» با نقشهٔ جهان و آمار بازار",
     "Favourites list with EUR and AED rates and sparklines": "فهرست علاقه‌مندی‌ها با نرخ یورو و درهم و نمودارهای کوچک",
     "US dollar chart with range tabs from 1D to All": "نمودار دلار با برگه‌های بازه از ۱ روز تا همه",
@@ -353,6 +358,10 @@ FA_ATTR = {
 ATTRS = {
     "fa": FA_ATTR,
     "de": {
+        "Interactive app preview": "Interaktive App-Vorschau",
+        "Markets": "Märkte",
+        "Price history chart": "Preisverlauf als Diagramm",
+        "Questions": "Fragen",
         "Today around the world card with a world map and market stats": "Karte „Heute weltweit“ mit Weltkarte und Marktwerten",
         "Favourites list with EUR and AED rates and sparklines": "Favoriten-Liste mit EUR- und AED-Kursen und Minikurven",
         "US dollar chart with range tabs from 1D to All": "Dollar-Diagramm mit Zeitraumtabs von 1T bis Alle",
@@ -408,6 +417,10 @@ ATTRS = {
         "Screenshots": "Bildschirmfotos aus der App",
     },
     "tr": {
+        "Interactive app preview": "Etkileşimli uygulama önizlemesi",
+        "Markets": "Piyasalar",
+        "Price history chart": "Fiyat geçmişi grafiği",
+        "Questions": "Sorular",
         "Today around the world card with a world map and market stats": "Dünya genelinde bugün kartı, dünya haritası ve piyasa verileriyle",
         "Favourites list with EUR and AED rates and sparklines": "EUR ve AED kurlu favoriler listesi ve mini grafikler",
         "US dollar chart with range tabs from 1D to All": "1G'den Tümü'ne dönem sekmeli dolar grafiği",
@@ -480,6 +493,10 @@ def out_file(lang, page):
 
 
 def read(path):
+    return cards.fill(source(path))
+
+
+def source(path):
     if path == "api-docs.html":
         return apidocs.swagger_page(read("api.html"))
     if path == "api-reference.html":
@@ -494,12 +511,7 @@ def read(path):
 
 
 def home(source):
-    source = source.replace("<!--hero-->", hero.card(rates.DATA))
-    for key in ("markets", "insights"):
-        source = source.replace("<!--side-%s-->" % key, hero.side(rates.DATA, key))
-    source = source.replace("<!--watch-->", hero.watch(rates.DATA))
-    note = "" if rates.DATA else '<p class="fan-note">%s</p>' % rates.spans(("Prices shown in these screens are examples", "قیمت‌های این تصویرها نمونه هستند", "Die Preise auf diesen Bildern sind Beispiele", "Bu görsellerdeki fiyatlar örnektir"))
-    return source.replace("<!--fan-note-->", note)
+    return source.replace("<!--home-prices-->", hero.prices(rates.DATA)).replace("<!--home-data-->", hero.store(rates.DATA, img_url))
 
 
 def image_size(path):
@@ -856,7 +868,8 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=159">')
+    a('<link rel="stylesheet" href="/styles.css?v=160">')
+    a('<link rel="stylesheet" href="/%s.css?v=1">' % ("home" if page == "index" else "pages"))
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')
@@ -886,6 +899,21 @@ def colour_code(m):
     return m.group(1) + "".join(out) + m.group(3)
 
 
+def ribbon():
+    points = [(-0.08, 0.9), (0.16, 0.93), (0.36, 0.84), (0.52, 0.9), (0.68, 0.55), (0.82, 0.62), (1.1, 0.12)]
+    points = [(x * 1440, 330 + (y - 0.93) * 420) for x, y in points]
+    path = "M%.0f %.0f" % points[0]
+    for i in range(len(points) - 1):
+        a, b, c, d = points[max(i - 1, 0)], points[i], points[i + 1], points[min(i + 2, len(points) - 1)]
+        path += "C%.0f %.0f %.0f %.0f %.0f %.0f" % (b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1])
+    bands = "".join('<path d="%s" transform="translate(0 %d)"/>' % (path, i * 33) for i in range(5))
+    return '<div class="rib" aria-hidden="true"><svg viewBox="0 0 1440 560" preserveAspectRatio="none">%s</svg></div>\n' % bands
+
+
+def finish(page):
+    return page.replace("<body>", '<body class="gh in">', 1).replace("<footer", ribbon() + "<footer", 1)
+
+
 def render(lang, page, widgets):
     p = Rewriter(lang, page, widgets)
     src = CODE_BLOCK.sub(colour_code, read(page + ".html"))
@@ -896,7 +924,11 @@ def render(lang, page, widgets):
         raise ValueError("%s: unclosed %r" % (page, p.stack[-1][0]))
     if page in FAQ_PAGES and not p.faq:
         raise ValueError("no FAQ found")
-    return "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
+    out = "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
+    if page == "index":
+        return out
+    out = finish(out)
+    return out.replace("</body>", '<script src="/pages.js?v=1" defer></script>\n</body>', 1) if 'class="cv ' in out else out
 
 
 def lastmod(path):
@@ -951,12 +983,17 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
-    for name in ("site.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("site.js", "home.js", "pages.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
     with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
         css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
     with open(os.path.join(out, "styles.css"), "w", encoding="utf-8", newline="") as f:
         f.write(minify_css(css))
+    for name in ("home.css", "pages.css"):
+        with open(os.path.join(PUBLIC, name), encoding="utf-8") as f:
+            css = f.read()
+        with open(os.path.join(out, name), "w", encoding="utf-8", newline="") as f:
+            f.write(minify_css(css))
     with open(os.path.join(PUBLIC, "manifest.webmanifest"), encoding="utf-8") as f:
         manifest = f.read()
     for rel in ("img/icon-192.png", "img/icon-512.png"):
@@ -973,6 +1010,9 @@ def build(out):
     shutil.copytree(os.path.join(PUBLIC, ".well-known"), os.path.join(out, ".well-known"))
     shutil.copytree(os.path.join(PUBLIC, "social"), os.path.join(out, "social"))
     if rates.DATA:
+        os.makedirs(os.path.join(out, "live"))
+        with open(os.path.join(out, "live", "rates.json"), "w", encoding="utf-8") as f:
+            json.dump(hero.feed(rates.DATA), f, separators=(",", ":"))
         os.makedirs(os.path.join(out, "embed"))
         for lang in LANGS:
             with open(os.path.join(out, "embed", "dollar%s.html" % ("" if lang == "en" else "-" + lang)), "w", encoding="utf-8", newline="") as f:
@@ -1196,7 +1236,7 @@ def check(out):
                     errs.append("sitemap.xml: missing " + page_url(lang, page))
     else:
         errs.append("sitemap.xml missing")
-    for name in ("styles.css", "site.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("styles.css", "home.css", "pages.css", "site.js", "home.js", "pages.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
     versions = {}
