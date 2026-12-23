@@ -86,9 +86,14 @@ html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 
 .in .guide .story { max-width: 44em; margin: clamp(28px, 3.4vw, 48px) auto 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; text-align: center; }
 .in :is(.guide, .blg) h1 + .story { margin-top: 32px; text-align: center; }
-.in .guide .sec > .sub { max-width: 40em; margin: 12px auto 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; color: var(--ink); text-align: center; }
-.in .guide .sec > ol.story { max-width: 34em; margin: 20px auto 0; font-size: 20px; text-align: start; }
-.in .guide .sec + .sec:not(:has(> .faq)) { padding-top: clamp(48px, 5vw, 80px); }
+.in .guide .sec > .sub { max-width: 40em; margin: 20px auto 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: var(--sec); text-align: center; }
+.in .guide .sec > ol.story { width: fit-content; max-width: min(46em, 100%); margin: 28px auto 0; font-size: clamp(18px, 1.5vw, 21px); color: var(--sec); text-align: start; }
+.in .guide .sec > ol.story li + li { margin-top: 14px; }
+.in .guide .sec > ol.story + .sub { margin-top: 32px; }
+.in .guide .story { color: var(--sec); }
+.in .guide .feats { margin-block: clamp(40px, 4vw, 64px); }
+.in .guide .sec + .sec { padding-top: clamp(72px, 7.5vw, 120px); }
+.in .guide .sec > .faq { margin-top: 32px; }
 .in .rate { margin: 0; }
 .in .rstats { gap: 16px; margin: 16px 0 0; } .in .rstats > div { padding: 24px 28px; border-radius: 28px; background: var(--card); text-align: start; } .in .rstats dd { font-size: 28px; letter-spacing: -.02em; } .in .rstats dt { color: var(--sec); font-size: 16px; }
 @media (max-width: 699px) { .in .rstats { grid-template-columns: 1fr; } .in .rstats > div { padding: 16px 24px; } }
