@@ -51,7 +51,7 @@ html[lang="fa"] .in .final h2 { font-size: clamp(36px, 5.2vw, 84px); line-height
 .in .faq summary { padding: 20px 0; font-size: 19px; line-height: 1.4; }
 .in .faq details p { padding-bottom: 24px; font-size: 17px; }
 .in .faq summary:active { transform: none; }
-@media (min-width: 900px) { .in .sec:has(> .faq) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(24px, 4vw, 64px); align-items: start; text-align: start; } .in .sec > .faq { margin-top: 0; } .in .sec:has(> .faq) > h2 { padding-top: 14px; } }
+.in .sec > .faq { max-width: 860px; margin-inline: auto; }
 
 .cv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(24px, 4vw, 64px); position: relative; overflow: hidden; margin-top: clamp(28px, 3.4vw, 48px); padding: clamp(24px, 3.2vw, 44px); border-radius: 36px; background: var(--hue2); color: #fff; text-align: start; }
 .cv-aed { background: var(--hue1); } .cv-try { background: var(--hue3); } .cv-rial { background: var(--hue4); } .cv-gram, .cv-emami { background: var(--au); color: #0a0a0b; }
@@ -84,15 +84,11 @@ html[dir="rtl"] .cv-line { inset: auto 0 0 auto; -webkit-mask: linear-gradient(2
 }
 html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 
-.in .guide .story { max-width: 44em; margin: clamp(28px, 3.4vw, 48px) auto 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; text-align: start; }
-.in .guide h1 + .story { margin-top: 24px; text-align: center; }
-@media (min-width: 900px) {
-  .in .guide .sec:not(:has(> .faq, > .rchart, > .rtable, > .rlinks, > .rembed, > span)) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(24px, 4vw, 64px); align-items: start; text-align: start; }
-  .in .guide .sec:not(:has(> .faq)) > :is(.sub, ol) { grid-column: 2; margin: 6px 0 0; }
-}
-.in .guide .sec > .sub { max-width: 40em; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; color: var(--ink); }
-.in .guide .sec > ol { font-size: 20px; }
-.in .guide .sec + .sec:not(:has(> .faq)) { padding-top: clamp(32px, 3.6vw, 52px); }
+.in .guide .story { max-width: 44em; margin: clamp(28px, 3.4vw, 48px) auto 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; text-align: center; }
+.in :is(.guide, .blg) h1 + .story { margin-top: 32px; text-align: center; }
+.in .guide .sec > .sub { max-width: 40em; margin: 12px auto 0; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; color: var(--ink); text-align: center; }
+.in .guide .sec > ol.story { max-width: 34em; margin: 20px auto 0; font-size: 20px; text-align: start; }
+.in .guide .sec + .sec:not(:has(> .faq)) { padding-top: clamp(48px, 5vw, 80px); }
 .in .rate { margin: 0; }
 .in .rstats { gap: 16px; margin: 16px 0 0; } .in .rstats > div { padding: 24px 28px; border-radius: 28px; background: var(--card); text-align: start; } .in .rstats dd { font-size: 28px; letter-spacing: -.02em; } .in .rstats dt { color: var(--sec); font-size: 16px; }
 @media (max-width: 699px) { .in .rstats { grid-template-columns: 1fr; } .in .rstats > div { padding: 16px 24px; } }
@@ -104,12 +100,12 @@ html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 .in .rembed { padding: 24px 28px; border-radius: 28px; background: var(--card); text-align: start; font-size: 15px; }
 
 @media (min-width: 900px) {
-  .in .doc { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(24px, 4vw, 64px); align-content: start; text-align: start; }
-  .in .doc > * { grid-column: 2; margin-inline: 0 !important; max-width: 46em !important; text-align: start !important; }
-  .in .doc > h1, .in .doc > .meta, .in .doc > h1 + p { grid-column: 1 / -1; max-width: none !important; }
-  .in .doc > h2 { grid-column: 1; padding-top: clamp(36px, 4vw, 60px); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
-  .in .doc > h2 + * { margin-top: clamp(36px, 4vw, 60px); }
-  .in .doc > .faq, .in .doc > form { max-width: none !important; }
+  .in .doc:not(.support) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(24px, 4vw, 64px); align-content: start; text-align: start; }
+  .in .doc:not(.support) > * { grid-column: 2; margin-inline: 0 !important; max-width: 46em !important; text-align: start !important; }
+  .in .doc:not(.support) > h1, .in .doc:not(.support) > .meta, .in .doc:not(.support) > h1 + p { grid-column: 1 / -1; max-width: none !important; }
+  .in .doc:not(.support) > h2 { grid-column: 1; padding-top: clamp(36px, 4vw, 60px); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
+  .in .doc:not(.support) > h2 + * { margin-top: clamp(36px, 4vw, 60px); }
+  .in .doc:not(.support) > .faq, .in .doc:not(.support) > form { max-width: none !important; }
 }
 .in .doc { padding-bottom: 0; }
 .in .doc :is(p, li) { overflow-wrap: break-word; }
@@ -118,7 +114,11 @@ html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 .in .doc :is(p, li) { font-size: 18px; line-height: 1.7; }
 .in .doc .cform { width: 100%; box-sizing: border-box; padding: clamp(20px, 3vw, 40px); border-radius: 32px; background: var(--card); }
 .in .cform :is(input, textarea, select) { background: var(--ground); border-radius: 18px; }
-.in .doc.support .cform .btn { justify-self: start; }
+.in .doc.support > :is(h1, h2, p) { max-width: 720px; margin-inline: auto; text-align: center; }
+.in .doc.support > h2 { margin-top: clamp(44px, 5vw, 72px); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
+.in .doc.support > .faq { max-width: 860px; margin: 24px auto 0; }
+.in .doc.support .cform .btn { margin-top: 32px; }
+.in .doc.support > .cform { max-width: 640px; margin: 28px auto 0; }
 @media (max-width: 899px) { .in .doc > h2 { margin-top: 44px; } }
 
 .in .fts-list { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
@@ -141,7 +141,7 @@ html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 .in .pro-grid > div:first-child { --sec: #0a0a0b; padding: clamp(28px, 4vw, 60px); border-radius: 36px; background: var(--au); color: #0a0a0b; }
 .in .pro-card h1 { color: inherit; font-size: clamp(40px, 5.2vw, 78px) !important; margin: 20px 0 0 !important; text-align: start; } .in .pro-card .lead { margin-inline: 0; }
 .in .pro-card .badge { background: #0a0a0b; color: var(--au); }
-.in .pro-card .plan { background: rgba(255,255,255,.42); color: #0a0a0b; border-radius: 24px; } .in .pro-card .plan b { font-size: 26px; } .in .pro-card .plan.best { background: #0a0a0b; color: #fff; } .in .plan.best em { color: inherit; opacity: 1; }
+.in .pro-card .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .in .pro-card .plan { align-content: start; padding: 18px 16px; background: rgba(255,255,255,.42); color: #0a0a0b; border-radius: 24px; } .in .pro-card .plan b { font-size: 24px; } .in .pro-card .plan.best { background: #0a0a0b; color: #fff; } .in .plan.best em { color: inherit; opacity: 1; }
 .in .pro-card .btn:not(.ghost) { background: #0a0a0b; color: #fff; } .in .pro-card .btn.ghost { background: rgba(255,255,255,.42); color: #0a0a0b; }
 .in .tools-card { margin-top: clamp(52px, 6vw, 92px); }
 .in .tool-groups { gap: 16px; margin-top: clamp(24px, 2.8vw, 40px); }
@@ -198,5 +198,6 @@ html[lang="fa"] .in :is(.wat, .pro) .steps li::before { content: counter(n, pers
 .in .nf .grid { max-width: none; } .in .nf .grid .card { min-height: 0; }
 @media (max-width: 600px) { .in .pg .grid .card, .in .pg .grid .card.row, .in .fts-card { min-height: 0; padding: 24px; } .in .faq details { padding-inline: 22px; } .in .tool-group { padding: 24px; } .in .final .cta .btn { width: 100%; } }
 .in .dlc.pglass { padding-block: 0; background: none; box-shadow: none; overflow: visible; -webkit-backdrop-filter: none; backdrop-filter: none; } .in .dlc.pglass::after { display: none; }
-@media (max-width: 760px) { .rib { height: 0; overflow: visible; margin-top: 150px; transform: translateY(-190px); } .rib svg { width: 860px; height: 520px; margin-inline-start: calc(100% - 860px); } .in .guide .sec > :is(h2, .sub) { text-align: start; } }
+@media (max-width: 760px) { .rib { height: 0; overflow: visible; margin-top: 150px; transform: translateY(-190px); } .rib svg { width: 860px; height: 520px; margin-inline-start: calc(100% - 860px); } }
 .in .cmp .tbl tbody th { hyphens: auto; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .in .pro-card .prices { grid-template-columns: minmax(0, 1fr); } }

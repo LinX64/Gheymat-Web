@@ -869,7 +869,7 @@ def head_html(lang, page, faq):
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
     a('<link rel="stylesheet" href="/styles.css?v=160">')
-    a('<link rel="stylesheet" href="/%s.css?v=2">' % ("home" if page == "index" else "pages"))
+    a('<link rel="stylesheet" href="/%s.css?v=3">' % ("home" if page == "index" else "pages"))
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')
@@ -928,7 +928,7 @@ def render(lang, page, widgets):
     if page == "index":
         return out
     out = finish(out)
-    return out.replace("</body>", '<script src="/pages.js?v=2" defer></script>\n</body>', 1) if 'class="cv ' in out else out
+    return out.replace("</body>", '<script src="/pages.js?v=3" defer></script>\n</body>', 1) if 'class="cv ' in out else out
 
 
 def lastmod(path):

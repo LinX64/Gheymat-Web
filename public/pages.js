@@ -2,18 +2,18 @@
   'use strict';
   var L = Math.max(0, ['en', 'fa', 'de', 'tr'].indexOf(document.documentElement.lang));
   var locale = ['en-US', 'fa-IR', 'de-DE', 'tr-TR'][L];
-  var format = [0, 2].reduce(function (all, d) { all[d] = new Intl.NumberFormat(locale, { maximumFractionDigits: d }); return all; }, {});
+  var format = [0, 2, 6].reduce(function (all, d) { all[d] = new Intl.NumberFormat(locale, { maximumFractionDigits: d }); return all; }, {});
   var stamp = new Intl.DateTimeFormat(['en-GB', 'fa-IR', 'de-DE', 'tr-TR'][L], { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tehran' });
   var cards = [].slice.call(document.querySelectorAll('.cv'));
   if (!cards.length) return;
 
-  function show(v) { return format[v !== 0 && Math.abs(v) < 1000 ? 2 : 0].format(v); }
+  function show(v) { return format[v === 0 || v >= 1000 ? 0 : v >= 1 ? 2 : 6].format(v); }
   function read(text) {
     var s = text.replace(/[۰-۹٠-٩]/g, function (c) { return c.charCodeAt(0) & 15; }).replace(/٬/g, '').replace(/٫/g, '.');
     s = L > 1 ? s.replace(/\./g, '').replace(/,/g, '.') : s.replace(/,/g, '');
     return Math.min(1e12, Number(s.replace(/[^\d.]/g, '')) || 0);
   }
-  function halfTyped(text) { return (L > 1 ? /,\d{0,2}$/ : /[.٫][\d۰-۹]{0,2}$/).test(text); }
+  function halfTyped(text) { return (L > 1 ? /,\d{0,6}$/ : /[.٫][\d۰-۹]{0,6}$/).test(text); }
 
   var all = cards.map(function (el) {
     var from = el.querySelector('[data-from]'), to = el.querySelector('[data-to]'), now = el.querySelector('[data-now]'), form = el.querySelector('.cv-form');

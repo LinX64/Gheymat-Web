@@ -725,8 +725,9 @@
     $('#hMarket').innerHTML = '<div>' + icon(market) + '<span><small>' + name(market) + '</small><b>' + live(market) + '</b> <small class="h-i">' + unit(market) + '</small><br>' + delta(change(market)) + '</span></div>' + spark(market, 30, true);
     $('#hMarkets').innerHTML = codes.map(function (c) { return '<button type="button" data-market="' + c + '" aria-pressed="' + (c === market) + '">' + icon(c) + '<span>' + name(c) + '</span></button>'; }).join('');
     $('#hAlerts').innerHTML = alerts.map(function (a, i) { return [a, i]; }).slice(-2).reverse().map(function (x) { return '<li>' + icon(x[0].c) + '<span class="h-n">' + name(x[0].c) + '<small>' + rule(x[0]) + '</small></span><button type="button" class="h-sw" data-alertflip="' + x[1] + '" role="switch" aria-checked="' + x[0].on + '" aria-label="' + name(x[0].c) + ', ' + rule(x[0]) + '"></button></li>'; }).join('');
-    $$('[data-price]').forEach(function (e) { e.innerHTML = live(e.dataset.price); });
-    $$('[data-change]').forEach(function (e) { e.innerHTML = delta(change(e.dataset.change)); });
+    $$('[data-star]').forEach(function (e) { e.parentNode.hidden = codes.indexOf(e.dataset.star) < 0; });
+    $$('[data-price]').filter(function (e) { return codes.indexOf(e.dataset.price) >= 0; }).forEach(function (e) { e.innerHTML = live(e.dataset.price); });
+    $$('[data-change]').filter(function (e) { return codes.indexOf(e.dataset.change) >= 0; }).forEach(function (e) { e.innerHTML = delta(change(e.dataset.change)); });
     $$('.h-src').forEach(function (e) { e.textContent = stamp() + (data.example ? '' : ' (' + t('tehran') + ')'); });
     put('#hBrief', moved(lineCode, lineDays));
     $('#hBriefLine').innerHTML = spark(lineCode, Math.max(30, lineDays), true);
