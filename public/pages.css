@@ -57,7 +57,12 @@ html[lang="fa"] .in .final h2 { font-size: clamp(36px, 5.2vw, 84px); line-height
 .cv-usd { background: var(--usd); } .cv-aed { background: var(--aed); } .cv-try { background: var(--try); } .cv-rial { background: var(--hue4); } .cv-gram, .cv-emami { background: var(--au); color: #0a0a0b; }
 .cv p { margin: 0; color: inherit; }
 .cv-now { position: relative; z-index: 1; align-self: start; } .cv-now > p:first-child { font-size: 21px; font-weight: 500; }
-.cv-flag { display: flex; align-items: center; gap: 12px; } .cv-flag img { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+.cv { --pad: clamp(24px, 3.2vw, 44px); --side: var(--pad); --flagW: 460px; --flagH: 240px; }
+.cv-flag { padding-top: calc(var(--flagH) - var(--pad) - 24px); }
+.cv-flag img { position: absolute; z-index: -1; top: calc(-1 * var(--pad)); inset-inline-start: calc(-1 * var(--side)); width: var(--flagW); max-width: none; height: var(--flagH); object-fit: cover; object-position: 0 0; -webkit-mask: radial-gradient(100% 100% at 0 0, #000 50%, transparent 90%); mask: radial-gradient(100% 100% at 0 0, #000 50%, transparent 90%); }
+html[dir="rtl"] .cv-flag img { transform: scaleX(-1); }
+.cv:has(.cv-flag) .cv-form { align-content: center; } .cv:has(.cv-flag) .cv-now { padding-bottom: 130px; } .cv:has(.cv-flag) .cv-line { height: 150px; }
+@media (max-width: 800px) { .cv { --pad: 24px; --side: 26px; --flagW: 300px; --flagH: 157px; } .cv:has(.cv-flag) .cv-now { padding-bottom: 0; } .cv:has(.cv-flag) .cv-line { height: 110px; } }
 .cv-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; font-size: 21px; }
 .cv-price b { font-size: clamp(54px, 7.6vw, 116px); line-height: 1.08; font-weight: 600; letter-spacing: -.05em; }
 .cv-gram .cv-price b, .cv-emami .cv-price b { font-size: clamp(38px, 5.2vw, 76px); }

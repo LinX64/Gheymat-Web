@@ -7,7 +7,7 @@ from rates import label, numbers, spans
 MARKER = re.compile(r"<!--card:(\w+):(\d+)-->")
 AMOUNTS = {"gram": (1, 5, 10, 50), "emami": (1, 2, 5, 10), "rial": (1000, 10000, 100000, 1000000)}
 RIAL = ("Rial", "ریال", "Rial", "Rial")
-FLAG = ' class="cv-flag"><img src="img/flags/%s.png" alt="" width="36" height="36">'
+FLAG = ' class="cv-flag"><img src="img/flags/%s.svg" alt="" width="460" height="240">'
 EXAMPLE = ("Example price", "قیمت نمونه", "Beispielpreis", "Örnek fiyat")
 SWAP = ("Swap", "جابه‌جا کن", "Tauschen", "Değiştir")
 TOMAN = ("Toman", "تومان", "Toman", "Toman")
