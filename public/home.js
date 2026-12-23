@@ -340,7 +340,7 @@
       tip.textContent = num(points[i][1]) + ' · ' + dayShort.format(points[i][0]);
     }
     function unscrub() {
-      if (!plot || !$('.p-chart', el)) return;
+      if (!plot || !$('.p-chart', el) || $('.p-tip', el).hidden) return;
       $('.p-tip', el).hidden = true;
       $('.p-cl', el).toggleAttribute('hidden', true);
       dotAt(points.length - 1);
@@ -414,8 +414,10 @@
       var r = box.getBoundingClientRect();
       scrub(Math.round(clamp((e.clientX - r.left) / r.width * 440 / 428, 0, 1) * (points.length - 1)));
     }
-    el.addEventListener('pointermove', track);
-    el.addEventListener('pointerdown', function (e) { el.classList.add('on'); track(e); });
+    el.addEventListener('pointermove', function (e) { if (!resting(e)) track(e); });
+    window.addEventListener('scroll', unscrub, { passive: true });
+    el.addEventListener('pointerdown', track);
+    el.addEventListener('click', function () { el.classList.add('on'); });
     el.addEventListener('pointerleave', unscrub);
     document.addEventListener('pointerdown', function (e) { if (!el.contains(e.target)) el.classList.remove('on'); });
     listeners.push(function (source) {
@@ -426,6 +428,7 @@
     render();
   }
 
+  function resting(e) { return e.pointerType === 'mouse' && e.movementX === 0 && e.movementY === 0; }
   function css(k) { return getComputedStyle(body).getPropertyValue(k).trim(); }
   function fit(canvas) {
     var g = canvas.getContext('2d'), r = Math.min(2, window.devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
@@ -474,6 +477,7 @@
   function curve() { return small ? [[-0.1, 0.93], [0.12, 0.95], [0.34, 0.8], [0.5, 0.86], [0.68, 0.66], [0.84, 0.72], [1.12, 0.44]] : [[-0.08, 0.9], [0.16, 0.93], [0.36, 0.84], [0.52, 0.9], [0.68, 0.55], [0.82, 0.62], [1.1, 0.12]]; }
   function band(w, k) { return small ? 19 : mix(34, 40, k) * w / 1440; }
   function draw(p) {
+    if (!small) p *= 0.7;
     var W = stageArt.w, H = stageArt.h, s = fa ? -1 : 1, tall = big * 2.0717, arrive = calm.matches ? 1 : ease((performance.now() - started) / 1100, 0, 1);
     var cx = small ? W / 2 : s > 0 ? W * 0.72 : W * 0.28, cy = small ? H - tall * 0.45 : H * 0.56, endY = small ? H * 0.56 : H * 0.58, rail = small ? mix(0, 4, ease(p, 0.42, 0.97)) : 2;
     phones.forEach(function (e, i) {
@@ -497,10 +501,10 @@
   }
   function target() { return clamp((window.scrollY - hero.offsetTop) / Math.max(1, hero.offsetHeight - window.innerHeight), 0, 1); }
   function tick() {
-    var to = target();
-    position = calm.matches || Math.abs(to - position) < 0.0004 ? to : position + (to - position) * 0.13;
+    var last = position;
+    position = target();
     draw(position);
-    frame = position !== to || performance.now() - started < 1200 ? requestAnimationFrame(tick) : 0;
+    frame = position !== last || performance.now() - started < 1200 ? requestAnimationFrame(tick) : 0;
   }
   function wake() { if (!frame) frame = requestAnimationFrame(tick); }
   function closing() {
@@ -556,10 +560,11 @@
     drawChart();
   }
   function leaveChart() { chartAt = -1; drawChart(); }
-  chartBox.addEventListener('pointermove', scrubChart);
+  chartBox.addEventListener('pointermove', function (e) { if (!resting(e)) scrubChart(e); });
   chartBox.addEventListener('pointerdown', scrubChart);
   chartBox.addEventListener('pointerleave', leaveChart);
   chartBox.addEventListener('blur', leaveChart);
+  window.addEventListener('scroll', function () { if (chartAt >= 0) leaveChart(); }, { passive: true });
   chartBox.addEventListener('keydown', function (e) {
     if (!/^Arrow(Left|Right)$/.test(e.key)) return;
     var n = series(chartCode, chartDays).length;
