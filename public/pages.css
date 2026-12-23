@@ -112,6 +112,7 @@ html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
   .in .doc > .faq, .in .doc > form { max-width: none !important; }
 }
 .in .doc { padding-bottom: 0; }
+.in .doc :is(p, li) { overflow-wrap: break-word; }
 .in .doc h1 { margin: 0; }
 .in .doc > h1 + p { margin-top: 18px; font-size: 20px; color: var(--sec); }
 .in .doc :is(p, li) { font-size: 18px; line-height: 1.7; }
