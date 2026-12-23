@@ -42,6 +42,7 @@ ABOVE = ("272,300, above the likely range", "۲۷۲٬۳۰۰، بالاتر از 
 QUESTION = ("Will the dollar go up this week?", "دلار این هفته بالا می‌رود؟", "Steigt der Dollar diese Woche?", "Dolar bu hafta yükselir mi?")
 GOLD = ("How did gold do today?", "طلا امروز چطور بود؟", "Wie lief Gold heute?", "Altın bugün nasıldı?")
 ASK = ("Ask about any rate", "درباره هر نرخی بپرس", "Frag nach einem Kurs", "Bir kur sorun")
+CAD = ("Canadian dollar", "دلار کانادا", "Kanadischer Dollar", "Kanada doları")
 COMPARE = ("Compare", "مقایسه", "Vergleichen", "Karşılaştır")
 MAP = ("Market map", "نقشه بازار", "Marktkarte", "Piyasa haritası")
 FAVOURITES = ("Favourites", "علاقه‌مندی‌ها", "Favoriten", "Favoriler")
@@ -49,7 +50,7 @@ OVER = ("Dollar above 270,000", "دلار بالاتر از ۲۷۰٬۰۰۰", "Do
 MOVES = ("Gold moves 2% today", "طلا امروز ۲٪ تغییر می‌کند", "Gold bewegt sich heute um 2 %", "Altın bugün %2 hareket ederse")
 COIN = ("Emami above 265,000,000", "امامی بالاتر از ۲۶۵ میلیون", "Emami über 265.000.000", "Emami 265.000.000 üstünde")
 AWAY = ("1.8% away", "۱٫۸٪ تا هدف", "noch 1,8 %", "%1,8 kaldı")
-TOGO = ("1.6% to go", "۱٫۶٪ مانده", "noch 1,6 %", "%1,6 kaldı")
+TOGO = ("1.2% to go", "۱٫۲٪ مانده", "noch 1,2 %", "%1,2 kaldı")
 NEAR = ("1.9% away", "۱٫۹٪ تا هدف", "noch 1,9 %", "%1,9 kaldı")
 LINE = "M0 92 20 84 38 88 58 70 78 74 98 58 118 62 138 44 158 52 178 38 200 42"
 RISE = "M0 128 24 118 46 122 70 100 96 104 122 82 150 86 176 58 204 64 232 36 262 42 290 18 320 22"
@@ -116,11 +117,11 @@ def alerts():
 
 def compare():
     return ('<div class="z">%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="draw" pathLength="1" d="%s"/><path class="draw two" pathLength="1" d="M0 112 28 116 54 98 82 106 110 92 138 98 168 78 198 84 226 66 256 74 288 56 320 60"/></svg><div class="zs"><span><i class="k"></i>%s</span><span><i class="k two"></i>%s</span></div></div>'
-            % (head(COMPARE), RISE, spans(USD), spans(GRAM)))
+            % (head(COMPARE), RISE, spans(USD), spans(EUR)))
 
 
 def tiles():
-    cells = ((USD, "0.9", "up"), (GRAM, "0.8", "up"), (EUR, "0.5", "up"), (AED, "0.6", "up"), (GBP, "0.1", "down"))
+    cells = ((USD, "0.9", "up"), (CAD, "0.8", "up"), (EUR, "0.5", "up"), (AED, "0.6", "up"), (GBP, "0.1", "down"))
     return '<div class="z">%s<div class="zm">%s</div></div>' % (head(MAP), "".join('<span class="t-%s"><b>%s</b>%s</span>' % (way, spans(name), change(move, way)) for name, move, way in cells))
 
 
