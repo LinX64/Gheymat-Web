@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.2 — 2026-12-23
+
+- The contact form card has no empty space under the Send button.
+- Open pages pick up new prices within minutes.
+
 ## 2.2.1 — 2026-12-23
 
 - Pages load faster: lighter styles, smaller flag images and a shorter home start-up.
