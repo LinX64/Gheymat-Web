@@ -756,7 +756,7 @@ class Rewriter(HTMLParser):
         self.out.append("<!%s>" % decl)
 
 
-APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; interactive charts; Markets; offline; widgets; Apple Watch; themes and app icons"
+APP_FEATURES = "Tehran dollar, gold and coin prices; toman or rial; time on every price; interactive charts; converter; price alerts; Markets; offline; widgets; Apple Watch; themes and app icons"
 APP_SHOTS_IOS = ["img/feat/09-favourites.png", "img/feat/02-markets.png", "img/feat/03-detail.png", "img/feat/04-convert.png"]
 APP_SHOTS = ["img/feat/09-favourites.png", "img/feat/03-detail.png", "img/feat/02-markets.png", "img/feat/04-convert.png"]
 
@@ -766,7 +766,7 @@ def app_node(lang, os_name, store, shots=APP_SHOTS, langs=("en", "fa")):
             "applicationCategory": "FinanceApplication", "applicationSubCategory": "Currency exchange rates",
             "url": store, "downloadUrl": store, "image": SITE + "/img/icon.png",
             "screenshot": [SITE + img_url(x) for x in shots],
-            "featureList": APP_FEATURES, "description": APP_DESC[lang], "inLanguage": list(langs),
+            "featureList": APP_FEATURES if "watchOS" in os_name else APP_FEATURES.replace("; Apple Watch", ""), "description": APP_DESC[lang], "inLanguage": list(langs),
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}
 
 

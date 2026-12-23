@@ -18,6 +18,7 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - Ads and data: no ads. The iPhone, iPad and Mac apps use Google Analytics for Firebase without the advertising identifier; it can be switched off.
 - Accounts: no account is needed for prices, widgets, the watch app or the converter. An account (Apple, Google or email) is only needed to buy Gheymat Pro.
 - Version 2.0.0 (iOS): a new design with a live Prices home and interactive charts, a Markets tab with search and filters, customisable favourites, a profile with name and photo, themes and app icons (Appearance), and a free Help assistant that answers from the FAQ.
+- Downloads: more than 1,300 first-time downloads on the App Store by December 2026.
 - Platforms: iOS 17+, iPadOS, macOS (Mac Catalyst), watchOS, Android.
 
 ## Download
