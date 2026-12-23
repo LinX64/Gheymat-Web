@@ -13,6 +13,7 @@ from html.parser import HTMLParser
 
 import apidocs
 import cards
+import zoom
 import hero
 import rates
 
@@ -493,7 +494,7 @@ def out_file(lang, page):
 
 
 def read(path):
-    return cards.fill(source(path))
+    return zoom.fill(cards.fill(source(path)))
 
 
 def source(path):
