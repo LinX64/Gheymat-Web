@@ -76,8 +76,8 @@ LABELS = {
     "table": ("At the current price", "با قیمت فعلی", "Zum aktuellen Preis", "Güncel fiyatla"),
     "months": ("Month by month", "ماه به ماه", "Monat für Monat", "Ay ay"),
     "more": ("More prices", "قیمت‌های دیگر", "Weitere Preise", "Diğer fiyatlar"),
-    "note": ("A reference price, not an offer to trade. This page is rebuilt during the day, so check the time above.", "این قیمت فقط مرجع است، نه پیشنهاد معامله. این صفحه در طول روز بازسازی می‌شود؛ ساعت بالا را ببین.", "Ein Referenzpreis, kein Handelsangebot. Die Seite wird tagsüber neu erstellt; beachten Sie die Uhrzeit oben.", "Referans fiyattır, işlem teklifi değildir. Sayfa gün içinde yenilenir; yukarıdaki saate bakın."),
-    "embed": ("Show this price on your site", "این قیمت را در سایت خودت نشان بده", "Diesen Preis auf Ihrer Seite zeigen", "Bu fiyatı sitenizde gösterin"),
+    "note": ("A reference price, not an offer to trade. This page is rebuilt during the day, so check the time above.", "این قیمت فقط مرجع است، نه پیشنهاد معامله. این صفحه در طول روز بازسازی می‌شود؛ ساعت بالا را ببین.", "Ein Referenzpreis, kein Handelsangebot. Die Seite wird tagsüber neu erstellt; achte auf die Uhrzeit oben.", "Referans fiyattır, işlem teklifi değildir. Sayfa gün içinde yenilenir; yukarıdaki saate bakın."),
+    "embed": ("Show this price on your site", "این قیمت را در سایت خودت نشان بده", "Diesen Preis auf deiner Seite zeigen", "Bu fiyatı sitenizde gösterin"),
 }
 
 GREGORIAN = {
@@ -140,7 +140,7 @@ def date(value, lang):
     if lang == "fa":
         y, m, d = jalali(value.year, value.month, value.day)
         return "%s %s %s" % (str(d).translate(FA_DIGITS), JALALI[m - 1], str(y).translate(FA_DIGITS))
-    return "%d %s %d" % (value.day, GREGORIAN[lang][value.month - 1], value.year)
+    return "%d%s %s %d" % (value.day, "." if lang == "de" else "", GREGORIAN[lang][value.month - 1], value.year)
 
 
 def dates(value):
@@ -179,11 +179,11 @@ def chart(points):
 
 
 def stat(key, value):
-    return "<div><dt>%s</dt><dd>%s</dd></div>" % (label(key), numbers(value))
+    return '<div><dt>%s</dt><dd data-stat="%s" data-value="%r">%s</dd></div>' % (label(key), re.sub(r"\d+", "", key), value, numbers(value))
 
 
-def row(head, value):
-    return '<tr><th scope="row">%s</th><td>%s</td></tr>' % (head, numbers(value))
+def row(head, value, times=None):
+    return '<tr><th scope="row">%s</th><td%s>%s</td></tr>' % (head, "" if times is None else ' data-times="%d"' % times, numbers(value))
 
 
 def stats(code, days):
@@ -197,7 +197,7 @@ def stats(code, days):
 def amounts(code, amount):
     price = current(code)
     values = sorted(set(AMOUNTS) | {amount})
-    body = "".join(row(numbers(a), a * price) for a in values)
+    body = "".join(row(numbers(a), a * price, a) for a in values)
     return '<table class="rtable"><tbody>%s</tbody></table>' % body
 
 

@@ -793,17 +793,23 @@
     if (key && !active.isConnected) { var next = $('button[data-' + key + '="' + value + '"]'); if (next) next.focus({ preventScroll: true }); }
   });
 
-  function art() {
+  function front() {
     lineColours = [css('--l1'), css('--l2'), css('--l3')];
     bandColours = ['--b1', '--b2', '--b3', '--b4', '--l3'].map(css);
     layout();
+    draw(position);
+  }
+  function back() {
     closing();
     drawTheme();
     chartArt = fit(chartBox);
     drawChart();
     ringArt = fit(ringBox);
     drawRing(0);
-    draw(position);
+  }
+  function art() {
+    front();
+    back();
   }
   function pull() {
     if (document.hidden) return;
@@ -826,9 +832,8 @@
 
   $$('.h-ph .live').forEach(phone);
   amountBox.value = num(100);
-  cards();
   body.classList.add('h-on');
-  art();
+  front();
   position = target();
   started = performance.now();
   wake();
@@ -844,10 +849,16 @@
   new MutationObserver(art).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   var dark = window.matchMedia('(prefers-color-scheme: dark)');
   if (dark.addEventListener) dark.addEventListener('change', art);
-  new IntersectionObserver(function (e) { ringOn = e[e.length - 1].isIntersecting; if (ringOn && !ringFrame) ringFrame = requestAnimationFrame(spin); }).observe(ringBox);
-  if (!data.example) {
+  var entry = performance.getEntriesByType('navigation')[0];
+  var chores = [cards, function () {
+    back();
+    new IntersectionObserver(function (e) { ringOn = e[e.length - 1].isIntersecting; if (ringOn && !ringFrame) ringFrame = requestAnimationFrame(spin); }).observe(ringBox);
+  }, function () {
+    if (data.example) return;
     pull();
     setInterval(pull, 60000);
     document.addEventListener('visibilitychange', pull);
-  }
+  }];
+  if (location.hash || window.scrollY || !entry || entry.type !== 'navigate') chores.forEach(function (f) { f(); });
+  else (function next() { setTimeout(function () { chores.shift()(); if (chores.length) next(); }, 0); })();
 })();

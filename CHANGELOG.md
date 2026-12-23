@@ -2,6 +2,14 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.1 — 2026-12-23
+
+- Pages load faster: lighter styles, smaller flag images and a shorter home start-up.
+- On price pages the amounts table, high and low follow the live price.
+- German dates read "15. Dez. 2026", and long currency names fit their market map tiles.
+- The contact form has stronger sending limits and stricter email checks; its card and Send button are smaller.
+- Long API code samples and the watch row scroll with the keyboard.
+
 ## 2.2.0 — 2026-12-23
 
 - The whole site has a new design around a live home page.

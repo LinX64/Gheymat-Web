@@ -98,7 +98,7 @@
     var status = document.getElementById('cStatus');
     var bar = document.getElementById('cBar');
     var btn = document.getElementById('cSend');
-    var emailRe = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+    var emailRe = /^(?=.{6,120}$)(?=[^@]{1,64}@)[A-Za-z0-9_%+'-]+(\.[A-Za-z0-9_%+'-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+([A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/;
     var msgs = {
       en: { sending: 'Sending…', ok: 'Sent. Thank you.', needMessage: 'Write your message.', short: 'Please write a little more.', needEmail: 'Enter your email so we can reply.', email: 'That email looks wrong.', limit: 'Too many messages. Try again later.', fail: 'Something went wrong. Please try again.' },
       fa: { sending: 'در حال ارسال…', ok: 'فرستاده شد. ممنون.', needMessage: 'پیامت را بنویس.', short: 'کمی بیشتر بنویس.', needEmail: 'ایمیلت را بنویس تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌ها زیاد شد. بعداً دوباره امتحان کن.', fail: 'مشکلی پیش آمد. دوباره امتحان کن.' },

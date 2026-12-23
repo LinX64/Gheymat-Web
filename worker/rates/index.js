@@ -8,12 +8,15 @@ const positive = (v) => typeof v === "number" && Number.isFinite(v) && v > 0;
 export function shape(body) {
   if (!body || !Array.isArray(body.rates) || !(Date.parse(body.updatedAt) > 0)) return null;
   const rates = {};
+  const buy = {};
   for (const row of body.rates) {
     if (!Object.hasOwn(QUOTES, row.code) || row.quote !== QUOTES[row.code] || (row.unit != null && row.unit !== 1)) continue;
     const value = row.sell ?? row.price;
-    if (positive(value)) rates[row.code] = value;
+    if (!positive(value)) continue;
+    rates[row.code] = value;
+    if (row.sell != null && positive(row.buy)) buy[row.code] = row.buy;
   }
-  return rates.usd ? { updatedAt: body.updatedAt, rates } : null;
+  return rates.usd ? { updatedAt: body.updatedAt, rates, buy } : null;
 }
 
 async function latest(key) {

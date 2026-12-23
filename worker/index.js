@@ -8,6 +8,8 @@ const MAX_EMAIL = 120;
 const MIN_FILL_MS = 2500;
 const WINDOW_MS = 3_600_000;
 const PER_WINDOW = 5;
+const MAX_TRACKED = 10000;
+const EMAIL = /^(?=.{6,120}$)(?=[^@]{1,64}@)[A-Za-z0-9_%+'-]+(\.[A-Za-z0-9_%+'-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+([A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/;
 const FROM = "contact@gheymatapp.com";
 const ORIGINS = ["https://gheymatapp.com", "https://www.gheymatapp.com"];
 const hits = new Map();
@@ -19,7 +21,7 @@ function reply(status, body, origin) {
 }
 
 function clean(s, max) {
-  return String(s ?? "").replace(/[\r\n\t]+/g, " ").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, max);
+  return (typeof s === "string" ? s : "").replace(/[\r\n\t]+/g, " ").replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, max);
 }
 
 function b64(text) {
@@ -47,21 +49,60 @@ function limited(ip, now) {
   const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
   if (recent.length >= PER_WINDOW) { hits.set(ip, recent); return true; }
   recent.push(now);
+  hits.delete(ip);
   hits.set(ip, recent);
-  if (hits.size > 2000) hits.clear();
+  if (hits.size > MAX_TRACKED) hits.delete(hits.keys().next().value);
   return false;
 }
 
+export function visitor(ip) {
+  if (!ip) return "unknown";
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [head, tail] = ip.toLowerCase().split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":");
+}
+
+async function allowed(limiter, key) {
+  if (!limiter) return true;
+  try {
+    return (await limiter.limit({ key })).success;
+  } catch (e) {
+    console.error("limiter_failed", String(e));
+    return true;
+  }
+}
+
+async function read(request, max) {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 export function validate(input, now) {
-  const message = String(input?.message ?? "").replace(/\r\n/g, "\n").trim().slice(0, MAX_MESSAGE);
+  const message = (typeof input?.message === "string" ? input.message : "").replace(/\r\n/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, MAX_MESSAGE);
   const name = clean(input?.name, MAX_NAME);
-  const email = clean(input?.email, MAX_EMAIL);
+  const email = clean(input?.email, MAX_EMAIL + 1);
   if (String(input?.website ?? "") !== "") return { error: "spam" };
   const elapsed = Number(input?.elapsed);
   if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return { error: "too_fast" };
   if (message.length < MIN_MESSAGE) return { error: "message_short" };
   if (!email) return { error: "email_required" };
-  if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(email)) return { error: "email_invalid" };
+  if (!EMAIL.test(email)) return { error: "email_invalid" };
   return { ok: { name, email, message } };
 }
 
@@ -94,8 +135,9 @@ export default {
     if (!env.CONTACT_TO || !env.MAIL) return reply(503, { error: "not_configured" }, origin);
 
     if (Number(request.headers.get("content-length") || 0) > MAX_BODY) return reply(413, { error: "too_large" }, origin);
-    const text = await request.text();
-    if (text.length > MAX_BODY) return reply(413, { error: "too_large" }, origin);
+    if (!/^application\/json\b/i.test(request.headers.get("content-type") || "")) return reply(415, { error: "unsupported_type" }, origin);
+    const text = await read(request, MAX_BODY);
+    if (text === null) return reply(413, { error: "too_large" }, origin);
     let input;
     try { input = JSON.parse(text); } catch { return reply(400, { error: "bad_json" }, origin); }
 
@@ -104,8 +146,8 @@ export default {
     if (v.error === "spam") return reply(200, { ok: true }, origin);
     if (v.error) return reply(400, { error: v.error }, origin);
 
-    const ip = request.headers.get("cf-connecting-ip") || "unknown";
-    if (limited(ip, now)) return reply(429, { error: "rate_limited" }, origin);
+    const who = visitor(request.headers.get("cf-connecting-ip"));
+    if (!(await allowed(env.PER_VISITOR, who)) || !(await allowed(env.ALL_VISITORS, "all")) || limited(who, now)) return reply(429, { error: "rate_limited" }, origin);
 
     const id = crypto.randomUUID();
     try {

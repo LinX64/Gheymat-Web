@@ -869,8 +869,8 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=161">')
-    a('<link rel="stylesheet" href="/%s.css?v=4">' % ("home" if page == "index" else "pages"))
+    a('<link rel="stylesheet" href="/styles.css?v=163">')
+    a('<link rel="stylesheet" href="/%s.css?v=7">' % ("home" if page == "index" else "api" if page.startswith("api") else "pages"))
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')
@@ -929,7 +929,7 @@ def render(lang, page, widgets):
     if page == "index":
         return out
     out = finish(out)
-    return out.replace("</body>", '<script src="/pages.js?v=3" defer></script>\n</body>', 1) if 'class="cv ' in out else out
+    return out.replace("</body>", '<script src="/pages.js?v=4" defer></script>\n</body>', 1) if 'class="cv ' in out else out
 
 
 def lastmod(path):
@@ -990,9 +990,13 @@ def build(out):
         css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
     with open(os.path.join(out, "styles.css"), "w", encoding="utf-8", newline="") as f:
         f.write(minify_css(css))
-    for name in ("home.css", "pages.css"):
+    for name in ("home.css", "pages.css", "api.css"):
         with open(os.path.join(PUBLIC, name), encoding="utf-8") as f:
             css = f.read()
+        if name == "pages.css":
+            pages_css = css
+        elif name == "api.css":
+            css += pages_css
         with open(os.path.join(out, name), "w", encoding="utf-8", newline="") as f:
             f.write(minify_css(css))
     with open(os.path.join(PUBLIC, "manifest.webmanifest"), encoding="utf-8") as f:
@@ -1237,7 +1241,7 @@ def check(out):
                     errs.append("sitemap.xml: missing " + page_url(lang, page))
     else:
         errs.append("sitemap.xml missing")
-    for name in ("styles.css", "home.css", "pages.css", "site.js", "home.js", "pages.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("styles.css", "home.css", "pages.css", "api.css", "site.js", "home.js", "pages.js", "api.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
     versions = {}
