@@ -180,12 +180,12 @@ META = {
         "fa": {"title": "نرخ بازار آزاد و نرخ رسمی ایران | قیمت", "desc": "چرا ایران هم نرخ بازار آزاد دارد هم نرخ رسمی، خانواده‌ها و تاجرهای خارج از ایران از کدام استفاده می‌کنند و «قیمت» کدام را نشان می‌دهد."},
     },
     "rial-to-aed": {
-        "en": {"title": "Toman and rial to UAE dirham (AED) | Gheymat AI", "desc": "How to read toman and rial and convert to the UAE dirham (AED) for people and firms in Dubai, and how to do it in the free Gheymat AI app."},
-        "fa": {"title": "تبدیل تومان و ریال به درهم امارات (AED) | قیمت", "desc": "چطور تومان و ریال را بخوانیم و به درهم امارات (AED) تبدیل کنیم، برای آدم‌ها و شرکت‌های دبی، و چطور در اپ رایگان «قیمت» انجامش بدهیم."},
+        "en": {"title": "Toman and rial to UAE dirham (AED) | Gheymat AI", "desc": "How to read toman and rial and convert to the UAE dirham (AED) for people and firms in Dubai, with a converter."},
+        "fa": {"title": "تبدیل تومان و ریال به درهم امارات (AED) | قیمت", "desc": "چطور تومان و ریال را بخوانیم و به درهم امارات (AED) تبدیل کنیم، برای آدم‌ها و شرکت‌های دبی، همراه با تبدیل‌گر."},
     },
     "rial-to-try": {
-        "en": {"title": "Toman and rial to Turkish lira (TRY) | Gheymat AI", "desc": "How to read toman and rial and convert to the Turkish lira (TRY) for people and firms in Istanbul, and how to do it in the free Gheymat AI app."},
-        "fa": {"title": "تبدیل تومان و ریال به لیر ترکیه (TRY) | قیمت", "desc": "چطور تومان و ریال را بخوانیم و به لیر ترکیه (TRY) تبدیل کنیم، برای آدم‌ها و شرکت‌های استانبول، و چطور در اپ رایگان «قیمت» انجامش بدهیم."},
+        "en": {"title": "Toman and rial to Turkish lira (TRY) | Gheymat AI", "desc": "How to read toman and rial and convert to the Turkish lira (TRY) for people and firms in Istanbul, with a converter."},
+        "fa": {"title": "تبدیل تومان و ریال به لیر ترکیه (TRY) | قیمت", "desc": "چطور تومان و ریال را بخوانیم و به لیر ترکیه (TRY) تبدیل کنیم، برای آدم‌ها و شرکت‌های استانبول، همراه با تبدیل‌گر."},
     },
     "compare": {
         "en": {"title": "Gheymat AI vs Mesghal, Alanchand and Chand | Compare", "desc": "Compare Iran price apps: Gheymat AI, Mesghal, Alanchand and Chand. AI estimates, ads, widgets, Apple Watch, history and price, side by side."},
@@ -252,8 +252,8 @@ TRANSLATED_META = {
         "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat AI", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat AI uygulamasında toman ile rial arasında geçin."},
         "dollar-rate-tehran": {"title": "Tahran'da dolar kuru: serbest piyasa ve resmi", "desc": "Tahran serbest piyasa dolar kuru nedir, alış ve satış fiyatı, resmi kurdan neden farklı olduğu ve Gheymat AI'ın doları saatiyle nasıl gösterdiği."},
         "free-market-vs-official-rate": {"title": "İran'da serbest piyasa ve resmi kur | Gheymat AI", "desc": "İran'ın neden hem serbest piyasa hem resmi kuru olduğu, yurt dışındaki aileler ve tüccarların hangisini kullandığı ve Gheymat AI'ın hangisini gösterdiği."},
-        "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat AI", "desc": "Dubai'deki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; ücretsiz Gheymat AI uygulamasında nasıl yapılır."},
-        "rial-to-try": {"title": "Toman ve rial'den Türk lirası (TRY) | Gheymat AI", "desc": "İstanbul'daki kişi ve firmalar için toman ve rial nasıl okunur, Türk lirası (TRY) karşılığına nasıl çevrilir; ücretsiz Gheymat AI uygulamasında nasıl yapılır."},
+        "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat AI", "desc": "Dubai'deki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; çeviriciyle birlikte."},
+        "rial-to-try": {"title": "Toman ve rial'den Türk lirası (TRY) | Gheymat AI", "desc": "İstanbul'daki kişi ve firmalar için toman ve rial nasıl okunur, Türk lirası (TRY) karşılığına nasıl çevrilir; çeviriciyle birlikte."},
         "compare": {"title": "Gheymat AI, Mesghal, Alanchand ve Chand karşılaştırması", "desc": "İran fiyat uygulamalarını karşılaştırın: Gheymat AI, Mesghal, Alanchand ve Chand. Yapay zeka tahmini, reklam, widget, Apple Watch, geçmiş ve fiyat."},
         "mesghal-alternative": {"title": "Yapay zekalı, reklamsız Mesghal alternatifi | Gheymat AI", "desc": "Mesghal alternatifi mi arıyorsunuz? Gheymat AI; yapay zeka tahmini, yapay zeka haberleri ve Ask Gheymat sunar, reklamsızdır. Özellikleri karşılaştırın."},
         "blog": {"title": "Gheymat AI blogu: İran fiyatlarını okumak", "desc": "Gheymat AI'dan rehberler ve notlar: yapay zeka özetini, gelecek hafta tahminini ve Tahran serbest piyasa fiyatlarını nasıl okursunuz."},
