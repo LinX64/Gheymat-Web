@@ -4,7 +4,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 const OUT = 'dist-social'
 mkdirSync(OUT, { recursive: true })
-const posts = JSON.parse(readFileSync('tools/social/scenes.json'))
+const all = JSON.parse(readFileSync('tools/social/scenes.json'))
+const posts = process.env.ONLY ? all.filter((p) => p.id === process.env.ONLY) : all
 const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--force-color-profile=srgb'] })
 const open = async (height) => {
   const page = await browser.newPage({ viewport: { width: 1080, height } })
@@ -16,7 +17,6 @@ const open = async (height) => {
 const reel = await open(1920)
 const card = await open(1350)
 const shot = (page, t) => page.evaluate((x) => draw(x), t).then(() => page.screenshot({ type: 'jpeg', quality: 93 }))
-let n = 0
 for (const post of posts) {
   if (post.kind === 'reel') {
     const length = await reel.evaluate((p) => boot(p), post)
@@ -27,7 +27,7 @@ for (const post of posts) {
       writeFileSync(`${OUT}/check-${post.id}-${i}.jpg`, await shot(reel, t + d * 0.85))
       t += d
     }
-    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '30', '-i', '-', '-i', `tools/social/music-${n++ % 3}.m4a`,
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '30', '-i', '-', '-i', `tools/social/music-${all.indexOf(post) % 3}.m4a`,
       '-map', '0:v', '-map', '1:a', '-af', `apad,afade=t=out:st=${length - 1}:d=1`, '-t', String(length), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', `${OUT}/reel-${post.id}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] })
     const done = new Promise((r) => ff.on('close', r))
