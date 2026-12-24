@@ -1,0 +1,28 @@
+name: Render social posts
+on:
+  push:
+    branches: [feat/social-posts-two-weeks]
+    paths: ['tools/social/**', '.github/workflows/social-render.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg zbar-tools >/dev/null
+          pip install -q segno
+          python3 -c "import segno; segno.make('https://gheymatapp.com/download', error='m').save('tools/social/qr.svg', border=2)"
+          npm init -y >/dev/null && npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium >/dev/null
+          cp tools/social/render.mjs render.mjs && node render.mjs
+          zbarimg -q dist-social/post-qr.jpg
+          ls -la dist-social
+      - uses: actions/upload-artifact@v4
+        with:
+          name: social
+          path: dist-social
+          retention-days: 3
