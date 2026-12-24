@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'
+import { chromium } from 'playwright-core'
 import { spawn, execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -6,7 +6,8 @@ const OUT = 'dist-social'
 mkdirSync(OUT, { recursive: true })
 const all = JSON.parse(readFileSync('tools/social/scenes.json'))
 const posts = process.env.ONLY ? all.filter((p) => p.id === process.env.ONLY) : all
-const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--force-color-profile=srgb'] })
+process.on('unhandledRejection', (e) => { console.log(e); process.exit(1) })
+const browser = await chromium.launch({ channel: 'chrome', args: ['--allow-file-access-from-files', '--force-color-profile=srgb'] })
 const open = async (height) => {
   const page = await browser.newPage({ viewport: { width: 1080, height } })
   page.on('pageerror', (e) => { console.error(e); process.exit(1) })

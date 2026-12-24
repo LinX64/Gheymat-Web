@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   render:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -21,10 +21,10 @@ jobs:
           persist-credentials: false
       - run: |
           which ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg >/dev/null)
-          pip install -q segno
+          pip install -q --break-system-packages segno
           python3 -c "import segno; segno.make('https://gheymatapp.com/download', error='m').save('tools/social/qr.svg', border=2)"
-          npm init -y >/dev/null && npm i --no-save playwright@1.56.1 && npx playwright install chromium >/dev/null
-          cp tools/social/render.mjs render.mjs && node render.mjs
+          npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --no-save playwright-core@1.56.1 && google-chrome --version
+          cp tools/social/render.mjs render.mjs && timeout 420 node render.mjs 2>&1
           if [ "$ONLY" = qr ]; then sudo apt-get install -yq --no-install-recommends zbar-tools >/dev/null; zbarimg -q dist-social/post-qr.jpg; fi
           ls -la dist-social
       - uses: actions/upload-artifact@v4
