@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        post: [coins, toman, bubble, mistakes, karat, friday, qr, gift, buysell, onlyone]
+        post: [toman]
     env:
       ONLY: ${{ matrix.post }}
     steps:
