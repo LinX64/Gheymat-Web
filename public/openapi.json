@@ -99,9 +99,6 @@
           },
           "503": {
             "$ref": "#/components/responses/Unavailable"
-          },
-          "402": {
-            "$ref": "#/components/responses/PaymentRequired"
           }
         }
       }
@@ -169,9 +166,6 @@
           },
           "503": {
             "$ref": "#/components/responses/Unavailable"
-          },
-          "402": {
-            "$ref": "#/components/responses/PaymentRequired"
           }
         },
         "parameters": [
@@ -251,9 +245,6 @@
           },
           "503": {
             "$ref": "#/components/responses/Unavailable"
-          },
-          "402": {
-            "$ref": "#/components/responses/PaymentRequired"
           }
         },
         "parameters": [
@@ -344,9 +335,6 @@
           },
           "503": {
             "$ref": "#/components/responses/Unavailable"
-          },
-          "402": {
-            "$ref": "#/components/responses/PaymentRequired"
           }
         },
         "parameters": [
@@ -803,7 +791,7 @@
         }
       },
       "Forbidden": {
-        "description": "The key exists but is disabled or revoked, or your address is not on the key's allowed list.",
+        "description": "The key exists but is disabled or revoked.",
         "content": {
           "application/json": {
             "schema": {
@@ -816,8 +804,7 @@
                 "error": {
                   "type": "string",
                   "enum": [
-                    "disabled_key",
-                    "ip_not_allowed"
+                    "disabled_key"
                   ],
                   "description": "Machine-readable error code."
                 }
@@ -941,38 +928,6 @@
           },
           "X-RateLimit-Reset": {
             "$ref": "#/components/headers/XRateLimitReset"
-          }
-        }
-      },
-      "PaymentRequired": {
-        "description": "The 5 free trial requests are used up (trial_exhausted). The body links to the plans page.",
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "error"
-              ],
-              "properties": {
-                "error": {
-                  "type": "string",
-                  "enum": [
-                    "trial_exhausted"
-                  ],
-                  "description": "Machine-readable error code."
-                },
-                "plans": {
-                  "type": "string",
-                  "format": "uri",
-                  "description": "Where to choose a paid plan."
-                }
-              }
-            },
-            "example": {
-              "error": "trial_exhausted",
-              "plans": "https://gheymatapp.com/api"
-            }
           }
         }
       }
