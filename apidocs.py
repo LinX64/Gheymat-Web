@@ -109,6 +109,8 @@ HEADER_TEXT = {
 ERROR_TEXT = {
     "missing_key": ("No Authorization header, or it is not a Bearer token.", "هدر Authorization نیست یا Bearer token نیست.", "Kein Authorization-Header oder kein Bearer-Token.", "Authorization başlığı yok ya da Bearer token değil."),
     "invalid_key": ("The key has the wrong format or is not known.", "قالب کلید درست نیست یا کلید شناخته‌شده نیست.", "Der Schlüssel hat das falsche Format oder ist unbekannt.", "Anahtarın biçimi yanlış ya da anahtar bilinmiyor."),
+    "ip_not_allowed": ("The address you call from is not on the allowed list of this key. Nothing is counted.", "نشانی شما در فهرست نشانی‌های مجاز این کلید نیست. چیزی شمرده نمی‌شود.", "Ihre Adresse steht nicht auf der Liste erlaubter Adressen dieses Schlüssels. Es wird nichts gezählt.", "Çağrı yaptığınız adres bu anahtarın izinli adres listesinde yok. Hiçbir istek sayılmaz."),
+    "trial_exhausted": ("The 5 free trial requests are used up. The answer links to the plans page.", "۵ درخواست رایگان آزمایش تمام شده است. پاسخ به صفحهٔ پلن‌ها اشاره می‌کند.", "Die 5 kostenlosen Anfragen der Testphase sind aufgebraucht. Die Antwort verweist auf die Tarifseite.", "Denemenin 5 ücretsiz isteği bitti. Yanıt plan sayfasına bağlantı verir."),
     "disabled_key": ("The key is disabled or revoked, for example after a cancelled or failed payment.", "کلید غیرفعال یا لغو شده است، مثلاً بعد از لغو اشتراک یا پرداخت ناموفق.", "Der Schlüssel ist deaktiviert oder widerrufen, zum Beispiel nach einer Kündigung oder fehlgeschlagenen Zahlung.", "Anahtar devre dışı ya da iptal edildi; örneğin iptal edilen veya başarısız bir ödemeden sonra."),
     "unknown_code": ("The code is not in the feed or does not match the code format, or there is no history for it. A code in the accepted format costs one request from the daily limit.", "کد در داده‌ها نیست، با قالب کد نمی‌خواند یا تاریخچه‌ای برایش نیست. کدی که قالبش درست باشد یک درخواست از سقف روزانه کم می‌کند.", "Der Code ist nicht im Datenbestand, passt nicht zum Codeformat oder hat keinen Verlauf. Ein Code im gültigen Format kostet eine Anfrage vom Tageslimit.", "Kod veride yok, kod biçimine uymuyor ya da geçmişi yok. Geçerli biçimdeki bir kod günlük sınırdan bir istek düşürür."),
     "daily_limit": ("The daily request limit of the key is used up.", "سقف درخواست روزانهٔ کلید تمام شده است.", "Das tägliche Anfragelimit des Schlüssels ist aufgebraucht.", "Anahtarın günlük istek sınırı doldu."),
@@ -378,7 +380,7 @@ def main_html(spec):
     for rname, resp in spec["components"]["responses"].items():
         for err in resp["content"]["application/json"]["schema"]["properties"]["error"]["enum"]:
             status_of[err] = rname
-    status_code = {"Unauthorized": "401", "Forbidden": "403", "NotFound": "404", "TooManyRequests": "429", "Unavailable": "503"}
+    status_code = {"Unauthorized": "401", "Forbidden": "403", "NotFound": "404", "TooManyRequests": "429", "PaymentRequired": "402", "Unavailable": "503"}
     for err, rname in status_of.items():
         if err not in ERROR_TEXT:
             raise ValueError("apidocs: no translations for error %s" % err)
