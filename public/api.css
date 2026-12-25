@@ -216,7 +216,7 @@ body.in main .api.acct .acNarrow :is(h2, #_) + p, .in .api.acct .acNarrow p:not(
 .api.acct :is(.btn, .acItem)[aria-busy="true"] > :is(.acG, .lu) { display: none; }
 @keyframes acSpin { to { transform: rotate(360deg); } }
 .api.acct .acRest { position: relative; margin-bottom: 16px; color: var(--sec); }
-.api.acct :is(.acCard, .mdlg) .btn.acRest { background: var(--disabledFill); color: var(--sec); }
+.api.acct :is(.acCard, .mdlg) .btn.acRest { padding-inline: 12px; background: var(--disabledFill); color: var(--sec); }
 .api.acct .btn.acRest > :not(.acWait), .api.acct .acItem.acRest > :not(.acWait, .lu) { display: none; }
 .api.acct .acWait { font-variant-numeric: tabular-nums; }
 .api.acct .acRest::after { content: ""; position: absolute; inset-inline: 0; top: calc(100% + 8px); height: 4px; border-radius: 2px; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / var(--acLeft, 0%) 100% var(--hair); transition: background-size 1s linear; }
