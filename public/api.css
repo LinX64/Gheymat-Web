@@ -216,7 +216,7 @@ html[dir="rtl"] .acFlip { transform: scaleX(-1); }
   .nav:has(.acMe:not([hidden])) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .in .api.acct.pg { display: grid; grid-template: 1fr auto / minmax(0, 1fr); }
-.api.acct .acFoot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 40px; }
+.api.acct .acFoot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hair); }
 .api.acct .acFoot > .acLang { margin-inline: 0; }
 .in .api.acct .acFoot p { margin: 0; font-size: 14px; line-height: 20px; text-align: center; color: var(--sec); }
 .acLang > summary { background: var(--raised); color: var(--ink); font-size: 15px; }
