@@ -2,6 +2,10 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.15 — 2026-12-25
+
+- The dashboard and the sign-in page end with a language menu and the "Developed & designed with ❤️ in Poland" line, like the rest of the site.
+
 ## 2.2.14 — 2026-12-25
 
 - Choosing a plan no longer asks for your email or anything else when you are signed in: check the plan and price, accept the terms, pay.
