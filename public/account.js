@@ -522,18 +522,6 @@
   $('acSignOut').addEventListener('click', askOut);
   $('acErrOut').addEventListener('click', askOut);
   $('acOutYes').addEventListener('click', leave);
-  $('acOutAll').addEventListener('click', function () {
-    var btn = $('acOutAll');
-    busy(btn, true);
-    fresh(false).then(function (s) {
-      return request(MAIL + 'signout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: s.idToken }) });
-    }).then(function (x) {
-      if (x.s === 200 || x.s === 401) return leave();
-      busy(btn, false);
-      $('acOutConfirm').close();
-      say(t(x.s === 429 ? 'tooMany' : 'fail'), 'err');
-    }).catch(function (e) { busy(btn, false); $('acOutConfirm').close(); failed(e); });
-  });
   $('acOutNo').addEventListener('click', function () { $('acOutConfirm').close(); });
   ['acOutConfirm', 'acDelConfirm', 'acProfile'].forEach(function (id) {
     $(id).addEventListener('close', function () { var at = document.activeElement; if (at === document.body || this.contains(at)) $('acMe').querySelector('summary').focus(); });
