@@ -177,9 +177,9 @@ html[dir="rtl"] .acFlip { transform: scaleX(-1); }
 @media (min-width: 800px) { .nav .tools:has(.acMe:not([hidden])) { gap: 12px; } .acMe { margin-inline-start: 12px; } }
 @media (max-width: 480px) { .nav .acMe > summary { padding-inline-start: 14px; } .acAva { display: none; } }
 @media (max-width: 350px) { .acName { max-width: 56px; } }
-.gh.app { --ground: #f2f2f7; --card: #fff; --panel: #fff; --raised: #e5e5ea; --inner: #f2f2f7; --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73; --up: #06704a; --errTx: #cc3322; --dialogSurface: #fff; --ctaBg: #0a0a0b; --ctaFg: #fff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gh.app { --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; } }
-:root[data-theme="dark"] .gh.app { --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; }
+.gh.app { --art: url(/img/account/petals-light.webp); --shade: linear-gradient(rgba(242,242,247,.05), rgba(242,242,247,.28) 14%, rgba(242,242,247,.32) 46%, rgba(242,242,247,.8) 76%, #f2f2f7 97%); --glassCard: rgba(255,255,255,.76); --chip: rgba(255,255,255,.72); --chipRim: rgba(0,0,0,.06); --warn: #c2410c; --upBg: rgba(6,112,74,.1); --downBg: rgba(217,58,43,.1); --goldTile: #fbf1dc; --proGold: #9a6b00; --ground: #f2f2f7; --card: #fff; --panel: #fff; --raised: #e5e5ea; --inner: rgba(28,32,64,.06); --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73; --up: #06704a; --errTx: #cc3322; --dialogSurface: #fff; --ctaBg: #0a0a0b; --ctaFg: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; } }
+:root[data-theme="dark"] .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; }
 .in .api.acct.pg { min-height: calc(100vh - var(--nav-h)); padding: 24px 0 64px; background: none; }
 .langhint-on .in .api.acct.pg { padding-bottom: calc(var(--hintH, 120px) + 48px); }
 .in .api.acct.pg .wrap { max-width: 600px; }
@@ -249,11 +249,11 @@ body.in main .api.acct .acHero :is(h2, #_) + .acCap, .in .api.acct.pg .acHero .a
 html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
 .api.acct progress { display: block; appearance: none; width: min(240px, 100%); height: 4px; margin: 20px auto 0; overflow: hidden; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .api.acct progress::-webkit-progress-bar { background: transparent; }
-.api.acct progress::-webkit-progress-value { border-radius: 999px; background: var(--ink); }
-.api.acct progress::-moz-progress-bar { border-radius: 999px; background: var(--ink); }
+.api.acct progress::-webkit-progress-value { border-radius: 999px; background: var(--data); }
+.api.acct progress::-moz-progress-bar { border-radius: 999px; background: var(--data); }
 .api.acct .acActs { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
 .api.acct .acAct { display: flex; flex: 0 1 96px; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; line-height: 18px; font-weight: 500; text-align: center; text-decoration: none; cursor: pointer; }
-.api.acct .acDot { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--card); background: light-dark(#fff, #1f1f22); transition: background var(--t-std) var(--e-std); }
+.api.acct .acDot { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--chip); box-shadow: inset 0 0 0 1px var(--chipRim); transition: background var(--t-std) var(--e-std); }
 .api.acct .acDot .lu { width: 24px; height: 24px; }
 .api.acct .acAct:hover .acDot { background: var(--raised); }
 .api.acct .acAct:focus-visible { outline: none; }
@@ -273,8 +273,8 @@ html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
 .api.acct .bars:focus { outline: none; }
 .api.acct .bars:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
 .api.acct .bars > span { flex: 1 1 0; max-width: 24px; height: 100%; margin: 0; display: flex; align-items: flex-end; }
-.api.acct .bars .bar { display: block; width: 100%; min-height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 22%, var(--card)); }
-.api.acct .bars .on .bar { background: var(--ink); }
+.api.acct .bars .bar { display: block; width: 100%; min-height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--data) 45%, transparent); }
+.api.acct .bars .on .bar { background: var(--data); }
 .api.acct .acRow { display: flex; align-items: center; gap: 12px; box-sizing: border-box; margin: 0; padding: 8px 0; min-height: 64px; }
 .api.acct .acCard h2 + .acRow { margin-top: 4px; }
 .api.acct .acRow:last-child { margin-bottom: -8px; }
@@ -329,3 +329,25 @@ html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
 .api.acct .acProfActs .acItem { padding-inline: 8px; }
 .api.acct .acPriv { margin-top: 12px; text-align: center; }
 .api.acct .acPriv a { color: inherit; }
+.api.acct .acLate { margin: 4px 0 12px; padding: 16px; border-radius: 16px; background: var(--inner); }
+.in .api.acct.pg .acLate p { margin: 0 0 12px; color: var(--ink); font-size: 16px; line-height: 22px; }
+.api.acct .acLate[hidden] { display: none; }
+.api.acct .acLate .btn { width: 100%; }
+.api.acct .acFaq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; font-size: 17px; line-height: 22px; color: var(--ink); }
+.api.acct .acFaq summary::-webkit-details-marker { display: none; }
+.api.acct .acFaq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
+.in .api.acct.pg .acFaq p { margin: 0; padding: 0 0 14px; font-size: 16px; line-height: 22px; color: var(--sec); }
+.api.acct .acFaq a { color: var(--ink); }
+.gh.app { isolation: isolate; position: relative; }
+.gh.app:has(.acct:is([data-state="acOut"], [data-state="acDone"]))::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 640px; pointer-events: none; background: var(--shade), var(--art) 45% 38% / cover no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.in .api.acct:is([data-state="acOut"], [data-state="acDone"]) .acCard, .in .api.acct.pg:is([data-state="acOut"], [data-state="acDone"]) #acStatus:not(:empty) { background: var(--glassCard); -webkit-backdrop-filter: blur(28px) saturate(1.4); backdrop-filter: blur(28px) saturate(1.4); }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .in .api.acct:is([data-state="acOut"], [data-state="acDone"]) .acCard, .in .api.acct.pg:is([data-state="acOut"], [data-state="acDone"]) #acStatus:not(:empty) { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.api.acct { --data: var(--up); }
+.api.acct .near { --data: var(--warn); }
+.api.acct .full { --data: var(--down); }
+.api.acct .acPill { flex: none; margin-inline-start: auto; padding: 3px 10px; border-radius: 999px; background: var(--inner); font-size: 14px; line-height: 18px; font-weight: 500; color: var(--sec); }
+.api.acct .acPill.up { background: var(--upBg); color: var(--up); }
+.api.acct .acPill.down { background: var(--downBg); color: var(--errTx); }
+.api.acct .acGold .acPlanIco { background: var(--goldTile); color: var(--proGold); }
+.api.acct #acUpgrade .acDot { background: #f2b33d; color: #0a0a0b; box-shadow: none; }
+.api.acct #acPaid .btn { width: 100%; margin-top: 12px; }

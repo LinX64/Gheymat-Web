@@ -44,7 +44,7 @@
   var ACCOUNT_KEY = 'gheymat-account';
   var PLAN_KEY = 'gheymat-plan';
   var accountsOpen = !!(document.querySelector('meta[name="gheymat-firebase-web-key"]') || {}).content;
-  function accountPage() { var l = root.getAttribute('data-lang') || 'en'; return (l === 'en' ? '' : '/' + l) + '/account'; }
+  function accountPage() { var l = root.getAttribute('data-lang') || 'en'; return (l === 'en' ? '' : '/' + l) + '/login'; }
   function keepPlan(tier) { try { window.sessionStorage.setItem(PLAN_KEY, tier || 'pro'); } catch (err) { } }
   function takePlan() {
     try {
@@ -60,8 +60,10 @@
       return s && s.idToken && s.expiresAt > Date.now() + 60000 ? s : null;
     } catch (err) { return null; }
   }
+  function owner(raw) { try { return JSON.parse(raw).localId; } catch (err) { return ''; } }
   var form = document.getElementById('apiForm');
   if (form) {
+    window.addEventListener('storage', function (e) { if (e.key === ACCOUNT_KEY && owner(e.oldValue) !== owner(e.newValue)) window.location.reload(); });
     var busy = false;
     var status = document.getElementById('aStatus');
     var bar = document.getElementById('aBar');
@@ -260,7 +262,7 @@
       a.addEventListener('click', function (e) {
         e.preventDefault();
         var tier = a.getAttribute('data-tier');
-        if (accountsOpen && !accountStored()) { keepPlan(tier); window.location.assign(accountPage()); return; }
+        if (accountsOpen && !accountSession()) { keepPlan(tier); window.location.assign(accountPage()); return; }
         openKey(tier);
       });
     });
@@ -268,7 +270,7 @@
     keyDlg.querySelector('[data-dlg-close]').addEventListener('click', function () { keyDlg.close(); });
     if (location.hash === '#get-key') {
       var plan = takePlan();
-      if (accountsOpen && !accountStored()) { keepPlan(plan); window.location.replace(accountPage()); } else openKey(plan);
+      if (accountsOpen && !accountSession()) { keepPlan(plan); window.location.replace(accountPage()); } else openKey(plan);
     }
   }
   var terms = document.getElementById('termsDlg');

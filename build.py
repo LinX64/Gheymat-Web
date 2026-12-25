@@ -878,7 +878,7 @@ def head_html(lang, page, faq):
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
     a('<link rel="stylesheet" href="/styles.css?v=164">')
-    a('<link rel="stylesheet" href="/%s.css?v=17">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
+    a('<link rel="stylesheet" href="/%s.css?v=18">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
     if page == "account" or page.startswith("api"):
         a('<meta name="gheymat-firebase-web-key" content="%s">' % e(FIREBASE_WEB_KEY, quote=True))
     if page == "account":
@@ -996,6 +996,8 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
+        account = os.path.join(out, out_file(lang, "account"))
+        shutil.copy(account, os.path.join(os.path.dirname(account), "login.html"))
     for name in ("site.js", "home.js", "pages.js", "api.js", "account.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
     with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:

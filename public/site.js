@@ -73,14 +73,21 @@
   var nav = document.querySelector('.nav');
   var signedIn = false;
   try { signedIn = !!localStorage.getItem('gheymat-account'); } catch (e) { }
-  if (nav && signedIn && !document.getElementById('acRoot')) {
-    var lng = root.getAttribute('data-lang') || 'en';
+  var lng = root.getAttribute('data-lang') || 'en';
+  if (nav && !document.getElementById('acRoot') && (signedIn || /^(\/(fa|de|tr))?\/api(\/|$)/.test(window.location.pathname))) {
     var dash = document.createElement('a');
     dash.className = 'thm toDash';
-    dash.href = (lng === 'en' ? '' : '/' + lng) + '/account';
+    dash.href = (lng === 'en' ? '' : '/' + lng) + (signedIn ? '/account' : '/login');
     dash.innerHTML = '<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span></span>';
-    dash.lastChild.textContent = { fa: 'داشبورد', tr: 'Panel' }[lng] || 'Dashboard';
+    dash.lastChild.textContent = signedIn ? { fa: 'داشبورد', tr: 'Panel' }[lng] || 'Dashboard' : { fa: 'ورود', de: 'Anmelden', tr: 'Giriş' }[lng] || 'Sign in';
     nav.querySelector('.tools').prepend(dash);
+    var links = nav.querySelector('.nav-links');
+    if (links) {
+      var item = dash.cloneNode(true);
+      item.className = 'l navDash';
+      item.firstChild.setAttribute('class', 'lu');
+      links.prepend(item);
+    }
   }
   if (nav) {
     var lastY = window.scrollY, turnY = lastY, down = true, ticking = false;
@@ -224,7 +231,7 @@
     a.href = href;
     a.hreflang = want;
     a.textContent = t[1];
-    a.addEventListener('click', function () { put('langHint', 'off'); });
+    a.addEventListener('click', function () { a.href = twin(want) || href; put('langHint', 'off'); });
     var x = document.createElement('button');
     x.type = 'button';
     x.setAttribute('aria-label', t[2]);

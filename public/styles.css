@@ -680,8 +680,9 @@ body:has(.dd[open], .nav.menu-open) .langhint { visibility: hidden; }
 .thm[aria-pressed="false"] .g-sun, .thm[aria-pressed="true"] .g-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
 .thm:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 html:not(.js) .thm { display: none; }
+@media (min-width: 961px) { .nav-links a.navDash { display: none; } }
 .toDash { display: flex; align-items: center; justify-content: center; gap: 8px; width: auto; padding-inline: 14px 16px; border-radius: var(--r-pill); font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
-@media (max-width: 560px), (min-width: 961px) and (max-width: 1140px) { .toDash { width: 44px; padding: 0; } .toDash span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 600px), (min-width: 961px) and (max-width: 1140px) { .toDash { width: 44px; padding: 0; } .toDash span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 480px) { .tools:has(.toDash) #themeBtn { display: none; } }
 @media (max-width: 360px) { .nav:has(.toDash) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 480px) { .nav .tools { gap: 6px; } #ddTools > summary { padding-inline: 14px; } #ddTools > summary :is(.flag, .chev) { display: none; } }
