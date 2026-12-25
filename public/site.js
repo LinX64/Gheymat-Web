@@ -71,6 +71,17 @@
   if (dd) dd.addEventListener('toggle', function () { if (dd.open) nd.forEach(function (d) { d.open = false; }); });
 
   var nav = document.querySelector('.nav');
+  var signedIn = false;
+  try { signedIn = !!sessionStorage.getItem('gheymat-account'); } catch (e) { }
+  if (nav && signedIn && !document.getElementById('acRoot')) {
+    var lng = root.getAttribute('data-lang') || 'en';
+    var dash = document.createElement('a');
+    dash.className = 'thm toDash';
+    dash.href = (lng === 'en' ? '' : '/' + lng) + '/account';
+    dash.innerHTML = '<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span></span>';
+    dash.lastChild.textContent = { fa: 'داشبورد', tr: 'Panel' }[lng] || 'Dashboard';
+    nav.querySelector('.tools').prepend(dash);
+  }
   if (nav) {
     var lastY = window.scrollY, turnY = lastY, down = true, ticking = false;
     var setHidden = function (hide) { nav.classList.toggle('nav-hidden', hide); };
