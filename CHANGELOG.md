@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.12 — 2026-12-25
+
+- Confirmation and password emails for website accounts come in the Gheymat design.
+- After an email is sent, "Send again" waits 60 seconds and shows a countdown.
+- Account page: the app's colours and sizes, a spinner on every working button, a tick on success and an icon on errors.
+
 ## 2.2.11 — 2026-12-25
 
 - Data API accounts are open: choosing a plan asks for a sign-in first, and the account page shows your key, usage, allowed IP addresses, billing and profile.
