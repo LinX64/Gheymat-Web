@@ -100,3 +100,8 @@
 .swg .swagger-ui .opblock-tag { border-bottom: 0; border-radius: 16px; }
 @supports selector(:has(*)) { .swg .swagger-ui .opblock-summary-control:focus, .swg .swagger-ui .opblock-tag a:focus, .swg .swagger-ui .opblock-tag button:focus { outline: none; } }
 .swg .swagger-ui .opblock:has(.opblock-summary-control:focus-visible), .swg .swagger-ui .opblock-tag:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.swg .swagger-ui .info .title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.swg .swagger-ui .info .title > span { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.swg .swagger-ui .info .title small { top: 0; margin: 0; padding: 4px 10px; border-radius: var(--r-pill); font-size: 13px; line-height: 18px; letter-spacing: 0; vertical-align: middle; }
+.swg .swagger-ui .info .title small pre { overflow: visible; border-radius: 0; font-family: var(--font); font-size: inherit; line-height: inherit; font-weight: 500; }
+.swg .swagger-ui .opblock-tag small, .swg .swagger-ui .opblock-tag small p, .swg .swagger-ui .servers, .swg .swagger-ui .servers :is(label, select) { font-family: var(--font); }
