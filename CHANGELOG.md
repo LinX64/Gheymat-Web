@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.18 — 2026-12-26
+
+- The privacy page says what the private admin page can see and change, how long changes are recorded and what stays after deletion, in all four languages.
+- The dashboard tells a blocked customer that the account is disabled, and hides plans, new key, key linking and the paid key card.
+
 ## 2.2.17 — 2026-12-25
 
 - The dashboard footer has a line on top, the "Developed & designed with ❤️ in Poland" line on the left and a language menu with flags on the right.
