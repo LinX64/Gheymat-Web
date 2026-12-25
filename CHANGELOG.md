@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.8 — 2026-12-25
+
+- The API docs say that asking for an unknown code uses one request from the daily limit.
+- The rate limits section no longer says unknown codes are free.
+
 ## 2.2.7 — 2026-12-25
 
 - Cards on the compare pages sit in even rows and are all the same size.
