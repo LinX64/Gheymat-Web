@@ -10,7 +10,7 @@
 @media (max-width: 900px) { .api.pg .grid.three { grid-template-columns: 1fr; } }
 .api.pg .grid .card .ico { margin-inline: 0; }
 .api.pg .card p { margin: 8px 0 0; font-size: 15px; line-height: 20px; }
-.api.pg .card code { font-size: .92em; }
+.api.pg .card code { font-size: .92em; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 .api.pg h3 { margin-top: 24px; }
 .api.pg .card h3 { margin-top: 2px; }
 .api.pg .faq details p { margin: 0; padding: 0 0 18px; font-size: 16px; line-height: 1.6; }
@@ -52,6 +52,7 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 .api.pg pre.hascopy { padding-right: 112px; }
 .api.pg .copybtn { position: absolute; top: 20px; right: 8px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line, currentColor); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 .api.pg .copybtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 600px) { .in .api.pg .codebox pre.hascopy.hascopy { padding: 56px 16px 16px; } .api.pg .codebox .copybtn { top: 12px; right: 12px; } }
 .api.pg pre code { padding: 0; background: none; font-size: 14px; line-height: 20px; overflow-wrap: normal; white-space: pre; }
 .api.pg pre .tk { color: var(--hCur); }
 .api.pg pre .ts { color: var(--up); }
@@ -107,6 +108,7 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 .api.pg .terms { color: var(--sec); }
 .api.pg.docs .dmain h2 { margin-top: clamp(40px, 6vw, 64px); scroll-margin-top: calc(var(--nav-h, 72px) + 16px); text-align: start; }
 .api.pg.docs .dmain > section:first-child h2 { margin-top: 0; }
+body.in main .api.docs .dmain :is(h2, #_) + p { margin: 12px 0 0; }
 .api.pg.docs .dmain h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 0; font-size: 20px; }
 .api.pg.docs .dmain h4 { margin: 28px 0 0; font-size: 16px; font-weight: 600; color: var(--ink); }
 .api.pg.docs .dmain p, .api.pg.docs .dmain li { max-width: 72ch; }
@@ -147,24 +149,28 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 body:has(.acct[data-state="acDash"]) .acDocs { display: none; }
 .acDocs:hover { background: var(--raised); }
 .acDocs:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.nav :is(.acMe, .acExit)[hidden] { display: none; }
-.acMe { display: inline-flex; align-items: center; gap: 8px; min-width: 0; margin-inline-start: 4px; }
+.nav .acMe[hidden] { display: none; }
+.acMe { min-width: 0; margin-inline-start: 4px; }
+.nav .acMe > summary { gap: 8px; box-sizing: border-box; max-width: 100%; padding-inline: 2px 12px; background: var(--raised); color: var(--ink); }
+.nav .acMe > summary:hover { background: var(--card); }
+.nav .acMe[open] > summary { background: var(--raised); }
 .acAva { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ctaBg); color: var(--ctaFg); font-size: 17px; line-height: 1; font-weight: 600; text-transform: uppercase; }
-.acName { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 20px; font-weight: 500; }
-.acExit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); font: inherit; font-size: 15px; line-height: 20px; font-weight: 500; white-space: nowrap; cursor: pointer; }
-.acExit:hover { background: var(--card); }
-.acExit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.acExit .lu { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acName { min-width: 0; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 20px; font-weight: 500; }
+.nav .acMe .panel { position: absolute; inset: calc(100% + 8px) auto auto auto; inset-inline-end: 0; width: max-content; min-width: 224px; max-width: min(320px, calc(100vw - 40px)); padding: 8px; border-radius: 24px; }
+.acMail { margin: 0; padding: 8px 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; color: var(--sec); text-align: start; }
+html[dir="rtl"] .acMail { text-align: end; }
+.acExit { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 16px; background: none; color: var(--ink); font: inherit; font-size: 16px; line-height: 20px; font-weight: 500; text-align: start; white-space: nowrap; cursor: pointer; }
+.acExit:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.acExit:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 html[dir="rtl"] .acExit .lu { transform: scaleX(-1); }
 @media (max-width: 720px) {
   .acDocs { display: none; }
   .acName { max-width: 84px; }
-  .acExit { padding: 0; }
-  .acExit > span, .nav:has(.acExit:not([hidden])) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav:has(.acMe:not([hidden])) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-.nav:has(.acExit) .brand img { flex: none; }
-@media (min-width: 800px) { .nav .tools:has(.acExit:not([hidden])) { gap: 12px; } .acMe { gap: 12px; margin-inline: 16px 8px; } }
-@media (max-width: 480px) { .acAva { display: none; } }
+.nav:has(.acMe) .brand img { flex: none; }
+@media (min-width: 800px) { .nav .tools:has(.acMe:not([hidden])) { gap: 12px; } .acMe { margin-inline-start: 12px; } }
+@media (max-width: 480px) { .nav .acMe > summary { padding-inline-start: 14px; } .acAva { display: none; } }
 @media (max-width: 350px) { .acName { max-width: 56px; } }
 .in .api.acct.pg { min-height: calc(100vh - var(--nav-h)); padding: 24px 0 64px; background: none; }
 .langhint-on .in .api.acct.pg { padding-bottom: calc(var(--hintH, 120px) + 48px); }
@@ -279,7 +285,7 @@ html[dir="rtl"] .api.acct .acIp { text-align: right; }
 @media (prefers-contrast: more) { .api.acct .cform .acField input { box-shadow: inset 0 0 0 1px var(--field); } }
 .api.acct dialog.mdlg { box-sizing: border-box; width: min(400px, calc(100vw - 32px)); padding: 24px 20px 20px; border-radius: 32px; }
 .in .api.acct.pg dialog.mdlg h2 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; text-align: center; }
-body.in main .api.acct dialog.mdlg :is(h2, #_) + p { max-width: none; margin: 8px 0 0; font-size: 15px; line-height: 20px; text-align: center; color: var(--sec); }
+body.in main .api.acct dialog.mdlg :is(h2, #_) ~ p { max-width: none; margin: 8px 0 0; font-size: 15px; line-height: 20px; text-align: center; color: var(--sec); }
 .api.acct dialog.mdlg .btn { align-self: stretch; }
 .api.acct dialog.mdlg .keyrow { flex-direction: column; align-items: stretch; margin-top: 20px; }
 @media (max-width: 480px) { .api.acct .acActs { gap: 4px; } .api.acct .acAct { flex: 1 1 0; font-size: 12px; line-height: 16px; } }

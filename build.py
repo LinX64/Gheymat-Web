@@ -878,14 +878,14 @@ def head_html(lang, page, faq):
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
     a('<link rel="stylesheet" href="/styles.css?v=163">')
-    a('<link rel="stylesheet" href="/%s.css?v=13">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
+    a('<link rel="stylesheet" href="/%s.css?v=14">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
     if page == "account" or page.startswith("api"):
         a('<meta name="gheymat-firebase-web-key" content="%s">' % e(FIREBASE_WEB_KEY, quote=True))
     if page == "account":
         a('<meta name="gheymat-google-client-id" content="%s">' % e(GOOGLE_CLIENT_ID, quote=True))
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
-        a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')
+        a('<link rel="stylesheet" href="/swagger-theme.css?v=5">')
     return "\n".join(L) + "\n"
 
 
