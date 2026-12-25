@@ -40,7 +40,11 @@
   function bar(on) {
     var s = load();
     var mail = on && s ? s.email : '';
-    $('acMail').textContent = mail;
+    var name = (s && s.name) || mail.split('@')[0];
+    $('acName').textContent = name;
+    $('acMe').title = mail;
+    $('acAva').textContent = Array.from(name)[0] || '';
+    show($('acMe'), !!mail);
     show($('acSignOut'), !!mail);
   }
   function state(name) {
@@ -78,7 +82,7 @@
     });
   }
   function keep(j, email) {
-    var s = { idToken: j.idToken, refreshToken: j.refreshToken, expiresAt: Date.now() + Number(j.expiresIn) * 1000, email: email || j.email, localId: j.localId };
+    var s = { idToken: j.idToken, refreshToken: j.refreshToken, expiresAt: Date.now() + Number(j.expiresIn) * 1000, email: email || j.email, name: j.displayName || '', localId: j.localId };
     save(s);
     return s;
   }
@@ -88,7 +92,7 @@
     return request(STS, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'X-Goog-Api-Key': firebaseKey }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(s.refreshToken) }).then(function (x) {
       if (x.s === 400) { clear(); throw new Error('signed_out'); }
       if (x.s !== 200) throw new Error('refresh_failed');
-      return keep({ idToken: x.j.id_token, refreshToken: x.j.refresh_token, expiresIn: x.j.expires_in, localId: x.j.user_id }, s.email);
+      return keep({ idToken: x.j.id_token, refreshToken: x.j.refresh_token, expiresIn: x.j.expires_in, localId: x.j.user_id, displayName: s.name }, s.email);
     });
   }
   function fresh(force) {

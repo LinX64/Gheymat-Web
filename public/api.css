@@ -147,6 +147,22 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 body:has(.acct[data-state="acDash"]) .acDocs { display: none; }
 .acDocs:hover { background: var(--raised); }
 .acDocs:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.nav :is(.acMe, .acExit)[hidden] { display: none; }
+.acMe { display: inline-flex; align-items: center; gap: 8px; min-width: 0; margin-inline-start: 4px; }
+.acAva { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ctaBg); color: var(--ctaFg); font-size: 17px; line-height: 1; font-weight: 600; text-transform: uppercase; }
+.acName { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 20px; font-weight: 500; }
+.acExit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--raised); color: var(--ink); font: inherit; font-size: 15px; line-height: 20px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.acExit:hover { background: var(--card); }
+.acExit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.acExit .lu { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html[dir="rtl"] .acExit .lu { transform: scaleX(-1); }
+@media (max-width: 720px) {
+  .acDocs { display: none; }
+  .acName { max-width: 84px; }
+  .acExit { padding: 0; }
+  .acExit > span, .nav:has(.acExit:not([hidden])) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 350px) { .acName { display: none; } }
 .in .api.acct.pg { min-height: calc(100vh - var(--nav-h)); padding: 24px 0 64px; background: none; }
 .langhint-on .in .api.acct.pg { padding-bottom: calc(var(--hintH, 120px) + 48px); }
 .in .api.acct.pg .wrap { max-width: 600px; }
@@ -209,7 +225,7 @@ html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
 .api.acct .acDot .lu { width: 24px; height: 24px; }
 .api.acct .acAct:hover .acDot { background: var(--raised); }
 .api.acct .acAct:focus-visible { outline: none; }
-.api.acct .acAct:focus-visible .acDot, .api.acct .acX:focus-visible, .api.acct .acOutRow:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.api.acct .acAct:focus-visible .acDot, .api.acct .acX:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .api.acct .acAct:disabled { opacity: .5; }
 .api.acct .keybox { margin: 12px 0 0; padding: 16px; border: 0; border-radius: 24px; background: var(--card); }
 .api.acct .acHero .keybox { margin-top: 24px; }
@@ -235,15 +251,6 @@ body.in main .api.acct .acRow :is(h3, #_) + p { margin: 0; font-size: 14px; line
 html[dir="rtl"] .api.acct .acIp { text-align: right; }
 .api.acct .acX { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-inline-end: -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--sec); cursor: pointer; }
 .api.acct .acX:hover { background: var(--inner); color: var(--ink); }
-.api.acct .acOutRow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; color: var(--ink); font: inherit; cursor: pointer; }
-.api.acct .acOutRow:hover { background: var(--raised); }
-.api.acct .acOutRow > span:last-child { min-width: 0; }
-.api.acct .acOutRow strong, .api.acct .acOutRow small { display: block; }
-.api.acct .acOutRow strong { font-size: 17px; line-height: 22px; font-weight: 500; }
-.api.acct .acOutRow small { font-size: 14px; line-height: 20px; color: var(--sec); overflow-wrap: anywhere; }
-html[dir="rtl"] .api.acct .acOutRow small { text-align: right; }
-.in .api.acct.pg:not([data-state="acDash"]) .wrap > .acOutRow { max-width: 400px; margin-inline: auto; }
-.api.acct[data-state="acErr"] .acOutRow { display: none; }
 .in .api.acct.pg[data-state="acDash"] .wrap > #acLink { max-width: none; }
 .in .api.acct.pg[data-state="acDash"] #acLink { padding: 16px; }
 .api.acct[data-state="acDash"] #acLink .acIco { display: none; }
