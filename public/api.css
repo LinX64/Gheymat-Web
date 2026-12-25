@@ -10,7 +10,7 @@
 @media (max-width: 900px) { .api.pg .grid.three { grid-template-columns: 1fr; } }
 .api.pg .grid .card .ico { margin-inline: 0; }
 .api.pg .card p { margin: 8px 0 0; font-size: 15px; line-height: 20px; }
-.api.pg .card code { font-size: .92em; }
+.api.pg .card code { font-size: .92em; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 .api.pg h3 { margin-top: 24px; }
 .api.pg .card h3 { margin-top: 2px; }
 .api.pg .faq details p { margin: 0; padding: 0 0 18px; font-size: 16px; line-height: 1.6; }
@@ -52,6 +52,7 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 .api.pg pre.hascopy { padding-right: 112px; }
 .api.pg .copybtn { position: absolute; top: 20px; right: 8px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line, currentColor); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 .api.pg .copybtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 600px) { .in .api.pg .codebox pre.hascopy.hascopy { padding: 56px 16px 16px; } .api.pg .codebox .copybtn { top: 12px; right: 12px; } }
 .api.pg pre code { padding: 0; background: none; font-size: 14px; line-height: 20px; overflow-wrap: normal; white-space: pre; }
 .api.pg pre .tk { color: var(--hCur); }
 .api.pg pre .ts { color: var(--up); }
