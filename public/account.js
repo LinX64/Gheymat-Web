@@ -1,0 +1,560 @@
+(function () {
+  'use strict';
+  var API = 'https://data.gheymatapp.com';
+  var GOOGLE = 'https://accounts.google.com/o/oauth2/v2/auth';
+  var GOOGLE_KEY = 'gheymat-google';
+  var IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:';
+  var STS = 'https://securetoken.googleapis.com/v1/token';
+  var SESSION_KEY = 'gheymat-account';
+  var root = document.documentElement;
+  var meta = document.querySelector('meta[name="gheymat-firebase-web-key"]');
+  var firebaseKey = meta ? meta.getAttribute('content') || '' : '';
+  var googleId = (document.querySelector('meta[name="gheymat-google-client-id"]') || {}).content || '';
+  var dash = document.getElementById('acDash');
+  if (!dash) return;
+
+  var M = {
+    en: { badEmail: 'That email looks wrong.', needPass: 'Enter your password.', weakPass: 'Use at least 8 characters.', invalidCreds: 'Email or password is wrong. Joined in the app? Use “Forgot password?”.', exists: 'An account already exists for this email. Sign in instead.', tooMany: 'Too many attempts. Try again later.', disabled: 'This account is disabled. Contact support.', fail: 'Something went wrong. Please try again.', loading: 'Loading…', signedOut: 'You are signed out.', sessionEnded: 'Your session ended. Sign in again.', sentVerify: 'We sent you a confirmation link.', notYet: 'Your email is not confirmed yet. Open the link we sent, then try again.', resetSent: 'If an account exists for this address, we sent a link to set a new password.', trialUsed: 'The free trial was already used on this account.', trialDone: 'Your free key is ready.', copied: 'Copied.', copyFail: 'Copy failed. Select the key and copy it by hand.', capToday: 'Requests today', capTrial: 'Free requests used', trialLine: 'of {limit}', todayLine: 'of {limit} · resets at 00:00 UTC', totalLine: '{n} requests since {d}', keyEnding: 'Ends in {h}', keyCreated: 'Key created on {d}. Its ending was not stored.', keyNone: 'The key ending is not stored for this key.', renewsOn: 'Renews on {d}', endsOn: 'Ends on {d}', ipFull: 'You can list up to 10 addresses.', ipBad: 'Enter one IP address or a small range: up to /24, or /48 for IPv6.', ipSaved: 'Addresses saved.', ipMine: 'Your current address is {ip}.', linkOk: 'Key linked.', linkUsed: 'This key is already linked to an account.', linkFail: 'We could not link this key. Check it and try again.', linkMail: 'This key cannot be linked here. Sign in with the email you used to buy it, or contact support.', billFail: 'Billing is not available right now. Try again later.', tier_starter: 'Starter', tier_pro: 'Pro', tier_business: 'Business', tier_trial: 'Free trial', remove: 'Remove', st_active: 'Active', st_past_due: 'Payment late', st_canceled: 'Cancelled' },
+    fa: { badEmail: 'این ایمیل درست به نظر نمی‌رسد.', needPass: 'رمز عبور را وارد کنید.', weakPass: 'دست‌کم ۸ نویسه بنویسید.', invalidCreds: 'ایمیل یا رمز عبور درست نیست. اگر در اپ ثبت‌نام کرده‌اید، «رمز را فراموش کردید؟» را بزنید.', exists: 'برای این ایمیل از قبل حساب هست. وارد شوید.', tooMany: 'تلاش‌های زیادی شد. بعداً دوباره امتحان کنید.', disabled: 'این حساب غیرفعال است. با پشتیبانی تماس بگیرید.', fail: 'مشکلی پیش آمد. دوباره امتحان کنید.', loading: 'در حال بارگذاری…', signedOut: 'از حساب خارج شدید.', sessionEnded: 'نشست شما تمام شد. دوباره وارد شوید.', sentVerify: 'پیوند تأیید را برایتان فرستادیم.', notYet: 'ایمیل شما هنوز تأیید نشده است. پیوندی را که فرستادیم باز کنید و دوباره امتحان کنید.', resetSent: 'اگر برای این نشانی حسابی باشد، پیوند تعیین رمز جدید فرستاده شده است.', trialUsed: 'آزمایش رایگان قبلاً برای این حساب استفاده شده است.', trialDone: 'کلید رایگان شما آماده است.', copied: 'کپی شد.', copyFail: 'کپی نشد. کلید را انتخاب کنید و دستی کپی کنید.', capToday: 'درخواست‌های امروز', capTrial: 'درخواست‌های رایگان استفاده‌شده', trialLine: 'از {limit}', todayLine: 'از {limit} · ساعت ۰۰:۰۰ UTC صفر می‌شود', totalLine: '{n} درخواست از {d}', keyEnding: 'پایان کلید: {h}', keyCreated: 'کلید در {d} ساخته شد. پایان آن ذخیره نشده است.', keyNone: 'پایان این کلید ذخیره نشده است.', renewsOn: 'تمدید در {d}', endsOn: 'پایان در {d}', ipFull: 'می‌توانید تا ۱۰ نشانی فهرست کنید.', ipBad: 'یک نشانی IP یا یک بازهٔ کوچک بنویسید: حداکثر \u2066/24\u2069 و برای IPv6 حداکثر \u2066/48\u2069.', ipSaved: 'نشانی‌ها ذخیره شد.', ipMine: 'نشانی فعلی شما {ip} است.', linkOk: 'کلید به حسابتان وصل شد.', linkUsed: 'این کلید از قبل به یک حساب وصل است.', linkFail: 'این کلید وصل نشد. آن را بررسی کنید و دوباره امتحان کنید.', linkMail: 'این کلید را نمی‌شود اینجا وصل کرد. با ایمیلی که با آن خرید کرده‌اید وارد شوید یا با پشتیبانی تماس بگیرید.', billFail: 'پرداخت فعلاً در دسترس نیست. بعداً دوباره امتحان کنید.', tier_starter: 'استارتر', tier_pro: 'پرو', tier_business: 'بیزنس', tier_trial: 'آزمایش رایگان', remove: 'حذف', st_active: 'فعال', st_past_due: 'پرداخت عقب افتاده', st_canceled: 'لغو شده' },
+    de: { badEmail: 'Diese E-Mail-Adresse sieht falsch aus.', needPass: 'Geben Sie Ihr Passwort ein.', weakPass: 'Verwenden Sie mindestens 8 Zeichen.', invalidCreds: 'E-Mail oder Passwort ist falsch. In der App registriert? Nutzen Sie „Passwort vergessen?“.', exists: 'Für diese E-Mail gibt es bereits ein Konto. Melden Sie sich an.', tooMany: 'Zu viele Versuche. Versuchen Sie es später erneut.', disabled: 'Dieses Konto ist deaktiviert. Wenden Sie sich an den Support.', fail: 'Etwas ist schiefgegangen. Bitte versuchen Sie es erneut.', loading: 'Wird geladen…', signedOut: 'Sie sind abgemeldet.', sessionEnded: 'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.', sentVerify: 'Wir haben Ihnen einen Bestätigungslink gesendet.', notYet: 'Ihre E-Mail ist noch nicht bestätigt. Öffnen Sie den Link, den wir gesendet haben, und versuchen Sie es erneut.', resetSent: 'Wenn es ein Konto für diese Adresse gibt, haben wir einen Link zum Festlegen eines neuen Passworts gesendet.', trialUsed: 'Die kostenlose Testphase wurde für dieses Konto bereits genutzt.', trialDone: 'Ihr kostenloser Schlüssel ist bereit.', copied: 'Kopiert.', copyFail: 'Kopieren fehlgeschlagen. Wählen Sie den Schlüssel aus und kopieren Sie ihn von Hand.', capToday: 'Anfragen heute', capTrial: 'Kostenlose Anfragen genutzt', trialLine: 'von {limit}', todayLine: 'von {limit} · Reset um 00:00 UTC', totalLine: '{n} Anfragen seit {d}', keyEnding: 'Endet auf {h}', keyCreated: 'Schlüssel erstellt am {d}. Das Ende wurde nicht gespeichert.', keyNone: 'Das Ende dieses Schlüssels wurde nicht gespeichert.', renewsOn: 'Verlängert sich am {d}', endsOn: 'Endet am {d}', ipFull: 'Sie können bis zu 10 Adressen eintragen.', ipBad: 'Geben Sie eine IP-Adresse oder einen kleinen Bereich ein: höchstens /24, bei IPv6 höchstens /48.', ipSaved: 'Adressen gespeichert.', ipMine: 'Ihre aktuelle Adresse ist {ip}.', linkOk: 'Schlüssel verknüpft.', linkUsed: 'Dieser Schlüssel ist bereits mit einem Konto verknüpft.', linkFail: 'Dieser Schlüssel konnte nicht verknüpft werden. Prüfen Sie ihn und versuchen Sie es erneut.', linkMail: 'Dieser Schlüssel kann hier nicht verknüpft werden. Melden Sie sich mit der E-Mail-Adresse an, mit der Sie ihn gekauft haben, oder wenden Sie sich an den Support.', billFail: 'Die Abrechnung ist gerade nicht verfügbar. Versuchen Sie es später erneut.', tier_starter: 'Starter', tier_pro: 'Pro', tier_business: 'Business', tier_trial: 'Kostenlose Testphase', remove: 'Entfernen', st_active: 'Aktiv', st_past_due: 'Zahlung überfällig', st_canceled: 'Gekündigt' },
+    tr: { badEmail: 'Bu e-posta adresi yanlış görünüyor.', needPass: 'Şifrenizi girin.', weakPass: 'En az 8 karakter kullanın.', invalidCreds: 'E-posta veya şifre yanlış. Uygulamadan mı katıldınız? “Şifrenizi mi unuttunuz?” seçeneğini kullanın.', exists: 'Bu e-posta için zaten bir hesap var. Giriş yapın.', tooMany: 'Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.', disabled: 'Bu hesap devre dışı. Destekle iletişime geçin.', fail: 'Bir sorun oluştu. Lütfen tekrar deneyin.', loading: 'Yükleniyor…', signedOut: 'Oturumunuz kapatıldı.', sessionEnded: 'Oturumunuz sona erdi. Yeniden giriş yapın.', sentVerify: 'Size bir doğrulama bağlantısı gönderdik.', notYet: 'E-postanız henüz doğrulanmadı. Gönderdiğimiz bağlantıyı açın, sonra tekrar deneyin.', resetSent: 'Bu adrese ait bir hesap varsa, yeni şifre belirlemeniz için bir bağlantı gönderdik.', trialUsed: 'Bu hesapta ücretsiz deneme zaten kullanıldı.', trialDone: 'Ücretsiz anahtarınız hazır.', copied: 'Kopyalandı.', copyFail: 'Kopyalanamadı. Anahtarı seçip elle kopyalayın.', capToday: 'Bugünkü istekler', capTrial: 'Kullanılan ücretsiz istekler', trialLine: 'Sınır {limit}', todayLine: 'Sınır {limit} · 00:00 UTC’de sıfırlanır', totalLine: '{d} tarihinden beri {n} istek', keyEnding: 'Son karakterler: {h}', keyCreated: 'Anahtar {d} tarihinde oluşturuldu. Son karakterleri kaydedilmedi.', keyNone: 'Bu anahtarın son karakterleri kaydedilmedi.', renewsOn: 'Yenilenme: {d}', endsOn: 'Bitiş: {d}', ipFull: 'En fazla 10 adres ekleyebilirsiniz.', ipBad: 'Bir IP adresi veya küçük bir aralık girin: en fazla /24, IPv6 için en fazla /48.', ipSaved: 'Adresler kaydedildi.', ipMine: 'Mevcut adresiniz: {ip}.', linkOk: 'Anahtar bağlandı.', linkUsed: 'Bu anahtar zaten bir hesaba bağlı.', linkFail: 'Bu anahtar bağlanamadı. Kontrol edip tekrar deneyin.', linkMail: 'Bu anahtar buradan bağlanamaz. Satın alırken kullandığınız e-posta ile giriş yapın veya destekle iletişime geçin.', billFail: 'Faturalandırma şu anda kullanılamıyor. Daha sonra tekrar deneyin.', tier_starter: 'Starter', tier_pro: 'Pro', tier_business: 'Business', tier_trial: 'Ücretsiz deneme', remove: 'Kaldır', st_active: 'Aktif', st_past_due: 'Ödeme gecikti', st_canceled: 'İptal edildi' }
+  };
+  var LOCALE = { en: 'en-GB', fa: 'fa-IR', de: 'de-DE', tr: 'tr-TR' };
+
+  function lang() { return M[root.getAttribute('data-lang')] ? root.getAttribute('data-lang') : 'en'; }
+  function t(k, a) {
+    var s = (M[lang()][k] || M.en[k] || '');
+    return a ? s.replace(/\{(\w+)\}/g, function (x, n) { return a[n]; }) : s;
+  }
+  function num(n) { return new Intl.NumberFormat(root.getAttribute('lang') || 'en').format(n); }
+  function day(iso) { return new Intl.DateTimeFormat(LOCALE[lang()], { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso)); }
+  function $(id) { return document.getElementById(id); }
+  function show(el, on) { el.hidden = !on; }
+  function say(text, kind) { var s = $('acStatus'); s.textContent = text || ''; s.className = 'cstatus' + (kind ? ' ' + kind : ''); if (kind === 'err') s.scrollIntoView({ block: 'center' }); }
+  function err(id, text) { $(id).textContent = text || ''; }
+  function busy(btn, on) { btn.disabled = on; btn.setAttribute('aria-busy', on ? 'true' : 'false'); }
+  var STATES = ['acSoon', 'acOut', 'acVerify', 'acFree', 'acDash', 'acErr'];
+  var shown = '';
+  var gone = false;
+  var uncopied = false;
+  function bar(on) {
+    var s = load();
+    var mail = on && s ? s.email : '';
+    var name = (s && s.name) || mail.split('@')[0];
+    $('acName').textContent = name;
+    $('acMe').title = mail;
+    $('acAva').textContent = Array.from(name)[0] || '';
+    show($('acMe'), !!mail);
+    show($('acSignOut'), !!mail);
+  }
+  function state(name) {
+    if (name !== 'acDash') $('acNewConfirm').close();
+    STATES.forEach(function (x) { show($(x), x === name); });
+    show($('acLink'), name === 'acFree');
+    $('acRoot').setAttribute('data-state', name);
+    bar(name !== 'acOut' && name !== 'acSoon');
+    var from = shown;
+    shown = name;
+    if (!from || from === name || !$('acKeyBox').hidden) return;
+    var to = $(name).querySelector('h2') || $('acRetry');
+    if (to.tagName === 'H2') to.setAttribute('tabindex', '-1');
+    to.focus({ preventScroll: true });
+  }
+  function panel(name) { ['acIn', 'acUp', 'acReset'].forEach(function (s) { show($(s), s === name); }); }
+
+  function save(s) { if (gone) return; try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) { } }
+  function load() { try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; } }
+  function clear() { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { } }
+
+  function request(url, o) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    o.signal = ctl ? ctl.signal : undefined;
+    o.credentials = 'omit';
+    o.referrerPolicy = url.indexOf(API) === 0 ? 'no-referrer' : 'strict-origin';
+    return fetch(url, o).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) { return { s: r.status, j: j || {} }; });
+    }).then(function (x) { clearTimeout(timer); return x; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function firebase(path, body) {
+    return request(IDT + path, { method: 'POST', headers: { 'content-type': 'application/json', 'X-Goog-Api-Key': firebaseKey }, body: JSON.stringify(body) }).then(function (x) {
+      if (x.s !== 200) throw new Error(String((x.j.error && x.j.error.message) || 'FAILED').split(' :')[0].trim());
+      return x.j;
+    });
+  }
+  function keep(j, email) {
+    var s = { idToken: j.idToken, refreshToken: j.refreshToken, expiresAt: Date.now() + Number(j.expiresIn) * 1000, email: email || j.email, name: j.displayName || '', localId: j.localId };
+    save(s);
+    return s;
+  }
+
+  var pending = null;
+  function refresh(s) {
+    return request(STS, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'X-Goog-Api-Key': firebaseKey }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(s.refreshToken) }).then(function (x) {
+      if (x.s === 400) { clear(); throw new Error('signed_out'); }
+      if (x.s !== 200) throw new Error('refresh_failed');
+      return keep({ idToken: x.j.id_token, refreshToken: x.j.refresh_token, expiresIn: x.j.expires_in, localId: x.j.user_id, displayName: s.name }, s.email);
+    });
+  }
+  function fresh(force) {
+    var s = load();
+    if (!s) return Promise.reject(new Error('signed_out'));
+    if (!force && s.expiresAt - 60000 > Date.now()) return Promise.resolve(s);
+    if (!pending) pending = refresh(s).then(function (n) { pending = null; return n; }, function (e) { pending = null; throw e; });
+    return pending;
+  }
+  function send(s, path, method, body) {
+    var o = { method: method, headers: { authorization: 'Bearer ' + s.idToken } };
+    if (body !== undefined) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(body); }
+    return request(API + path, o);
+  }
+  function worker(path, method, body) {
+    return fresh(false).then(function (s) { return send(s, path, method, body); }).then(function (x) {
+      return x.s === 401 ? fresh(true).then(function (s) { return send(s, path, method, body); }) : x;
+    });
+  }
+
+  function hideKey() { uncopied = false; $('acKey').textContent = ''; show($('acKeyBox'), false); }
+  function signedOut(msg) {
+    clear();
+    hideKey();
+    ['acInForm', 'acUpForm', 'acResetForm', 'acLinkForm', 'acIpForm'].forEach(function (f) { $(f).reset(); });
+    ['acInErr', 'acUpErr', 'acResetErr', 'acLinkErr', 'acIpErr'].forEach(function (x) { err(x, ''); });
+    $('acIpStatus').textContent = '';
+    panel('acIn');
+    state('acOut');
+    say(msg ? t(msg) : t('signedOut'));
+  }
+  function leave() { gone = true; uncopied = false; clear(); window.location.replace(window.location.pathname); }
+  function failed(e) {
+    if (e && e.message === 'signed_out') return signedOut('sessionEnded');
+    say(t('fail'), 'err');
+  }
+
+  function loadAccount() {
+    say(t('loading'));
+    return worker('/v1/account', 'GET').then(function (x) {
+      if (x.s === 200) {
+        say('');
+        if (x.j.key) renderDash(x.j); else renderFree(x.j);
+        return x.s;
+      }
+      if (x.s === 403 && x.j.error === 'email_not_verified') { renderVerify(); return x.s; }
+      if (x.s === 404) { clear(); say(''); state('acSoon'); return x.s; }
+      if (x.s === 401) { signedOut('sessionEnded'); return x.s; }
+      say(t(x.s === 429 ? 'tooMany' : 'fail'), 'err');
+      state('acErr');
+      return x.s;
+    }).catch(function (e) {
+      if (e.message === 'signed_out') { signedOut('sessionEnded'); return 401; }
+      say(t('fail'), 'err');
+      state('acErr');
+      return 0;
+    });
+  }
+
+  function renderVerify() {
+    var s = load();
+    $('acVerEmail').textContent = s ? s.email : '';
+    state('acVerify');
+    say('');
+  }
+
+  function renderFree(a) {
+    state('acFree');
+    show($('acTrial'), a.trial && a.trial.available);
+    show($('acFreeLead'), a.trial && a.trial.available);
+    say(a.trial && a.trial.available ? '' : t('trialUsed'));
+  }
+
+  var chart = { days: [], total: '', at: -1 };
+  function dayText(d) { return num(d.count) + ' · ' + day(d.day); }
+  function pick(i) {
+    var bars = $('acBars');
+    var last = chart.days.length - 1;
+    chart.at = i < 0 ? -1 : Math.min(i, last);
+    var shown = chart.at < 0 ? last : chart.at;
+    Array.prototype.forEach.call(bars.children, function (c, k) { c.classList.toggle('on', k === shown); });
+    var line = $('acTotal');
+    line.textContent = chart.at < 0 ? chart.total : ' · ' + day(chart.days[shown].day);
+    if (chart.at >= 0) {
+      var n = document.createElement('b');
+      n.textContent = num(chart.days[shown].count);
+      line.prepend(n);
+    }
+    if (last < 0) return;
+    bars.setAttribute('aria-valuemax', last + 1);
+    bars.setAttribute('aria-valuenow', shown + 1);
+    bars.setAttribute('aria-valuetext', dayText(chart.days[shown]));
+  }
+  function pickAt(e) {
+    var box = $('acBars').getBoundingClientRect();
+    var end = $('acBars').lastElementChild.getBoundingClientRect().right;
+    pick(Math.max(0, Math.floor((e.clientX - box.left) / (end - box.left) * chart.days.length)));
+  }
+  function renderDash(a) {
+    state('acDash');
+    var p = a.plan || {};
+    var trial = p.tier === 'trial';
+    var when = p.renewsAt ? t('renewsOn', { d: day(p.renewsAt) }) : p.endsAt ? t('endsOn', { d: day(p.endsAt) }) : '';
+    $('acPlan').textContent = t('tier_' + p.tier) || p.tier || '';
+    $('acPlanMeta').textContent = [t('st_' + p.status) || p.status || '', when].filter(Boolean).join(' · ');
+    var u = a.usage || {};
+    var bar = $('acProgress');
+    if (trial) {
+      bar.max = a.trial.limit;
+      bar.value = a.trial.used;
+      $('acToday').textContent = t('trialLine', { limit: num(a.trial.limit) });
+    } else {
+      bar.max = u.limit || 1;
+      bar.value = u.today || 0;
+      $('acToday').textContent = t('todayLine', { limit: num(u.limit || 0) });
+    }
+    $('acCap').textContent = t(trial ? 'capTrial' : 'capToday');
+    $('acUsed').textContent = num(bar.value);
+    var days = u.days || [];
+    var top = Math.max.apply(null, [1].concat(days.map(function (d) { return d.count; })));
+    var bars = $('acBars');
+    var table = $('acTable');
+    bars.textContent = '';
+    table.textContent = '';
+    show($('acChart'), days.length > 1 && days.some(function (d) { return d.count > 0; }));
+    days.forEach(function (d) {
+      var col = document.createElement('span');
+      var b = document.createElement('span');
+      b.className = 'bar';
+      b.style.height = (d.count / top * 100) + '%';
+      col.appendChild(b);
+      bars.appendChild(col);
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = day(d.day);
+      var td = document.createElement('td');
+      td.textContent = num(d.count);
+      tr.appendChild(th);
+      tr.appendChild(td);
+      table.appendChild(tr);
+    });
+    chart.days = days;
+    chart.total = u.since ? t('totalLine', { n: num(u.total || 0), d: day(u.since) }) : '';
+    pick(-1);
+    $('acKeyHint').textContent = a.key.hint ? t('keyEnding', { h: '\u2066' + a.key.hint + '\u2069' }) : a.key.created ? t('keyCreated', { d: day(a.key.created) }) : t('keyNone');
+    renderIps(a.ips || []);
+    ipState.yours = a.yourIp || '';
+    show($('acBilling'), !!a.canManageBilling);
+    show($('acUpgrade'), trial || p.status === 'canceled');
+    show($('acNewKey'), p.status !== 'canceled');
+    show($('acLink'), trial);
+    show($('acTrial'), false);
+  }
+
+  var ipState = { list: [], yours: '' };
+  function renderIps(list) {
+    ipState.list = list;
+    var ul = $('acIps');
+    ul.textContent = '';
+    list.forEach(function (ip) {
+      var li = $('acIpRow').content.firstElementChild.cloneNode(true);
+      li.querySelector('.acIp').textContent = ip;
+      var rm = li.querySelector('.acX');
+      rm.setAttribute('aria-label', t('remove') + ' ' + ip);
+      rm.disabled = ipBusy;
+      rm.addEventListener('click', function () { saveIps(list.filter(function (x) { return x !== ip; }), function () { $('acIpOpen').focus(); }); });
+      ul.appendChild(li);
+    });
+  }
+  function asking(on) { busy($('acNewYes'), on); $('acNewNo').disabled = on; }
+  function ipFocus() { $('acIpMore').open = true; $('acIpInput').scrollIntoView({ block: 'center' }); $('acIpInput').focus({ preventScroll: true }); }
+  var ipBusy = false;
+  function setIpBusy(on) {
+    ipBusy = on;
+    ['acIpAdd', 'acIpMine'].forEach(function (id) { $(id).disabled = on; });
+    $('acIps').querySelectorAll('button').forEach(function (b) { b.disabled = on; });
+  }
+  function saveIps(list, onOk) {
+    if (ipBusy) return;
+    if (list.length > 10) return err('acIpErr', t('ipFull'));
+    err('acIpErr', '');
+    say('');
+    $('acIpStatus').textContent = '';
+    setIpBusy(true);
+    worker('/v1/account/ips', 'PUT', { ips: list }).then(function (x) {
+      if (x.s === 200) {
+        renderIps(x.j.ips || []);
+        $('acIpStatus').textContent = t('ipSaved');
+        ipState.yours = x.j.yourIp || ipState.yours;
+        if (onOk) onOk();
+        return;
+      }
+      if (x.s === 401) return signedOut('sessionEnded');
+      if (x.s === 400) return err('acIpErr', t('ipBad'));
+      $('acIpStatus').textContent = t('fail');
+    }).catch(failed).then(function () { setIpBusy(false); });
+  }
+
+  function showKey(key) {
+    uncopied = true;
+    $('acKey').textContent = key;
+    show($('acKeyBox'), true);
+    $('acCopyStatus').textContent = '';
+    $('acKeyBox').scrollIntoView({ block: 'center' });
+    $('acCopy').focus({ preventScroll: true });
+  }
+  function keyCall(path) {
+    return worker(path, 'POST').then(function (x) {
+      if (x.s === 401) { signedOut('sessionEnded'); return null; }
+      if (x.s === 403 && x.j.error === 'email_not_verified') { renderVerify(); return null; }
+      return x;
+    });
+  }
+
+  $('acInForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('acInEmail').value.trim();
+    var pass = $('acInPass').value;
+    var m = !email ? t('badEmail') : !pass ? t('needPass') : '';
+    err('acInErr', m);
+    if (m) return;
+    var btn = $('acInSend');
+    busy(btn, true);
+    firebase('signInWithPassword', { email: email, password: pass, returnSecureToken: true }).then(function (j) {
+      keep(j, email);
+      $('acInPass').value = '';
+      return loadAccount();
+    }, function (e2) {
+      var c = e2.message;
+      err('acInErr', c === 'INVALID_LOGIN_CREDENTIALS' || c === 'INVALID_PASSWORD' || c === 'EMAIL_NOT_FOUND' ? t('invalidCreds') : c === 'USER_DISABLED' ? t('disabled') : c === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? t('tooMany') : c === 'INVALID_EMAIL' ? t('badEmail') : t('fail'));
+    }).then(function () { busy(btn, false); });
+  });
+
+  $('acUpForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('acUpEmail').value.trim();
+    var pass = $('acUpPass').value;
+    var m = !email ? t('badEmail') : pass.length < 8 ? t('weakPass') : '';
+    err('acUpErr', m);
+    if (m) return;
+    var btn = $('acUpSend');
+    busy(btn, true);
+    firebase('signUp', { email: email, password: pass, returnSecureToken: true }).then(function (j) {
+      keep(j, email);
+      $('acUpPass').value = '';
+      return firebase('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: j.idToken }).then(function () {
+        return loadAccount().then(function (s) { if (s === 403) say(t('sentVerify')); });
+      }, function () {
+        return loadAccount().then(function (s) { if (s === 403) say(t('fail'), 'err'); });
+      });
+    }, function (e2) {
+      var c = e2.message;
+      err('acUpErr', c === 'EMAIL_EXISTS' ? t('exists') : c === 'WEAK_PASSWORD' ? t('weakPass') : c === 'INVALID_EMAIL' ? t('badEmail') : c === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? t('tooMany') : t('fail'));
+    }).then(function () { busy(btn, false); });
+  });
+
+  $('acResetForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('acResetEmail').value.trim();
+    var m = !email ? t('badEmail') : '';
+    err('acResetErr', m);
+    if (m) return;
+    var btn = $('acResetSend');
+    busy(btn, true);
+    firebase('sendOobCode', { requestType: 'PASSWORD_RESET', email: email }).then(function () {
+      err('acResetErr', '');
+      say(t('resetSent'));
+    }, function (e2) {
+      var c = e2.message;
+      if (c === 'INVALID_EMAIL') return err('acResetErr', t('badEmail'));
+      if (c === 'EMAIL_NOT_FOUND') return say(t('resetSent'));
+      if (c === 'TOO_MANY_ATTEMPTS_TRY_LATER') return err('acResetErr', t('tooMany'));
+      err('acResetErr', t('fail'));
+    }).then(function () { busy(btn, false); });
+  });
+
+  $('acToReset').addEventListener('click', function () { $('acResetEmail').value = $('acInEmail').value; panel('acReset'); say(''); $('acResetEmail').focus(); });
+  $('acResetBack').addEventListener('click', function () { panel('acIn'); say(''); $('acInEmail').focus(); });
+  $('acToUp').addEventListener('click', function () { panel('acUp'); say(''); $('acUpEmail').focus(); });
+  $('acToIn').addEventListener('click', function () { panel('acIn'); say(''); $('acInEmail').focus(); });
+
+  $('acResend').addEventListener('click', function () {
+    var btn = $('acResend');
+    busy(btn, true);
+    fresh(false).then(function (s) {
+      return firebase('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: s.idToken }).then(function () { say(t('sentVerify')); });
+    }).catch(failed).then(function () { busy(btn, false); });
+  });
+
+  $('acConfirmed').addEventListener('click', function () {
+    var btn = $('acConfirmed');
+    busy(btn, true);
+    fresh(true).then(function () {
+      return loadAccount().then(function (s) { if (s === 403) say(t('notYet'), 'err'); });
+    }).catch(failed).then(function () { busy(btn, false); });
+  });
+
+  $('acSignOut').addEventListener('click', leave);
+  $('acErrOut').addEventListener('click', leave);
+  $('acRetry').addEventListener('click', function () { loadAccount(); });
+
+  $('acTrial').addEventListener('click', function () {
+    var btn = $('acTrial');
+    busy(btn, true);
+    keyCall('/v1/account/trial').then(function (x) {
+      busy(btn, false);
+      if (!x) return;
+      if (x.s === 201) {
+        showKey(x.j.key);
+        return loadAccount().then(function (s) { if (s === 200) say(t('trialDone')); });
+      }
+      if (x.s === 409 && x.j.error === 'already_linked') return loadAccount();
+      if (x.s === 409) return say(t('trialUsed'), 'err');
+      say(t(x.s === 429 ? 'tooMany' : 'fail'), 'err');
+    }).catch(function (e) { busy(btn, false); failed(e); });
+  });
+
+  $('acNewKey').addEventListener('click', function () { $('acNewConfirm').showModal(); });
+  $('acNewNo').addEventListener('click', function () { $('acNewConfirm').close(); $('acNewKey').focus(); });
+  $('acNewConfirm').addEventListener('cancel', function (e) { if ($('acNewYes').disabled) e.preventDefault(); });
+  $('acNewYes').addEventListener('click', function () {
+    asking(true);
+    keyCall('/v1/account/key').then(function (x) {
+      asking(false);
+      $('acNewConfirm').close();
+      if (!x) return;
+      if (x.s !== 200) { $('acNewKey').focus(); return say(t('fail'), 'err'); }
+      showKey(x.j.key);
+      return loadAccount();
+    }).catch(function (e) { asking(false); $('acNewConfirm').close(); failed(e); });
+  });
+
+  $('acBars').addEventListener('pointerdown', pickAt);
+  $('acBars').addEventListener('pointermove', pickAt);
+  $('acBars').addEventListener('pointercancel', function () { pick(-1); });
+  $('acBars').addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') pick(-1); });
+  $('acBars').addEventListener('focus', function () { if (chart.at < 0) pick(chart.days.length - 1); });
+  $('acBars').addEventListener('blur', function () { pick(-1); });
+  $('acBars').addEventListener('keydown', function (e) {
+    var last = chart.days.length - 1;
+    var from = chart.at < 0 ? last : chart.at;
+    var to = { ArrowLeft: from - 1, ArrowDown: from - 1, ArrowRight: from + 1, ArrowUp: from + 1, Home: 0, End: last }[e.key];
+    if (to === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    pick(Math.max(0, to));
+  });
+  document.addEventListener('pointerdown', function (e) { if (chart.at >= 0 && !$('acBars').contains(e.target)) pick(-1); });
+  $('acGoIp').addEventListener('click', ipFocus);
+
+  $('acCopy').addEventListener('click', function () {
+    var v = $('acKey').textContent;
+    var s = $('acCopyStatus');
+    if (!navigator.clipboard) { s.textContent = t('copyFail'); return; }
+    navigator.clipboard.writeText(v).then(function () { uncopied = false; s.textContent = t('copied'); }, function () { s.textContent = t('copyFail'); });
+  });
+
+  function ipValid(v) {
+    return v.length <= 43 && /^[0-9A-Fa-f:.]+(\/\d{1,3})?$/.test(v) && (v.indexOf('.') > -1 || v.indexOf(':') > -1);
+  }
+  $('acIpForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('acIpInput').value.trim();
+    if (!ipValid(v)) return err('acIpErr', t('ipBad'));
+    if (ipState.list.indexOf(v) > -1) return err('acIpErr', '');
+    saveIps(ipState.list.concat([v]), function () { $('acIpInput').value = ''; });
+  });
+  $('acIpMine').addEventListener('click', function () {
+    if (!ipState.yours) return;
+    if (ipState.list.indexOf(ipState.yours) > -1) return $('acIpStatus').textContent = t('ipMine', { ip: '\u2066' + ipState.yours + '\u2069' });
+    saveIps(ipState.list.concat([ipState.yours]));
+  });
+
+  $('acBilling').addEventListener('click', function () {
+    var btn = $('acBilling');
+    busy(btn, true);
+    worker('/v1/account/billing', 'POST', undefined).then(function (x) {
+      busy(btn, false);
+      if (gone) return;
+      var url = x.s === 200 && typeof x.j.url === 'string' ? x.j.url : '';
+      var host = '';
+      try { var u = new URL(url); host = u.protocol === 'https:' ? u.hostname : ''; } catch (err2) { host = ''; }
+      if (host === 'stripe.com' || host.slice(-11) === '.stripe.com') return window.location.assign(url);
+      if (x.s === 401) return signedOut('sessionEnded');
+      say(t('billFail'), 'err');
+    }).catch(function (e2) { busy(btn, false); failed(e2); });
+  });
+
+  $('acLinkForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var k = $('acLinkKey').value.trim();
+    if (!k) return err('acLinkErr', t('linkFail'));
+    err('acLinkErr', '');
+    var btn = $('acLinkSend');
+    busy(btn, true);
+    worker('/v1/account/link', 'POST', { key: k }).then(function (x) {
+      busy(btn, false);
+      if (x.s === 401) return signedOut('sessionEnded');
+      if (x.s === 200) { $('acLinkKey').value = ''; hideKey(); renderDash(x.j); say(t('linkOk')); return; }
+      err('acLinkErr', t(x.s === 409 ? 'linkUsed' : x.s === 403 ? 'linkMail' : x.s === 429 ? 'tooMany' : x.s === 400 ? 'linkFail' : 'fail'));
+    }).catch(function (e2) { busy(btn, false); failed(e2); });
+  });
+
+  function token() {
+    var b = new Uint8Array(24);
+    window.crypto.getRandomValues(b);
+    return Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  }
+  function googleStart() {
+    var g = { state: token(), nonce: token(), back: window.location.pathname };
+    try { sessionStorage.setItem(GOOGLE_KEY, JSON.stringify(g)); } catch (e) { return say(t('fail'), 'err'); }
+    window.location.assign(GOOGLE + '?' + new URLSearchParams({ client_id: googleId, redirect_uri: window.location.origin + '/account', response_type: 'id_token', scope: 'openid email', prompt: 'select_account', state: g.state, nonce: g.nonce }));
+  }
+  function nonceOf(jwt) {
+    try { return JSON.parse(atob(jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).nonce; } catch (e) { return ''; }
+  }
+  function googleReturn() {
+    var h = new URLSearchParams(window.location.hash.slice(1));
+    var g = null;
+    if (!h.get('state')) return false;
+    try { g = JSON.parse(sessionStorage.getItem(GOOGLE_KEY) || 'null'); } catch (e) { g = null; }
+    var ours = !!g && g.state === h.get('state');
+    if (ours && g.back !== window.location.pathname && /^\/(fa|de|tr)\/account$/.test(g.back)) {
+      window.location.replace(g.back + window.location.hash);
+      return true;
+    }
+    window.history.replaceState(null, '', window.location.pathname);
+    if (!ours && load()) return false;
+    try { sessionStorage.removeItem(GOOGLE_KEY); } catch (e) { }
+    var jwt = h.get('id_token') || '';
+    panel('acIn');
+    state('acOut');
+    if (!ours) { say(t('fail'), 'err'); return true; }
+    if (!jwt) { if (h.get('error') !== 'access_denied') say(t('fail'), 'err'); return true; }
+    if (nonceOf(jwt) !== g.nonce) { say(t('fail'), 'err'); return true; }
+    say(t('loading'));
+    firebase('signInWithIdp', { postBody: 'id_token=' + encodeURIComponent(jwt) + '&providerId=google.com', requestUri: window.location.origin + '/account', returnSecureToken: true, returnIdpCredential: false }).then(function (r) {
+      if (!r.idToken) return say(t('exists'), 'err');
+      keep(r, r.email);
+      return loadAccount();
+    }).catch(function (e) { say(t(e.message === 'USER_DISABLED' ? 'disabled' : 'fail'), 'err'); });
+    return true;
+  }
+  document.querySelectorAll('.acGoogle').forEach(function (x) {
+    show(x, !!googleId);
+    x.querySelector('button').addEventListener('click', googleStart);
+  });
+
+  window.addEventListener('beforeunload', function (e) { if (uncopied) e.preventDefault(); });
+
+  if (!firebaseKey) {
+    clear();
+    state('acSoon');
+  } else if (googleReturn()) {
+    return;
+  } else if (!load()) {
+    state('acOut');
+    panel('acIn');
+  } else {
+    $('acRoot').setAttribute('data-state', 'load');
+    bar(true);
+    loadAccount();
+  }
+})();
