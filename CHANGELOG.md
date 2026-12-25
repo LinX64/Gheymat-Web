@@ -2,6 +2,13 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.11 — 2026-12-25
+
+- Data API accounts are open: choosing a plan asks for a sign-in first, and the account page shows your key, usage, allowed IP addresses, billing and profile.
+- 5 free requests to try the API, and a link to the account under the plans.
+- Privacy Policy and terms: what we store for a key and for how long, in four languages.
+- Delete-account page: links to the account page.
+
 ## 2.2.10 — 2026-12-25
 
 - Privacy Policy: who is responsible, API account data, legal grounds, how long data is kept, data outside Europe and your rights, in four languages.
