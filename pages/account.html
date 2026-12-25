@@ -63,8 +63,8 @@
             <p class="acOr"><span><span data-l="en">or</span><span data-l="fa">یا</span><span data-l="de">oder</span><span data-l="tr">veya</span></span></p>
           </div>
           <form id="acInForm" class="cform apiform" novalidate>
-            <div class="acField"><label for="acInEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input id="acInEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acInErr"></div>
-            <div class="acField"><label for="acInPass"><span data-l="en">Password</span><span data-l="fa">رمز عبور</span><span data-l="de">Passwort</span><span data-l="tr">Şifre</span></label><input id="acInPass" name="password" type="password" maxlength="128" autocomplete="current-password" required aria-describedby="acInErr"></div>
+            <div class="acField"><label for="acInEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input placeholder=" " id="acInEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acInErr"></div>
+            <div class="acField"><label for="acInPass"><span data-l="en">Password</span><span data-l="fa">رمز عبور</span><span data-l="de">Passwort</span><span data-l="tr">Şifre</span></label><input placeholder=" " id="acInPass" name="password" type="password" maxlength="128" autocomplete="current-password" required aria-describedby="acInErr"></div>
             <p class="cerr" id="acInErr" role="alert"></p>
             <button class="btn" type="submit" id="acInSend"><span><span data-l="en">Sign in</span><span data-l="fa">ورود</span><span data-l="de">Anmelden</span><span data-l="tr">Giriş yap</span></span></button>
           </form>
@@ -78,8 +78,8 @@
             <p class="acOr"><span><span data-l="en">or</span><span data-l="fa">یا</span><span data-l="de">oder</span><span data-l="tr">veya</span></span></p>
           </div>
           <form id="acUpForm" class="cform apiform" novalidate>
-            <div class="acField"><label for="acUpEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input id="acUpEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acUpErr"></div>
-            <div class="acField"><label for="acUpPass"><span data-l="en">Password (at least 8 characters)</span><span data-l="fa">رمز عبور (دست‌کم ۸ نویسه)</span><span data-l="de">Passwort (mindestens 8 Zeichen)</span><span data-l="tr">Şifre (en az 8 karakter)</span></label><input id="acUpPass" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required aria-describedby="acUpErr"></div>
+            <div class="acField"><label for="acUpEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input placeholder=" " id="acUpEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acUpErr"></div>
+            <div class="acField"><label for="acUpPass"><span data-l="en">Password (at least 8 characters)</span><span data-l="fa">رمز عبور (دست‌کم ۸ نویسه)</span><span data-l="de">Passwort (mindestens 8 Zeichen)</span><span data-l="tr">Şifre (en az 8 karakter)</span></label><input placeholder=" " id="acUpPass" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required aria-describedby="acUpErr"></div>
             <p class="cerr" id="acUpErr" role="alert"></p>
             <button class="btn" type="submit" id="acUpSend"><span><span data-l="en">Create account</span><span data-l="fa">ساخت حساب</span><span data-l="de">Konto erstellen</span><span data-l="tr">Hesap oluştur</span></span></button>
           </form>
@@ -89,7 +89,7 @@
           <span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
         <h2><span data-l="en">Reset your password</span><span data-l="fa">بازنشانی رمز عبور</span><span data-l="de">Passwort zurücksetzen</span><span data-l="tr">Şifreyi sıfırla</span></h2>
           <form id="acResetForm" class="cform apiform" novalidate>
-            <div class="acField"><label for="acResetEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input id="acResetEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acResetErr"></div>
+            <div class="acField"><label for="acResetEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input placeholder=" " id="acResetEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acResetErr"></div>
             <p class="cerr" id="acResetErr" role="alert"></p>
             <button class="btn" type="submit" id="acResetSend"><span><span data-l="en">Send reset link</span><span data-l="fa">ارسال پیوند بازنشانی</span><span data-l="de">Link zum Zurücksetzen senden</span><span data-l="tr">Sıfırlama bağlantısı gönder</span></span></button>
           </form>
@@ -142,19 +142,12 @@
             <a class="acAct" href="/api" id="acUpgrade"><span class="acDot"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span><span><span data-l="en">Plans</span><span data-l="fa">پلن‌ها</span><span data-l="de">Tarife</span><span data-l="tr">Planlar</span></span></a>
             <a class="acAct" href="/api/docs"><span class="acDot"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span><span data-l="en">API docs</span><span data-l="fa">مستندات API</span><span data-l="de">API-Doku</span><span data-l="tr">API belgeleri</span></span></a>
           </div>
-          <div class="keybox" id="acNewConfirm" hidden>
-            <p><span data-l="en">The current key stops working within a minute. Your usage, limit and addresses stay.</span><span data-l="fa">کلید فعلی تا یک دقیقهٔ دیگر از کار می‌افتد. مصرف، سقف و نشانی‌های شما می‌مانند.</span><span data-l="de">Der aktuelle Schlüssel funktioniert in spätestens einer Minute nicht mehr. Nutzung, Limit und Adressen bleiben.</span><span data-l="tr">Mevcut anahtar bir dakika içinde devre dışı kalır. Kullanımınız, limitiniz ve adresleriniz aynı kalır.</span></p>
-            <div class="keyrow">
-              <button class="btn" type="button" id="acNewYes"><span><span data-l="en">Yes, make a new key</span><span data-l="fa">بله، کلید تازه بساز</span><span data-l="de">Ja, neuen Schlüssel erstellen</span><span data-l="tr">Evet, yeni anahtar oluştur</span></span></button>
-              <button class="btn ghost" type="button" id="acNewNo"><span><span data-l="en">Cancel</span><span data-l="fa">انصراف</span><span data-l="de">Abbrechen</span><span data-l="tr">İptal</span></span></button>
-            </div>
-          </div>
         </section>
           <section class="acCard" id="acChart">
             <div class="acHead"><h2><span data-l="en">Requests per day</span><span data-l="fa">درخواست در هر روز</span><span data-l="de">Anfragen pro Tag</span><span data-l="tr">Günlük istekler</span></h2><p id="acTotal"></p></div>
             <ol class="bars" id="acBars" aria-hidden="true"></ol>
             <details class="resp">
-            <summary><span data-l="en">Table of requests per day</span><span data-l="fa">جدول درخواست‌ها در هر روز</span><span data-l="de">Tabelle der Anfragen pro Tag</span><span data-l="tr">Günlük isteklerin tablosu</span></summary>
+            <summary><span class="sr"><span data-l="en">Table of requests per day</span><span data-l="fa">جدول درخواست‌ها در هر روز</span><span data-l="de">Tabelle der Anfragen pro Tag</span><span data-l="tr">Günlük isteklerin tablosu</span></span><svg class="lu acChev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <table class="acTbl"><tbody id="acTable"></tbody></table>
           </details>
           </section>
@@ -168,27 +161,36 @@
             <p class="acNote"><span data-l="en">Leave empty to allow every address.</span><span data-l="fa">خالی بگذارید تا همهٔ نشانی‌ها مجاز باشند.</span><span data-l="de">Leer lassen, um jede Adresse zu erlauben.</span><span data-l="tr">Her adrese izin vermek için boş bırakın.</span></p>
             <ul class="acIps" id="acIps"></ul>
             <template id="acIpRow"><li class="acRow"><span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="acIp" dir="ltr"></span><button type="button" class="acX"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></li></template>
+            <details class="acMore" id="acIpMore"><summary class="acRow"><span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><span class="acIp"><span data-l="en">Add IP</span><span data-l="fa">افزودن IP</span><span data-l="de">IP hinzufügen</span><span data-l="tr">IP ekle</span></span></summary>
             <form id="acIpForm" class="cform apiform" novalidate>
-            <div class="acField"><label for="acIpInput"><span data-l="en">IP address or range</span><span data-l="fa">نشانی IP یا بازه</span><span data-l="de">IP-Adresse oder Bereich</span><span data-l="tr">IP adresi veya aralık</span></label><input id="acIpInput" name="ip" dir="ltr" maxlength="43" autocomplete="off" spellcheck="false" aria-describedby="acIpErr"></div>
+            <div class="acField"><label for="acIpInput"><span data-l="en">IP address or range</span><span data-l="fa">نشانی IP یا بازه</span><span data-l="de">IP-Adresse oder Bereich</span><span data-l="tr">IP adresi veya aralık</span></label><input placeholder=" " id="acIpInput" name="ip" dir="ltr" maxlength="43" autocomplete="off" spellcheck="false" aria-describedby="acIpErr"></div>
             <p class="cerr" id="acIpErr" role="alert"></p>
             <div class="keyrow">
               <button class="btn" type="submit" id="acIpAdd"><span><span data-l="en">Add</span><span data-l="fa">افزودن</span><span data-l="de">Hinzufügen</span><span data-l="tr">Ekle</span></span></button>
-              <button class="btn ghost" type="button" id="acIpMine"><span><span data-l="en">Use my current address</span><span data-l="fa">نشانی فعلی‌ام را بگذار</span><span data-l="de">Meine aktuelle Adresse verwenden</span><span data-l="tr">Mevcut adresimi kullan</span></span></button>
+              <button class="btn ghost" type="button" id="acIpMine"><span><span data-l="en">Use my current address</span><span data-l="fa">نشانی فعلی‌ام را بگذار</span><span data-l="de">Meine Adresse verwenden</span><span data-l="tr">Mevcut adresimi kullan</span></span></button>
             </div>
-          </form>
+          </form></details>
           <p class="fine" id="acIpStatus" role="status" aria-live="polite"></p>
           </section>
       </div>
 
-        <section class="acCard acNarrow" id="acLink" hidden>
-        <span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
-        <h2><span data-l="en">Link a key bought earlier</span><span data-l="fa">وصل کردن کلیدی که قبلاً خریده‌اید</span><span data-l="de">Früher gekauften Schlüssel verknüpfen</span><span data-l="tr">Daha önce satın alınan anahtarı bağlayın</span></h2>
+        <section class="acCard" id="acLink" hidden>
+        <details class="acMore"><summary class="acRow"><span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+        <h2><span data-l="en">Link a key bought earlier</span><span data-l="fa">وصل کردن کلیدی که قبلاً خریده‌اید</span><span data-l="de">Früher gekauften Schlüssel verknüpfen</span><span data-l="tr">Daha önce satın alınan anahtarı bağlayın</span></h2><svg class="lu acChev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <form id="acLinkForm" class="cform apiform" novalidate>
-          <div class="acField"><label for="acLinkKey"><span data-l="en">Your key</span><span data-l="fa">کلید شما</span><span data-l="de">Ihr Schlüssel</span><span data-l="tr">Anahtarınız</span></label><input id="acLinkKey" name="key" dir="ltr" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="acLinkErr"></div>
+          <div class="acField"><label for="acLinkKey"><span data-l="en">Your key</span><span data-l="fa">کلید شما</span><span data-l="de">Ihr Schlüssel</span><span data-l="tr">Anahtarınız</span></label><input placeholder=" " id="acLinkKey" name="key" dir="ltr" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="acLinkErr"></div>
           <p class="cerr" id="acLinkErr" role="alert"></p>
           <button class="btn ghost" type="submit" id="acLinkSend"><span><span data-l="en">Link key</span><span data-l="fa">وصل کردن کلید</span><span data-l="de">Schlüssel verknüpfen</span><span data-l="tr">Anahtarı bağla</span></span></button>
-        </form>
+        </form></details>
         </section>
+      <dialog class="mdlg" id="acNewConfirm" aria-labelledby="acNewT">
+        <h2 id="acNewT"><span data-l="en">New key</span><span data-l="fa">کلید تازه</span><span data-l="de">Neuer Schlüssel</span><span data-l="tr">Yeni anahtar</span></h2>
+        <p><span data-l="en">The current key stops working within a minute. Your usage, limit and addresses stay.</span><span data-l="fa">کلید فعلی تا یک دقیقهٔ دیگر از کار می‌افتد. مصرف، سقف و نشانی‌های شما می‌مانند.</span><span data-l="de">Der aktuelle Schlüssel funktioniert in spätestens einer Minute nicht mehr. Nutzung, Limit und Adressen bleiben.</span><span data-l="tr">Mevcut anahtar bir dakika içinde devre dışı kalır. Kullanımınız, limitiniz ve adresleriniz aynı kalır.</span></p>
+        <div class="keyrow">
+          <button class="btn" type="button" id="acNewYes"><span><span data-l="en">Yes, make a new key</span><span data-l="fa">بله، کلید تازه بساز</span><span data-l="de">Ja, neuen Schlüssel erstellen</span><span data-l="tr">Evet, yeni anahtar oluştur</span></span></button>
+          <button class="btn ghost" type="button" id="acNewNo"><span><span data-l="en">Cancel</span><span data-l="fa">انصراف</span><span data-l="de">Abbrechen</span><span data-l="tr">İptal</span></span></button>
+        </div>
+      </dialog>
     </div>
   </section>
 </main>
