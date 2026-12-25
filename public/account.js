@@ -72,7 +72,6 @@
     if (!on) { label.remove(); return false; }
     if (!label) { label = document.createElement('span'); label.className = 'acWait'; btn.appendChild(label); }
     label.textContent = t('waitSend', { s: num(Math.ceil(left / 1000)) });
-    btn.style.setProperty('--acLeft', 100 - left * 100 / MAIL_WAIT + '%');
     return true;
   }
   var resting = 0;

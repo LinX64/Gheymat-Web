@@ -215,12 +215,10 @@ body.in main .api.acct .acNarrow :is(h2, #_) + p, .in .api.acct .acNarrow p:not(
 .api.acct :is(.btn, .acItem)[aria-busy="true"]::before { content: ""; box-sizing: border-box; flex: none; width: 20px; height: 20px; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; border-radius: 50%; animation: acSpin .9s linear infinite; }
 .api.acct :is(.btn, .acItem)[aria-busy="true"] > :is(.acG, .lu) { display: none; }
 @keyframes acSpin { to { transform: rotate(360deg); } }
-.api.acct .acRest { position: relative; margin-bottom: 16px; color: var(--sec); }
+.api.acct .acRest { color: var(--sec); }
 .api.acct :is(.acCard, .mdlg) .btn.acRest { padding-inline: 12px; background: var(--disabledFill); color: var(--sec); }
 .api.acct .btn.acRest > :not(.acWait), .api.acct .acItem.acRest > :not(.acWait, .lu) { display: none; }
 .api.acct .acWait { font-variant-numeric: tabular-nums; }
-.api.acct .acRest::after { content: ""; position: absolute; inset-inline: 0; top: calc(100% + 8px); height: 4px; border-radius: 2px; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / var(--acLeft, 0%) 100% var(--hair); transition: background-size 1s linear; }
-html[dir="rtl"] .api.acct .acRest::after { background-position: 100% 0; }
 .api.acct .cform { gap: 0; }
 .api.acct .acCard .apiform { max-width: none; margin-top: 12px; }
 .api.acct .acNarrow .apiform { margin-top: 20px; }
