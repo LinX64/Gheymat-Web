@@ -164,6 +164,20 @@ html[dir="rtl"] .acMail { text-align: end; }
 .acItem { box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 16px; background: none; color: var(--ink); font: inherit; font-size: 16px; line-height: 20px; font-weight: 500; text-align: start; white-space: nowrap; cursor: pointer; }
 .acItem:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .acItem[hidden] { display: none; }
+.nav .tools:has(.acMe:not([hidden])) :is(#themeBtn, #ddTools) { display: none; }
+.acTop { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 14px; border: 0; border-radius: var(--r-pill); background: var(--ctaBg); color: var(--ctaFg); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+html[dir="rtl"] .acTop { padding: 0 14px 0 16px; }
+.acTop[hidden] { display: none; }
+.acTop .lu { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.acTop:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.acSw { position: relative; flex: none; width: 40px; height: 24px; margin-inline-start: auto; border-radius: 12px; background: var(--field); }
+.acSw::after { content: ""; position: absolute; inset: 3px auto auto 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+[aria-checked="true"] > .acSw { background: var(--up); }
+[aria-checked="true"] > .acSw::after { inset: 3px 3px auto auto; }
+.acLangs .langs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px 0; }
+.nav .acLangs .langs a { min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 14px; font-size: 15px; }
+.acLangs .langs .ck { display: none; }
+.acLangs .langs [aria-current="true"] { background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .acItem.acDanger { color: var(--errTx); }
 .acItem .lu { flex: none; }
 .acItem:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
@@ -175,11 +189,11 @@ html[dir="rtl"] .acFlip { transform: scaleX(-1); }
 }
 .nav:has(.acMe) .brand img { flex: none; }
 @media (min-width: 800px) { .nav .tools:has(.acMe:not([hidden])) { gap: 12px; } .acMe { margin-inline-start: 12px; } }
-@media (max-width: 480px) { .nav .acMe > summary { padding-inline-start: 14px; } .acAva { display: none; } }
-@media (max-width: 350px) { .acName { max-width: 56px; } }
-.gh.app { --art: url(/img/account/petals-light.webp); --shade: linear-gradient(rgba(242,242,247,.05), rgba(242,242,247,.28) 14%, rgba(242,242,247,.32) 46%, rgba(242,242,247,.8) 76%, #f2f2f7 97%); --glassCard: rgba(255,255,255,.76); --chip: rgba(255,255,255,.72); --chipRim: rgba(0,0,0,.06); --warn: #c2410c; --upBg: rgba(6,112,74,.1); --downBg: rgba(217,58,43,.1); --goldTile: #fbf1dc; --proGold: #9a6b00; --ground: #f2f2f7; --card: #fff; --panel: #fff; --raised: #e5e5ea; --inner: rgba(28,32,64,.06); --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73; --up: #06704a; --errTx: #cc3322; --dialogSurface: #fff; --ctaBg: #0a0a0b; --ctaFg: #fff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; } }
-:root[data-theme="dark"] .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; }
+@media (max-width: 480px) { .nav .acMe > summary { padding-inline-start: 14px; } .acAva, .acTop .lu { display: none; } .nav .acTop { padding-inline: 16px; } }
+@media (max-width: 350px) { .acName { max-width: 56px; } .nav .acTop { padding-inline: 14px; } }
+.gh.app { --art: url(/img/account/petals-light.webp); --shade: linear-gradient(rgba(242,242,247,.05), rgba(242,242,247,.28) 14%, rgba(242,242,247,.32) 46%, rgba(242,242,247,.8) 76%, #f2f2f7 97%); --glassCard: rgba(255,255,255,.76); --chip: rgba(255,255,255,.72); --chipRim: rgba(0,0,0,.06); --warn: #c2410c; --upBg: rgba(6,112,74,.1); --downBg: rgba(217,58,43,.1); --downTag: #b3261a; --goldTile: #fbf1dc; --proGold: #9a6b00; --ground: #f2f2f7; --card: #fff; --panel: #fff; --raised: #e5e5ea; --inner: rgba(28,32,64,.06); --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73; --up: #06704a; --errTx: #cc3322; --dialogSurface: #fff; --ctaBg: #0a0a0b; --ctaFg: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; } }
+:root[data-theme="dark"] .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; }
 .in .api.acct.pg { min-height: calc(100vh - var(--nav-h)); padding: 24px 0 64px; background: none; }
 .langhint-on .in .api.acct.pg { padding-bottom: calc(var(--hintH, 120px) + 48px); }
 .in .api.acct.pg .wrap { max-width: 600px; }
@@ -235,9 +249,9 @@ body.in main .api.acct .acNarrow :is(h2, #_) + p, .in .api.acct .acNarrow p:not(
 .api.acct .acCard .apiform .keyrow .btn, .api.acct .keyrow .btn { flex: 1 1 auto; margin-top: 0; }
 .api.acct .acNarrow .keyrow { flex-direction: column; align-items: stretch; }
 .api.acct .acNarrow .keyrow .btn { align-self: stretch; }
-.api.acct .btn.acGbtn { width: 100%; padding-inline: 12px; margin-top: 20px; gap: 12px; }
+.api.acct .btn.acGbtn { width: 100%; padding-inline: 12px; margin-top: 16px; gap: 12px; }
 .api.acct .btn .acG { width: 20px; height: 20px; fill: none; }
-.in .api.acct .acNarrow .acOr { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font-size: 14px; color: var(--sec); }
+.in .api.acct .acNarrow .acOr { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; font-size: 14px; color: var(--sec); }
 .api.acct .acOr::before, .api.acct .acOr::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
 .api.acct .acLinks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 20px; font-size: 15px; line-height: 24px; color: var(--ink); }
 .api.acct .linkbtn { text-decoration: none; font-weight: 500; color: var(--ink); }
@@ -347,7 +361,7 @@ html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
 .api.acct .full { --data: var(--down); }
 .api.acct .acPill { flex: none; margin-inline-start: auto; padding: 3px 10px; border-radius: 999px; background: var(--inner); font-size: 14px; line-height: 18px; font-weight: 500; color: var(--sec); }
 .api.acct .acPill.up { background: var(--upBg); color: var(--up); }
-.api.acct .acPill.down { background: var(--downBg); color: var(--errTx); }
+.api.acct .acPill.down { background: var(--downBg); color: var(--downTag); }
 .api.acct .acGold .acPlanIco { background: var(--goldTile); color: var(--proGold); }
 .api.acct #acUpgrade .acDot { background: #f2b33d; color: #0a0a0b; box-shadow: none; }
 .api.acct #acPaid .btn { width: 100%; margin-top: 12px; }
