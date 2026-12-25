@@ -45,10 +45,11 @@
     $('acMail').textContent = mail;
     $('acAva').textContent = Array.from(name)[0] || '';
     show($('acMe'), !!mail);
+    if (!mail) $('acMe').open = false;
   }
   function state(name) {
     if (name !== 'acDash') $('acNewConfirm').close();
-    if (name === 'acOut') $('acOutConfirm').close();
+    if (name === 'acOut' || name === 'acSoon') $('acOutConfirm').close();
     STATES.forEach(function (x) { show($(x), x === name); });
     show($('acLink'), name === 'acFree');
     $('acRoot').setAttribute('data-state', name);
@@ -392,12 +393,12 @@
     }).catch(failed).then(function () { busy(btn, false); });
   });
 
-  function askOut() { $('acMe').open = false; $('acOutConfirm').showModal(); }
+  function askOut() { $('acMe').open = false; show($('acOutD'), !uncopied); show($('acOutKey'), uncopied); $('acOutConfirm').showModal(); }
   $('acSignOut').addEventListener('click', askOut);
   $('acErrOut').addEventListener('click', askOut);
   $('acOutYes').addEventListener('click', leave);
   $('acOutNo').addEventListener('click', function () { $('acOutConfirm').close(); });
-  $('acOutConfirm').addEventListener('close', function () { if (document.activeElement === document.body) $('acMe').querySelector('summary').focus(); });
+  $('acOutConfirm').addEventListener('close', function () { var at = document.activeElement; if (at === document.body || this.contains(at)) $('acMe').querySelector('summary').focus(); });
   $('acRetry').addEventListener('click', function () { loadAccount(); });
 
   $('acTrial').addEventListener('click', function () {

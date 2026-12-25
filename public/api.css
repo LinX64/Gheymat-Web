@@ -285,7 +285,7 @@ html[dir="rtl"] .api.acct .acIp { text-align: right; }
 @media (prefers-contrast: more) { .api.acct .cform .acField input { box-shadow: inset 0 0 0 1px var(--field); } }
 .api.acct dialog.mdlg { box-sizing: border-box; width: min(400px, calc(100vw - 32px)); padding: 24px 20px 20px; border-radius: 32px; }
 .in .api.acct.pg dialog.mdlg h2 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; text-align: center; }
-body.in main .api.acct dialog.mdlg :is(h2, #_) + p { max-width: none; margin: 8px 0 0; font-size: 15px; line-height: 20px; text-align: center; color: var(--sec); }
+body.in main .api.acct dialog.mdlg :is(h2, #_) ~ p { max-width: none; margin: 8px 0 0; font-size: 15px; line-height: 20px; text-align: center; color: var(--sec); }
 .api.acct dialog.mdlg .btn { align-self: stretch; }
 .api.acct dialog.mdlg .keyrow { flex-direction: column; align-items: stretch; margin-top: 20px; }
 @media (max-width: 480px) { .api.acct .acActs { gap: 4px; } .api.acct .acAct { flex: 1 1 0; font-size: 12px; line-height: 16px; } }
