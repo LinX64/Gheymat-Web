@@ -86,7 +86,7 @@
       say('err', m[msg]);
       var a = document.createElement('a');
       a.href = accountPage();
-      if (msg === 'signIn') a.addEventListener('click', function () { keepPlan(form.tier.value); });
+      if (msg !== 'linked') a.addEventListener('click', function () { keepPlan(form.tier.value); });
       a.textContent = m[link];
       status.appendChild(document.createTextNode(' '));
       status.appendChild(a);
