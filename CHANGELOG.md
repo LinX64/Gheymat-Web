@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.9 — 2026-12-25
+
+- The API docs show the version chips correctly, and text in the API reference lines up with its heading.
+- The code boxes on the Data API page are visible in dark mode, and on phones the Copy button no longer covers the code.
+- An account page for Data API customers is in place. It stays switched off and shows that accounts open soon.
+
 ## 2.2.8 — 2026-12-25
 
 - The API docs say that asking for an unknown code uses one request from the daily limit.
