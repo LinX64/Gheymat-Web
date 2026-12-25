@@ -2,6 +2,18 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.13 — 2026-12-25
+
+- Signing in has its own address, gheymatapp.com/login; the dashboard stays at /account. Links in confirmation and password emails open our own pages.
+- New dashboard: wide, two cards a row, colour on the chart and limits, the daily list in its own window, questions below. Two menus at the top right: your API key and your name.
+- The site opens in your language on its own; the language links are now at the bottom of every page.
+- Plans and checkout are in the dashboard, so choosing a plan no longer sends you to another page of the site.
+- Your profile photo, a greeting, and figures for the last 7 days, the daily average and the busiest day.
+- You stay signed in after closing the window. Another network or 30 days away asks for a new sign-in.
+- A notice with "Update card" when a payment fails, an example request with every new key, invoice downloads, the reset time in Tehran and Berlin time.
+- A Dashboard button on every page when you are signed in, "Sign in" on the API pages when you are not.
+- Support answers within 24 hours.
+
 ## 2.2.12 — 2026-12-25
 
 - Confirmation and password emails for website accounts come in the Gheymat design.
