@@ -557,6 +557,7 @@ POST = "how-to-read-the-ai-brief"
 NOINDEX = ("api-success", "account")
 ROUTES = {"api-success": "api/success", "api-docs": "api/docs", "api-reference": "api/reference"}
 FIREBASE_WEB_KEY = ""
+GOOGLE_CLIENT_ID = ""
 INDEXED = [p for p in PAGES if p not in NOINDEX]
 FAQ_PAGES = ("api", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
 
@@ -880,6 +881,8 @@ def head_html(lang, page, faq):
     a('<link rel="stylesheet" href="/%s.css?v=13">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
     if page == "account" or page.startswith("api"):
         a('<meta name="gheymat-firebase-web-key" content="%s">' % e(FIREBASE_WEB_KEY, quote=True))
+    if page == "account":
+        a('<meta name="gheymat-google-client-id" content="%s">' % e(GOOGLE_CLIENT_ID, quote=True))
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')

@@ -32,15 +32,15 @@
           <button type="button" data-lang-set="tr"><svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#E30A17" d="M0 0h30v20H0z"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#E30A17"/><path fill="#fff" d="M16.2 10l3.9-1.3-2.4 3.3V8l2.4 3.3z"/></svg><span class="nm">Türkçe</span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
           </div>
         </div></details>
-      <button class="acExit" type="button" id="acSignOut" hidden><span data-l="en">Sign out</span><span data-l="fa">خروج</span><span data-l="de">Abmelden</span><span data-l="tr">Çıkış yap</span></button>
+      <button class="acExit" type="button" id="acSignOut" hidden><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg><span data-l="en">Sign out</span><span data-l="fa">خروج</span><span data-l="de">Abmelden</span><span data-l="tr">Çıkış yap</span></button>
     </div>
   </div>
 </header>
 <main id="main">
-  <section class="api acct pg">
+  <section class="api acct pg" id="acRoot">
     <div class="wrap">
       <h1><span data-l="en">Your account</span><span data-l="fa">حساب شما</span><span data-l="de">Ihr Konto</span><span data-l="tr">Hesabınız</span></h1>
-      <p class="lead"><span data-l="en">Sign in to see your Gheymat data API key, your usage and the addresses allowed to use it.</span><span data-l="fa">وارد شوید تا کلید API داده «قیمت»، مصرف و نشانی‌های مجازتان را ببینید.</span><span data-l="de">Melden Sie sich an, um Ihren Schlüssel der Gheymat-Daten-API, Ihre Nutzung und die erlaubten Adressen zu sehen.</span><span data-l="tr">Gheymat veri API anahtarınızı, kullanımınızı ve kullanmasına izin verilen adresleri görmek için giriş yapın.</span></p>
+      <p class="fine acMail" id="acMail" dir="ltr" hidden></p>
       <p class="cstatus" id="acStatus" role="status" aria-live="polite"></p>
 
         <div class="keybox" id="acKeyBox" hidden>
@@ -50,13 +50,19 @@
         </div>
 
       <div class="acCard acNarrow" id="acSoon" hidden>
+        <span class="acIco acC2"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
         <h2><span data-l="en">Accounts open soon</span><span data-l="fa">حساب‌ها به‌زودی باز می‌شوند</span><span data-l="de">Konten sind bald verfügbar</span><span data-l="tr">Hesaplar yakında açılıyor</span></h2>
         <p><span data-l="en">Accounts are not open yet. Your API keys keep working as they do now.</span><span data-l="fa">حساب‌ها هنوز باز نشده‌اند. کلیدهای API شما مثل همیشه کار می‌کنند.</span><span data-l="de">Konten sind noch nicht geöffnet. Ihre API-Schlüssel funktionieren wie bisher.</span><span data-l="tr">Hesaplar henüz açık değil. API anahtarlarınız bugünkü gibi çalışmaya devam eder.</span></p>
       </div>
 
       <div class="acCard acNarrow" id="acOut" hidden>
         <div id="acIn">
-          <h2><span data-l="en">Sign in</span><span data-l="fa">ورود</span><span data-l="de">Anmelden</span><span data-l="tr">Giriş yap</span></h2>
+          <span class="acIco acC3"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <h2><span data-l="en">Sign in</span><span data-l="fa">ورود</span><span data-l="de">Anmelden</span><span data-l="tr">Giriş yap</span></h2>
+          <div class="acGoogle" hidden>
+            <button class="btn ghost acGbtn" type="button"><svg class="acG" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.500 5.500 0 0 1-2.400 3.600v3h3.900c2.200-2.100 3.500-5.200 3.500-8.800z"/><path fill="#34A853" d="M12 24c3.200 0 6-1.100 8-2.900l-3.900-3c-1.100.7-2.500 1.200-4.100 1.200-3.100 0-5.800-2.100-6.700-5H1.300v3.100A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.300 14.300a7.200 7.200 0 0 1 0-4.600V6.600h-4a12 12 0 0 0 0 10.800l4-3.100z"/><path fill="#EA4335" d="M12 4.800c1.800 0 3.300.6 4.600 1.800l3.400-3.400A12 12 0 0 0 1.300 6.600l4 3.100c.9-2.800 3.600-4.900 6.700-4.900z"/></svg><span><span data-l="en">Continue with Google</span><span data-l="fa">ادامه با گوگل</span><span data-l="de">Mit Google fortfahren</span><span data-l="tr">Google ile devam et</span></span></button>
+            <p class="acOr"><span><span data-l="en">or</span><span data-l="fa">یا</span><span data-l="de">oder</span><span data-l="tr">veya</span></span></p>
+          </div>
           <form id="acInForm" class="cform apiform" novalidate>
             <label for="acInEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label>
             <input id="acInEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acInErr">
@@ -65,12 +71,15 @@
             <p class="cerr" id="acInErr" role="alert"></p>
             <button class="btn" type="submit" id="acInSend"><span><span data-l="en">Sign in</span><span data-l="fa">ورود</span><span data-l="de">Anmelden</span><span data-l="tr">Giriş yap</span></span></button>
           </form>
-          <p class="fine"><button class="linkbtn" type="button" id="acToReset"><span data-l="en">Forgot password?</span><span data-l="fa">رمز عبور را فراموش کرده‌اید؟</span><span data-l="de">Passwort vergessen?</span><span data-l="tr">Şifrenizi mi unuttunuz?</span></button></p>
-          <p class="fine"><span data-l="en">New here?</span><span data-l="fa">تازه‌واردید؟</span><span data-l="de">Neu hier?</span><span data-l="tr">Yeni misiniz?</span> <button class="linkbtn" type="button" id="acToUp"><span data-l="en">Create an account.</span><span data-l="fa">حساب بسازید.</span><span data-l="de">Konto erstellen.</span><span data-l="tr">Hesap oluşturun.</span></button></p>
-          <p class="fine"><span data-l="en">Joined with Google or Apple in the app? Use “Forgot password?” to set a password here.</span><span data-l="fa">با گوگل یا اپل در اپ ثبت‌نام کرده‌اید؟ از «رمز عبور را فراموش کرده‌اید؟» استفاده کنید و اینجا رمز بگذارید.</span><span data-l="de">Mit Google oder Apple in der App angemeldet? Legen Sie mit „Passwort vergessen?“ hier ein Passwort fest.</span><span data-l="tr">Uygulamada Google veya Apple ile katıldıysanız, buradan şifre belirlemek için „Şifrenizi mi unuttunuz?“ seçeneğini kullanın.</span></p>
+          <div class="acLinks"><button class="linkbtn" type="button" id="acToReset"><span data-l="en">Forgot password?</span><span data-l="fa">رمز را فراموش کردید؟</span><span data-l="de">Passwort vergessen?</span><span data-l="tr">Şifrenizi mi unuttunuz?</span></button><button class="linkbtn" type="button" id="acToUp"><span data-l="en">Create account</span><span data-l="fa">ساخت حساب</span><span data-l="de">Konto erstellen</span><span data-l="tr">Hesap oluştur</span></button></div>
         </div>
         <div id="acUp" hidden>
-          <h2><span data-l="en">Create an account</span><span data-l="fa">ساخت حساب</span><span data-l="de">Konto erstellen</span><span data-l="tr">Hesap oluştur</span></h2>
+          <span class="acIco acC4"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <h2><span data-l="en">Create an account</span><span data-l="fa">ساخت حساب</span><span data-l="de">Konto erstellen</span><span data-l="tr">Hesap oluştur</span></h2>
+          <div class="acGoogle" hidden>
+            <button class="btn ghost acGbtn" type="button"><svg class="acG" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.500 5.500 0 0 1-2.400 3.600v3h3.900c2.200-2.100 3.500-5.200 3.500-8.800z"/><path fill="#34A853" d="M12 24c3.200 0 6-1.100 8-2.900l-3.900-3c-1.100.7-2.500 1.200-4.100 1.200-3.100 0-5.800-2.100-6.700-5H1.300v3.100A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.300 14.300a7.200 7.200 0 0 1 0-4.600V6.600h-4a12 12 0 0 0 0 10.800l4-3.100z"/><path fill="#EA4335" d="M12 4.800c1.800 0 3.300.6 4.600 1.800l3.400-3.400A12 12 0 0 0 1.300 6.600l4 3.100c.9-2.800 3.600-4.900 6.700-4.900z"/></svg><span><span data-l="en">Continue with Google</span><span data-l="fa">ادامه با گوگل</span><span data-l="de">Mit Google fortfahren</span><span data-l="tr">Google ile devam et</span></span></button>
+            <p class="acOr"><span><span data-l="en">or</span><span data-l="fa">یا</span><span data-l="de">oder</span><span data-l="tr">veya</span></span></p>
+          </div>
           <form id="acUpForm" class="cform apiform" novalidate>
             <label for="acUpEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label>
             <input id="acUpEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acUpErr">
@@ -79,22 +88,23 @@
             <p class="cerr" id="acUpErr" role="alert"></p>
             <button class="btn" type="submit" id="acUpSend"><span><span data-l="en">Create account</span><span data-l="fa">ساخت حساب</span><span data-l="de">Konto erstellen</span><span data-l="tr">Hesap oluştur</span></span></button>
           </form>
-          <p class="fine"><button class="linkbtn" type="button" id="acToIn"><span data-l="en">Already have an account? Sign in.</span><span data-l="fa">حساب دارید؟ وارد شوید.</span><span data-l="de">Schon ein Konto? Anmelden.</span><span data-l="tr">Zaten hesabınız var mı? Giriş yapın.</span></button></p>
+          <p class="fine"><button class="linkbtn" type="button" id="acToIn"><span data-l="en">Sign in instead</span><span data-l="fa">وارد شوید</span><span data-l="de">Stattdessen anmelden</span><span data-l="tr">Giriş yapın</span></button></p>
         </div>
         <div id="acReset" hidden>
-          <h2><span data-l="en">Reset your password</span><span data-l="fa">بازنشانی رمز عبور</span><span data-l="de">Passwort zurücksetzen</span><span data-l="tr">Şifreyi sıfırla</span></h2>
+          <span class="acIco acC2"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <h2><span data-l="en">Reset your password</span><span data-l="fa">بازنشانی رمز عبور</span><span data-l="de">Passwort zurücksetzen</span><span data-l="tr">Şifreyi sıfırla</span></h2>
           <form id="acResetForm" class="cform apiform" novalidate>
             <label for="acResetEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label>
             <input id="acResetEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acResetErr">
             <p class="cerr" id="acResetErr" role="alert"></p>
             <button class="btn" type="submit" id="acResetSend"><span><span data-l="en">Send reset link</span><span data-l="fa">ارسال پیوند بازنشانی</span><span data-l="de">Link zum Zurücksetzen senden</span><span data-l="tr">Sıfırlama bağlantısı gönder</span></span></button>
           </form>
-          <p class="fine"><span data-l="en">If an account exists for this address, we send a link to set a new password.</span><span data-l="fa">اگر برای این نشانی حسابی باشد، پیوند تعیین رمز جدید فرستاده می‌شود.</span><span data-l="de">Wenn es für diese Adresse ein Konto gibt, senden wir einen Link zum Festlegen eines neuen Passworts.</span><span data-l="tr">Bu adrese ait bir hesap varsa, yeni şifre belirlemeniz için bir bağlantı göndeririz.</span></p>
           <p class="fine"><button class="linkbtn" type="button" id="acResetBack"><span data-l="en">Back to sign in</span><span data-l="fa">بازگشت به ورود</span><span data-l="de">Zurück zur Anmeldung</span><span data-l="tr">Girişe dön</span></button></p>
         </div>
       </div>
 
       <div class="acCard acNarrow" id="acVerify" hidden>
+        <span class="acIco acC2"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
         <h2><span data-l="en">Confirm your email</span><span data-l="fa">ایمیلتان را تأیید کنید</span><span data-l="de">Bestätigen Sie Ihre E-Mail</span><span data-l="tr">E-postanızı doğrulayın</span></h2>
         <p><span data-l="en">We need to confirm</span><span data-l="fa">باید این ایمیل را تأیید کنید:</span><span data-l="de">Bitte bestätigen Sie</span><span data-l="tr">Doğrulanacak adres:</span> <strong id="acVerEmail" dir="ltr"></strong></p>
         <p><span data-l="en">Open the link in our email, then press “I have confirmed”. No email? Check your spam folder or press “Send again”.</span><span data-l="fa">پیوند داخل ایمیل ما را باز کنید و سپس «تأیید کردم» را بزنید. ایمیلی نرسید؟ پوشهٔ هرزنامه را ببینید یا «دوباره بفرست» را بزنید.</span><span data-l="de">Öffnen Sie den Link in unserer E-Mail und tippen Sie dann auf „Ich habe bestätigt“. Keine E-Mail? Sehen Sie im Spam-Ordner nach oder tippen Sie auf „Erneut senden“.</span><span data-l="tr">E-postamızdaki bağlantıyı açın, ardından “Doğruladım” düğmesine basın. E-posta gelmedi mi? Spam klasörüne bakın veya “Yeniden gönder” düğmesine basın.</span></p>
@@ -106,26 +116,18 @@
 
       <div id="acFree" hidden>
         <section class="acCard acNarrow">
+        <span class="acIco acC1"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
         <h2><span data-l="en">No key yet</span><span data-l="fa">هنوز کلید ندارید</span><span data-l="de">Noch kein Schlüssel</span><span data-l="tr">Henüz anahtarınız yok</span></h2>
-        <p><span data-l="en">Take 5 free requests to try the API, or choose a plan for more.</span><span data-l="fa">۵ درخواست رایگان بردارید تا API را امتحان کنید، یا برای بیشتر یک پلن انتخاب کنید.</span><span data-l="de">Probieren Sie die API mit 5 kostenlosen Anfragen aus, oder wählen Sie einen Tarif für mehr.</span><span data-l="tr">API'yi denemek için 5 ücretsiz istek alın ya da daha fazlası için bir plan seçin.</span></p>
+        <p><span data-l="en">Take 5 free requests to try the API, or choose a plan for more.</span><span data-l="fa">۵ درخواست رایگان بگیرید تا API را امتحان کنید، یا برای بیشتر یک پلن انتخاب کنید.</span><span data-l="de">Probieren Sie die API mit 5 kostenlosen Anfragen aus, oder wählen Sie einen Tarif für mehr.</span><span data-l="tr">API'yi denemek için 5 ücretsiz istek alın ya da daha fazlası için bir plan seçin.</span></p>
         <div class="keyrow">
-          <button class="btn" type="button" id="acTrial"><span><span data-l="en">Take 5 free requests</span><span data-l="fa">۵ درخواست رایگان بردارید</span><span data-l="de">5 kostenlose Anfragen nutzen</span><span data-l="tr">5 ücretsiz istek al</span></span></button>
+          <button class="btn" type="button" id="acTrial"><span><span data-l="en">Take 5 free requests</span><span data-l="fa">۵ درخواست رایگان بگیرید</span><span data-l="de">5 kostenlose Anfragen nutzen</span><span data-l="tr">5 ücretsiz istek al</span></span></button>
           <a class="btn ghost" href="/api"><span><span data-l="en">See the plans</span><span data-l="fa">پلن‌ها را ببینید</span><span data-l="de">Tarife ansehen</span><span data-l="tr">Planlara bak</span></span></a>
         </div>
-        <p class="fine"><span data-l="en">The free key works once, for 5 requests in total.</span><span data-l="fa">کلید رایگان یک بار است و در مجموع ۵ درخواست دارد.</span><span data-l="de">Der kostenlose Schlüssel gilt einmal und für insgesamt 5 Anfragen.</span><span data-l="tr">Ücretsiz anahtar bir kez geçerlidir ve toplam 5 istek içerir.</span></p>
-        </section>
-        <section class="acCard acNarrow">
-        <h2><span data-l="en">Link a key bought earlier</span><span data-l="fa">پیوند کلیدی که قبلاً خریده‌اید</span><span data-l="de">Früher gekauften Schlüssel verknüpfen</span><span data-l="tr">Daha önce satın alınan anahtarı bağlayın</span></h2>
-        <form id="acLinkForm" class="cform apiform" novalidate>
-          <label for="acLinkKey"><span data-l="en">Your key</span><span data-l="fa">کلید شما</span><span data-l="de">Ihr Schlüssel</span><span data-l="tr">Anahtarınız</span></label>
-          <input id="acLinkKey" name="key" dir="ltr" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="acLinkErr">
-          <p class="cerr" id="acLinkErr" role="alert"></p>
-          <button class="btn ghost" type="submit" id="acLinkSend"><span><span data-l="en">Link key</span><span data-l="fa">پیوند کلید</span><span data-l="de">Schlüssel verknüpfen</span><span data-l="tr">Anahtarı bağla</span></span></button>
-        </form>
         </section>
       </div>
 
       <div class="acCard acNarrow" id="acErr" hidden>
+        <span class="acIco acC4"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
         <div class="keyrow">
           <button class="btn" type="button" id="acRetry"><span><span data-l="en">Try again</span><span data-l="fa">دوباره امتحان کنید</span><span data-l="de">Erneut versuchen</span><span data-l="tr">Yeniden dene</span></span></button>
           <button class="btn ghost" type="button" id="acErrOut"><span><span data-l="en">Sign out</span><span data-l="fa">خروج</span><span data-l="de">Abmelden</span><span data-l="tr">Çıkış yap</span></span></button>
@@ -133,53 +135,48 @@
       </div>
 
       <div id="acDash" hidden>
-        <div class="acGrid">
-          <section class="acCard">
-          <h2><span data-l="en">Plan</span><span data-l="fa">پلن</span><span data-l="de">Tarif</span><span data-l="tr">Plan</span></h2>
-            <p class="acNum" id="acPlan"></p>
-            <p class="fine" id="acPlanMeta"></p>
-            <div class="keyrow"><button class="btn ghost" type="button" id="acBilling"><span><span data-l="en">Manage billing</span><span data-l="fa">مدیریت پرداخت</span><span data-l="de">Abrechnung verwalten</span><span data-l="tr">Faturalandırmayı yönet</span></span></button></div>
-            <p class="fine" id="acUpgrade" hidden><a href="/api"><span data-l="en">See the plans</span><span data-l="fa">پلن‌ها را ببینید</span><span data-l="de">Tarife ansehen</span><span data-l="tr">Planlara bak</span></a></p>
-          </section>
-          <section class="acCard">
-          <h2><span data-l="en">Usage</span><span data-l="fa">مصرف</span><span data-l="de">Nutzung</span><span data-l="tr">Kullanım</span></h2>
-            <p class="acNum" id="acUsed"></p>
+        <section class="acHero">
+          <h2 class="sr"><span data-l="en">Usage</span><span data-l="fa">مصرف</span><span data-l="de">Nutzung</span><span data-l="tr">Kullanım</span></h2>
+          <p class="acChip"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg><span id="acPlan"></span></p>
+          <p class="acBig" id="acUsed"></p>
+          <p class="acSub" id="acToday"></p>
           <progress id="acProgress" max="1" value="0" aria-labelledby="acToday"></progress>
-          <p class="fine" id="acToday"></p>
-          </section>
-          <section class="acCard">
-            <h2><span data-l="en">Total</span><span data-l="fa">مجموع</span><span data-l="de">Gesamt</span><span data-l="tr">Toplam</span></h2>
-            <p class="acNum" id="acSum"></p>
-            <p class="fine" id="acTotal"></p>
-          </section>
-          <section class="acCard acWide">
-          <h2><span data-l="en">Requests per day</span><span data-l="fa">درخواست در هر روز</span><span data-l="de">Anfragen pro Tag</span><span data-l="tr">Günlük istekler</span></h2>
-          <ol class="bars" id="acBars" aria-hidden="true"></ol>
-          <details class="resp">
-            <summary><span data-l="en">Table of requests per day</span><span data-l="fa">جدول درخواست‌ها در هر روز</span><span data-l="de">Tabelle der Anfragen pro Tag</span><span data-l="tr">Günlük isteklerin tablosu</span></summary>
-            <table class="acTbl"><tbody id="acTable"></tbody></table>
-          </details>
-          </section>
-          <section class="acCard acHalf">
-          <h2><span data-l="en">Your key</span><span data-l="fa">کلید شما</span><span data-l="de">Ihr Schlüssel</span><span data-l="tr">Anahtarınız</span></h2>
-          <p id="acKeyHint"></p>
-          <div class="keyrow">
-            <button class="btn ghost" type="button" id="acNewKey"><span><span data-l="en">Make a new key</span><span data-l="fa">کلید تازه بسازید</span><span data-l="de">Neuen Schlüssel erstellen</span><span data-l="tr">Yeni anahtar oluştur</span></span></button>
+          <div class="acActs">
+            <button class="acAct" type="button" id="acNewKey"><span class="acDot"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg></span><span><span data-l="en">New key</span><span data-l="fa">کلید تازه</span><span data-l="de">Neuer Schlüssel</span><span data-l="tr">Yeni anahtar</span></span></button>
+            <button class="acAct" type="button" id="acGoIp"><span class="acDot"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span><span data-l="en">Add IP</span><span data-l="fa">افزودن IP</span><span data-l="de">IP hinzufügen</span><span data-l="tr">IP ekle</span></span></button>
+            <button class="acAct" type="button" id="acBilling"><span class="acDot"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></span><span><span data-l="en">Billing</span><span data-l="fa">پرداخت</span><span data-l="de">Abrechnung</span><span data-l="tr">Faturalandırma</span></span></button>
+            <a class="acAct" href="/api" id="acUpgrade"><span class="acDot"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span><span><span data-l="en">Plans</span><span data-l="fa">پلن‌ها</span><span data-l="de">Tarife</span><span data-l="tr">Planlar</span></span></a>
+            <a class="acAct" href="/api/docs"><span class="acDot"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span><span data-l="en">API docs</span><span data-l="fa">مستندات API</span><span data-l="de">API-Doku</span><span data-l="tr">API belgeleri</span></span></a>
           </div>
           <div class="keybox" id="acNewConfirm" hidden>
-            <p><span data-l="en">The current key stops working at once. Your usage, limit and addresses stay.</span><span data-l="fa">کلید فعلی فوراً از کار می‌افتد. مصرف، سقف و نشانی‌های شما می‌مانند.</span><span data-l="de">Der aktuelle Schlüssel funktioniert sofort nicht mehr. Nutzung, Limit und Adressen bleiben.</span><span data-l="tr">Mevcut anahtar hemen çalışmaz. Kullanımınız, limitiniz ve adresleriniz aynı kalır.</span></p>
+            <p><span data-l="en">The current key stops working within a minute. Your usage, limit and addresses stay.</span><span data-l="fa">کلید فعلی تا یک دقیقهٔ دیگر از کار می‌افتد. مصرف، سقف و نشانی‌های شما می‌مانند.</span><span data-l="de">Der aktuelle Schlüssel funktioniert in spätestens einer Minute nicht mehr. Nutzung, Limit und Adressen bleiben.</span><span data-l="tr">Mevcut anahtar bir dakika içinde devre dışı kalır. Kullanımınız, limitiniz ve adresleriniz aynı kalır.</span></p>
             <div class="keyrow">
               <button class="btn" type="button" id="acNewYes"><span><span data-l="en">Yes, make a new key</span><span data-l="fa">بله، کلید تازه بساز</span><span data-l="de">Ja, neuen Schlüssel erstellen</span><span data-l="tr">Evet, yeni anahtar oluştur</span></span></button>
               <button class="btn ghost" type="button" id="acNewNo"><span><span data-l="en">Cancel</span><span data-l="fa">انصراف</span><span data-l="de">Abbrechen</span><span data-l="tr">İptal</span></span></button>
             </div>
           </div>
+        </section>
+        <div class="acGrid">
+          <section class="acCard acWide" id="acChart">
+            <div class="acHead"><h2><span data-l="en">Requests per day</span><span data-l="fa">درخواست در هر روز</span><span data-l="de">Anfragen pro Tag</span><span data-l="tr">Günlük istekler</span></h2><p id="acTotal"></p></div>
+            <ol class="bars" id="acBars" aria-hidden="true"></ol>
+            <details class="resp">
+            <summary><span data-l="en">Table of requests per day</span><span data-l="fa">جدول درخواست‌ها در هر روز</span><span data-l="de">Tabelle der Anfragen pro Tag</span><span data-l="tr">Günlük isteklerin tablosu</span></summary>
+            <table class="acTbl"><tbody id="acTable"></tbody></table>
+          </details>
           </section>
-          <section class="acCard acHalf">
-          <h2><span data-l="en">Allowed addresses</span><span data-l="fa">نشانی‌های مجاز</span><span data-l="de">Erlaubte Adressen</span><span data-l="tr">İzinli adresler</span></h2>
-          <p class="fine"><span data-l="en">An empty list allows every address. Add addresses to allow only those.</span><span data-l="fa">لیست خالی یعنی هر نشانی مجاز است. برای محدود کردن، نشانی اضافه کنید.</span><span data-l="de">Eine leere Liste erlaubt jede Adresse. Fügen Sie Adressen hinzu, um nur diese zuzulassen.</span><span data-l="tr">Boş liste her adrese izin verir. Yalnızca belirli adreslere izin vermek için adres ekleyin.</span></p>
-          <ul class="acIps" id="acIps"></ul>
-          <form id="acIpForm" class="cform apiform" novalidate>
-            <label for="acIpInput"><span data-l="en">Address or range</span><span data-l="fa">نشانی یا بازه</span><span data-l="de">Adresse oder Bereich</span><span data-l="tr">Adres veya aralık</span></label>
+          <section class="acCard">
+            <h2><span data-l="en">Plan and key</span><span data-l="fa">پلن و کلید</span><span data-l="de">Tarif und Schlüssel</span><span data-l="tr">Plan ve anahtar</span></h2>
+            <div class="acRow"><span class="acIco acC4"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span><div><h3><span data-l="en">Plan</span><span data-l="fa">پلن</span><span data-l="de">Tarif</span><span data-l="tr">Plan</span></h3><p id="acPlanMeta"></p></div></div>
+            <div class="acRow"><span class="acIco acC2"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg></span><div><h3><span data-l="en">Your key</span><span data-l="fa">کلید شما</span><span data-l="de">Ihr Schlüssel</span><span data-l="tr">Anahtarınız</span></h3><p id="acKeyHint"></p></div></div>
+          </section>
+          <section class="acCard">
+            <h2><span data-l="en">Allowed IP addresses</span><span data-l="fa">نشانی‌های IP مجاز</span><span data-l="de">Erlaubte IP-Adressen</span><span data-l="tr">İzinli IP adresleri</span></h2>
+            <p class="acNote"><span data-l="en">An empty list allows every address. Add addresses to allow only those.</span><span data-l="fa">لیست خالی یعنی هر نشانی مجاز است. برای محدود کردن، نشانی اضافه کنید.</span><span data-l="de">Eine leere Liste erlaubt jede Adresse. Fügen Sie Adressen hinzu, um nur diese zuzulassen.</span><span data-l="tr">Boş liste her adrese izin verir. Yalnızca belirli adreslere izin vermek için adres ekleyin.</span></p>
+            <ul class="acIps" id="acIps"></ul>
+            <template id="acIpRow"><li class="acRow"><span class="acIco acC1"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="acIp" dir="ltr"></span><button type="button" class="acX"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></li></template>
+            <form id="acIpForm" class="cform apiform" novalidate>
+            <label for="acIpInput"><span data-l="en">IP address or range</span><span data-l="fa">نشانی IP یا بازه</span><span data-l="de">IP-Adresse oder Bereich</span><span data-l="tr">IP adresi veya aralık</span></label>
             <input id="acIpInput" name="ip" dir="ltr" maxlength="43" autocomplete="off" spellcheck="false" aria-describedby="acIpErr">
             <p class="cerr" id="acIpErr" role="alert"></p>
             <div class="keyrow">
@@ -191,6 +188,17 @@
           </section>
         </div>
       </div>
+
+        <section class="acCard acNarrow" id="acLink" hidden>
+        <span class="acIco acC4"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+        <h2><span data-l="en">Link a key bought earlier</span><span data-l="fa">وصل کردن کلیدی که قبلاً خریده‌اید</span><span data-l="de">Früher gekauften Schlüssel verknüpfen</span><span data-l="tr">Daha önce satın alınan anahtarı bağlayın</span></h2>
+        <form id="acLinkForm" class="cform apiform" novalidate>
+          <label for="acLinkKey"><span data-l="en">Your key</span><span data-l="fa">کلید شما</span><span data-l="de">Ihr Schlüssel</span><span data-l="tr">Anahtarınız</span></label>
+          <input id="acLinkKey" name="key" dir="ltr" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="acLinkErr">
+          <p class="cerr" id="acLinkErr" role="alert"></p>
+          <button class="btn ghost" type="submit" id="acLinkSend"><span><span data-l="en">Link key</span><span data-l="fa">وصل کردن کلید</span><span data-l="de">Schlüssel verknüpfen</span><span data-l="tr">Anahtarı bağla</span></span></button>
+        </form>
+        </section>
     </div>
   </section>
 </main>

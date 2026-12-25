@@ -42,6 +42,7 @@
   }
 
   var ACCOUNT_KEY = 'gheymat-account';
+  function accountStored() { try { return !!window.sessionStorage.getItem(ACCOUNT_KEY); } catch (err) { return false; } }
   function accountSession() {
     try {
       var s = JSON.parse(window.sessionStorage.getItem(ACCOUNT_KEY) || 'null');
@@ -94,6 +95,7 @@
       var headers = { 'content-type': 'application/json' };
       var session = accountSession();
       if (session) headers.authorization = 'Bearer ' + session.idToken;
+      else if (accountStored()) { accountNote('signIn', 'signInLink'); return; }
       var nonce = newNonce();
       var body = { email: email, tier: tier.value, nonce: nonce };
       var use = form.useCase.value.trim();
