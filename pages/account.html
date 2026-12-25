@@ -59,7 +59,7 @@
           <span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         <h2><span data-l="en">Sign in</span><span data-l="fa">ورود</span><span data-l="de">Anmelden</span><span data-l="tr">Giriş yap</span></h2>
           <form id="acInForm" class="cform apiform" novalidate>
-            <div class="acField"><label for="acInEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input placeholder=" " id="acInEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acInErr"></div>
+            <div class="acField"><label for="acInEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input placeholder=" " id="acInEmail" name="email" type="email" maxlength="120" autocomplete="username" inputmode="email" required aria-describedby="acInErr"></div>
             <div class="acField"><label for="acInPass"><span data-l="en">Password</span><span data-l="fa">رمز عبور</span><span data-l="de">Passwort</span><span data-l="tr">Şifre</span></label><input placeholder=" " id="acInPass" name="password" type="password" maxlength="128" autocomplete="current-password" required aria-describedby="acInErr"></div>
             <p class="cerr" id="acInErr" role="alert"></p>
             <button class="btn" type="submit" id="acInSend"><span><span data-l="en">Sign in</span><span data-l="fa">ورود</span><span data-l="de">Anmelden</span><span data-l="tr">Giriş yap</span></span></button>
@@ -75,7 +75,7 @@
           <span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         <h2><span data-l="en">Create an account</span><span data-l="fa">ساخت حساب</span><span data-l="de">Konto erstellen</span><span data-l="tr">Hesap oluştur</span></h2>
           <form id="acUpForm" class="cform apiform" novalidate>
-            <div class="acField"><label for="acUpEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input placeholder=" " id="acUpEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acUpErr"></div>
+            <div class="acField"><label for="acUpEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input placeholder=" " id="acUpEmail" name="email" type="email" maxlength="120" autocomplete="username" inputmode="email" required aria-describedby="acUpErr"></div>
             <div class="acField"><label for="acUpPass"><span data-l="en">Password (at least 8 characters)</span><span data-l="fa">رمز عبور (دست‌کم ۸ نویسه)</span><span data-l="de">Passwort (mindestens 8 Zeichen)</span><span data-l="tr">Şifre (en az 8 karakter)</span></label><input placeholder=" " id="acUpPass" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required aria-describedby="acUpErr"></div>
             <p class="cerr" id="acUpErr" role="alert"></p>
             <button class="btn" type="submit" id="acUpSend"><span><span data-l="en">Create account</span><span data-l="fa">ساخت حساب</span><span data-l="de">Konto erstellen</span><span data-l="tr">Hesap oluştur</span></span></button>
@@ -91,7 +91,7 @@
           <span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
         <h2><span data-l="en">Reset your password</span><span data-l="fa">بازنشانی رمز عبور</span><span data-l="de">Passwort zurücksetzen</span><span data-l="tr">Şifreyi sıfırla</span></h2>
           <form id="acResetForm" class="cform apiform" novalidate>
-            <div class="acField"><label for="acResetEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input placeholder=" " id="acResetEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acResetErr"></div>
+            <div class="acField"><label for="acResetEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label><input placeholder=" " id="acResetEmail" name="email" type="email" maxlength="120" autocomplete="username" inputmode="email" required aria-describedby="acResetErr"></div>
             <p class="cerr" id="acResetErr" role="alert"></p>
             <button class="btn" type="submit" id="acResetSend"><span><span data-l="en">Send reset link</span><span data-l="fa">ارسال پیوند بازنشانی</span><span data-l="de">Link zum Zurücksetzen senden</span><span data-l="tr">Sıfırlama bağlantısı gönder</span></span></button>
           </form>
@@ -266,6 +266,6 @@
 </main>
 
 <script src="/site.js?v=47"></script>
-<script src="/api.js?v=18"></script>
-<script src="/account.js?v=6"></script>
+<script src="/api.js?v=19"></script>
+<script src="/account.js?v=7"></script>
 </body></html>

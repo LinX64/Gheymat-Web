@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.14 — 2026-12-25
+
+- Choosing a plan no longer asks for your email or anything else when you are signed in: check the plan and price, accept the terms, pay.
+- The plan dialog has an animated crown and more room around the payment text.
+- Safari, Chrome and password managers can save your sign-in for gheymatapp.com and fill it in next time.
+
 ## 2.2.13 — 2026-12-25
 
 - Signing in has its own address, gheymatapp.com/login; the dashboard stays at /account. Links in confirmation and password emails open our own pages.

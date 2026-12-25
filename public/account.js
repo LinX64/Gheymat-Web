@@ -219,6 +219,12 @@
 
   function enter(j, email, pw) { try { localStorage.removeItem(NET_KEY); } catch (e) { } return keep(j, email, pw); }
 
+  function arrive() {
+    if (!load()) return loadAccount();
+    window.location.replace(window.location.pathname.replace(/\/login$/, '/account'));
+    return new Promise(function () { });
+  }
+
   var pending = null;
   function refresh(s) {
     return request(STS, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'X-Goog-Api-Key': firebaseKey }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(s.refreshToken) }).then(function (x) {
@@ -518,8 +524,7 @@
     busy(btn, true);
     firebase('signInWithPassword', { email: email, password: pass, returnSecureToken: true }).then(function (j) {
       enter(j, email, true);
-      $('acInPass').value = '';
-      return loadAccount();
+      return arrive();
     }, function (e2) {
       var c = e2.message;
       err('acInErr', c === 'INVALID_LOGIN_CREDENTIALS' || c === 'INVALID_PASSWORD' || c === 'EMAIL_NOT_FOUND' ? t('invalidCreds') : c === 'USER_DISABLED' ? t('disabled') : c === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? t('tooMany') : c === 'INVALID_EMAIL' ? t('badEmail') : t('fail'));
@@ -537,10 +542,8 @@
     busy(btn, true);
     firebase('signUp', { email: email, password: pass, returnSecureToken: true }).then(function (j) {
       enter(j, email, true);
-      $('acUpPass').value = '';
-      return sendMail('verify', email, j.idToken).then(function () {
-        return loadAccount().then(function (s) { if (s === 403) say(t('sentVerify'), 'ok'); });
-      }, function (e2) {
+      return sendMail('verify', email, j.idToken).then(arrive, function (e2) {
+        $('acUpPass').value = '';
         return loadAccount().then(function (s) { if (s === 403) failed(e2); });
       });
     }, function (e2) {

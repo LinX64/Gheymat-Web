@@ -86,7 +86,9 @@
     fillEmail = function () {
       signedIn = accountSession();
       if (signedIn) form.email.value = signedIn.email;
-      form.email.readOnly = !!signedIn;
+      document.getElementById('aAsk').hidden = !!signedIn;
+      document.getElementById('aPlan').hidden = !signedIn;
+      document.getElementById('aPlan').textContent = form.tier.options[form.tier.selectedIndex].text;
     };
     fillEmail();
     var accountNote = function (msg, link) {
@@ -263,7 +265,7 @@
       if (r && tier) r.value = tier;
       fillEmail();
       if (!keyDlg.open) keyDlg.showModal();
-      document.getElementById('aEmail').focus();
+      document.getElementById(accountSession() ? 'aConsent' : 'aEmail').focus();
     };
     Array.prototype.forEach.call(document.querySelectorAll('.tc .pick[data-tier]'), function (a) {
       a.addEventListener('click', function (e) {
