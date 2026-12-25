@@ -601,7 +601,8 @@ dialog.mdlg::backdrop { background: var(--dialogDim); -webkit-backdrop-filter: b
 .pglass::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(135deg, color-mix(in srgb, var(--ink) 5%, transparent), transparent 45%, color-mix(in srgb, var(--ink) 3%, transparent)); }
 dialog.mdlg.pglass { position: fixed; overflow: hidden; background: color-mix(in srgb, var(--dialogSurface) 52%, transparent); -webkit-backdrop-filter: blur(56px) saturate(1.8); backdrop-filter: blur(56px) saturate(1.8); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent), inset 0 0 0 1px color-mix(in srgb, #fff 22%, transparent), 0 24px 64px rgba(0,0,0,.22); }
 dialog.mdlg.pglass::backdrop { background: color-mix(in srgb, var(--dialogDim) 60%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
-@media (prefers-reduced-transparency: reduce) { dialog.mdlg.pglass { background: var(--dialogSurface); } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { dialog.mdlg.pglass { background: var(--dialogSurface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { dialog.mdlg.pglass { background: var(--dialogSurface); } }
 .dlc { max-width: 880px; margin-inline: auto; padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 48px); }
 .card.dl.pglass { padding: 24px; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .pglass { background: var(--card); } }
