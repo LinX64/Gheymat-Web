@@ -145,9 +145,9 @@ body.in main .api.docs .dmain :is(h2, #_) + p { margin: 12px 0 0; }
 .api.pg .linkbtn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .api.pg .linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .nav:has(.acDocs) .wrap { max-width: 1040px; }
-.nav .tools:has(.acDocs) { min-width: 0; margin-inline-start: auto; }
+.acDocs + .tools { min-width: 0; margin-inline-start: auto; }
 .nav:has(.acDocs):not(.scrolled)::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.acDocs { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.acDocs { margin-inline-start: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 body:has(.acct[data-state="acDash"]) .acDocs { display: none; }
 .acDocs:hover { background: var(--raised); }
 .acDocs:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -235,7 +235,7 @@ body.in main .api.acct .acNarrow :is(h2, #_) + p, .in .api.acct .acNarrow p:not(
 .api.acct .acCard .apiform .keyrow .btn, .api.acct .keyrow .btn { flex: 1 1 auto; margin-top: 0; }
 .api.acct .acNarrow .keyrow { flex-direction: column; align-items: stretch; }
 .api.acct .acNarrow .keyrow .btn { align-self: stretch; }
-.api.acct .acGbtn { width: 100%; margin-top: 20px; gap: 12px; }
+.api.acct .btn.acGbtn { width: 100%; padding-inline: 12px; margin-top: 20px; gap: 12px; }
 .api.acct .btn .acG { width: 20px; height: 20px; fill: none; }
 .in .api.acct .acNarrow .acOr { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font-size: 14px; color: var(--sec); }
 .api.acct .acOr::before, .api.acct .acOr::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
