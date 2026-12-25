@@ -72,7 +72,7 @@
 
   var nav = document.querySelector('.nav');
   var signedIn = false;
-  try { signedIn = !!sessionStorage.getItem('gheymat-account'); } catch (e) { }
+  try { signedIn = !!localStorage.getItem('gheymat-account'); } catch (e) { }
   if (nav && signedIn && !document.getElementById('acRoot')) {
     var lng = root.getAttribute('data-lang') || 'en';
     var dash = document.createElement('a');

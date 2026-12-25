@@ -53,10 +53,10 @@
       return p;
     } catch (err) { return ''; }
   }
-  function accountStored() { try { return !!window.sessionStorage.getItem(ACCOUNT_KEY); } catch (err) { return false; } }
+  function accountStored() { try { return !!window.localStorage.getItem(ACCOUNT_KEY); } catch (err) { return false; } }
   function accountSession() {
     try {
-      var s = JSON.parse(window.sessionStorage.getItem(ACCOUNT_KEY) || 'null');
+      var s = JSON.parse(window.localStorage.getItem(ACCOUNT_KEY) || 'null');
       return s && s.idToken && s.expiresAt > Date.now() + 60000 ? s : null;
     } catch (err) { return null; }
   }
