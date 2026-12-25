@@ -138,3 +138,16 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
   .api.pg.docs .dnav ul { display: flex; flex-wrap: wrap; gap: 4px; }
   .api.pg.docs .dnav li + li { margin-top: 0; }
 }
+.api.pg .linkbtn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.api.pg .linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.api.pg progress { display: block; width: 100%; height: 12px; margin-top: 16px; border: 0; border-radius: 999px; background: var(--raised); accent-color: var(--ink); }
+.api.pg .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 0; padding: 0; list-style: none; direction: ltr; }
+.api.pg .bars li { flex: 1 1 0; height: 100%; margin: 0; display: flex; align-items: flex-end; }
+.api.pg .bars .bar { display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--ink); }
+.api.pg .acIps { margin-top: 12px; }
+.api.pg .acIps li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.api.pg .acIps li + li { margin-top: 8px; }
+.api.pg .acTbl { width: 100%; margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.api.pg .acTbl th, .api.pg .acTbl td { padding: 6px 0; text-align: start; font-size: 15px; border-bottom: 1px solid var(--field); }
+.api.pg .acTbl td { text-align: end; }
+.api.pg .acct .cstatus:empty { min-height: 0; margin: 0; }
