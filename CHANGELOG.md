@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.7 — 2026-12-25
+
+- Cards on the compare pages sit in even rows and are all the same size.
+- Card groups on the API, Pro, Watch, Features and About pages have equal heights.
+- The winter app icon is used across the site.
+
 ## 2.2.6 — 2026-12-24
 
 - The rate guides are shorter: the extra sections are gone and the questions stay.

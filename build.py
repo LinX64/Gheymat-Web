@@ -777,7 +777,7 @@ APP_SHOTS = ["img/feat/09-favourites.png", "img/feat/03-detail.png", "img/feat/0
 def app_node(lang, os_name, store, shots=APP_SHOTS):
     return {"@type": "MobileApplication", "name": "Gheymat AI", "operatingSystem": os_name,
             "applicationCategory": "FinanceApplication", "applicationSubCategory": "Currency exchange rates",
-            "url": store, "downloadUrl": store, "image": SITE + "/img/icon.png",
+            "url": store, "downloadUrl": store, "image": SITE + img_url("img/icon.png"),
             "screenshot": [SITE + img_url(x) for x in shots],
             "featureList": APP_FEATURES if "watchOS" in os_name else APP_FEATURES.replace("; Apple Watch", ""), "description": APP_DESC[lang], "inLanguage": list(LANGS),
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}
@@ -789,7 +789,7 @@ def ld_json(lang, page, faq):
     if page == "index":
         graph = [
             {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat AI", "alternateName": ["Gheymat", "قیمت", "Gheimat", "Gheymat app"],
-             "url": SITE + "/", "logo": SITE + "/img/icon.png",
+             "url": SITE + "/", "logo": SITE + img_url("img/icon.png"),
              "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_fresh", "https://x.com/GheymatAI"]},
             {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Gheymat AI", "inLanguage": LANGS,
              "publisher": org},
@@ -815,7 +815,7 @@ def ld_json(lang, page, faq):
                              "dateModified": lastmod("pages/" + page + ".html"), "inLanguage": lang,
                              "author": {"@type": "Organization", "name": "Gheymat AI", "url": SITE + "/"},
                              "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat AI",
-                                           "logo": {"@type": "ImageObject", "url": SITE + "/img/icon.png"}},
+                                           "logo": {"@type": "ImageObject", "url": SITE + img_url("img/icon.png")}},
                              "image": SITE + img_url("img/og.jpg"), "mainEntityOfPage": u})
     s = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return s.replace("</", "<\\/")
@@ -870,7 +870,7 @@ def head_html(lang, page, faq):
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
     a('<link rel="stylesheet" href="/styles.css?v=163">')
-    a('<link rel="stylesheet" href="/%s.css?v=11">' % ("home" if page == "index" else "api" if page.startswith("api") else "pages"))
+    a('<link rel="stylesheet" href="/%s.css?v=12">' % ("home" if page == "index" else "api" if page.startswith("api") else "pages"))
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
         a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')
