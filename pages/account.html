@@ -144,8 +144,8 @@
           </div>
         </section>
           <section class="acCard" id="acChart">
-            <div class="acHead"><h2><span data-l="en">Requests per day</span><span data-l="fa">درخواست در هر روز</span><span data-l="de">Anfragen pro Tag</span><span data-l="tr">Günlük istekler</span></h2><p id="acTotal"></p></div>
-            <ol class="bars" id="acBars" aria-hidden="true"></ol>
+            <div class="acHead"><h2 id="acBarsT"><span data-l="en">Requests per day</span><span data-l="fa">درخواست در هر روز</span><span data-l="de">Anfragen pro Tag</span><span data-l="tr">Günlük istekler</span></h2><p id="acTotal"></p></div>
+            <div class="bars" id="acBars" role="slider" tabindex="0" aria-orientation="horizontal" aria-labelledby="acBarsT" aria-valuemin="1"></div>
             <details class="resp">
             <summary><span class="sr"><span data-l="en">Table of requests per day</span><span data-l="fa">جدول درخواست‌ها در هر روز</span><span data-l="de">Tabelle der Anfragen pro Tag</span><span data-l="tr">Günlük isteklerin tablosu</span></span><svg class="lu acChev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <table class="acTbl"><tbody id="acTable"></tbody></table>

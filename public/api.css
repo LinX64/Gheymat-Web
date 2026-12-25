@@ -141,7 +141,7 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 .api.pg .linkbtn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .api.pg .linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .nav:has(.acDocs) .wrap { max-width: 1040px; }
-.nav .tools:has(.acDocs) { margin-inline-start: auto; }
+.nav .tools:has(.acDocs) { min-width: 0; margin-inline-start: auto; }
 .nav:has(.acDocs):not(.scrolled)::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .acDocs { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 body:has(.acct[data-state="acDash"]) .acDocs { display: none; }
@@ -237,11 +237,14 @@ html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
 .api.acct #acKeyBox .warn { margin: 0; font-size: 15px; line-height: 22px; text-align: center; }
 .api.acct #acChart { position: relative; }
 .api.acct .acHead { padding-inline-end: 52px; }
-.in .api.acct .acHead p { margin: 0; }
-.api.acct .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 0; padding: 0; list-style: none; direction: ltr; }
-.api.acct .bars li { flex: 1 1 0; max-width: 24px; height: 100%; margin: 0; display: flex; align-items: flex-end; }
+.in .api.acct .acHead p { margin: 0; font-variant-numeric: tabular-nums; }
+.api.acct .acHead p b { color: var(--ink); font-size: 17px; line-height: 18px; font-weight: 600; }
+.api.acct .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 0; padding: 0; direction: ltr; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.api.acct .bars:focus { outline: none; }
+.api.acct .bars:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
+.api.acct .bars > span { flex: 1 1 0; max-width: 24px; height: 100%; margin: 0; display: flex; align-items: flex-end; }
 .api.acct .bars .bar { display: block; width: 100%; min-height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 22%, var(--card)); }
-.api.acct .bars li:last-child .bar { background: var(--ink); }
+.api.acct .bars .on .bar { background: var(--ink); }
 .api.acct .acRow { display: flex; align-items: center; gap: 12px; box-sizing: border-box; margin: 0; padding: 8px 0; min-height: 64px; }
 .api.acct .acCard h2 + .acRow { margin-top: 4px; }
 .api.acct .acRow:last-child { margin-bottom: -8px; }

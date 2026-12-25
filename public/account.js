@@ -167,6 +167,31 @@
     say(a.trial && a.trial.available ? '' : t('trialUsed'));
   }
 
+  var chart = { days: [], total: '', at: -1 };
+  function dayText(d) { return num(d.count) + ' · ' + day(d.day); }
+  function pick(i) {
+    var bars = $('acBars');
+    var last = chart.days.length - 1;
+    chart.at = i < 0 ? -1 : Math.min(i, last);
+    var shown = chart.at < 0 ? last : chart.at;
+    Array.prototype.forEach.call(bars.children, function (c, k) { c.classList.toggle('on', k === shown); });
+    var line = $('acTotal');
+    line.textContent = chart.at < 0 ? chart.total : ' · ' + day(chart.days[shown].day);
+    if (chart.at >= 0) {
+      var n = document.createElement('b');
+      n.textContent = num(chart.days[shown].count);
+      line.prepend(n);
+    }
+    if (last < 0) return;
+    bars.setAttribute('aria-valuemax', last + 1);
+    bars.setAttribute('aria-valuenow', shown + 1);
+    bars.setAttribute('aria-valuetext', dayText(chart.days[shown]));
+  }
+  function pickAt(e) {
+    var box = $('acBars').getBoundingClientRect();
+    var end = $('acBars').lastElementChild.getBoundingClientRect().right;
+    pick(Math.max(0, Math.floor((e.clientX - box.left) / (end - box.left) * chart.days.length)));
+  }
   function renderDash(a) {
     state('acDash');
     var p = a.plan || {};
@@ -195,13 +220,12 @@
     table.textContent = '';
     show($('acChart'), days.length > 1 && days.some(function (d) { return d.count > 0; }));
     days.forEach(function (d) {
-      var li = document.createElement('li');
+      var col = document.createElement('span');
       var b = document.createElement('span');
       b.className = 'bar';
       b.style.height = (d.count / top * 100) + '%';
-      li.title = day(d.day) + ' · ' + num(d.count);
-      li.appendChild(b);
-      bars.appendChild(li);
+      col.appendChild(b);
+      bars.appendChild(col);
       var tr = document.createElement('tr');
       var th = document.createElement('th');
       th.scope = 'row';
@@ -212,7 +236,9 @@
       tr.appendChild(td);
       table.appendChild(tr);
     });
-    $('acTotal').textContent = u.since ? t('totalLine', { n: num(u.total || 0), d: day(u.since) }) : '';
+    chart.days = days;
+    chart.total = u.since ? t('totalLine', { n: num(u.total || 0), d: day(u.since) }) : '';
+    pick(-1);
     $('acKeyHint').textContent = a.key.hint ? t('keyEnding', { h: '\u2066' + a.key.hint + '\u2069' }) : a.key.created ? t('keyCreated', { d: day(a.key.created) }) : t('keyNone');
     renderIps(a.ips || []);
     ipState.yours = a.yourIp || '';
@@ -401,6 +427,20 @@
     }).catch(function (e) { asking(false); $('acNewConfirm').close(); failed(e); });
   });
 
+  $('acBars').addEventListener('pointerdown', pickAt);
+  $('acBars').addEventListener('pointermove', pickAt);
+  $('acBars').addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') pick(-1); });
+  $('acBars').addEventListener('focus', function () { if (chart.at < 0) pick(chart.days.length - 1); });
+  $('acBars').addEventListener('blur', function () { pick(-1); });
+  $('acBars').addEventListener('keydown', function (e) {
+    var last = chart.days.length - 1;
+    var from = chart.at < 0 ? last : chart.at;
+    var to = { ArrowLeft: from - 1, ArrowDown: from - 1, ArrowRight: from + 1, ArrowUp: from + 1, Home: 0, End: last }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    pick(Math.max(0, to));
+  });
+  document.addEventListener('pointerdown', function (e) { if (chart.at >= 0 && !$('acBars').contains(e.target)) pick(-1); });
   $('acGoIp').addEventListener('click', ipFocus);
 
   $('acCopy').addEventListener('click', function () {
