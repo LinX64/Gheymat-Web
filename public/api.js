@@ -42,6 +42,17 @@
   }
 
   var ACCOUNT_KEY = 'gheymat-account';
+  var PLAN_KEY = 'gheymat-plan';
+  var accountsOpen = !!(document.querySelector('meta[name="gheymat-firebase-web-key"]') || {}).content;
+  function accountPage() { var l = root.getAttribute('data-lang') || 'en'; return (l === 'en' ? '' : '/' + l) + '/account'; }
+  function keepPlan(tier) { try { window.sessionStorage.setItem(PLAN_KEY, tier || 'pro'); } catch (err) { } }
+  function takePlan() {
+    try {
+      var p = window.sessionStorage.getItem(PLAN_KEY) || '';
+      window.sessionStorage.removeItem(PLAN_KEY);
+      return p;
+    } catch (err) { return ''; }
+  }
   function accountStored() { try { return !!window.sessionStorage.getItem(ACCOUNT_KEY); } catch (err) { return false; } }
   function accountSession() {
     try {
@@ -69,12 +80,13 @@
       btn.innerHTML = on && label ? '<span>' + label + '</span>' : btnHtml;
     };
     var signedIn = accountSession();
-    if (signedIn && !form.email.value) form.email.value = signedIn.email;
+    if (signedIn) { form.email.value = signedIn.email; form.email.readOnly = true; }
     var accountNote = function (msg, link) {
       var m = text();
       say('err', m[msg]);
       var a = document.createElement('a');
-      a.href = root.getAttribute('data-lang') === 'en' ? '/account' : '/' + root.getAttribute('data-lang') + '/account';
+      a.href = accountPage();
+      if (msg === 'signIn') a.addEventListener('click', function () { keepPlan(form.tier.value); });
       a.textContent = m[link];
       status.appendChild(document.createTextNode(' '));
       status.appendChild(a);
@@ -247,12 +259,17 @@
     Array.prototype.forEach.call(document.querySelectorAll('.tc .pick[data-tier]'), function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        openKey(a.getAttribute('data-tier'));
+        var tier = a.getAttribute('data-tier');
+        if (accountsOpen && !accountStored()) { keepPlan(tier); window.location.assign(accountPage()); return; }
+        openKey(tier);
       });
     });
     keyDlg.addEventListener('click', function (e) { if (e.target === keyDlg) keyDlg.close(); });
     keyDlg.querySelector('[data-dlg-close]').addEventListener('click', function () { keyDlg.close(); });
-    if (location.hash === '#get-key') openKey();
+    if (location.hash === '#get-key') {
+      var plan = takePlan();
+      if (accountsOpen && !accountStored()) { keepPlan(plan); window.location.replace(accountPage()); } else openKey(plan);
+    }
   }
   var terms = document.getElementById('termsDlg');
   if (terms && terms.showModal) {
