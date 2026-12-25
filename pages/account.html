@@ -51,6 +51,12 @@
       <p class="lead"><span data-l="en">Sign in to see your Gheymat data API key, your usage and the addresses allowed to use it.</span><span data-l="fa">وارد شوید تا کلید API داده «قیمت»، مصرف و نشانی‌های مجازتان را ببینید.</span><span data-l="de">Melden Sie sich an, um Ihren Schlüssel der Gheymat-Daten-API, Ihre Nutzung und die erlaubten Adressen zu sehen.</span><span data-l="tr">Gheymat veri API anahtarınızı, kullanımınızı ve kullanmasına izin verilen adresleri görmek için giriş yapın.</span></p>
       <p class="cstatus" id="acStatus" role="status" aria-live="polite"></p>
 
+        <div class="keybox" id="acKeyBox" hidden>
+          <p class="warn"><span data-l="en">Copy this key now. It is shown only once and we cannot show it again. Do not put it in a website or an app.</span><span data-l="fa">همین حالا این کلید را کپی کنید. فقط یک بار نشان داده می‌شود و نمی‌توانیم دوباره نشانش بدهیم. آن را در وب‌سایت یا اپ نگذارید.</span><span data-l="de">Kopieren Sie diesen Schlüssel jetzt. Er wird nur einmal angezeigt und kann nicht erneut angezeigt werden. Legen Sie ihn nicht in einer Website oder App ab.</span><span data-l="tr">Bu anahtarı şimdi kopyalayın. Yalnızca bir kez gösterilir ve yeniden gösteremeyiz. Bir web sitesine veya uygulamaya koymayın.</span></p>
+          <div class="keyrow"><code id="acKey" dir="ltr"></code><button class="btn" type="button" id="acCopy"><span><span data-l="en">Copy key</span><span data-l="fa">کپی کلید</span><span data-l="de">Schlüssel kopieren</span><span data-l="tr">Anahtarı kopyala</span></span></button></div>
+          <p class="fine" id="acCopyStatus" role="status" aria-live="polite"></p>
+        </div>
+
       <div id="acSoon" hidden>
         <h2><span data-l="en">Accounts open soon</span><span data-l="fa">حساب‌ها به‌زودی باز می‌شوند</span><span data-l="de">Konten sind bald verfügbar</span><span data-l="tr">Hesaplar yakında açılıyor</span></h2>
         <p><span data-l="en">Accounts are not open yet. Your API keys keep working as they do now.</span><span data-l="fa">حساب‌ها هنوز باز نشده‌اند. کلیدهای API شما مثل همیشه کار می‌کنند.</span><span data-l="de">Konten sind noch nicht geöffnet. Ihre API-Schlüssel funktionieren wie bisher.</span><span data-l="tr">Hesaplar henüz açık değil. API anahtarlarınız bugünkü gibi çalışmaya devam eder.</span></p>
@@ -64,7 +70,7 @@
             <input id="acInEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acInErr">
             <label for="acInPass"><span data-l="en">Password</span><span data-l="fa">رمز عبور</span><span data-l="de">Passwort</span><span data-l="tr">Şifre</span></label>
             <input id="acInPass" name="password" type="password" maxlength="128" autocomplete="current-password" required aria-describedby="acInErr">
-            <p class="cerr" id="acInErr"></p>
+            <p class="cerr" id="acInErr" role="alert"></p>
             <button class="btn" type="submit" id="acInSend"><span><span data-l="en">Sign in</span><span data-l="fa">ورود</span><span data-l="de">Anmelden</span><span data-l="tr">Giriş yap</span></span></button>
           </form>
           <p class="fine"><button class="linkbtn" type="button" id="acToReset"><span data-l="en">Forgot password?</span><span data-l="fa">رمز عبور را فراموش کرده‌اید؟</span><span data-l="de">Passwort vergessen?</span><span data-l="tr">Şifrenizi mi unuttunuz?</span></button></p>
@@ -78,7 +84,7 @@
             <input id="acUpEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acUpErr">
             <label for="acUpPass"><span data-l="en">Password (at least 8 characters)</span><span data-l="fa">رمز عبور (دست‌کم ۸ نویسه)</span><span data-l="de">Passwort (mindestens 8 Zeichen)</span><span data-l="tr">Şifre (en az 8 karakter)</span></label>
             <input id="acUpPass" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required aria-describedby="acUpErr">
-            <p class="cerr" id="acUpErr"></p>
+            <p class="cerr" id="acUpErr" role="alert"></p>
             <button class="btn" type="submit" id="acUpSend"><span><span data-l="en">Create account</span><span data-l="fa">ساخت حساب</span><span data-l="de">Konto erstellen</span><span data-l="tr">Hesap oluştur</span></span></button>
           </form>
           <p class="fine"><button class="linkbtn" type="button" id="acToIn"><span data-l="en">Already have an account? Sign in.</span><span data-l="fa">حساب دارید؟ وارد شوید.</span><span data-l="de">Schon ein Konto? Anmelden.</span><span data-l="tr">Zaten hesabınız var mı? Giriş yapın.</span></button></p>
@@ -88,7 +94,7 @@
           <form id="acResetForm" class="cform apiform" novalidate>
             <label for="acResetEmail"><span data-l="en">Email</span><span data-l="fa">ایمیل</span><span data-l="de">E-Mail</span><span data-l="tr">E-posta</span></label>
             <input id="acResetEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="acResetErr">
-            <p class="cerr" id="acResetErr"></p>
+            <p class="cerr" id="acResetErr" role="alert"></p>
             <button class="btn" type="submit" id="acResetSend"><span><span data-l="en">Send reset link</span><span data-l="fa">ارسال پیوند بازنشانی</span><span data-l="de">Link zum Zurücksetzen senden</span><span data-l="tr">Sıfırlama bağlantısı gönder</span></span></button>
           </form>
           <p class="fine"><span data-l="en">If an account exists for this address, we send a link to set a new password.</span><span data-l="fa">اگر برای این نشانی حسابی باشد، پیوند تعیین رمز جدید فرستاده می‌شود.</span><span data-l="de">Wenn es für diese Adresse ein Konto gibt, senden wir einen Link zum Festlegen eines neuen Passworts.</span><span data-l="tr">Bu adrese ait bir hesap varsa, yeni şifre belirlemeniz için bir bağlantı göndeririz.</span></p>
@@ -98,7 +104,7 @@
 
       <div id="acVerify" hidden>
         <h2><span data-l="en">Confirm your email</span><span data-l="fa">ایمیلتان را تأیید کنید</span><span data-l="de">Bestätigen Sie Ihre E-Mail</span><span data-l="tr">E-postanızı doğrulayın</span></h2>
-        <p><span data-l="en">We sent a link to</span><span data-l="fa">ما پیوندی فرستادیم به</span><span data-l="de">Wir haben einen Link an</span><span data-l="tr">Bağlantıyı şu adrese gönderdik:</span> <strong id="acVerEmail" dir="ltr"></strong></p>
+        <p><span data-l="en">Confirm</span><span data-l="fa">تأیید کنید:</span><span data-l="de">Bestätigen Sie</span><span data-l="tr">Doğrulayın:</span> <strong id="acVerEmail" dir="ltr"></strong><span data-l="en">. No mail? Press “Send again”.</span><span data-l="fa"> ایمیلی نرسید؟ «دوباره بفرست» را بزنید.</span><span data-l="de">. Keine E-Mail erhalten? Tippen Sie auf „Erneut senden“.</span><span data-l="tr">. E-posta gelmedi mi? „Yeniden gönder“e basın.</span></p>
         <p><span data-l="en">Open it, then press “I have confirmed”. The free trial and purchases need a confirmed email.</span><span data-l="fa">آن را باز کنید و سپس «تأیید کردم» را بزنید. آزمایش رایگان و خرید به ایمیل تأییدشده نیاز دارند.</span><span data-l="de">Öffnen Sie ihn und tippen Sie dann auf „Ich habe bestätigt“. Die kostenlose Testphase und Käufe brauchen eine bestätigte E-Mail.</span><span data-l="tr">Bağlantıyı açın, ardından „Doğruladım“ düğmesine basın. Ücretsiz deneme ve satın almalar doğrulanmış bir e-posta gerektirir.</span></p>
         <div class="keyrow">
           <button class="btn" type="button" id="acConfirmed"><span><span data-l="en">I have confirmed</span><span data-l="fa">تأیید کردم</span><span data-l="de">Ich habe bestätigt</span><span data-l="tr">Doğruladım</span></span></button>
@@ -115,16 +121,31 @@
           <a class="btn ghost" href="/api"><span><span data-l="en">See the plans</span><span data-l="fa">پلن‌ها را ببینید</span><span data-l="de">Tarife ansehen</span><span data-l="tr">Planlara bak</span></span></a>
         </div>
         <p class="fine"><span data-l="en">The free key works once, for 5 requests in total.</span><span data-l="fa">کلید رایگان یک بار است و در مجموع ۵ درخواست دارد.</span><span data-l="de">Der kostenlose Schlüssel gilt einmal und für insgesamt 5 Anfragen.</span><span data-l="tr">Ücretsiz anahtar bir kez geçerlidir ve toplam 5 istek içerir.</span></p>
+        <h2><span data-l="en">Link a key bought earlier</span><span data-l="fa">پیوند کلیدی که قبلاً خریده‌اید</span><span data-l="de">Früher gekauften Schlüssel verknüpfen</span><span data-l="tr">Daha önce satın alınan anahtarı bağlayın</span></h2>
+        <form id="acLinkForm" class="cform apiform" novalidate>
+          <label for="acLinkKey"><span data-l="en">Your key</span><span data-l="fa">کلید شما</span><span data-l="de">Ihr Schlüssel</span><span data-l="tr">Anahtarınız</span></label>
+          <input id="acLinkKey" name="key" dir="ltr" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="acLinkErr">
+          <p class="cerr" id="acLinkErr" role="alert"></p>
+          <button class="btn ghost" type="submit" id="acLinkSend"><span><span data-l="en">Link key</span><span data-l="fa">پیوند کلید</span><span data-l="de">Schlüssel verknüpfen</span><span data-l="tr">Anahtarı bağla</span></span></button>
+        </form>
+        <p class="fine"><button class="linkbtn" type="button" id="acFreeOut"><span data-l="en">Sign out</span><span data-l="fa">خروج</span><span data-l="de">Abmelden</span><span data-l="tr">Çıkış yap</span></button></p>
+      </div>
+
+      <div id="acErr" hidden>
+        <div class="keyrow">
+          <button class="btn" type="button" id="acRetry"><span><span data-l="en">Try again</span><span data-l="fa">دوباره امتحان کنید</span><span data-l="de">Erneut versuchen</span><span data-l="tr">Yeniden dene</span></span></button>
+          <button class="btn ghost" type="button" id="acErrOut"><span><span data-l="en">Sign out</span><span data-l="fa">خروج</span><span data-l="de">Abmelden</span><span data-l="tr">Çıkış yap</span></span></button>
+        </div>
       </div>
 
       <div id="acDash" hidden>
         <h2><span data-l="en">Plan</span><span data-l="fa">پلن</span><span data-l="de">Tarif</span><span data-l="tr">Plan</span></h2>
         <p id="acPlan"></p>
         <h2><span data-l="en">Today</span><span data-l="fa">امروز</span><span data-l="de">Heute</span><span data-l="tr">Bugün</span></h2>
-        <progress id="acProgress" max="1" value="0"></progress>
+        <progress id="acProgress" max="1" value="0" aria-labelledby="acToday"></progress>
         <p id="acToday"></p>
         <h2><span data-l="en">Requests per day</span><span data-l="fa">درخواست در هر روز</span><span data-l="de">Anfragen pro Tag</span><span data-l="tr">Günlük istekler</span></h2>
-        <ol class="bars" id="acBars"></ol>
+        <ol class="bars" id="acBars" aria-hidden="true"></ol>
         <details class="resp">
           <summary><span data-l="en">Table of requests per day</span><span data-l="fa">جدول درخواست‌ها در هر روز</span><span data-l="de">Tabelle der Anfragen pro Tag</span><span data-l="tr">Günlük isteklerin tablosu</span></summary>
           <table class="acTbl"><tbody id="acTable"></tbody></table>
@@ -142,18 +163,13 @@
             <button class="btn ghost" type="button" id="acNewNo"><span><span data-l="en">Cancel</span><span data-l="fa">انصراف</span><span data-l="de">Abbrechen</span><span data-l="tr">İptal</span></span></button>
           </div>
         </div>
-        <div class="keybox" id="acKeyBox" hidden>
-          <p class="warn"><span data-l="en">Copy this key now. It is shown only once and we cannot show it again. Do not put it in a website or an app.</span><span data-l="fa">همین حالا این کلید را کپی کنید. فقط یک بار نشان داده می‌شود و نمی‌توانیم دوباره نشانش بدهیم. آن را در وب‌سایت یا اپ نگذارید.</span><span data-l="de">Kopieren Sie diesen Schlüssel jetzt. Er wird nur einmal angezeigt und kann nicht erneut angezeigt werden. Legen Sie ihn nicht in einer Website oder App ab.</span><span data-l="tr">Bu anahtarı şimdi kopyalayın. Yalnızca bir kez gösterilir ve yeniden gösteremeyiz. Bir web sitesine veya uygulamaya koymayın.</span></p>
-          <div class="keyrow"><code id="acKey" dir="ltr"></code><button class="btn" type="button" id="acCopy"><span><span data-l="en">Copy key</span><span data-l="fa">کپی کلید</span><span data-l="de">Schlüssel kopieren</span><span data-l="tr">Anahtarı kopyala</span></span></button></div>
-          <p class="fine" id="acCopyStatus" role="status" aria-live="polite"></p>
-        </div>
         <h2><span data-l="en">Allowed addresses</span><span data-l="fa">نشانی‌های مجاز</span><span data-l="de">Erlaubte Adressen</span><span data-l="tr">İzinli adresler</span></h2>
         <p class="fine"><span data-l="en">An empty list allows every address. Add addresses to allow only those.</span><span data-l="fa">لیست خالی یعنی هر نشانی مجاز است. برای محدود کردن، نشانی اضافه کنید.</span><span data-l="de">Eine leere Liste erlaubt jede Adresse. Fügen Sie Adressen hinzu, um nur diese zuzulassen.</span><span data-l="tr">Boş liste her adrese izin verir. Yalnızca belirli adreslere izin vermek için adres ekleyin.</span></p>
         <ul class="acIps" id="acIps"></ul>
         <form id="acIpForm" class="cform apiform" novalidate>
           <label for="acIpInput"><span data-l="en">Address or range</span><span data-l="fa">نشانی یا بازه</span><span data-l="de">Adresse oder Bereich</span><span data-l="tr">Adres veya aralık</span></label>
           <input id="acIpInput" name="ip" dir="ltr" maxlength="43" autocomplete="off" spellcheck="false" aria-describedby="acIpErr">
-          <p class="cerr" id="acIpErr"></p>
+          <p class="cerr" id="acIpErr" role="alert"></p>
           <div class="keyrow">
             <button class="btn" type="submit" id="acIpAdd"><span><span data-l="en">Add</span><span data-l="fa">افزودن</span><span data-l="de">Hinzufügen</span><span data-l="tr">Ekle</span></span></button>
             <button class="btn ghost" type="button" id="acIpMine"><span><span data-l="en">Use my current address</span><span data-l="fa">نشانی فعلی‌ام را بگذار</span><span data-l="de">Meine aktuelle Adresse verwenden</span><span data-l="tr">Mevcut adresimi kullan</span></span></button>
@@ -162,13 +178,6 @@
         <p class="fine" id="acIpStatus" role="status" aria-live="polite"></p>
         <h2><span data-l="en">Billing</span><span data-l="fa">پرداخت</span><span data-l="de">Abrechnung</span><span data-l="tr">Faturalandırma</span></h2>
         <div class="keyrow"><button class="btn ghost" type="button" id="acBilling"><span><span data-l="en">Manage billing</span><span data-l="fa">مدیریت پرداخت</span><span data-l="de">Abrechnung verwalten</span><span data-l="tr">Faturalandırmayı yönet</span></span></button></div>
-        <h2><span data-l="en">Link a key bought earlier</span><span data-l="fa">پیوند کلیدی که قبلاً خریده‌اید</span><span data-l="de">Früher gekauften Schlüssel verknüpfen</span><span data-l="tr">Daha önce satın alınan anahtarı bağlayın</span></h2>
-        <form id="acLinkForm" class="cform apiform" novalidate>
-          <label for="acLinkKey"><span data-l="en">Your key</span><span data-l="fa">کلید شما</span><span data-l="de">Ihr Schlüssel</span><span data-l="tr">Anahtarınız</span></label>
-          <input id="acLinkKey" name="key" dir="ltr" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="acLinkErr">
-          <p class="cerr" id="acLinkErr"></p>
-          <button class="btn ghost" type="submit" id="acLinkSend"><span><span data-l="en">Link key</span><span data-l="fa">پیوند کلید</span><span data-l="de">Schlüssel verknüpfen</span><span data-l="tr">Anahtarı bağla</span></span></button>
-        </form>
         <p class="fine"><button class="linkbtn" type="button" id="acSignOut"><span data-l="en">Sign out</span><span data-l="fa">خروج</span><span data-l="de">Abmelden</span><span data-l="tr">Çıkış yap</span></button></p>
       </div>
     </div>
