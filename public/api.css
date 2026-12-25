@@ -140,14 +140,59 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 }
 .api.pg .linkbtn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .api.pg .linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.api.pg progress { display: block; width: 100%; height: 12px; margin-top: 16px; border: 0; border-radius: 999px; background: var(--raised); accent-color: var(--ink); }
-.api.pg .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 0; padding: 0; list-style: none; direction: ltr; }
-.api.pg .bars li { flex: 1 1 0; height: 100%; margin: 0; display: flex; align-items: flex-end; }
-.api.pg .bars .bar { display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--ink); }
-.api.pg .acIps { margin-top: 12px; }
+body:has(.api.acct) { min-height: 100vh; }
+.nav:has(.acExit) .wrap { max-width: 1040px; }
+.nav .tools:has(.acExit) { margin-inline-start: auto; }
+.acDocs, .acExit, .acWho { font-size: 14px; line-height: 20px; color: var(--sec); }
+.acDocs, .acExit { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: none; font-family: inherit; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.acDocs:hover, .acExit:hover { color: var(--ink); background: var(--raised); }
+.acDocs:focus-visible, .acExit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.acWho { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav [hidden] { display: none; }
+@media (max-width: 720px) { .acWho, .acDocs { display: none; } }
+@media (max-width: 480px) { .nav:has(.acExit) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+.in .api.acct.pg { padding: 24px 0 48px; }
+.in .api.acct.pg .wrap { max-width: 1040px; }
+.in .api.acct.pg .wrap > * { max-width: none; }
+.in .api.acct.pg .wrap > h1 { margin: 0; font-size: 28px; line-height: 36px; letter-spacing: -.02em; text-align: center; }
+body.in main .api.acct :is(h1, #_) + .lead { max-width: 440px; margin: 8px auto 0; font-size: 16px; line-height: 24px; text-align: center; }
+.api.acct:has(:is(#acVerify, #acFree, #acErr, #acDash):not([hidden])) .lead { display: none; }
+.in .api.acct.pg:has(#acDash:not([hidden])) .wrap > h1 { text-align: start; }
+.in .api.acct.pg .wrap > .acNarrow, .in .api.acct.pg #acFree > .acNarrow { max-width: 400px; margin: 24px auto 0; }
+.in .api.acct.pg #acFree > .acNarrow + .acNarrow { margin-top: 16px; }
+.api.acct .cstatus:empty { min-height: 0; margin: 0; }
+.in .api.acct .acCard { padding: 24px; border: 1px solid var(--hair); border-radius: var(--r-card); background: var(--card); text-align: start; }
+.in .api.acct.pg .acCard h2 { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: 0; text-align: start; }
+body.in main .api.acct .acCard :is(h2, #_) + p, .in .api.acct .acCard p { max-width: none; margin: 8px 0 0; font-size: 15px; line-height: 22px; text-align: start; }
+.in .api.acct .acCard .fine { font-size: 14px; line-height: 20px; }
+body.in main .api.acct .acCard :is(h2, #_) + .acNum { margin-top: 4px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.api.acct .acGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.api.acct .acGrid > .acCard { grid-column: span 2; }
+.api.acct .acGrid > .acHalf { grid-column: span 3; }
+.api.acct .acGrid > .acWide { grid-column: 1 / -1; }
+@media (max-width: 800px) { .api.acct .acGrid > .acCard { grid-column: 1 / -1; } }
+.api.acct .btn, .api.acct .btn.ghost { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.api.acct .btn.ghost:hover { background: var(--raisedLine); }
+.api.acct .cform input { min-height: 48px; padding: 10px 16px; }
+.api.acct .acCard .apiform { max-width: none; }
+.api.acct .acNarrow .apiform .btn { justify-self: stretch; margin-top: 8px; }
+.api.acct .acNarrow .keyrow .btn { flex: 1 1 auto; }
+.api.acct .acCard .keybox { margin-top: 16px; padding: 16px; border: 1px solid var(--field); border-radius: var(--r-tile); background: none; }
+.api.acct #acKeyBox { margin-top: 16px; border: 1px solid var(--hair); }
+.api.acct #acKeyBox .warn { margin: 0; text-align: start; }
+.api.acct progress { display: block; appearance: none; width: 100%; height: 8px; margin-top: 12px; overflow: hidden; border: 0; border-radius: 999px; background: var(--raised); }
+.api.acct progress::-webkit-progress-bar { background: var(--raised); }
+.api.acct progress::-webkit-progress-value { border-radius: 999px; background: var(--up); }
+.api.acct progress::-moz-progress-bar { border-radius: 999px; background: var(--up); }
+.api.acct .bars { display: flex; align-items: flex-end; gap: 4px; height: 140px; margin: 16px 0 0; padding: 0; list-style: none; direction: ltr; }
+.api.acct .bars li { flex: 1 1 0; max-width: 32px; height: 100%; margin: 0; display: flex; align-items: flex-end; }
+.api.acct .bars .bar { display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--ter); }
+.api.acct .bars li:last-child .bar { background: var(--up); }
+.api.acct [hidden] { display: none; }
+.api.acct .acGrid > .acWide:has(.bars[hidden]), .api.acct .keyrow:has(> #acBilling[hidden]) { display: none; }
+.api.pg .acIps { margin-top: 12px; padding: 0; list-style: none; }
 .api.pg .acIps li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .api.pg .acIps li + li { margin-top: 8px; }
 .api.pg .acTbl { width: 100%; margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .api.pg .acTbl th, .api.pg .acTbl td { padding: 6px 0; text-align: start; font-size: 15px; border-bottom: 1px solid var(--field); }
 .api.pg .acTbl td { text-align: end; }
-.api.pg .acct .cstatus:empty { min-height: 0; margin: 0; }
