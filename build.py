@@ -556,8 +556,8 @@ if rates.DATA:
 POST = "how-to-read-the-ai-brief"
 NOINDEX = ("api-success", "account")
 ROUTES = {"api-success": "api/success", "api-docs": "api/docs", "api-reference": "api/reference"}
-FIREBASE_WEB_KEY = ""
-GOOGLE_CLIENT_ID = ""
+FIREBASE_WEB_KEY = "AIzaSyCftKL_6kq-27dSrSFIRjV9gUS-fBLBA6g"
+GOOGLE_CLIENT_ID = "445417248416-88onk8ic9o7v5ir0v4s1ebm1ab04bddf.apps.googleusercontent.com"
 INDEXED = [p for p in PAGES if p not in NOINDEX]
 FAQ_PAGES = ("api", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
 
@@ -878,7 +878,7 @@ def head_html(lang, page, faq):
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
     a('<link rel="stylesheet" href="/styles.css?v=163">')
-    a('<link rel="stylesheet" href="/%s.css?v=15">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
+    a('<link rel="stylesheet" href="/%s.css?v=16">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
     if page == "account" or page.startswith("api"):
         a('<meta name="gheymat-firebase-web-key" content="%s">' % e(FIREBASE_WEB_KEY, quote=True))
     if page == "account":
