@@ -42,13 +42,13 @@
     var mail = on && s ? s.email : '';
     var name = (s && s.name) || mail.split('@')[0];
     $('acName').textContent = name;
-    $('acMe').title = mail;
+    $('acMail').textContent = mail;
     $('acAva').textContent = Array.from(name)[0] || '';
     show($('acMe'), !!mail);
-    show($('acSignOut'), !!mail);
   }
   function state(name) {
     if (name !== 'acDash') $('acNewConfirm').close();
+    if (name === 'acOut') $('acOutConfirm').close();
     STATES.forEach(function (x) { show($(x), x === name); });
     show($('acLink'), name === 'acFree');
     $('acRoot').setAttribute('data-state', name);
@@ -392,8 +392,12 @@
     }).catch(failed).then(function () { busy(btn, false); });
   });
 
-  $('acSignOut').addEventListener('click', leave);
-  $('acErrOut').addEventListener('click', leave);
+  function askOut() { $('acMe').open = false; $('acOutConfirm').showModal(); }
+  $('acSignOut').addEventListener('click', askOut);
+  $('acErrOut').addEventListener('click', askOut);
+  $('acOutYes').addEventListener('click', leave);
+  $('acOutNo').addEventListener('click', function () { $('acOutConfirm').close(); });
+  $('acOutConfirm').addEventListener('close', function () { if (document.activeElement === document.body) $('acMe').querySelector('summary').focus(); });
   $('acRetry').addEventListener('click', function () { loadAccount(); });
 
   $('acTrial').addEventListener('click', function () {
