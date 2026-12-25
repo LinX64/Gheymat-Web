@@ -514,7 +514,17 @@ def source(path):
         source = f.read()
     if path == "index.html":
         return home(source)
+    if path == "account.html":
+        return checkout(source)
     return rates.guide(source) if rates.DATA and path == rates.GUIDE + ".html" else source
+
+
+def checkout(source):
+    api = read("api.html")
+    plans = re.search(r'<div class="tiercards">.*?</article></div>', api, re.S).group(0)
+    dialogs = re.findall(r'<dialog class="mdlg pglass tdlg".*?</dialog>', api, re.S)
+    assert len(dialogs) == 2, len(dialogs)
+    return source.replace("<!--plans-->", plans.replace('href="/support"', 'href="/support" target="_blank" rel="noopener"')).replace("<!--checkout-->", "\n      ".join(dialogs))
 
 
 def home(source):

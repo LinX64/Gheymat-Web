@@ -283,6 +283,13 @@ html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
 .api.acct #acKeyBox .warn { margin: 0; font-size: 15px; line-height: 22px; text-align: center; }
 .api.acct #acChart { position: relative; }
 .api.acct .acHead { padding-inline-end: 52px; }
+.api.acct .acHi { display: none; }
+.in .api.acct.pg .acHero .acLeft { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--sec); font-variant-numeric: tabular-nums; }
+.api.acct .acAxis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--ter); direction: ltr; }
+.api.acct .acStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--hair); }
+.api.acct .acStats div { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; min-width: 0; }
+.api.acct .acStats dt { font-size: 13px; line-height: 18px; color: var(--sec); }
+.api.acct .acStats dd { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .api.acct .acAll { position: absolute; top: 12px; inset-inline-end: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--inner); color: var(--ink); cursor: pointer; }
 .api.acct .acAll:hover { background: var(--raisedLine); }
 .api.acct .acAll:focus-visible, .api.acct .acScroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -349,8 +356,13 @@ html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
 .in .api.acct.pg .acLate p { margin: 0 0 12px; color: var(--ink); font-size: 16px; line-height: 22px; }
 .api.acct .acLate[hidden] { display: none; }
 .api.acct .acLate .btn { width: 100%; }
-.api.acct .acFaq { margin-top: 40px; }
-.in .api.acct.pg .acFaq h2 { margin: 0 0 16px; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: 0; text-align: center; color: var(--ink); }
+.api.acct .acFaq, .api.acct #acPlans { margin-top: 48px; }
+.api.acct:not([data-state="acDash"]) .acFaq { display: none; }
+.api.acct #acPlansT { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.api.acct #acPlans { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.in .api.acct.pg .tiercards { gap: 16px; margin: 0; }
+.in .api.acct.pg :is(.acFaq, #acPlans) h2 { margin: 0 0 16px; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: 0; text-align: center; color: var(--ink); }
+.in .api.acct.pg .wrap > .acFaq { max-width: 600px; margin-inline: auto; }
 .in .api.acct .acFaq .acCard { margin: 0; padding-block: 8px; }
 .api.acct .acFaq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; font-size: 17px; line-height: 22px; color: var(--ink); }
 .api.acct .acFaq summary::-webkit-details-marker { display: none; }
@@ -366,14 +378,14 @@ html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
 .api.acct .acGold .acPlanIco { background: var(--goldTile); color: var(--proGold); }
 .api.acct #acPaid .btn { width: 100%; margin-top: 12px; }
 @media (min-width: 900px) {
-  .in .api.acct.pg[data-state="acDash"] .wrap { max-width: 1200px; }
+  .in .api.acct.pg:is([data-state="acDash"], [data-state="acFree"]) .wrap { max-width: 1200px; }
   .api.acct #acDash:not([hidden]) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
   .in .api.acct #acDash > * { grid-column: span 6; margin: 0; padding: 24px; }
+  .in .api.acct.pg #acDash > .acHi { display: block; grid-column: 1 / -1; margin: 0 0 8px; padding: 0; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-align: start; }
+  html[lang="fa"] .in .api.acct.pg #acDash > .acHi { letter-spacing: 0; }
   .in .api.acct #acDash > .acHero { grid-column: span 4; display: flex; flex-direction: column; align-items: flex-start; border-radius: 24px; background: var(--card); }
   .in .api.acct #acDash > #acChart { grid-column: span 8; }
-  .in .api.acct #acDash > .acFaq { grid-column: 1 / -1; justify-self: center; width: min(600px, 100%); margin-top: 40px; padding: 0; }
   .in .api.acct .acFaq .acCard { padding-inline: 24px; }
-  .in .api.acct #acDash:has(> #acChart[hidden]) > .acHero { grid-column: span 6; grid-row: span 2; }
   .in .api.acct.pg .acHero p { text-align: start; }
   body.in main .api.acct .acHero :is(h2, #_) + .acCap { font-size: 15px; line-height: 20px; font-weight: 500; }
   .in .api.acct.pg .acHero .acBig { margin: 12px 0 4px; font-size: 72px; line-height: 80px; }
@@ -381,9 +393,44 @@ html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
   .api.acct .acAll { top: 20px; inset-inline-end: 20px; }
   .api.acct .acHero progress { width: 100%; height: 6px; margin: auto 0 0; }
   .api.acct .acHero .btn.acGoldBtn { margin: 24px 0 0; }
-  .api.acct .bars { height: 200px; gap: 4px; }
+  .api.acct .bars { height: 180px; gap: 4px; }
+  .api.acct .acStats dt { font-size: 14px; line-height: 20px; }
+  .api.acct .acStats dd { font-size: 24px; line-height: 30px; }
   .api.acct .bars > span { max-width: none; }
   .in .api.acct[data-state="acDash"] .wrap > :is(.acCard, .keybox) { margin: 0 0 16px; padding: 24px; }
   .in .api.acct[data-state="acDash"] .wrap > #acLink { max-width: 600px; margin: 16px auto 0; box-sizing: border-box; }
   .api.acct[data-state="acDash"] #acPaid .btn { width: fit-content; }
 }
+.acAva { position: relative; overflow: hidden; }
+.acAva img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.acAvaBig { width: 64px; height: 64px; font-size: 26px; }
+.acMe1 { display: grid; justify-items: center; padding: 12px 14px 10px; }
+.acMe1 .acWho { max-width: 100%; margin-top: 8px; padding: 0; overflow: hidden; text-overflow: ellipsis; font-size: 17px; line-height: 22px; text-align: center; }
+.acMe1 .acMail { max-width: 100%; box-sizing: border-box; padding: 0; text-align: center; }
+html[dir="rtl"] .acMe1 .acMail[dir="ltr"] { text-align: center; }
+.api.acct dialog.mdlg .acAvaBig { display: flex; margin: 0 auto 12px; }
+.api.acct .lu.acT { width: 18px; height: 18px; color: var(--sec); }
+.api.acct :is(.acCard > h2, .acHead h2, .acStats dt, .acCap, .acHero .acLeft) { display: flex; align-items: center; gap: 8px; }
+.api.acct :is(.acCap, .acHero .acLeft) { justify-content: center; }
+.api.acct .acStats dt { gap: 6px; }
+.api.acct .acStats dt .lu.acT { width: 16px; height: 16px; }
+.api.acct .acFaq summary .acT { width: 20px; height: 20px; }
+.api.acct .acFaq summary > span { flex: 1; }
+.api.acct dialog.mdlg.tdlg { width: min(560px, calc(100vw - 32px)); padding: 0; overflow: hidden; }
+.in .api.acct.pg dialog.mdlg.tdlg h2 { text-align: start; }
+body.in main .api.acct dialog.mdlg.tdlg :is(h2, #_) ~ p { text-align: start; }
+@media (max-width: 480px) { .api.acct .acStats dt { flex-direction: column; align-items: flex-start; } }
+@media (min-width: 900px) {
+  .api.acct :is(.acCap, .acHero .acLeft) { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .acFirst :is(.acHi, .acHero, .acCard, .tc) { animation: acRise .5s cubic-bezier(.2,.8,.2,1) backwards; }
+  .acFirst #acChart { animation-delay: .06s; }
+  .acFirst #acDash .acCard:nth-of-type(n+3) { animation-delay: .12s; }
+  .acFirst .bars .bar { transform-origin: bottom; animation: acGrow .6s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 14ms) backwards; }
+  .api.acct .bars .bar { transition: background .15s; }
+  .api.acct .acItem .lu, .acItem .lu, .api.acct .acAll .lu { transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+  .acItem:hover .lu, .api.acct .acAll:hover .lu { transform: scale(1.12); }
+}
+@keyframes acRise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes acGrow { from { transform: scaleY(0); } }
