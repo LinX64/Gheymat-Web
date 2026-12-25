@@ -87,6 +87,8 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 .api.pg .tc .pick:focus-visible { outline: 3px solid var(--tcInk); outline-offset: 3px; }
 .api.pg .wrap > * { margin-inline: auto; }
 .api.pg .wrap > .tiercards { max-width: none; }
+.api.pg .tiercards + .sub { margin-top: 16px; }
+.api.pg .tiercards + .sub a { display: inline-flex; align-items: center; min-height: 44px; }
 .api.pg .api-hero, .api.pg .wrap > h2, .api.pg .wrap > .sub, .api.pg .wrap > .tierlead { text-align: center; }
 .api.pg .api-hero .lead { margin-inline: auto; max-width: 60ch; }
 .api.pg .api-hero .cta { justify-content: center; }
