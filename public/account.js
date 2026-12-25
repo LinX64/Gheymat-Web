@@ -48,6 +48,7 @@
     show($('acSignOut'), !!mail);
   }
   function state(name) {
+    if (name !== 'acDash') $('acNewConfirm').close();
     STATES.forEach(function (x) { show($(x), x === name); });
     show($('acLink'), name === 'acFree');
     $('acRoot').setAttribute('data-state', name);
@@ -117,7 +118,6 @@
   function signedOut(msg) {
     clear();
     hideKey();
-    $('acNewConfirm').close();
     ['acInForm', 'acUpForm', 'acResetForm', 'acLinkForm', 'acIpForm'].forEach(function (f) { $(f).reset(); });
     ['acInErr', 'acUpErr', 'acResetErr', 'acLinkErr', 'acIpErr'].forEach(function (x) { err(x, ''); });
     $('acIpStatus').textContent = '';
@@ -234,10 +234,11 @@
       var rm = li.querySelector('.acX');
       rm.setAttribute('aria-label', t('remove') + ' ' + ip);
       rm.disabled = ipBusy;
-      rm.addEventListener('click', function () { saveIps(list.filter(function (x) { return x !== ip; }), ipFocus); });
+      rm.addEventListener('click', function () { saveIps(list.filter(function (x) { return x !== ip; }), function () { $('acIpOpen').focus(); }); });
       ul.appendChild(li);
     });
   }
+  function asking(on) { busy($('acNewYes'), on); $('acNewNo').disabled = on; }
   function ipFocus() { $('acIpMore').open = true; $('acIpInput').scrollIntoView({ block: 'center' }); $('acIpInput').focus({ preventScroll: true }); }
   var ipBusy = false;
   function setIpBusy(on) {
@@ -387,17 +388,17 @@
 
   $('acNewKey').addEventListener('click', function () { $('acNewConfirm').showModal(); });
   $('acNewNo').addEventListener('click', function () { $('acNewConfirm').close(); $('acNewKey').focus(); });
+  $('acNewConfirm').addEventListener('cancel', function (e) { if ($('acNewYes').disabled) e.preventDefault(); });
   $('acNewYes').addEventListener('click', function () {
-    var btn = $('acNewYes');
-    busy(btn, true);
+    asking(true);
     keyCall('/v1/account/key').then(function (x) {
-      busy(btn, false);
+      asking(false);
       $('acNewConfirm').close();
       if (!x) return;
       if (x.s !== 200) { $('acNewKey').focus(); return say(t('fail'), 'err'); }
       showKey(x.j.key);
       return loadAccount();
-    }).catch(function (e) { busy(btn, false); $('acNewConfirm').close(); failed(e); });
+    }).catch(function (e) { asking(false); $('acNewConfirm').close(); failed(e); });
   });
 
   $('acGoIp').addEventListener('click', ipFocus);

@@ -161,7 +161,7 @@
             <p class="acNote"><span data-l="en">Leave empty to allow every address.</span><span data-l="fa">خالی بگذارید تا همهٔ نشانی‌ها مجاز باشند.</span><span data-l="de">Leer lassen, um jede Adresse zu erlauben.</span><span data-l="tr">Her adrese izin vermek için boş bırakın.</span></p>
             <ul class="acIps" id="acIps"></ul>
             <template id="acIpRow"><li class="acRow"><span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="acIp" dir="ltr"></span><button type="button" class="acX"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></li></template>
-            <details class="acMore" id="acIpMore"><summary class="acRow"><span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><span class="acIp"><span data-l="en">Add IP</span><span data-l="fa">افزودن IP</span><span data-l="de">IP hinzufügen</span><span data-l="tr">IP ekle</span></span></summary>
+            <details class="acMore" id="acIpMore"><summary class="acRow" id="acIpOpen"><span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><span class="acIp"><span data-l="en">Add IP</span><span data-l="fa">افزودن IP</span><span data-l="de">IP hinzufügen</span><span data-l="tr">IP ekle</span></span></summary>
             <form id="acIpForm" class="cform apiform" novalidate>
             <div class="acField"><label for="acIpInput"><span data-l="en">IP address or range</span><span data-l="fa">نشانی IP یا بازه</span><span data-l="de">IP-Adresse oder Bereich</span><span data-l="tr">IP adresi veya aralık</span></label><input placeholder=" " id="acIpInput" name="ip" dir="ltr" maxlength="43" autocomplete="off" spellcheck="false" aria-describedby="acIpErr"></div>
             <p class="cerr" id="acIpErr" role="alert"></p>
@@ -183,12 +183,12 @@
           <button class="btn ghost" type="submit" id="acLinkSend"><span><span data-l="en">Link key</span><span data-l="fa">وصل کردن کلید</span><span data-l="de">Schlüssel verknüpfen</span><span data-l="tr">Anahtarı bağla</span></span></button>
         </form></details>
         </section>
-      <dialog class="mdlg" id="acNewConfirm" aria-labelledby="acNewT">
+      <dialog class="mdlg" id="acNewConfirm" aria-labelledby="acNewT" aria-describedby="acNewD">
         <h2 id="acNewT"><span data-l="en">New key</span><span data-l="fa">کلید تازه</span><span data-l="de">Neuer Schlüssel</span><span data-l="tr">Yeni anahtar</span></h2>
-        <p><span data-l="en">The current key stops working within a minute. Your usage, limit and addresses stay.</span><span data-l="fa">کلید فعلی تا یک دقیقهٔ دیگر از کار می‌افتد. مصرف، سقف و نشانی‌های شما می‌مانند.</span><span data-l="de">Der aktuelle Schlüssel funktioniert in spätestens einer Minute nicht mehr. Nutzung, Limit und Adressen bleiben.</span><span data-l="tr">Mevcut anahtar bir dakika içinde devre dışı kalır. Kullanımınız, limitiniz ve adresleriniz aynı kalır.</span></p>
+        <p id="acNewD"><span data-l="en">The current key stops working within a minute. Your usage, limit and addresses stay.</span><span data-l="fa">کلید فعلی تا یک دقیقهٔ دیگر از کار می‌افتد. مصرف، سقف و نشانی‌های شما می‌مانند.</span><span data-l="de">Der aktuelle Schlüssel funktioniert in spätestens einer Minute nicht mehr. Nutzung, Limit und Adressen bleiben.</span><span data-l="tr">Mevcut anahtar bir dakika içinde devre dışı kalır. Kullanımınız, limitiniz ve adresleriniz aynı kalır.</span></p>
         <div class="keyrow">
           <button class="btn" type="button" id="acNewYes"><span><span data-l="en">Yes, make a new key</span><span data-l="fa">بله، کلید تازه بساز</span><span data-l="de">Ja, neuen Schlüssel erstellen</span><span data-l="tr">Evet, yeni anahtar oluştur</span></span></button>
-          <button class="btn ghost" type="button" id="acNewNo"><span><span data-l="en">Cancel</span><span data-l="fa">انصراف</span><span data-l="de">Abbrechen</span><span data-l="tr">İptal</span></span></button>
+          <button class="btn ghost" type="button" id="acNewNo" autofocus><span><span data-l="en">Cancel</span><span data-l="fa">انصراف</span><span data-l="de">Abbrechen</span><span data-l="tr">İptal</span></span></button>
         </div>
       </dialog>
     </div>
