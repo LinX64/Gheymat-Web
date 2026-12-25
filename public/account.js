@@ -406,7 +406,7 @@
       show($('acResetLine'), true);
     }
     bar.className = level(bar.value / bar.max);
-    show($('acPaid'), !!a.paidOrder);
+    show($('acPaid'), !a.blocked && !!a.paidOrder);
     $('acCap').textContent = t(trial ? 'capTrial' : 'capToday');
     if (!counting) { counting = 'on'; enterDash(bar); } else { counting = 'done'; $('acUsed').textContent = num(bar.value); }
     $('acLeft').textContent = t('left', { n: num(bar.max - bar.value), p: new Intl.NumberFormat(root.getAttribute('lang') || 'en', { style: 'percent' }).format(bar.value / bar.max) });
