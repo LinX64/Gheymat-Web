@@ -270,7 +270,7 @@
     say(t(e && e.message === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? 'tooMany' : 'fail'), 'err');
   }
 
-  function canBuy(a) { return !a.paidOrder && !(a.plan && a.plan.tier !== 'trial' && a.plan.status !== 'canceled'); }
+  function canBuy(a) { return !a.blocked && !a.paidOrder && !(a.plan && a.plan.tier !== 'trial' && a.plan.status !== 'canceled'); }
   var renewing = false;
   function loadAccount() {
     say(t('loading'));
@@ -311,6 +311,10 @@
 
   function renderFree(a) {
     state('acFree');
+    if (a.blocked) {
+      ['acPaid', 'acFree', 'acLink', 'acTrial', 'acFreeLead'].forEach(function (x) { show($(x), false); });
+      return say(t('disabled'), 'err');
+    }
     show($('acPaid'), !!a.paidOrder);
     show($('acFree'), !a.paidOrder);
     if (a.paidOrder) { show($('acLink'), false); $('acPaidKey').focus({ preventScroll: true }); }
@@ -447,9 +451,10 @@
     show($('acLate'), p.status === 'past_due' && !!a.canManageBilling);
     show($('acInvoices'), !!a.canManageBilling);
     ['acUpgrade', 'acPlans'].forEach(function (x) { show($(x), canBuy(a)); });
-    ['acNewSep', 'acNewKey'].forEach(function (x) { show($(x), p.status !== 'canceled'); });
-    show($('acLink'), trial);
+    ['acNewSep', 'acNewKey'].forEach(function (x) { show($(x), !a.blocked && p.status !== 'canceled'); });
+    show($('acLink'), trial && !a.blocked);
     show($('acTrial'), false);
+    if (a.blocked) say(t('disabled'), 'err');
   }
 
   var ipState = { list: [], yours: '' };
