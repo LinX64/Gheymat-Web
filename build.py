@@ -556,8 +556,8 @@ if rates.DATA:
 POST = "how-to-read-the-ai-brief"
 NOINDEX = ("api-success", "account")
 ROUTES = {"api-success": "api/success", "api-docs": "api/docs", "api-reference": "api/reference"}
-FIREBASE_WEB_KEY = ""
-GOOGLE_CLIENT_ID = ""
+FIREBASE_WEB_KEY = "AIzaSyCftKL_6kq-27dSrSFIRjV9gUS-fBLBA6g"
+GOOGLE_CLIENT_ID = "445417248416-88onk8ic9o7v5ir0v4s1ebm1ab04bddf.apps.googleusercontent.com"
 INDEXED = [p for p in PAGES if p not in NOINDEX]
 FAQ_PAGES = ("api", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
 
