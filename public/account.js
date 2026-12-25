@@ -429,6 +429,7 @@
 
   $('acBars').addEventListener('pointerdown', pickAt);
   $('acBars').addEventListener('pointermove', pickAt);
+  $('acBars').addEventListener('pointercancel', function () { pick(-1); });
   $('acBars').addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') pick(-1); });
   $('acBars').addEventListener('focus', function () { if (chart.at < 0) pick(chart.days.length - 1); });
   $('acBars').addEventListener('blur', function () { pick(-1); });
@@ -436,7 +437,7 @@
     var last = chart.days.length - 1;
     var from = chart.at < 0 ? last : chart.at;
     var to = { ArrowLeft: from - 1, ArrowDown: from - 1, ArrowRight: from + 1, ArrowUp: from + 1, Home: 0, End: last }[e.key];
-    if (to === undefined) return;
+    if (to === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     pick(Math.max(0, to));
   });

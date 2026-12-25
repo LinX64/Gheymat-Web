@@ -239,7 +239,7 @@ html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
 .api.acct .acHead { padding-inline-end: 52px; }
 .in .api.acct .acHead p { margin: 0; font-variant-numeric: tabular-nums; }
 .api.acct .acHead p b { color: var(--ink); font-size: 17px; line-height: 18px; font-weight: 600; }
-.api.acct .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 0; padding: 0; direction: ltr; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.api.acct .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 0; padding: 0; direction: ltr; cursor: pointer; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; }
 .api.acct .bars:focus { outline: none; }
 .api.acct .bars:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
 .api.acct .bars > span { flex: 1 1 0; max-width: 24px; height: 100%; margin: 0; display: flex; align-items: flex-end; }
