@@ -32,6 +32,10 @@
 .api.pg .apiform .cstatus:empty { min-height: 0; margin: 0; }
 .api.pg .apiform .fine { margin: 0; }
 dialog.mdlg.tdlg { width: min(640px, calc(100vw - 32px)); }
+dialog.mdlg.tdlg { --sec: var(--ink); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) { dialog.mdlg.pglass.tdlg { background: color-mix(in srgb, var(--dialogSurface) 76%, transparent); } }
+}
 .tdlg-b { max-height: min(720px, calc(100dvh - 64px)); overflow-y: auto; padding: 32px clamp(20px, 5vw, 40px); text-align: start; }
 .api.pg .tdlg-b h2 { margin: 0; padding-inline-end: 56px; }
 html:not(.js) dialog.tdlg { display: block; position: relative; margin-top: 40px; }
@@ -144,44 +148,65 @@ body.in main .api.docs .dmain :is(h2, #_) + p { margin: 12px 0 0; }
 }
 .api.pg .linkbtn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .api.pg .linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.nav:has(.acDocs) .wrap { max-width: 1040px; }
-.acDocs + .tools { min-width: 0; margin-inline-start: auto; }
+.nav:has(.acDocs) .wrap { max-width: 1200px; }
+.nav:has(.acDocs) .tools { min-width: 0; margin-inline-start: auto; }
 .nav:has(.acDocs):not(.scrolled)::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .acDocs { margin-inline-start: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; text-decoration: none; white-space: nowrap; }
-body:has(.acct[data-state="acDash"]) .acDocs { display: none; }
 .acDocs:hover { background: var(--raised); }
 .acDocs:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.nav .acMe[hidden] { display: none; }
+.nav :is(.acMe, .acApi)[hidden] { display: none; }
 .acMe { min-width: 0; margin-inline-start: 4px; }
 .nav .acMe > summary { gap: 8px; box-sizing: border-box; max-width: 100%; padding-inline: 2px 12px; background: var(--raised); color: var(--ink); }
-.nav .acMe > summary:hover { background: var(--card); }
-.nav .acMe[open] > summary { background: var(--raised); }
+.nav .acApi > summary { gap: 8px; padding-inline: 14px 12px; background: var(--raised); color: var(--ink); font-size: 15px; }
+.acApi > summary .lu, .acItem .lu, .acGoldBtn .lu { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.nav :is(.acMe, .acApi) > summary:hover { background: var(--card); }
+.nav :is(.acMe, .acApi)[open] > summary { background: var(--raised); }
 .acAva { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ctaBg); color: var(--ctaFg); font-size: 17px; line-height: 1; font-weight: 600; text-transform: uppercase; }
 .acName { min-width: 0; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 20px; font-weight: 500; }
-.nav .acMe .panel { position: absolute; inset: calc(100% + 8px) auto auto auto; inset-inline-end: 0; width: max-content; min-width: 224px; max-width: min(320px, calc(100vw - 40px)); padding: 8px; border-radius: 24px; }
+.nav :is(.acMe, .acApi) .panel { position: absolute; max-height: calc(100dvh - var(--nav-h) - 16px); overflow-y: auto; inset: calc(100% + 8px) auto auto auto; inset-inline-end: 0; width: max-content; min-width: 224px; max-width: min(320px, calc(100vw - 40px)); padding: 8px; border-radius: 24px; }
+.acWho { margin: 0; padding: 8px 14px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 22px; font-weight: 500; color: var(--ink); }
+.acWho + .acMail { padding-top: 0; }
+.acSep { height: 1px; margin: 4px 14px; border: 0; background: var(--hair); }
+.acSep[hidden] { display: none; }
+.nav .panel a.acItem { min-height: 48px; border-radius: 16px; }
+.nav .panel a.acMDocs { display: none; }
 .acMail { margin: 0; padding: 8px 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; color: var(--sec); text-align: start; }
-html[dir="rtl"] .acMail { text-align: end; }
+html[dir="ltr"] .acWho { text-align: left; }
+html[dir="rtl"] .acWho { text-align: right; }
+html[dir="rtl"] .acMail[dir="ltr"] { text-align: end; }
 .acItem { box-sizing: border-box; text-decoration: none; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 16px; background: none; color: var(--ink); font: inherit; font-size: 16px; line-height: 20px; font-weight: 500; text-align: start; white-space: nowrap; cursor: pointer; }
 .acItem:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .acItem[hidden] { display: none; }
+.nav .tools:has(.acMe:not([hidden])) #themeBtn { display: none; }
+.acSw { position: relative; flex: none; width: 40px; height: 24px; margin-inline-start: auto; border-radius: 12px; background: var(--field); }
+.acSw::after { content: ""; position: absolute; inset: 3px auto auto 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+[aria-checked="true"] > .acSw { background: var(--up); }
+[aria-checked="true"] > .acSw::after { inset: 3px 3px auto auto; }
 .acItem.acDanger { color: var(--errTx); }
-.acItem .lu { flex: none; }
 .acItem:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 html[dir="rtl"] .acFlip { transform: scaleX(-1); }
 @media (max-width: 720px) {
   .acDocs { display: none; }
-  .acName { max-width: 84px; }
+  .nav .panel a.acMDocs { display: flex; }
+  .acName { max-width: 120px; }
   .nav:has(.acMe:not([hidden])) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+.api.acct .langs { justify-content: center; margin-top: 40px; color: var(--sec); }
 .nav:has(.acMe) .brand img { flex: none; }
 @media (min-width: 800px) { .nav .tools:has(.acMe:not([hidden])) { gap: 12px; } .acMe { margin-inline-start: 12px; } }
-@media (max-width: 480px) { .nav .acMe > summary { padding-inline-start: 14px; } .acAva { display: none; } }
-@media (max-width: 350px) { .acName { max-width: 56px; } }
-.gh.app { --ground: #f2f2f7; --card: #fff; --panel: #fff; --raised: #e5e5ea; --inner: #f2f2f7; --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73; --up: #06704a; --errTx: #cc3322; --dialogSurface: #fff; --ctaBg: #0a0a0b; --ctaFg: #fff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gh.app { --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; } }
-:root[data-theme="dark"] .gh.app { --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; }
+@media (max-width: 480px) {
+  .nav .acMe { margin-inline-start: 0; }
+  .nav .acMe > summary { padding-inline: 2px; }
+  .nav .acApi > summary { padding-inline: 12px; }
+  .nav :is(.acName, .acApiN) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav :is(.acMe, .acApi) > summary .chev { display: none; }
+  .nav .acApi .panel { inset-inline-end: -50px; }
+  .in .api.acct.pg .acHero .acSub { font-size: 15px; line-height: 22px; }
+}
+.gh.app { --warn: #c2410c; --upBg: rgba(6,112,74,.1); --downBg: rgba(217,58,43,.1); --downTag: #b3261a; --goldTile: #fbf1dc; --proGold: #9a6b00; --ground: #f2f2f7; --card: #fff; --panel: #fff; --raised: #e5e5ea; --inner: rgba(28,32,64,.06); --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73; --up: #06704a; --errTx: #cc3322; --dialogSurface: #fff; --ctaBg: #0a0a0b; --ctaFg: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gh.app { --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; } }
+:root[data-theme="dark"] .gh.app { --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; }
 .in .api.acct.pg { min-height: calc(100vh - var(--nav-h)); padding: 24px 0 64px; background: none; }
-.langhint-on .in .api.acct.pg { padding-bottom: calc(var(--hintH, 120px) + 48px); }
 .in .api.acct.pg .wrap { max-width: 600px; }
 .in .api.acct.pg .wrap > * { max-width: none; }
 .api.acct .wrap > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -209,11 +234,11 @@ body.in main .api.acct .acNarrow :is(h2, #_) + p, .in .api.acct .acNarrow p:not(
 .api.acct :is(.acCard, .mdlg) .btn.ghost { background: var(--inner); }
 .api.acct :is(.acCard, .mdlg) .btn.ghost:hover { background: var(--raisedLine); }
 .api.acct .btn.ghost:hover { background: var(--raisedLine); }
-.api.acct :is(.btn, .acItem)[aria-busy="true"] { opacity: .6; }
+body:has(.acct) :is(.btn, .acItem)[aria-busy="true"] { opacity: .6; }
 .api.acct .btn[aria-busy="true"] { background: var(--ctaBg); color: var(--ctaFg); }
 .api.acct .btn.ghost[aria-busy="true"] { background: var(--inner); color: var(--ink); }
-.api.acct :is(.btn, .acItem)[aria-busy="true"]::before { content: ""; box-sizing: border-box; flex: none; width: 20px; height: 20px; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; border-radius: 50%; animation: acSpin .9s linear infinite; }
-.api.acct :is(.btn, .acItem)[aria-busy="true"] > :is(.acG, .lu) { display: none; }
+body:has(.acct) :is(.btn, .acItem)[aria-busy="true"]::before { content: ""; box-sizing: border-box; flex: none; width: 20px; height: 20px; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; border-radius: 50%; animation: acSpin .9s linear infinite; }
+body:has(.acct) :is(.btn, .acItem)[aria-busy="true"] > :is(.acG, .lu) { display: none; }
 @keyframes acSpin { to { transform: rotate(360deg); } }
 .api.acct .acRest { color: var(--sec); }
 .api.acct :is(.acCard, .mdlg) .btn.acRest { padding-inline: 12px; background: var(--disabledFill); color: var(--sec); }
@@ -235,30 +260,25 @@ body.in main .api.acct .acNarrow :is(h2, #_) + p, .in .api.acct .acNarrow p:not(
 .api.acct .acCard .apiform .keyrow .btn, .api.acct .keyrow .btn { flex: 1 1 auto; margin-top: 0; }
 .api.acct .acNarrow .keyrow { flex-direction: column; align-items: stretch; }
 .api.acct .acNarrow .keyrow .btn { align-self: stretch; }
-.api.acct .btn.acGbtn { width: 100%; padding-inline: 12px; margin-top: 20px; gap: 12px; }
+.api.acct .btn.acGbtn { width: 100%; padding-inline: 12px; margin-top: 16px; gap: 12px; }
 .api.acct .btn .acG { width: 20px; height: 20px; fill: none; }
-.in .api.acct .acNarrow .acOr { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font-size: 14px; color: var(--sec); }
+.in .api.acct .acNarrow .acOr { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; font-size: 14px; color: var(--sec); }
 .api.acct .acOr::before, .api.acct .acOr::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
 .api.acct .acLinks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 20px; font-size: 15px; line-height: 24px; color: var(--ink); }
 .api.acct .linkbtn { text-decoration: none; font-weight: 500; color: var(--ink); }
 .api.acct .linkbtn:hover { color: var(--sec); }
 .api.acct .acHero { padding: 16px 0; text-align: center; }
 .in .api.acct.pg .acHero p { max-width: none; margin: 0; text-align: center; }
-body.in main .api.acct .acHero :is(h2, #_) + .acCap, .in .api.acct.pg .acHero .acSub { margin: 0; font-size: 17px; line-height: 22px; color: var(--sec); }
+body.in main .api.acct .acHero :is(h2, #_) + .acCap, .in .api.acct.pg .acHero .acSub { margin: 0; white-space: pre-line; text-wrap: balance; font-size: 17px; line-height: 22px; color: var(--sec); }
 .in .api.acct.pg .acHero .acBig { margin: 4px 0; font-size: 56px; line-height: 64px; font-weight: 600; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
 .api.acct progress { display: block; appearance: none; width: min(240px, 100%); height: 4px; margin: 20px auto 0; overflow: hidden; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .api.acct progress::-webkit-progress-bar { background: transparent; }
-.api.acct progress::-webkit-progress-value { border-radius: 999px; background: var(--ink); }
-.api.acct progress::-moz-progress-bar { border-radius: 999px; background: var(--ink); }
-.api.acct .acActs { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
-.api.acct .acAct { display: flex; flex: 0 1 96px; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; line-height: 18px; font-weight: 500; text-align: center; text-decoration: none; cursor: pointer; }
-.api.acct .acDot { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--card); background: light-dark(#fff, #1f1f22); transition: background var(--t-std) var(--e-std); }
-.api.acct .acDot .lu { width: 24px; height: 24px; }
-.api.acct .acAct:hover .acDot { background: var(--raised); }
-.api.acct .acAct:focus-visible { outline: none; }
-.api.acct .acAct:focus-visible .acDot, .api.acct .acX:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.api.acct .acAct:disabled { opacity: .5; }
+.api.acct progress::-webkit-progress-value { border-radius: 999px; background: var(--data); }
+.api.acct progress::-moz-progress-bar { border-radius: 999px; background: var(--data); }
+.api.acct .acX:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.api.acct .btn.acGoldBtn { width: fit-content; min-height: 52px; margin: 24px auto 0; padding-inline: 24px; gap: 8px; background: #f2b33d; color: #0a0a0b; font-size: 17px; line-height: 22px; font-weight: 500; }
+.api.acct .btn.acGoldBtn[hidden] { display: none; }
 .in .api.acct.pg .keybox { margin: 12px 0 0; padding: 16px; border: 0; border-radius: 24px; background: var(--card); }
 .api.acct .keybox .keyrow { justify-content: center; }
 .api.acct #acKeyBox .keyrow { flex-direction: column; align-items: stretch; }
@@ -267,14 +287,29 @@ html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
 .api.acct #acKeyBox .warn { margin: 0; font-size: 15px; line-height: 22px; text-align: center; }
 .api.acct #acChart { position: relative; }
 .api.acct .acHead { padding-inline-end: 52px; }
+.api.acct .acHi { display: none; }
+.in .api.acct.pg .acHero .acLeft { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--sec); font-variant-numeric: tabular-nums; }
+.api.acct .acAxis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--ter); direction: ltr; }
+.api.acct .acAxis > span { unicode-bidi: plaintext; }
+.api.acct .acStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--hair); }
+.api.acct .acStats div { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; min-width: 0; }
+.api.acct .acStats dt { font-size: 13px; line-height: 18px; color: var(--sec); }
+.api.acct .acStats dd { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.api.acct .acAll { position: absolute; top: 12px; inset-inline-end: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--inner); color: var(--ink); cursor: pointer; }
+.api.acct .acAll:hover { background: var(--raisedLine); }
+.api.acct .acAll:focus-visible, .api.acct .acScroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.api.acct .acScroll { max-height: min(50dvh, 420px); margin-top: 12px; overflow-y: auto; overscroll-behavior: contain; border-radius: 8px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent; }
+.api.acct .acScroll .acTbl { margin: 0; }
+.api.acct .acScroll .acTbl :is(th, td) { padding: 10px 4px; border-color: var(--hair); font-weight: 500; }
+.api.acct .acScroll .acTbl tr:last-child > * { border: 0; }
 .in .api.acct .acHead p { margin: 0; font-variant-numeric: tabular-nums; }
 .api.acct .acHead p b { color: var(--ink); font-size: 17px; line-height: 18px; font-weight: 600; }
 .api.acct .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 0; padding: 0; direction: ltr; cursor: pointer; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; }
 .api.acct .bars:focus { outline: none; }
 .api.acct .bars:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
 .api.acct .bars > span { flex: 1 1 0; max-width: 24px; height: 100%; margin: 0; display: flex; align-items: flex-end; }
-.api.acct .bars .bar { display: block; width: 100%; min-height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 22%, var(--card)); }
-.api.acct .bars .on .bar { background: var(--ink); }
+.api.acct .bars .bar { display: block; width: 100%; min-height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--data) 45%, transparent); }
+.api.acct .bars .on .bar { background: var(--data); }
 .api.acct .acRow { display: flex; align-items: center; gap: 12px; box-sizing: border-box; margin: 0; padding: 8px 0; min-height: 64px; }
 .api.acct .acCard h2 + .acRow { margin-top: 4px; }
 .api.acct .acRow:last-child { margin-bottom: -8px; }
@@ -299,22 +334,15 @@ html[dir="rtl"] .api.acct .acIp { text-align: right; }
 .in .api.acct.pg #acLink { padding-block: 8px; }
 .api.acct #acLink .apiform .btn { justify-self: stretch; }
 .in .api.acct.pg[data-state="acFree"] .wrap > #acLink { max-width: 400px; margin-inline: auto; }
-.api.acct #acChart .resp { margin-top: 12px; }
-.api.acct #acChart .resp:not([open]) { margin: 0; }
-.api.acct #acChart .resp > summary { position: absolute; top: 12px; inset-inline-end: 12px; justify-content: center; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; background: var(--inner); }
-.api.acct #acChart .resp > summary::after { content: none; }
 .api.acct #acDash .acCard .btn, .api.acct .keybox .btn, .api.acct #acLink .btn { min-height: 48px; padding: 0 16px; font-size: 16px; line-height: 20px; }
 .api.acct .acField:has(input:placeholder-shown:not(:focus):not(:autofill)) label { top: 19px; font-size: 17px; line-height: 22px; }
 @media (prefers-reduced-motion: no-preference) { .api.acct .acField label { transition: top .15s, font-size .15s; } }
 @media (prefers-contrast: more) { .api.acct .cform .acField input { box-shadow: inset 0 0 0 1px var(--field); } }
-.api.acct dialog.mdlg { box-sizing: border-box; width: min(400px, calc(100vw - 32px)); padding: 24px 20px 20px; border-radius: 32px; }
+.api.acct dialog.mdlg { box-sizing: border-box; width: min(400px, calc(100vw - 32px)); padding: 24px 20px 20px; border-radius: 32px; overflow-y: auto; }
 .in .api.acct.pg dialog.mdlg h2 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; text-align: center; }
 body.in main .api.acct dialog.mdlg :is(h2, #_) ~ p { max-width: none; margin: 8px 0 0; font-size: 15px; line-height: 20px; text-align: center; color: var(--sec); }
 .api.acct dialog.mdlg .btn { align-self: stretch; }
 .api.acct dialog.mdlg .keyrow { flex-direction: column; align-items: stretch; margin-top: 20px; }
-@media (max-width: 480px) { .api.acct .acActs { gap: 4px; } .api.acct .acAct { flex: 1 1 0; font-size: 12px; line-height: 16px; } }
-body:has(.acct[data-state="acDash"]) .langhint { display: none; }
-.langhint-on .in .api.acct.pg[data-state="acDash"] { padding-bottom: 64px; }
 .api.acct [hidden] { display: none; }
 .api.pg .acTbl { width: 100%; margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .api.pg .acTbl th, .api.pg .acTbl td { padding: 6px 0; text-align: start; font-size: 15px; border-bottom: 1px solid var(--field); }
@@ -329,3 +357,87 @@ html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
 .api.acct .acProfActs .acItem { padding-inline: 8px; }
 .api.acct .acPriv { margin-top: 12px; text-align: center; }
 .api.acct .acPriv a { color: inherit; }
+.api.acct .acLate { margin: 4px 0 12px; padding: 16px; border-radius: 16px; background: var(--inner); }
+.in .api.acct.pg .acLate p { margin: 0 0 12px; color: var(--ink); font-size: 16px; line-height: 22px; }
+.api.acct .acLate[hidden] { display: none; }
+.api.acct .acLate .btn { width: 100%; }
+.api.acct .acFaq, .api.acct #acPlans { margin-top: 48px; }
+.api.acct:not([data-state="acDash"]) .acFaq { display: none; }
+.api.acct #acPlansT { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.api.acct #acPlans { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.in .api.acct.pg .tiercards { gap: 16px; margin: 0; }
+.in .api.acct.pg :is(.acFaq, #acPlans) h2 { margin: 0 0 16px; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: 0; text-align: center; color: var(--ink); }
+.in .api.acct.pg .wrap > .acFaq { max-width: 600px; margin-inline: auto; }
+.in .api.acct .acFaq .acCard { margin: 0; padding-block: 8px; }
+.api.acct .acFaq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; font-size: 17px; line-height: 22px; color: var(--ink); }
+.api.acct .acFaq summary::-webkit-details-marker { display: none; }
+.api.acct .acFaq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
+.in .api.acct.pg .acFaq p { margin: 0; padding: 0 0 14px; font-size: 16px; line-height: 22px; color: var(--sec); }
+.api.acct .acFaq a { color: var(--ink); }
+.api.acct { --data: var(--up); }
+.api.acct .near { --data: var(--warn); }
+.api.acct .full { --data: var(--down); }
+.api.acct .acPill { flex: none; margin-inline-start: auto; padding: 3px 10px; border-radius: 999px; background: var(--inner); font-size: 14px; line-height: 18px; font-weight: 500; color: var(--sec); }
+.api.acct .acPill.up { background: var(--upBg); color: var(--up); }
+.api.acct .acPill.down { background: var(--downBg); color: var(--downTag); }
+.api.acct .acGold .acPlanIco { background: var(--goldTile); color: var(--proGold); }
+.api.acct #acPaid .btn { width: 100%; margin-top: 12px; }
+@media (min-width: 900px) {
+  .in .api.acct.pg:is([data-state="acDash"], [data-state="acFree"]) .wrap { max-width: 1200px; }
+  .api.acct #acDash:not([hidden]) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .in .api.acct #acDash > * { grid-column: span 6; margin: 0; padding: 24px; }
+  .in .api.acct.pg #acDash > .acHi { display: block; grid-column: 1 / -1; margin: 0 0 8px; padding: 0; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-align: start; }
+  html[lang="fa"] .in .api.acct.pg #acDash > .acHi { letter-spacing: 0; }
+  .in .api.acct #acDash > .acHero { grid-column: span 4; display: flex; flex-direction: column; align-items: flex-start; border-radius: 24px; background: var(--card); }
+  .in .api.acct #acDash > #acChart { grid-column: span 8; }
+  .in .api.acct .acFaq .acCard { padding-inline: 24px; }
+  .in .api.acct.pg .acHero p { text-align: start; }
+  body.in main .api.acct .acHero :is(h2, #_) + .acCap { font-size: 15px; line-height: 20px; font-weight: 500; }
+  .in .api.acct.pg .acHero .acBig { margin: 12px 0 4px; font-size: 72px; line-height: 80px; }
+  .in .api.acct.pg .acHero .acSub { margin-bottom: 24px; font-size: 15px; }
+  .api.acct .acAll { top: 20px; inset-inline-end: 20px; }
+  .api.acct .acHero progress { width: 100%; height: 6px; margin: auto 0 0; }
+  .api.acct .acHero .btn.acGoldBtn { margin: 24px 0 0; }
+  .api.acct .bars { height: 180px; gap: 4px; }
+  .api.acct .acStats dt { font-size: 14px; line-height: 20px; }
+  .api.acct .acStats dd { font-size: 24px; line-height: 30px; }
+  .api.acct .bars > span { max-width: none; }
+  .in .api.acct[data-state="acDash"] .wrap > :is(.acCard, .keybox) { margin: 0 0 16px; padding: 24px; }
+  .in .api.acct[data-state="acDash"] .wrap > #acLink { max-width: 600px; margin: 16px auto 0; box-sizing: border-box; }
+  .api.acct[data-state="acDash"] #acPaid .btn { width: fit-content; }
+}
+.acAva { position: relative; overflow: hidden; }
+.acAva img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.acAvaBig { width: 64px; height: 64px; font-size: 26px; }
+.acMe1 { display: grid; justify-items: center; padding: 12px 14px 10px; }
+.acMe1 .acWho { max-width: 100%; margin-top: 8px; padding: 0; overflow: hidden; text-overflow: ellipsis; font-size: 17px; line-height: 22px; text-align: center; }
+.acMe1 .acMail { max-width: 100%; box-sizing: border-box; padding: 0; text-align: center; }
+html[dir="rtl"] .acMe1 .acMail[dir="ltr"] { text-align: center; }
+.api.acct dialog.mdlg .acAvaBig { display: flex; margin: 0 auto 12px; }
+.api.acct .lu.acT { width: 18px; height: 18px; color: var(--sec); }
+.api.acct :is(.acCard:not(.acNarrow) > h2, .acHead h2, .acStats dt, .acCap, .acHero .acLeft) { display: flex; align-items: center; gap: 8px; }
+.api.acct :is(.acCap, .acHero .acLeft) { justify-content: center; }
+.api.acct .acHero .acLeft[hidden] { display: none; }
+.api.acct .acStats dt { gap: 6px; }
+.api.acct .acStats dt .lu.acT { width: 16px; height: 16px; }
+.api.acct .acFaq summary .acT { width: 20px; height: 20px; }
+.api.acct .acFaq summary { justify-content: flex-start; text-align: start; }
+.api.acct .acFaq summary .acChev { margin-inline-start: auto; }
+.api.acct dialog.mdlg.tdlg { width: min(560px, calc(100vw - 32px)); padding: 0; overflow: hidden; }
+.in .api.acct.pg dialog.mdlg.tdlg :is(h2, .cstatus) { text-align: start; }
+body.in main .api.acct dialog.mdlg.tdlg :is(h2, #_) ~ p { text-align: start; }
+@media (max-width: 480px) { .api.acct #acChart .acStats dt { flex-direction: column; align-items: flex-start; } }
+@media (min-width: 900px) {
+  .api.acct :is(.acCap, .acHero .acLeft) { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .acFirst :is(.acHi, .acHero, .acCard, .tc) { animation: acRise .5s cubic-bezier(.2,.8,.2,1) backwards; }
+  .acFirst #acChart { animation-delay: .06s; }
+  .acFirst #acDash .acCard:nth-of-type(n+3) { animation-delay: .12s; }
+  .acFirst .bars .bar { transform-origin: bottom; animation: acGrow .6s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 14ms) backwards; }
+  .api.acct .bars .bar { transition: background .15s; }
+  .api.acct .acItem .lu, .acItem .lu, .api.acct .acAll .lu { transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+  .acItem:hover .lu, .api.acct .acAll:hover .lu { transform: scale(1.12); }
+}
+@keyframes acRise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes acGrow { from { transform: scaleY(0); } }

@@ -514,7 +514,17 @@ def source(path):
         source = f.read()
     if path == "index.html":
         return home(source)
+    if path == "account.html":
+        return checkout(source)
     return rates.guide(source) if rates.DATA and path == rates.GUIDE + ".html" else source
+
+
+def checkout(source):
+    api = read("api.html")
+    plans = re.search(r'<div class="tiercards">.*?</article></div>', api, re.S).group(0)
+    dialogs = re.findall(r'<dialog class="mdlg pglass tdlg".*?</dialog>', api, re.S)
+    assert len(dialogs) == 2, len(dialogs)
+    return source.replace("<!--plans-->", plans.replace('href="/support"', 'href="/support" target="_blank" rel="noopener"')).replace("<!--checkout-->", "\n      ".join(dialogs).replace('href="/privacy"', 'href="/privacy" target="_blank" rel="noopener"'))
 
 
 def home(source):
@@ -877,8 +887,8 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=163">')
-    a('<link rel="stylesheet" href="/%s.css?v=17">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
+    a('<link rel="stylesheet" href="/styles.css?v=164">')
+    a('<link rel="stylesheet" href="/%s.css?v=18">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
     if page == "account" or page.startswith("api"):
         a('<meta name="gheymat-firebase-web-key" content="%s">' % e(FIREBASE_WEB_KEY, quote=True))
     if page == "account":
@@ -996,6 +1006,8 @@ def build(out):
         for page in PAGES:
             with open(os.path.join(out, out_file(lang, page)), "w", encoding="utf-8", newline="") as f:
                 f.write(render(lang, page, widgets))
+        account = os.path.join(out, out_file(lang, "account"))
+        shutil.copy(account, os.path.join(os.path.dirname(account), "login.html"))
     for name in ("site.js", "home.js", "pages.js", "api.js", "account.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
     with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
@@ -1175,6 +1187,10 @@ def check(out):
                 if dup:
                     errs.append("%s: duplicate attribute %s on <%s>" % (name, ", ".join(dup), mt.group(1)))
             body_s = re.sub(r"<script.*?</script>|<!--.*?-->", "", s, flags=re.S)
+            ids = re.findall(r"<[a-zA-Z][^<>]*?\sid=\"([^\"]+)\"", body_s)
+            twice = sorted({x for x in ids if ids.count(x) > 1})
+            if twice:
+                errs.append("%s: id used more than once: %s" % (name, ", ".join(twice)))
             levels = [int(x) for x in re.findall(r"<h([1-6])[\s>]", body_s)]
             if levels.count(1) != 1:
                 errs.append("%s: expected exactly one h1, found %d" % (name, levels.count(1)))

@@ -91,6 +91,9 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
           "403": {
             "$ref": "#/components/responses/Forbidden"
           },
@@ -154,6 +157,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
@@ -233,6 +239,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
@@ -323,6 +332,9 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
@@ -747,19 +759,6 @@
             "description": "True when the feed is more than 2 hours old. The data is still served."
           }
         }
-      },
-      "Error": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "error"
-        ],
-        "properties": {
-          "error": {
-            "type": "string",
-            "description": "Machine-readable error code."
-          }
-        }
       }
     },
     "responses": {
@@ -791,7 +790,7 @@
         }
       },
       "Forbidden": {
-        "description": "The key exists but is disabled or revoked.",
+        "description": "The key exists but is disabled, or the calling address is not on its IP list.",
         "content": {
           "application/json": {
             "schema": {
@@ -804,14 +803,15 @@
                 "error": {
                   "type": "string",
                   "enum": [
-                    "disabled_key"
+                    "disabled_key",
+                    "ip_not_allowed"
                   ],
                   "description": "Machine-readable error code."
                 }
               }
             },
             "example": {
-              "error": "disabled_key"
+              "error": "ip_not_allowed"
             }
           }
         }
@@ -928,6 +928,39 @@
           },
           "X-RateLimit-Reset": {
             "$ref": "#/components/headers/XRateLimitReset"
+          }
+        }
+      },
+      "PaymentRequired": {
+        "description": "The free trial is used up. Plans are at the URL in plans.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error",
+                "plans"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "enum": [
+                    "trial_exhausted"
+                  ],
+                  "description": "Machine-readable error code."
+                },
+                "plans": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Where to buy a plan."
+                }
+              }
+            },
+            "example": {
+              "error": "trial_exhausted",
+              "plans": "https://gheymatapp.com/api"
+            }
           }
         }
       }

@@ -24,36 +24,6 @@
     setTheme(next === dark.matches ? 'system' : next ? 'dark' : 'light');
   });
   if (dark.addEventListener) dark.addEventListener('change', press); else if (dark.addListener) dark.addListener(press);
-  var dd = document.getElementById('ddTools');
-  if (dd) {
-    var sum = dd.querySelector('summary');
-    var close = function (back) { dd.open = false; if (back) sum.focus(); };
-    sum.setAttribute('aria-expanded', 'false');
-    dd.addEventListener('toggle', function () {
-      sum.setAttribute('aria-expanded', dd.open ? 'true' : 'false');
-      if (dd.open) {
-        var first = dd.querySelector('.langs [aria-current="true"]') || dd.querySelector('.langs a');
-        if (first) first.focus();
-      }
-    });
-    dd.querySelector('.scrim').addEventListener('click', function () { close(true); });
-    document.addEventListener('click', function (e) { if (dd.open && !dd.contains(e.target)) close(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.open) { e.preventDefault(); close(true); } });
-    dd.addEventListener('focusout', function (e) { if (dd.open && e.relatedTarget && !dd.contains(e.relatedTarget)) close(false); });
-    dd.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && dd.open) { e.preventDefault(); close(true); return; }
-      var cur = document.activeElement;
-      var items = Array.prototype.slice.call(dd.querySelectorAll('.langs a'));
-      var i = items.indexOf(cur);
-      if (i < 0) return;
-      var fwd = { ArrowDown: 1, ArrowUp: -1 };
-      var next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : fwd[e.key] ? (i + fwd[e.key] + items.length) % items.length : -1;
-      if (next < 0) return;
-      e.preventDefault();
-      items[next].focus();
-    });
-  }
-
   var nd = Array.prototype.slice.call(document.querySelectorAll('.ndd'));
   nd.forEach(function (d) {
     var sm = d.querySelector('summary');
@@ -62,22 +32,38 @@
       sm.setAttribute('aria-expanded', d.open ? 'true' : 'false');
       if (!d.open) return;
       nd.forEach(function (o) { if (o !== d) o.open = false; });
-      if (dd) dd.open = false;
     });
     d.addEventListener('focusout', function (e) { if (d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
   });
   document.addEventListener('click', function (e) { nd.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; nd.forEach(function (d) { if (d.open) { e.preventDefault(); d.open = false; d.querySelector('summary').focus(); } }); });
-  if (dd) dd.addEventListener('toggle', function () { if (dd.open) nd.forEach(function (d) { d.open = false; }); });
 
   var nav = document.querySelector('.nav');
+  var signedIn = false;
+  try { signedIn = !!localStorage.getItem('gheymat-account'); } catch (e) { }
+  var lng = root.getAttribute('data-lang') || 'en';
+  if (nav && !document.getElementById('acRoot') && (signedIn || /^(\/(fa|de|tr))?\/api(\/|$)/.test(window.location.pathname))) {
+    var dash = document.createElement('a');
+    dash.className = 'thm toDash' + (signedIn ? '' : ' toLogin');
+    dash.href = (lng === 'en' ? '' : '/' + lng) + (signedIn ? '/account' : '/login');
+    dash.innerHTML = '<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span></span>';
+    dash.lastChild.textContent = signedIn ? { fa: 'داشبورد', tr: 'Panel' }[lng] || 'Dashboard' : { fa: 'ورود', de: 'Anmelden', tr: 'Giriş' }[lng] || 'Sign in';
+    nav.querySelector('.tools').prepend(dash);
+    var links = nav.querySelector('.nav-links');
+    if (links) {
+      var item = dash.cloneNode(true);
+      item.className = 'l navDash';
+      item.firstChild.setAttribute('class', 'lu');
+      links.prepend(item);
+    }
+  }
   if (nav) {
     var lastY = window.scrollY, turnY = lastY, down = true, ticking = false;
     var setHidden = function (hide) { nav.classList.toggle('nav-hidden', hide); };
     var update = function () {
       ticking = false;
       var y = Math.max(0, window.scrollY), h = nav.offsetHeight;
-      var locked = !!nav.querySelector(':focus-visible') || (dd && dd.open) || nav.querySelector(".ndd[open]") || nav.classList.contains('menu-open');
+      var locked = !!nav.querySelector(':focus-visible') || nav.querySelector(".ndd[open]") || nav.classList.contains('menu-open');
       nav.classList.toggle('scrolled', y > 4);
       if (locked || y <= h) { setHidden(false); lastY = turnY = y; return; }
       if (y === lastY) return;
@@ -101,10 +87,10 @@
     var btn = document.getElementById('cSend');
     var emailRe = /^(?=.{6,120}$)(?=[^@]{1,64}@)[A-Za-z0-9_%+'-]+(\.[A-Za-z0-9_%+'-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+([A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/;
     var msgs = {
-      en: { sending: 'Sending…', ok: 'Sent. Thank you.', needMessage: 'Write your message.', short: 'Please write a little more.', needEmail: 'Enter your email so we can reply.', email: 'That email looks wrong.', limit: 'Too many messages. Try again later.', fail: 'Something went wrong. Please try again.' },
-      fa: { sending: 'در حال ارسال…', ok: 'فرستاده شد. ممنون.', needMessage: 'پیامت را بنویس.', short: 'کمی بیشتر بنویس.', needEmail: 'ایمیلت را بنویس تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌ها زیاد شد. بعداً دوباره امتحان کن.', fail: 'مشکلی پیش آمد. دوباره امتحان کن.' },
-      de: { sending: 'Wird gesendet…', ok: 'Gesendet. Danke dir.', needMessage: 'Schreib deine Nachricht.', short: 'Schreib bitte etwas mehr.', needEmail: 'Gib deine E-Mail-Adresse an, damit wir antworten können.', email: 'Die E-Mail-Adresse sieht falsch aus.', limit: 'Zu viele Nachrichten. Versuch es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal.' },
-      tr: { sending: 'Gönderiliyor…', ok: 'Gönderildi. Teşekkürler.', needMessage: 'Mesajınızı yazın.', short: 'Lütfen biraz daha uzun yazın.', needEmail: 'Size yanıt verebilmemiz için e-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', limit: 'Çok fazla mesaj. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.' }
+      en: { sending: 'Sending…', ok: 'Sent. Thank you.', needMessage: 'Write your message.', short: 'Please write a little more.', needEmail: 'Enter your email so we can reply.', email: 'That email looks wrong.', limit: 'Too many messages. Try again later.', fail: 'Something went wrong. Please try again, or write to support@gheymatapp.com.' },
+      fa: { sending: 'در حال ارسال…', ok: 'فرستاده شد. ممنون.', needMessage: 'پیامت را بنویس.', short: 'کمی بیشتر بنویس.', needEmail: 'ایمیلت را بنویس تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌ها زیاد شد. بعداً دوباره امتحان کن.', fail: 'مشکلی پیش آمد. دوباره امتحان کن یا به \u2066support@gheymatapp.com\u2069 بنویس.' },
+      de: { sending: 'Wird gesendet…', ok: 'Gesendet. Danke dir.', needMessage: 'Schreib deine Nachricht.', short: 'Schreib bitte etwas mehr.', needEmail: 'Gib deine E-Mail-Adresse an, damit wir antworten können.', email: 'Die E-Mail-Adresse sieht falsch aus.', limit: 'Zu viele Nachrichten. Versuch es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal oder schreib an support@gheymatapp.com.' },
+      tr: { sending: 'Gönderiliyor…', ok: 'Gönderildi. Teşekkürler.', needMessage: 'Mesajınızı yazın.', short: 'Lütfen biraz daha uzun yazın.', needEmail: 'Size yanıt verebilmemiz için e-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', limit: 'Çok fazla mesaj. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin veya support@gheymatapp.com adresine yazın.' }
     };
     function say(kind, text) { status.textContent = text; status.className = 'cstatus' + (kind ? ' ' + kind : ''); }
     function fieldError(el, text) {
@@ -169,70 +155,31 @@
   }
 
   document.querySelectorAll('.langs a').forEach(function (a) {
-    a.addEventListener('click', function () { put('langHint', 'off'); });
+    a.addEventListener('click', function () { put('lang', a.lang); a.hash = window.location.hash; });
   });
   var COUNTRY_LANG = {
     IR: 'fa', AF: 'fa', TJ: 'fa',
     DE: 'de', AT: 'de', CH: 'de', LI: 'de',
     TR: 'tr', AZ: 'tr', TM: 'tr'
   };
-  var MULTI = { CH: ['de'], LU: ['de'] };
-  var HINT = {
-    en: ['This page is also in English.', 'View in English', 'Close'],
-    fa: ['این صفحه به فارسی هم هست.', 'نمایش به فارسی', 'بستن'],
-    de: ['Diese Seite gibt es auch auf Deutsch.', 'Auf Deutsch ansehen', 'Schließen'],
-    tr: ['Bu sayfa Türkçe olarak da var.', 'Türkçe görüntüle', 'Kapat']
-  };
   function twin(lang) {
     var l = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
-    if (!l) return null;
-    try { var u = new URL(l.href); return u.pathname + location.search + location.hash; } catch (e) { return null; }
+    return l ? new URL(l.href).pathname + window.location.search + window.location.hash : '';
   }
-  function nearLang(country) {
-    var prefs = (navigator.languages || [navigator.language || '']).map(function (x) { return String(x).toLowerCase().split('-')[0]; });
-    var multi = MULTI[country];
-    if (multi) for (var i = 0; i < prefs.length; i++) if (multi.indexOf(prefs[i]) >= 0) return prefs[i];
-    if (COUNTRY_LANG[country]) return COUNTRY_LANG[country];
-    for (var j = 0; j < prefs.length; j++) if (HINT[prefs[j]]) return prefs[j];
-    return 'en';
+  function open(lang) {
+    var to = lang !== 'en' && twin(lang);
+    if (to) window.location.replace(to);
   }
-  function showHint(want) {
-    var cur = root.getAttribute('data-lang') || 'en';
-    if (want === cur || get('langHint') === 'off' || !HINT[want]) return;
-    var href = twin(want);
-    if (!href) return;
-    var t = HINT[want];
-    var bar = document.createElement('aside');
-    bar.className = 'langhint';
-    bar.lang = want;
-    bar.dir = want === 'fa' ? 'rtl' : 'ltr';
-    bar.setAttribute('aria-label', t[1]);
-    var p = document.createElement('p');
-    p.textContent = t[0];
-    var a = document.createElement('a');
-    a.href = href;
-    a.hreflang = want;
-    a.textContent = t[1];
-    a.addEventListener('click', function () { put('langHint', 'off'); });
-    var x = document.createElement('button');
-    x.type = 'button';
-    x.setAttribute('aria-label', t[2]);
-    x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-    x.addEventListener('click', function () { put('langHint', 'off'); bar.remove(); root.classList.remove('langhint-on'); root.style.removeProperty('--hintH'); });
-    bar.appendChild(p); bar.appendChild(a); bar.appendChild(x);
-    document.body.appendChild(bar);
-    root.classList.add('langhint-on');
-    var size = function () { root.style.setProperty('--hintH', bar.offsetHeight + 'px'); };
-    size();
-    if (window.ResizeObserver) new ResizeObserver(size).observe(bar);
-  }
-  if (window.fetch) {
-    fetch('/cdn-cgi/trace', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (txt) {
-      var kv = {};
-      txt.split('\n').forEach(function (line) { var i = line.indexOf('='); if (i > 0) kv[line.slice(0, i)] = line.slice(i + 1).trim(); });
-      var country = /^[A-Z]{2}$/.test(kv.loc || '') && kv.loc !== 'XX' && kv.loc !== 'T1' ? kv.loc : '';
-      showHint(nearLang(country));
-    }).catch(function () {});
+  var busyPage = /^\/api\/success/.test(window.location.pathname) || document.referrer.indexOf(window.location.origin + '/') === 0 || (document.getElementById('acRoot') && (window.location.hash || signedIn));
+  if (lng === 'en' && !busyPage && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) {
+    var mine = get('lang') || (get('langHint') === 'off' ? 'en' : '');
+    var first = String(navigator.language || '').toLowerCase().split('-')[0];
+    if (mine || /^(fa|de|tr)$/.test(first)) open(mine || first);
+    else if (window.fetch) {
+      fetch('/cdn-cgi/trace', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (txt) {
+        open(COUNTRY_LANG[(/^loc=([A-Z]{2})$/m.exec(txt) || [])[1]] || 'en');
+      }).catch(function () {});
+    }
   }
 
   (function () {
