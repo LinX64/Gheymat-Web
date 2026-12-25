@@ -113,7 +113,7 @@
   function state(name) {
     route(name);
     show($('acPaid'), false);
-    if (name !== 'acDash') { $('acNewConfirm').close(); $('acApi').open = false; }
+    if (name !== 'acDash') { $('acNewConfirm').close(); $('acDays').close(); $('acApi').open = false; }
     show($('acApi'), name === 'acDash');
     if (name === 'acOut' || name === 'acSoon') { ['acOutConfirm', 'acDelConfirm', 'acProfile'].forEach(function (d) { $(d).close(); }); }
     STATES.forEach(function (x) { show($(x), x === name); });
@@ -358,7 +358,7 @@
       td.textContent = num(d.count);
       tr.appendChild(th);
       tr.appendChild(td);
-      table.appendChild(tr);
+      table.insertBefore(tr, table.firstChild);
     });
     chart.days = days;
     chart.total = u.since ? t('totalLine', { n: num(u.total || 0), d: day(u.since) }) : '';
@@ -621,6 +621,8 @@
   $('acMe').addEventListener('toggle', theme);
   $('acMTheme').addEventListener('click', function () { $('themeBtn').click(); theme(); });
   function atApi() { $('acApi').querySelector('summary').focus(); }
+  $('acAll').addEventListener('click', function () { $('acDays').showModal(); });
+  $('acDaysNo').addEventListener('click', function () { $('acDays').close(); });
   $('acNewKey').addEventListener('click', function () { $('acApi').open = false; $('acNewConfirm').showModal(); });
   $('acNewNo').addEventListener('click', function () { $('acNewConfirm').close(); atApi(); });
   $('acNewConfirm').addEventListener('cancel', function (e) { if ($('acNewYes').disabled) e.preventDefault(); });

@@ -144,7 +144,7 @@ body.in main .api.docs .dmain :is(h2, #_) + p { margin: 12px 0 0; }
 }
 .api.pg .linkbtn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .api.pg .linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.nav:has(.acDocs) .wrap { max-width: 1040px; }
+.nav:has(.acDocs) .wrap { max-width: 1200px; }
 .nav:has(.acDocs) .tools { min-width: 0; margin-inline-start: auto; }
 .nav:has(.acDocs):not(.scrolled)::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .acDocs { margin-inline-start: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; text-decoration: none; white-space: nowrap; }
@@ -199,9 +199,9 @@ html[dir="rtl"] .acFlip { transform: scaleX(-1); }
   .nav .acApi .panel { inset-inline-end: -50px; }
   .in .api.acct.pg .acHero .acSub { font-size: 15px; line-height: 22px; }
 }
-.gh.app { --art: url(/img/account/petals-light.webp); --shade: linear-gradient(rgba(242,242,247,.05), rgba(242,242,247,.28) 14%, rgba(242,242,247,.32) 46%, rgba(242,242,247,.8) 76%, #f2f2f7 97%); --glassCard: rgba(255,255,255,.76); --chip: rgba(255,255,255,.72); --chipRim: rgba(0,0,0,.06); --warn: #c2410c; --upBg: rgba(6,112,74,.1); --downBg: rgba(217,58,43,.1); --downTag: #b3261a; --goldTile: #fbf1dc; --proGold: #9a6b00; --ground: #f2f2f7; --card: #fff; --panel: #fff; --raised: #e5e5ea; --inner: rgba(28,32,64,.06); --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73; --up: #06704a; --errTx: #cc3322; --dialogSurface: #fff; --ctaBg: #0a0a0b; --ctaFg: #fff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; } }
-:root[data-theme="dark"] .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; }
+.gh.app { --warn: #c2410c; --upBg: rgba(6,112,74,.1); --downBg: rgba(217,58,43,.1); --downTag: #b3261a; --goldTile: #fbf1dc; --proGold: #9a6b00; --ground: #f2f2f7; --card: #fff; --panel: #fff; --raised: #e5e5ea; --inner: rgba(28,32,64,.06); --ink: #0a0a0b; --sec: #5c5c62; --ter: #6e6e73; --up: #06704a; --errTx: #cc3322; --dialogSurface: #fff; --ctaBg: #0a0a0b; --ctaFg: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gh.app { --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; } }
+:root[data-theme="dark"] .gh.app { --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; }
 .in .api.acct.pg { min-height: calc(100vh - var(--nav-h)); padding: 24px 0 64px; background: none; }
 .in .api.acct.pg .wrap { max-width: 600px; }
 .in .api.acct.pg .wrap > * { max-width: none; }
@@ -283,6 +283,13 @@ html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
 .api.acct #acKeyBox .warn { margin: 0; font-size: 15px; line-height: 22px; text-align: center; }
 .api.acct #acChart { position: relative; }
 .api.acct .acHead { padding-inline-end: 52px; }
+.api.acct .acAll { position: absolute; top: 12px; inset-inline-end: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--inner); color: var(--ink); cursor: pointer; }
+.api.acct .acAll:hover { background: var(--raisedLine); }
+.api.acct .acAll:focus-visible, .api.acct .acScroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.api.acct .acScroll { max-height: min(50dvh, 420px); margin-top: 12px; overflow-y: auto; overscroll-behavior: contain; border-radius: 8px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent; }
+.api.acct .acScroll .acTbl { margin: 0; }
+.api.acct .acScroll .acTbl :is(th, td) { padding: 10px 4px; border-color: var(--hair); font-weight: 500; }
+.api.acct .acScroll .acTbl tr:last-child > * { border: 0; }
 .in .api.acct .acHead p { margin: 0; font-variant-numeric: tabular-nums; }
 .api.acct .acHead p b { color: var(--ink); font-size: 17px; line-height: 18px; font-weight: 600; }
 .api.acct .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 0; padding: 0; direction: ltr; cursor: pointer; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; }
@@ -315,10 +322,6 @@ html[dir="rtl"] .api.acct .acIp { text-align: right; }
 .in .api.acct.pg #acLink { padding-block: 8px; }
 .api.acct #acLink .apiform .btn { justify-self: stretch; }
 .in .api.acct.pg[data-state="acFree"] .wrap > #acLink { max-width: 400px; margin-inline: auto; }
-.api.acct #acChart .resp { margin-top: 12px; }
-.api.acct #acChart .resp:not([open]) { margin: 0; }
-.api.acct #acChart .resp > summary { position: absolute; top: 12px; inset-inline-end: 12px; justify-content: center; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; background: var(--inner); }
-.api.acct #acChart .resp > summary::after { content: none; }
 .api.acct #acDash .acCard .btn, .api.acct .keybox .btn, .api.acct #acLink .btn { min-height: 48px; padding: 0 16px; font-size: 16px; line-height: 20px; }
 .api.acct .acField:has(input:placeholder-shown:not(:focus):not(:autofill)) label { top: 19px; font-size: 17px; line-height: 22px; }
 @media (prefers-reduced-motion: no-preference) { .api.acct .acField label { transition: top .15s, font-size .15s; } }
@@ -346,15 +349,14 @@ html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
 .in .api.acct.pg .acLate p { margin: 0 0 12px; color: var(--ink); font-size: 16px; line-height: 22px; }
 .api.acct .acLate[hidden] { display: none; }
 .api.acct .acLate .btn { width: 100%; }
+.api.acct .acFaq { margin-top: 40px; }
+.in .api.acct.pg .acFaq h2 { margin: 0 0 16px; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: 0; text-align: center; color: var(--ink); }
+.in .api.acct .acFaq .acCard { margin: 0; padding-block: 8px; }
 .api.acct .acFaq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; list-style: none; cursor: pointer; font-size: 17px; line-height: 22px; color: var(--ink); }
 .api.acct .acFaq summary::-webkit-details-marker { display: none; }
 .api.acct .acFaq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
 .in .api.acct.pg .acFaq p { margin: 0; padding: 0 0 14px; font-size: 16px; line-height: 22px; color: var(--sec); }
 .api.acct .acFaq a { color: var(--ink); }
-.gh.app { isolation: isolate; position: relative; }
-.gh.app:has(.acct:is([data-state="acOut"], [data-state="acDone"]))::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 640px; pointer-events: none; background: var(--shade), var(--art) 45% 38% / cover no-repeat; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
-.in .api.acct:is([data-state="acOut"], [data-state="acDone"]) .acCard, .in .api.acct.pg:is([data-state="acOut"], [data-state="acDone"]) #acStatus:not(:empty) { background: var(--glassCard); -webkit-backdrop-filter: blur(28px) saturate(1.4); backdrop-filter: blur(28px) saturate(1.4); }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .in .api.acct:is([data-state="acOut"], [data-state="acDone"]) .acCard, .in .api.acct.pg:is([data-state="acOut"], [data-state="acDone"]) #acStatus:not(:empty) { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .api.acct { --data: var(--up); }
 .api.acct .near { --data: var(--warn); }
 .api.acct .full { --data: var(--down); }
@@ -363,3 +365,25 @@ html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
 .api.acct .acPill.down { background: var(--downBg); color: var(--downTag); }
 .api.acct .acGold .acPlanIco { background: var(--goldTile); color: var(--proGold); }
 .api.acct #acPaid .btn { width: 100%; margin-top: 12px; }
+@media (min-width: 900px) {
+  .in .api.acct.pg[data-state="acDash"] .wrap { max-width: 1200px; }
+  .api.acct #acDash:not([hidden]) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .in .api.acct #acDash > * { grid-column: span 6; margin: 0; padding: 24px; }
+  .in .api.acct #acDash > .acHero { grid-column: span 4; display: flex; flex-direction: column; align-items: flex-start; border-radius: 24px; background: var(--card); }
+  .in .api.acct #acDash > #acChart { grid-column: span 8; }
+  .in .api.acct #acDash > .acFaq { grid-column: 1 / -1; justify-self: center; width: min(600px, 100%); margin-top: 40px; padding: 0; }
+  .in .api.acct .acFaq .acCard { padding-inline: 24px; }
+  .in .api.acct #acDash:has(> #acChart[hidden]) > .acHero { grid-column: span 6; grid-row: span 2; }
+  .in .api.acct.pg .acHero p { text-align: start; }
+  body.in main .api.acct .acHero :is(h2, #_) + .acCap { font-size: 15px; line-height: 20px; font-weight: 500; }
+  .in .api.acct.pg .acHero .acBig { margin: 12px 0 4px; font-size: 72px; line-height: 80px; }
+  .in .api.acct.pg .acHero .acSub { margin-bottom: 24px; font-size: 15px; }
+  .api.acct .acAll { top: 20px; inset-inline-end: 20px; }
+  .api.acct .acHero progress { width: 100%; height: 6px; margin: auto 0 0; }
+  .api.acct .acHero .btn.acGoldBtn { margin: 24px 0 0; }
+  .api.acct .bars { height: 200px; gap: 4px; }
+  .api.acct .bars > span { max-width: none; }
+  .in .api.acct[data-state="acDash"] .wrap > :is(.acCard, .keybox) { margin: 0 0 16px; padding: 24px; }
+  .in .api.acct[data-state="acDash"] .wrap > #acLink { max-width: 600px; margin: 16px auto 0; box-sizing: border-box; }
+  .api.acct[data-state="acDash"] #acPaid .btn { width: fit-content; }
+}
