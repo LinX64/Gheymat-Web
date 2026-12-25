@@ -8,7 +8,7 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 
 - Name: Gheymat AI (Persian: قیمت, "price").
 - What it shows: Tehran free-market (open market) rates for 36 currencies (8 of them computed cross-rates), gold per gram and per mithqal (mesghal), gold coins (Emami, Bahar Azadi, half and quarter Azadi, Gerami) and 7 cryptocurrencies (Bitcoin, Ethereum, Tether, BNB, XRP, Litecoin, Bitcoin Cash).
-- Freshness: the rates are republished at least every 6 minutes; every price shows its update time, and stale prices are marked.
+- Freshness: the rates are republished at least every 6 minutes in Tehran market hours (Saturday to Wednesday 08:00-17:00, Thursday 08:00-13:00); every price shows its update time, and stale prices are marked.
 - Units: shows prices in toman or rial (10 rials = 1 toman), switchable in Settings.
 - History: daily charts for the 28 directly quoted currencies, back to March 2018.
 - Converter: converts between any listed currency, toman and rial.

@@ -76,7 +76,7 @@
   var lng = root.getAttribute('data-lang') || 'en';
   if (nav && !document.getElementById('acRoot') && (signedIn || /^(\/(fa|de|tr))?\/api(\/|$)/.test(window.location.pathname))) {
     var dash = document.createElement('a');
-    dash.className = 'thm toDash';
+    dash.className = 'thm toDash' + (signedIn ? '' : ' toLogin');
     dash.href = (lng === 'en' ? '' : '/' + lng) + (signedIn ? '/account' : '/login');
     dash.innerHTML = '<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span></span>';
     dash.lastChild.textContent = signedIn ? { fa: 'داشبورد', tr: 'Panel' }[lng] || 'Dashboard' : { fa: 'ورود', de: 'Anmelden', tr: 'Giriş' }[lng] || 'Sign in';
@@ -119,10 +119,10 @@
     var btn = document.getElementById('cSend');
     var emailRe = /^(?=.{6,120}$)(?=[^@]{1,64}@)[A-Za-z0-9_%+'-]+(\.[A-Za-z0-9_%+'-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+([A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/;
     var msgs = {
-      en: { sending: 'Sending…', ok: 'Sent. Thank you.', needMessage: 'Write your message.', short: 'Please write a little more.', needEmail: 'Enter your email so we can reply.', email: 'That email looks wrong.', limit: 'Too many messages. Try again later.', fail: 'Something went wrong. Please try again.' },
-      fa: { sending: 'در حال ارسال…', ok: 'فرستاده شد. ممنون.', needMessage: 'پیامت را بنویس.', short: 'کمی بیشتر بنویس.', needEmail: 'ایمیلت را بنویس تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌ها زیاد شد. بعداً دوباره امتحان کن.', fail: 'مشکلی پیش آمد. دوباره امتحان کن.' },
-      de: { sending: 'Wird gesendet…', ok: 'Gesendet. Danke dir.', needMessage: 'Schreib deine Nachricht.', short: 'Schreib bitte etwas mehr.', needEmail: 'Gib deine E-Mail-Adresse an, damit wir antworten können.', email: 'Die E-Mail-Adresse sieht falsch aus.', limit: 'Zu viele Nachrichten. Versuch es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal.' },
-      tr: { sending: 'Gönderiliyor…', ok: 'Gönderildi. Teşekkürler.', needMessage: 'Mesajınızı yazın.', short: 'Lütfen biraz daha uzun yazın.', needEmail: 'Size yanıt verebilmemiz için e-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', limit: 'Çok fazla mesaj. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.' }
+      en: { sending: 'Sending…', ok: 'Sent. Thank you.', needMessage: 'Write your message.', short: 'Please write a little more.', needEmail: 'Enter your email so we can reply.', email: 'That email looks wrong.', limit: 'Too many messages. Try again later.', fail: 'Something went wrong. Please try again, or write to support@gheymatapp.com.' },
+      fa: { sending: 'در حال ارسال…', ok: 'فرستاده شد. ممنون.', needMessage: 'پیامت را بنویس.', short: 'کمی بیشتر بنویس.', needEmail: 'ایمیلت را بنویس تا جواب بدهیم.', email: 'ایمیل درست نیست.', limit: 'پیام‌ها زیاد شد. بعداً دوباره امتحان کن.', fail: 'مشکلی پیش آمد. دوباره امتحان کن یا به \u2066support@gheymatapp.com\u2069 بنویس.' },
+      de: { sending: 'Wird gesendet…', ok: 'Gesendet. Danke dir.', needMessage: 'Schreib deine Nachricht.', short: 'Schreib bitte etwas mehr.', needEmail: 'Gib deine E-Mail-Adresse an, damit wir antworten können.', email: 'Die E-Mail-Adresse sieht falsch aus.', limit: 'Zu viele Nachrichten. Versuch es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal oder schreib an support@gheymatapp.com.' },
+      tr: { sending: 'Gönderiliyor…', ok: 'Gönderildi. Teşekkürler.', needMessage: 'Mesajınızı yazın.', short: 'Lütfen biraz daha uzun yazın.', needEmail: 'Size yanıt verebilmemiz için e-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', limit: 'Çok fazla mesaj. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin veya support@gheymatapp.com adresine yazın.' }
     };
     function say(kind, text) { status.textContent = text; status.className = 'cstatus' + (kind ? ' ' + kind : ''); }
     function fieldError(el, text) {
