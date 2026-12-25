@@ -1187,6 +1187,10 @@ def check(out):
                 if dup:
                     errs.append("%s: duplicate attribute %s on <%s>" % (name, ", ".join(dup), mt.group(1)))
             body_s = re.sub(r"<script.*?</script>|<!--.*?-->", "", s, flags=re.S)
+            ids = re.findall(r"<[a-zA-Z][^<>]*?\sid=\"([^\"]+)\"", body_s)
+            twice = sorted({x for x in ids if ids.count(x) > 1})
+            if twice:
+                errs.append("%s: id used more than once: %s" % (name, ", ".join(twice)))
             levels = [int(x) for x in re.findall(r"<h([1-6])[\s>]", body_s)]
             if levels.count(1) != 1:
                 errs.append("%s: expected exactly one h1, found %d" % (name, levels.count(1)))

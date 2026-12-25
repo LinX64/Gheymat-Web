@@ -345,7 +345,7 @@
     return days;
   }
   function level(share) { return share >= 1 ? 'full' : share >= 0.8 ? 'near' : ''; }
-  var moving = false;
+  var counting = '';
   function enterDash(bar) {
     var to = bar.value;
     $('acUsed').textContent = num(to);
@@ -357,7 +357,7 @@
       from = from || now;
       var share = Math.min(1, (now - from) / 700);
       var at = to * (1 - Math.pow(1 - share, 3));
-      if (bar !== $('acProgress') || !moving) return;
+      if (counting !== 'on') return;
       bar.value = share < 1 ? at : to;
       $('acUsed').textContent = num(share < 1 ? Math.round(at) : to);
       if (share < 1) requestAnimationFrame(step);
@@ -386,19 +386,19 @@
       bar.max = a.trial.limit;
       bar.value = a.trial.used;
       $('acToday').textContent = t('trialLine', { limit: num(a.trial.limit) });
-      show($('acReset'), false);
+      show($('acResetLine'), false);
     } else {
       bar.max = u.limit || 1;
       bar.value = u.today || 0;
       var lines = t('todayLine', { limit: num(u.limit || 0), teh: resetAt('Asia/Tehran'), ber: resetAt('Europe/Berlin') }).split('\n');
       $('acToday').textContent = lines[0];
       $('acResetAt').textContent = lines[1];
-      show($('acReset'), true);
+      show($('acResetLine'), true);
     }
     bar.className = level(bar.value / bar.max);
     show($('acPaid'), !!a.paidOrder);
     $('acCap').textContent = t(trial ? 'capTrial' : 'capToday');
-    if (!moving) { moving = true; enterDash(bar); } else $('acUsed').textContent = num(bar.value);
+    if (!counting) { counting = 'on'; enterDash(bar); } else { counting = 'done'; $('acUsed').textContent = num(bar.value); }
     $('acLeft').textContent = t('left', { n: num(bar.max - bar.value), p: new Intl.NumberFormat(root.getAttribute('lang') || 'en', { style: 'percent' }).format(bar.value / bar.max) });
     $('acHi').textContent = t('hi', { n: $('acName').textContent.split(' ')[0] });
     var counts = (u.days || []).map(function (d) { return d.count; });
