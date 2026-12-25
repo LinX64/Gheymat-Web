@@ -145,14 +145,12 @@ body.in main .api.docs .dmain :is(h2, #_) + p { margin: 12px 0 0; }
 .api.pg .linkbtn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .api.pg .linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .nav:has(.acDocs) .wrap { max-width: 1040px; }
-.acDocs + .tools { min-width: 0; margin-inline-start: auto; }
+.nav:has(.acDocs) .tools { min-width: 0; margin-inline-start: auto; }
 .nav:has(.acDocs):not(.scrolled)::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .acDocs { margin-inline-start: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .acDocs:hover { background: var(--raised); }
 .acDocs:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .nav :is(.acMe, .acApi)[hidden] { display: none; }
-.nav .wrap > #ddTools { margin-inline-start: 12px; }
-@media (min-width: 601px) { .nav .wrap > #ddTools .panel { inset-inline: 0 auto; } }
 .acMe { min-width: 0; margin-inline-start: 4px; }
 .nav .acMe > summary { gap: 8px; box-sizing: border-box; max-width: 100%; padding-inline: 2px 12px; background: var(--raised); color: var(--ink); }
 .nav .acApi > summary { gap: 8px; padding-inline: 14px 12px; background: var(--raised); color: var(--ink); font-size: 15px; }
@@ -189,10 +187,10 @@ html[dir="rtl"] .acFlip { transform: scaleX(-1); }
   .acName { max-width: 120px; }
   .nav:has(.acMe:not([hidden])) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+.api.acct .langs { justify-content: center; margin-top: 40px; color: var(--sec); }
 .nav:has(.acMe) .brand img { flex: none; }
 @media (min-width: 800px) { .nav .tools:has(.acMe:not([hidden])) { gap: 12px; } .acMe { margin-inline-start: 12px; } }
 @media (max-width: 480px) {
-  .nav .wrap > #ddTools { margin-inline-start: 0; }
   .nav .acMe { margin-inline-start: 0; }
   .nav .acMe > summary { padding-inline: 2px; }
   .nav .acApi > summary { padding-inline: 12px; }
@@ -205,7 +203,6 @@ html[dir="rtl"] .acFlip { transform: scaleX(-1); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; } }
 :root[data-theme="dark"] .gh.app { --art: url(/img/account/petals-dark.webp); --shade: linear-gradient(rgba(8,12,18,.34), rgba(8,12,18,.18) 16%, rgba(11,13,19,.06) 34%, rgba(11,13,19,.18) 52%, rgba(11,13,19,.8) 80%, #0b0d13); --glassCard: rgba(255,255,255,.075); --chip: rgba(255,255,255,.12); --chipRim: rgba(255,255,255,.1); --warn: #ff9f0a; --upBg: rgba(52,211,153,.12); --downBg: rgba(255,107,94,.12); --downTag: #ff8a7f; --goldTile: #302814; --proGold: #f2b33d; --ground: #0b0d13; --card: #1d1f25; --panel: #1d1f25; --raised: #26272d; --inner: rgba(255,255,255,.11); --ink: #f5f5f7; --sec: #b6b8bf; --ter: #a1a1a6; --up: #34d399; --errTx: #ff6b5e; --dialogSurface: #26272d; --ctaBg: #fff; --ctaFg: #0a0a0b; }
 .in .api.acct.pg { min-height: calc(100vh - var(--nav-h)); padding: 24px 0 64px; background: none; }
-.langhint-on .in .api.acct.pg { padding-bottom: calc(var(--hintH, 120px) + 48px); }
 .in .api.acct.pg .wrap { max-width: 600px; }
 .in .api.acct.pg .wrap > * { max-width: none; }
 .api.acct .wrap > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -331,8 +328,6 @@ html[dir="rtl"] .api.acct .acIp { text-align: right; }
 body.in main .api.acct dialog.mdlg :is(h2, #_) ~ p { max-width: none; margin: 8px 0 0; font-size: 15px; line-height: 20px; text-align: center; color: var(--sec); }
 .api.acct dialog.mdlg .btn { align-self: stretch; }
 .api.acct dialog.mdlg .keyrow { flex-direction: column; align-items: stretch; margin-top: 20px; }
-body:has(.acct[data-state="acDash"]) .langhint { display: none; }
-.langhint-on .in .api.acct.pg[data-state="acDash"] { padding-bottom: 64px; }
 .api.acct [hidden] { display: none; }
 .api.pg .acTbl { width: 100%; margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .api.pg .acTbl th, .api.pg .acTbl td { padding: 6px 0; text-align: start; font-size: 15px; border-bottom: 1px solid var(--field); }

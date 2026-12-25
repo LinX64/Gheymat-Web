@@ -169,15 +169,13 @@ html { --nav-h: 64px; }
 .dd .scrim { display: none; }
 .dd .panel { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 50; width: 320px; max-width: calc(100vw - 24px); padding: 16px; border-radius: 24px; background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
 
+.langs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+.langs svg { flex: none; width: 18px; height: 18px; margin-inline-end: 4px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.langs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: var(--r-pill); color: var(--sec); font-size: 15px; font-weight: 500; text-decoration: none; }
+.langs a:hover, .langs a[aria-current="true"] { color: var(--ink); }
+.langs a[aria-current="true"] { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+@media (max-width: 480px) { .langs { gap: 0; margin-inline-start: -8px; } .langs svg { display: none; } .langs a { padding: 0 8px; } }
 .langs a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
-.langs { display: grid; }
-.langs a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 500; }
-.langs a:hover { background: var(--raised); }
-.langs .flag { width: 24px; height: 17px; border-radius: 4px; }
-.langs .nm { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.langs a:not([lang="fa"]) .nm { direction: ltr; }
-.langs .ck { flex: none; margin-inline-start: auto; width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
-.langs a[aria-current="true"] .ck { visibility: visible; }
 @media (prefers-reduced-motion: no-preference) { .dd[open] .panel, .dd[open] .scrim { animation: dd-in var(--t-std) var(--e-std); } }
 @keyframes dd-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (max-width: 600px) {
@@ -355,17 +353,6 @@ footer a.soc svg { width: 18px; height: 18px; flex: none; }
   .fbrand { grid-column: 1 / -1; }
   .fcol a { min-height: 44px; }
 }
-.langhint { position: fixed; z-index: 40; inset-inline: 16px; bottom: max(16px, env(safe-area-inset-bottom)); margin-inline: auto; max-width: 560px; width: fit-content; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 8px 12px 18px; border-radius: 24px; background: var(--raised); color: var(--ink); font-size: 15px; }
-.langhint[dir="rtl"] { padding: 12px 18px 12px 8px; }
-.langhint-on { scroll-padding-bottom: calc(var(--hintH, 120px) + 32px); }
-.langhint-on footer { padding-bottom: calc(var(--hintH, 120px) + 40px); }
-.langhint p { margin: 0; flex: 1 1 auto; min-width: 0; }
-.langhint a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); background: var(--sel); color: var(--selInk); font-weight: 600; text-decoration: none; }
-.langhint button { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--sec); cursor: pointer; }
-.langhint button:hover { color: var(--ink); background: var(--card); }
-.langhint button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
-.langhint a:focus-visible, .langhint button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-@media (prefers-reduced-motion: no-preference) { .langhint { animation: dd-in var(--t-std) var(--e-std); } }
 .tgi, .igi { width: 20px; height: 20px; flex: none; fill: currentColor; }
 
 /* ---------- pages: doc / legal / support ---------- */
@@ -670,10 +657,8 @@ dialog.mdlg.pglass::backdrop { background: color-mix(in srgb, var(--dialogDim) 6
 .gh footer { --sec: var(--footTx); --ter: var(--footTx); position: relative; width: min(1376px, calc(100% - 32px)); box-sizing: border-box; margin: calc(-1 * var(--foot)) auto 16px; padding: 48px 0 24px; border: 0; border-radius: 40px; background: color-mix(in srgb, var(--footBg) 70%, transparent); -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8); box-shadow: inset 0 0 0 1px var(--footRim); }
 .gh footer .wrap { padding-inline: 32px; box-sizing: border-box; }
 .gh footer a.soc { background: color-mix(in srgb, var(--ink) 9%, transparent); }
-.langhint-on .gh footer { margin-bottom: calc(var(--hintH, 120px) + 32px); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .gh footer { background: var(--footBg); } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .gh footer { background: var(--footBg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-body:has(.dd[open], .nav.menu-open) .langhint { visibility: hidden; }
 @media (max-width: 760px) { .gh footer { border-radius: 32px; padding-top: 32px; } .gh footer .wrap { padding-inline: 20px; } }
 .nav .tools { display: flex; align-items: center; gap: 8px; }
 .thm { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--raised); color: var(--ink); cursor: pointer; }
@@ -686,4 +671,4 @@ html:not(.js) .thm { display: none; }
 @media (max-width: 600px), (min-width: 961px) and (max-width: 1140px) { .toDash { width: 44px; padding: 0; } .toDash span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 480px) { .toDash.toLogin { display: none; } .tools:has(.toDash:not(.toLogin)) #themeBtn { display: none; } }
 @media (max-width: 360px) { .nav:has(.toDash:not(.toLogin)) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
-@media (max-width: 480px) { .nav .tools { gap: 6px; } #ddTools > summary { padding-inline: 14px; } #ddTools > summary :is(.flag, .chev) { display: none; } }
+@media (max-width: 480px) { .nav .tools { gap: 6px; } }
