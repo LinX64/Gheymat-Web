@@ -207,7 +207,7 @@ body.in main .api.acct .acCard :is(h2, #_) + p, .in .api.acct .acCard p { max-wi
 body.in main .api.acct .acNarrow :is(h2, #_) + p, .in .api.acct .acNarrow p:not(.cerr) { margin-top: 8px; text-align: center; font-size: 16px; line-height: 22px; }
 .api.acct .btn, .api.acct .btn.ghost { min-height: 52px; padding: 0 24px; font-size: 17px; font-weight: 500; }
 .api.acct :is(.acCard, .mdlg) .btn.ghost { background: var(--inner); }
-.api.acct :is(.acCard, .mdlg) .btn.ghost:hover { background: var(--raised); }
+.api.acct :is(.acCard, .mdlg) .btn.ghost:hover { background: var(--raisedLine); }
 .api.acct .btn.ghost:hover { background: var(--raisedLine); }
 .api.acct :is(.btn, .acItem)[aria-busy="true"] { opacity: .6; }
 .api.acct .btn[aria-busy="true"] { background: var(--ctaBg); color: var(--ctaFg); }
@@ -319,7 +319,7 @@ body:has(.acct[data-state="acDash"]) .langhint { display: none; }
 .api.pg .acTbl { width: 100%; margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .api.pg .acTbl th, .api.pg .acTbl td { padding: 6px 0; text-align: start; font-size: 15px; border-bottom: 1px solid var(--field); }
 .api.pg .acTbl td { text-align: end; }
-.in .api.acct.pg dialog.mdlg .btn.acDanger { background: var(--inner); color: var(--errTx); }
+.in .api.acct.pg dialog.mdlg .btn.acDanger { background: var(--inner); color: color-mix(in srgb, var(--errTx) 70%, var(--ink)); }
 .api.acct dialog.mdlg .btn[hidden] { display: none; }
 body.in main .api.acct dialog.mdlg :is(h2, #_) ~ p.cerr { margin: 12px 0 0; color: var(--errTx); }
 .api.acct .acProf { margin-top: 12px; text-align: start; }

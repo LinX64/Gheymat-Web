@@ -116,7 +116,7 @@
 
   function save(s) { if (gone) return; try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) { } }
   function load() { try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; } }
-  function clear() { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { } }
+  function clear() { try { sessionStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(MAIL_KEY); } catch (e) { } }
 
   function request(url, o) {
     var ctl = window.AbortController ? new AbortController() : null;
@@ -138,7 +138,6 @@
     var plain = kind === 'verify' ? { requestType: 'VERIFY_EMAIL', idToken: idToken } : { requestType: 'PASSWORD_RESET', email: email };
     return request(MAIL + kind, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(kind === 'verify' ? { idToken: idToken } : { email: email }) }).then(function (x) { return x.s; }, function () { return 0; }).then(function (s) {
       if (s === 429) throw new Error('TOO_MANY_ATTEMPTS_TRY_LATER');
-      if (s === 400) throw new Error('INVALID_EMAIL');
       return s === 200 ? null : firebase('sendOobCode', plain);
     }).then(function () { mailed(kind, email); });
   }
@@ -187,10 +186,10 @@
   }
   function wanted() { try { var p = sessionStorage.getItem(PLAN_KEY); return p === 'starter' || p === 'pro' ? p : ''; } catch (e) { return ''; } }
   function forget() { try { sessionStorage.removeItem(PLAN_KEY); } catch (e) { } }
-  function leave() { gone = true; uncopied = false; forget(); clear(); try { sessionStorage.removeItem(MAIL_KEY); } catch (e) { } window.location.replace(window.location.pathname); }
+  function leave() { gone = true; uncopied = false; forget(); clear(); window.location.replace(window.location.pathname); }
   function failed(e) {
     if (e && e.message === 'signed_out') return signedOut('sessionEnded');
-    say(t('fail'), 'err');
+    say(t(e && e.message === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? 'tooMany' : 'fail'), 'err');
   }
 
   var renewing = false;
@@ -414,8 +413,8 @@
       $('acUpPass').value = '';
       return sendMail('verify', email, j.idToken).then(function () {
         return loadAccount().then(function (s) { if (s === 403) say(t('sentVerify'), 'ok'); });
-      }, function () {
-        return loadAccount().then(function (s) { if (s === 403) say(t('fail'), 'err'); });
+      }, function (e2) {
+        return loadAccount().then(function (s) { if (s === 403) failed(e2); });
       });
     }, function (e2) {
       var c = e2.message;
@@ -437,7 +436,7 @@
     }, function (e2) {
       var c = e2.message;
       if (c === 'INVALID_EMAIL') return err('acResetErr', t('badEmail'));
-      if (c === 'EMAIL_NOT_FOUND') return say(t('resetSent'), 'ok');
+      if (c === 'EMAIL_NOT_FOUND') { mailed('reset', email); return say(t('resetSent'), 'ok'); }
       if (c === 'TOO_MANY_ATTEMPTS_TRY_LATER') return err('acResetErr', t('tooMany'));
       err('acResetErr', t('fail'));
     }).then(function () { busy(btn, false); });
@@ -494,6 +493,7 @@
     $('acProfile').close();
     if (!s) return signedOut('sessionEnded');
     busy($('acMPass'), true);
+    say(t('loading'));
     sendMail('reset', s.email).then(function () { say(t('passSent'), 'ok'); }, function (e) {
       say(t(e.message === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? 'tooMany' : 'fail'), 'err');
     }).then(function () { busy($('acMPass'), false); });
