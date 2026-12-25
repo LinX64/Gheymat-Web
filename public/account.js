@@ -123,16 +123,15 @@
   function photo(s) {
     if (!s) { face = { uid: '', src: '' }; return; }
     if (face.uid === s.localId) return paint();
-    var mine = face = { uid: s.localId, src: /^https:\/\/lh3\.googleusercontent\.com\//.test(s.photo || '') ? s.photo : '' };
-    paint();
+    var mine = face = { uid: s.localId, src: '' };
+    var google = /^https:\/\/lh3\.googleusercontent\.com\//.test(s.photo || '') ? s.photo : '';
+    var use = function (src) { if (face === mine) { mine.src = src; paint(); } };
     fresh(false).then(function (n) {
       return request(PROFILE + encodeURIComponent(n.localId) + '/profile/avatar', { method: 'GET', headers: { authorization: 'Bearer ' + n.idToken } });
     }).then(function (x) {
       var jpeg = x.s === 200 && x.j.fields && x.j.fields.jpeg && x.j.fields.jpeg.bytesValue;
-      if (!jpeg || face !== mine) return;
-      mine.src = 'data:image/jpeg;base64,' + jpeg;
-      paint();
-    }).catch(function () { });
+      use(jpeg ? 'data:image/jpeg;base64,' + jpeg : google);
+    }).catch(function () { use(google); });
   }
   function route(name) {
     var out = name === 'acOut' || name === 'acSoon' || name === 'acDone';
@@ -265,6 +264,7 @@
     say(t(e && e.message === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? 'tooMany' : 'fail'), 'err');
   }
 
+  function canBuy(a) { return !a.paidOrder && !(a.plan && a.plan.tier !== 'trial' && a.plan.status !== 'canceled'); }
   var renewing = false;
   function loadAccount() {
     say(t('loading'));
@@ -273,7 +273,7 @@
         renewing = false;
         if (moved(x.j.yourIp || '')) { signedOut('newNet'); return 401; }
         var plan = wanted();
-        var open = !x.j.paidOrder && !(x.j.plan && x.j.plan.tier !== 'trial' && x.j.plan.status !== 'canceled');
+        var open = canBuy(x.j);
         forget();
         say('');
         if (x.j.key) renderDash(x.j); else renderFree(x.j);
@@ -440,7 +440,7 @@
     show($('acBilling'), !!a.canManageBilling);
     show($('acLate'), p.status === 'past_due' && !!a.canManageBilling);
     show($('acInvoices'), !!a.canManageBilling);
-    show($('acUpgrade'), trial || p.status === 'canceled');
+    ['acUpgrade', 'acPlans'].forEach(function (x) { show($(x), canBuy(a)); });
     ['acNewSep', 'acNewKey'].forEach(function (x) { show($(x), p.status !== 'canceled'); });
     show($('acLink'), trial);
     show($('acTrial'), false);
@@ -843,6 +843,9 @@
 
   var mailCode = '';
   function dropCode() { mailCode = ''; window.history.replaceState(null, '', window.location.pathname); }
+  document.querySelectorAll('.langs a').forEach(function (a) {
+    a.addEventListener('click', function () { if (mailCode && !window.location.hash) a.hash = 'mode=reset&code=' + encodeURIComponent(mailCode); });
+  });
   function badLink(e, name) {
     var old = e.message === 'EXPIRED_OOB_CODE' || e.message === 'INVALID_OOB_CODE';
     var msg = old ? 'linkOld' : e.message === 'USER_DISABLED' ? 'disabled' : e.message === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? 'tooMany' : 'fail';
