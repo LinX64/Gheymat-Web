@@ -219,8 +219,8 @@ html[dir="rtl"] .acFlip { transform: scaleX(-1); }
 .api.acct .acFoot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hair); }
 .api.acct .acFoot > .acLang { margin-inline: 0; }
 .in .api.acct .acFoot p { margin: 0; font-size: 14px; line-height: 20px; text-align: center; color: var(--sec); }
-.acLang > summary { background: var(--raised); color: var(--ink); font-size: 15px; }
-.acLang > summary .lu { width: 20px; height: 20px; }
+.acFoot .acLang > summary { gap: 8px; padding-inline: 0; background: none; color: var(--ink); font-size: 15px; }
+.acLang .flag.flag { display: block; width: 24px; height: 16px; margin: 0; fill: none; stroke: none; stroke-linecap: butt; }
 .acLang .panel.langs { position: absolute; inset-block: auto calc(100% + 8px); inset-inline: 0 auto; display: grid; gap: 2px; width: 224px; min-width: 0; margin: 0; padding: 8px; border-radius: 24px; }
 .acLang:not([open]) .panel.langs { display: none; }
 .acLang .chev { transform: rotate(180deg); }
@@ -229,9 +229,8 @@ html[dir="rtl"] .acFlip { transform: scaleX(-1); }
   .api.acct .acFoot { gap: 8px; }
   .in .api.acct .acFoot p { font-size: 13px; text-align: end; }
   .acFoot .made { display: inline; }
-  .acLang > summary { width: 44px; padding: 0; justify-content: center; }
-  .acLang > summary > span:not(.sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .acLang > summary .chev { display: none; }
+  .acFoot .acLang > summary { gap: 4px; }
+  .acLn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 .nav:has(.acMe) .brand img { flex: none; }
 @media (min-width: 800px) { .nav .tools:has(.acMe:not([hidden])) { gap: 12px; } .acMe { margin-inline-start: 12px; } }
