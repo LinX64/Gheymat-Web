@@ -885,7 +885,7 @@ def head_html(lang, page, faq):
         a('<meta name="gheymat-google-client-id" content="%s">' % e(GOOGLE_CLIENT_ID, quote=True))
     if page == "api-docs":
         a('<link rel="stylesheet" href="/vendor/swagger-ui/%s/swagger-ui.css">' % apidocs.SWAGGER_VERSION)
-        a('<link rel="stylesheet" href="/swagger-theme.css?v=4">')
+        a('<link rel="stylesheet" href="/swagger-theme.css?v=5">')
     return "\n".join(L) + "\n"
 
 
