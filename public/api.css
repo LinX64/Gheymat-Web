@@ -140,104 +140,114 @@ html:not(.js) dialog.tdlg .mdlg-x { display: none; }
 }
 .api.pg .linkbtn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .api.pg .linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.nav:has(.acExit) .wrap { max-width: 1040px; }
-.nav .tools:has(.acExit) { margin-inline-start: auto; }
-.nav:has(.acExit):not(.scrolled)::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.nav [hidden] { display: none; }
-.acDocs, .acExit, .acWho { font-size: 14px; line-height: 20px; color: var(--ink); }
-.acDocs, .acExit { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: none; font-family: inherit; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.acExit .lu { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.acDocs:hover, .acExit:hover { color: var(--ink); background: var(--raised); }
-.acDocs:focus-visible, .acExit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.acWho { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 720px) { .acWho, .acDocs { display: none; } }
-@media (max-width: 480px) { .nav:has(.acExit) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-.in .api.acct.pg { min-height: calc(100vh - var(--nav-h)); margin-top: calc(-1 * var(--nav-h)); padding: calc(var(--nav-h) + 24px) 0 64px; background: radial-gradient(70% 420px at 50% 0, color-mix(in srgb, var(--b3) 30%, transparent), transparent) no-repeat; }
+.nav:has(.acDocs) .wrap { max-width: 1040px; }
+.nav .tools:has(.acDocs) { margin-inline-start: auto; }
+.nav:has(.acDocs):not(.scrolled)::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.acDocs { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+body:has(.acct[data-state="acDash"]) .acDocs { display: none; }
+.acDocs:hover { background: var(--raised); }
+.acDocs:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.in .api.acct.pg { min-height: calc(100vh - var(--nav-h)); padding: 24px 0 64px; background: none; }
 .langhint-on .in .api.acct.pg { padding-bottom: calc(var(--hintH, 120px) + 48px); }
-.in .api.acct.pg .wrap { max-width: 1040px; }
+.in .api.acct.pg .wrap { max-width: 600px; }
 .in .api.acct.pg .wrap > * { max-width: none; }
 .api.acct .wrap > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-body.in main .api.acct :is(h1, #_) + .acMail { display: none; margin: 0; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; text-align: center; color: var(--ink); }
-@media (max-width: 720px) { body.in main .api.acct :is(h1, #_) + .acMail:not([hidden]) { display: block; } }
 .api.acct h2:focus { outline: none; }
 .api.acct .cstatus { text-align: center; }
 .api.acct .cstatus:empty { min-height: 0; margin: 0; }
-.in .api.acct.pg #acStatus:not(:empty) { width: fit-content; margin: 16px auto; padding: 10px 18px; border-radius: 20px; background: var(--card); }
-.api.acct .lu { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.api.acct .acIco { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, transparent); }
-.api.acct .acC1 { --acc: var(--b1); } .api.acct .acC2 { --acc: var(--b2); } .api.acct .acC3 { --acc: var(--b3); } .api.acct .acC4 { --acc: var(--b4); }
-.in .api.acct .acCard { padding: 24px; border-radius: 24px; background: var(--card); text-align: start; }
-.in .api.acct.pg .acCard h2 { margin: 0; font-size: 18px; line-height: 24px; letter-spacing: -.01em; text-align: start; }
-body.in main .api.acct .acCard :is(h2, #_) + p, .in .api.acct .acCard p { max-width: none; margin: 8px 0 0; font-size: 14px; line-height: 20px; text-align: start; color: var(--sec); }
+.in .api.acct.pg #acStatus:not(:empty) { width: fit-content; margin: 0 auto 12px; padding: 12px 16px; border-radius: 24px; background: var(--card); font-size: 15px; line-height: 20px; }
+.api.acct .lu { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.api.acct .acIco { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); background: var(--inner); }
+.in .api.acct .acCard { margin: 12px 0 0; padding: 16px; border: 0; border-radius: 24px; background: var(--card); text-align: start; }
+.in .api.acct.pg .acCard h2 { margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0; text-align: start; color: var(--sec); }
+body.in main .api.acct .acCard :is(h2, #_) + p, .in .api.acct .acCard p { max-width: none; margin: 4px 0 0; font-size: 14px; line-height: 20px; text-align: start; color: var(--sec); }
 .in .api.acct .acCard .cerr { color: var(--errTx); }
 .in .api.acct.pg .wrap > .acNarrow, .in .api.acct.pg #acFree > .acNarrow { max-width: 400px; margin: 24px auto 0; }
-.in .api.acct.pg .wrap > #acLink { margin-top: 16px; }
-.in .api.acct .acNarrow { padding: 32px 24px 24px; }
-.api.acct .acNarrow .acIco { display: flex; width: 56px; height: 56px; margin: 0 auto 16px; }
-.api.acct .acNarrow .acIco .lu { width: 26px; height: 26px; }
-.in .api.acct.pg .acNarrow h2 { font-size: 24px; line-height: 32px; text-align: center; }
-body.in main .api.acct .acNarrow :is(h2, #_) + p, .in .api.acct .acNarrow p:not(.cerr) { text-align: center; font-size: 15px; line-height: 22px; }
-.api.acct .btn, .api.acct .btn.ghost { min-height: 48px; padding: 0 22px; font-size: 16px; }
+.in .api.acct.pg .wrap > #acLink { margin-top: 12px; }
+.in .api.acct .acNarrow { padding: 32px 20px 20px; }
+.api.acct .acNarrow .acIco { display: flex; width: 64px; height: 64px; margin: 0 auto 16px; }
+.api.acct .acNarrow .acIco .lu { width: 28px; height: 28px; }
+.in .api.acct.pg .acNarrow h2 { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.01em; text-align: center; color: var(--ink); }
+body.in main .api.acct .acNarrow :is(h2, #_) + p, .in .api.acct .acNarrow p:not(.cerr) { margin-top: 8px; text-align: center; font-size: 15px; line-height: 22px; }
+.api.acct .btn, .api.acct .btn.ghost { min-height: 52px; padding: 0 24px; font-size: 17px; font-weight: 500; }
 .api.acct .btn.ghost:hover { background: var(--raisedLine); }
-.api.acct .cform input { min-height: 52px; padding: 12px 16px; border-color: transparent; background: var(--raised); box-shadow: inset 0 -1px 0 var(--field); }
-.api.acct .acCard .apiform { max-width: none; }
-.api.acct .acNarrow .apiform .btn { justify-self: stretch; margin-top: 8px; }
+.api.acct .cform { gap: 0; }
+.api.acct .acCard .apiform { max-width: none; margin-top: 12px; }
+.api.acct .acNarrow .apiform { margin-top: 20px; }
+.api.acct .acField { position: relative; }
+.api.acct .acField + .acField { margin-top: 8px; }
+.api.acct .cform .acField label { position: absolute; inset-inline: 16px; top: 9px; margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--sec); pointer-events: none; }
+.api.acct .cform .acField input { width: 100%; min-height: 60px; margin: 0; padding: 28px 16px 8px; border: 0; border-radius: 16px; background: var(--inner); color: var(--ink); font-size: 17px; line-height: 24px; }
+.api.acct .cform .acField input:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+.api.acct .acCard .apiform .cerr { margin: 8px 0 0; }
+.in .api.acct.pg .acCard .apiform .cerr:empty { min-height: 0; margin: 0; }
+.api.acct .acCard .apiform .btn { margin-top: 12px; }
+.api.acct .acNarrow .apiform .btn { justify-self: stretch; }
+.api.acct .keyrow { gap: 8px; margin-top: 12px; }
+.api.acct .acCard .apiform .keyrow .btn, .api.acct .keyrow .btn { flex: 1 1 auto; margin-top: 0; }
 .api.acct .acNarrow .keyrow { flex-direction: column; align-items: stretch; }
 .api.acct .acNarrow .keyrow .btn { align-self: stretch; }
 .api.acct .acGbtn { width: 100%; margin-top: 20px; gap: 12px; }
 .api.acct .btn .acG { width: 20px; height: 20px; fill: none; }
-.in .api.acct .acNarrow .acOr { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font-size: 13px; color: var(--ter); }
+.in .api.acct .acNarrow .acOr { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font-size: 14px; color: var(--sec); }
 .api.acct .acOr::before, .api.acct .acOr::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
-.api.acct .acLinks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 20px; font-size: 14px; line-height: 24px; color: var(--sec); }
-.api.acct .acLinks .linkbtn { text-decoration: none; font-weight: 500; }
-.api.acct .acLinks .linkbtn:hover { color: var(--ink); }
-.api.acct .acHero { max-width: 560px; margin: 0 auto; padding: 16px 0 8px; text-align: center; }
+.api.acct .acLinks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 20px; font-size: 15px; line-height: 24px; color: var(--ink); }
+.api.acct .linkbtn { text-decoration: none; font-weight: 500; color: var(--ink); }
+.api.acct .linkbtn:hover { color: var(--sec); }
+.api.acct .acHero { padding: 16px 0; text-align: center; }
 .in .api.acct.pg .acHero p { max-width: none; margin: 0; text-align: center; }
-body.in main .api.acct .acHero :is(h2, #_) + .acChip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 14px; border-radius: var(--r-pill); background: var(--card); color: var(--ink); font-size: 14px; line-height: 20px; font-weight: 500; }
-.api.acct .acChip .lu { width: 16px; height: 16px; color: var(--b4); }
-.in .api.acct.pg .acHero .acBig { margin-top: 12px; font-size: clamp(56px, 9vw, 80px); line-height: 1.1; font-weight: 600; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+body.in main .api.acct .acHero :is(h2, #_) + .acCap, .in .api.acct.pg .acHero .acSub { margin: 0; font-size: 17px; line-height: 22px; color: var(--sec); }
+.in .api.acct.pg .acHero .acBig { margin: 4px 0; font-size: 56px; line-height: 64px; font-weight: 600; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 html[lang="fa"] .in .api.acct.pg .acHero .acBig { letter-spacing: 0; }
-.in .api.acct.pg .acHero .acSub { margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--sec); }
-.api.acct progress { display: block; appearance: none; width: min(320px, 100%); height: 6px; margin: 20px auto 0; overflow: hidden; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.api.acct progress { display: block; appearance: none; width: min(240px, 100%); height: 4px; margin: 20px auto 0; overflow: hidden; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .api.acct progress::-webkit-progress-bar { background: transparent; }
-.api.acct progress::-webkit-progress-value { border-radius: 999px; background: var(--b3); }
-.api.acct progress::-moz-progress-bar { border-radius: 999px; background: var(--b3); }
-.api.acct .acActs { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 8px; margin-top: 28px; }
-.api.acct .acAct { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 88px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; line-height: 18px; font-weight: 500; text-align: center; text-decoration: none; cursor: pointer; }
-.api.acct .acDot { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--card); transition: background var(--t-std) var(--e-std); }
+.api.acct progress::-webkit-progress-value { border-radius: 999px; background: var(--ink); }
+.api.acct progress::-moz-progress-bar { border-radius: 999px; background: var(--ink); }
+.api.acct .acActs { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
+.api.acct .acAct { display: flex; flex: 0 1 96px; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; line-height: 18px; font-weight: 500; text-align: center; text-decoration: none; cursor: pointer; }
+.api.acct .acDot { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--card); background: light-dark(#fff, #1f1f22); transition: background var(--t-std) var(--e-std); }
+.api.acct .acDot .lu { width: 24px; height: 24px; }
 .api.acct .acAct:hover .acDot { background: var(--raised); }
 .api.acct .acAct:focus-visible { outline: none; }
-.api.acct .acAct:focus-visible .acDot, .api.acct .acX:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.api.acct .acAct:focus-visible .acDot, .api.acct .acX:focus-visible, .api.acct .acOutRow:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .api.acct .acAct:disabled { opacity: .5; }
-@media (max-width: 480px) { .api.acct .acActs { flex-wrap: nowrap; gap: 4px; } .api.acct .acAct { flex: 1 1 0; width: auto; min-width: 0; font-size: 12px; line-height: 16px; } }
-.in .api.acct.pg .acCard .apiform .cerr:empty { min-height: 0; margin: 0; }
-.api.acct .keybox { margin: 24px 0 0; padding: 24px; border: 0; border-radius: 24px; background: var(--card); }
+.api.acct .keybox { margin: 12px 0 0; padding: 16px; border: 0; border-radius: 24px; background: var(--card); }
+.api.acct .acHero .keybox { margin-top: 24px; }
 .api.acct .keybox .keyrow { justify-content: center; }
-.api.acct #acKeyBox { max-width: 640px; margin-inline: auto; }
+.api.acct #acKeyBox .keyrow { flex-direction: column; align-items: stretch; }
+.api.acct #acKeyBox .keyrow code { flex: none; }
+.api.acct #acCopyStatus:empty { margin: 0; }
 .api.acct #acKeyBox .warn { margin: 0; font-size: 15px; line-height: 22px; text-align: center; }
-.api.acct .acGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; margin-top: 32px; }
-.api.acct .acGrid > .acWide { grid-column: 1 / -1; }
-@media (max-width: 800px) { .api.acct .acGrid { grid-template-columns: minmax(0, 1fr); } }
 .api.acct .acHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .in .api.acct .acHead p { margin: 0; }
-.api.acct .bars { display: flex; align-items: flex-end; gap: 4px; height: 140px; margin: 20px 0 0; padding: 0; list-style: none; direction: ltr; }
-.api.acct .bars li { flex: 1 1 0; max-width: 40px; height: 100%; margin: 0; display: flex; align-items: flex-end; }
-.api.acct .bars .bar { display: block; width: 100%; min-height: 4px; border-radius: 6px; background: color-mix(in srgb, var(--b3) 38%, var(--card)); }
-.api.acct .bars li:last-child .bar { background: var(--b3); }
-.api.acct .acRow { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; min-height: 40px; }
+.api.acct .bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 0; padding: 0; list-style: none; direction: ltr; }
+.api.acct .bars li { flex: 1 1 0; max-width: 24px; height: 100%; margin: 0; display: flex; align-items: flex-end; }
+.api.acct .bars .bar { display: block; width: 100%; min-height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 22%, var(--card)); }
+.api.acct .bars li:last-child .bar { background: var(--ink); }
+.api.acct .acRow { display: flex; align-items: center; gap: 12px; margin: 0; min-height: 64px; }
+.api.acct .acCard h2 + .acRow { margin-top: 4px; }
+.api.acct .acRow:last-child { margin-bottom: -8px; }
 .api.acct .acRow > div { min-width: 0; }
-.in .api.acct.pg .acRow h3 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 500; }
-body.in main .api.acct .acRow :is(h3, #_) + p { margin: 0; font-size: 14px; line-height: 20px; color: var(--sec); }
+.in .api.acct.pg .acRow h3 { margin: 0; font-size: 17px; line-height: 22px; font-weight: 500; letter-spacing: 0; }
+body.in main .api.acct .acRow :is(h3, #_) + p { margin: 0; font-size: 14px; line-height: 20px; color: var(--sec); overflow-wrap: anywhere; }
 .api.acct .acIps { margin: 0; padding: 0; list-style: none; }
-.api.acct .acIp { flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.api.acct .acIp { flex: 1; min-width: 0; font-size: 17px; line-height: 22px; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 html[dir="rtl"] .api.acct .acIp { text-align: right; }
-.api.acct .acX { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--sec); cursor: pointer; }
-.api.acct .acX:hover { background: var(--raised); color: var(--ink); }
-.api.acct .acCard .apiform { margin-top: 12px; }
+.api.acct .acX { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-inline-end: -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--sec); cursor: pointer; }
+.api.acct .acX:hover { background: var(--inner); color: var(--ink); }
+.api.acct .acOutRow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; color: var(--ink); font: inherit; cursor: pointer; }
+.api.acct .acOutRow:hover { background: var(--raised); }
+.api.acct .acOutRow > span:last-child { min-width: 0; }
+.api.acct .acOutRow strong, .api.acct .acOutRow small { display: block; }
+.api.acct .acOutRow strong { font-size: 17px; line-height: 22px; font-weight: 500; }
+.api.acct .acOutRow small { font-size: 14px; line-height: 20px; color: var(--sec); overflow-wrap: anywhere; }
+html[dir="rtl"] .api.acct .acOutRow small { text-align: right; }
+.in .api.acct.pg:not([data-state="acDash"]) .wrap > .acOutRow { max-width: 400px; margin-inline: auto; }
+.api.acct[data-state="acErr"] .acOutRow { display: none; }
 .in .api.acct.pg[data-state="acDash"] .wrap > #acLink { max-width: none; }
-.api.acct[data-state="acDash"] #acLink .acIco { margin-inline: 0; }
-.in .api.acct.pg[data-state="acDash"] #acLink h2 { font-size: 18px; line-height: 24px; text-align: start; }
-.api.acct[data-state="acDash"] #acLink .apiform { max-width: 440px; }
+.in .api.acct.pg[data-state="acDash"] #acLink { padding: 16px; }
+.api.acct[data-state="acDash"] #acLink .acIco { display: none; }
+.in .api.acct.pg[data-state="acDash"] #acLink h2 { font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0; text-align: start; color: var(--sec); }
 .api.acct [hidden] { display: none; }
 .api.pg .acTbl { width: 100%; margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .api.pg .acTbl th, .api.pg .acTbl td { padding: 6px 0; text-align: start; font-size: 15px; border-bottom: 1px solid var(--field); }
