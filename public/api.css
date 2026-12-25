@@ -300,9 +300,11 @@ body:has(.acct[data-state="acDash"]) .langhint { display: none; }
 .api.pg .acTbl td { text-align: end; }
 .in .api.acct.pg dialog.mdlg .btn.acDanger { background: var(--errTx); color: var(--ground, #fff); }
 .api.acct dialog.mdlg .btn[hidden] { display: none; }
-.api.acct dialog.mdlg .cerr { margin: 12px 0 0; text-align: center; }
+body.in main .api.acct dialog.mdlg :is(h2, #_) ~ p.cerr { margin: 12px 0 0; color: var(--errTx); }
 .api.acct .acProf { margin-top: 12px; text-align: start; }
 .api.acct .acProf .acRow:last-child { margin-bottom: 0; }
 .api.acct .acProfActs { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hair); }
 html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
 .api.acct .acProfActs .acItem { padding-inline: 8px; }
+.api.acct .acPriv { margin-top: 12px; text-align: center; }
+.api.acct .acPriv a { color: inherit; }

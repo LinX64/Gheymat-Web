@@ -99,7 +99,7 @@
       var m = text();
       var email = form.email.value.trim();
       var tier = form.tier;
-      var emailErr = !email ? m.needEmail : !emailRe.test(email) ? m.email : '';
+      var emailErr = !email ? m.needEmail : !signedIn && !emailRe.test(email) ? m.email : '';
       var consentErr = form.consent.checked ? '' : m.consent;
       fieldError(form.email, 'aEmailErr', emailErr);
       fieldError(form.consent, 'aConsentErr', consentErr);
