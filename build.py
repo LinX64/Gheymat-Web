@@ -75,7 +75,7 @@ META = {
             "ogd": "Dollar, gold and coin prices in Tehran. Always fresh, always with the time.",
         },
         "fa": {
-            "title": "قیمت دلار، طلا و سکه امروز | اپ قیمت",
+            "title": "قیمت دلار، طلا و سکه امروز | Gheymat AI",
             "desc": "اپ قیمت: نرخ ارز و دلار آزاد تهران، طلا و سکه به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید، آفلاین هم کار می‌کند.",
             "ogt": "قیمت",
             "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه به‌روز، هر قیمت با ساعتش.",
@@ -808,7 +808,7 @@ def ld_json(lang, page, faq):
         graph = [
             {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat AI", "alternateName": ["Gheymat", "قیمت", "Gheimat", "Gheymat app"],
              "url": SITE + "/", "logo": SITE + img_url("img/icon.png"),
-             "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_fresh", "https://x.com/GheymatAI"]},
+             "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_app_ai", "https://x.com/GheymatAI"]},
             {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Gheymat AI", "inLanguage": LANGS,
              "publisher": org},
             app_node(lang, "iOS 17, iPadOS, macOS, watchOS", APPSTORE, APP_SHOTS_IOS),
