@@ -38,16 +38,14 @@
   <section class="pg stp">
     <div class="wrap">
       <h1><span data-l="en">Status</span><span data-l="fa">وضعیت سرویس‌ها</span><span data-l="de">Status</span><span data-l="tr">Sistem durumu</span></h1>
-      <p class="sub"><span data-l="en">Every 5 minutes we test that each service answers. Sign-in, emails, payments and AI answers are not tested.</span><span data-l="fa">هر ۵ دقیقه بررسی می‌کنیم که هر سرویس پاسخ می‌دهد. ورود، ایمیل، پرداخت و پاسخ‌های هوش مصنوعی آزمایش نمی‌شوند.</span><span data-l="de">Alle 5 Minuten prüfen wir, ob jeder Dienst antwortet. Anmeldung, E-Mails, Zahlungen und KI-Antworten werden nicht getestet.</span><span data-l="tr">Her 5 dakikada bir her hizmetin yanıt verdiğini kontrol ediyoruz. Giriş, e-posta, ödeme ve yapay zekâ yanıtları test edilmez.</span></p>
       <noscript><p class="st-at"><span data-l="en">Turn on JavaScript to see the current status.</span><span data-l="fa">برای دیدن وضعیت فعلی، جاوااسکریپت را روشن کنید.</span><span data-l="de">Aktivieren Sie JavaScript, um den aktuellen Status zu sehen.</span><span data-l="tr">Güncel durumu görmek için JavaScript'i açın.</span></p></noscript>
       <div class="st-live">
         <div class="st-ban" id="stBan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg><p id="stText" role="status"><span data-l="en">Checking status…</span><span data-l="fa">در حال بررسی وضعیت…</span><span data-l="de">Status wird geprüft …</span><span data-l="tr">Durum kontrol ediliyor…</span></p></div>
         <p class="st-at" id="stAt"></p>
         <div id="stServices" hidden>
-          <h2><span data-l="en">Services</span><span data-l="fa">سرویس‌ها</span><span data-l="de">Dienste</span><span data-l="tr">Hizmetler</span></h2>
-          <p class="st-at" id="stSpan"></p>
+          <h2 class="sr"><span data-l="en">Services</span><span data-l="fa">سرویس‌ها</span><span data-l="de">Dienste</span><span data-l="tr">Hizmetler</span></h2>
           <ul class="st-list" id="stList"></ul>
-          <ul class="st-key"><li><i aria-hidden="true"><span data-d="ok"></span></i><span data-l="en">No failed checks</span><span data-l="fa">بدون خطا</span><span data-l="de">Keine Fehler</span><span data-l="tr">Hata yok</span></li><li><i aria-hidden="true"><span data-d="some"></span></i><span data-l="en">Under 10% failed</span><span data-l="fa">کمتر از ۱۰٪ خطا</span><span data-l="de">Unter 10 % Fehler</span><span data-l="tr">%10'dan az hata</span></li><li><i aria-hidden="true"><span data-d="many"></span></i><span data-l="en">10% or more failed</span><span data-l="fa">۱۰٪ خطا یا بیشتر</span><span data-l="de">10 % Fehler oder mehr</span><span data-l="tr">%10 veya daha fazla hata</span></li><li><i aria-hidden="true"><span data-d="none"></span></i><span data-l="en">No data</span><span data-l="fa">بدون داده</span><span data-l="de">Keine Daten</span><span data-l="tr">Veri yok</span></li></ul>
+          <p class="st-foot"><span><span data-l="en">90 days ago</span><span data-l="fa">۹۰ روز پیش</span><span data-l="de">Vor 90 Tagen</span><span data-l="tr">90 gün önce</span></span><span><span data-l="en">Today</span><span data-l="fa">امروز</span><span data-l="de">Heute</span><span data-l="tr">Bugün</span></span></p>
         </div>
         <div id="stIncidents" hidden>
           <h2><span data-l="en">Past incidents</span><span data-l="fa">رخدادهای گذشته</span><span data-l="de">Vergangene Vorfälle</span><span data-l="tr">Geçmiş olaylar</span></h2>
@@ -65,5 +63,5 @@
   <div class="wrap fbottom"><span>© <span data-l="en">2026</span><span data-l="de">2026</span><span data-l="tr">2026</span><span data-l="fa">۲۰۲۶</span> <span data-l="en">Gheymat AI</span><span data-l="fa">قیمت</span><span data-l="de">Gheymat KI</span><span data-l="tr">Gheymat AI</span>. <span data-l="en">All rights reserved.</span><span data-l="fa">همهٔ حقوق محفوظ است.</span><span data-l="de">Alle Rechte vorbehalten.</span><span data-l="tr">Tüm hakları saklıdır.</span></span><span class="made"><span data-l="en">Developed &amp; designed with <span class="heart" aria-hidden="true">❤️</span><span class="sr">love</span> in Poland.</span><span data-l="fa">ساخته و طراحی‌شده با <span class="heart" aria-hidden="true">❤️</span><span class="sr">عشق</span> در لهستان.</span><span data-l="de">Mit <span class="heart" aria-hidden="true">❤️</span><span class="sr">Liebe</span> entwickelt und gestaltet in Polen.</span><span data-l="tr">Polonya'da <span class="heart" aria-hidden="true">❤️</span><span class="sr">sevgiyle</span> geliştirildi ve tasarlandı.</span></span><!--langs--></div>
 </footer>
 <script src="/site.js?v=47"></script>
-<script src="/status.js?v=1" defer></script>
+<script src="/status.js?v=2" defer></script>
 </body></html>
