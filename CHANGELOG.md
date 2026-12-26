@@ -2,6 +2,10 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.23 — 2026-12-27
+
+- The status page is simpler: smaller text, one card with generic service names, their state or uptime, and past incidents. No endpoint lists or explanations.
+
 ## 2.2.22 — 2026-12-27
 
 - New page: /status shows whether each service answers, checked every 5 minutes, with uptime and incidents for up to 90 days, in all four languages. It says what is not tested: sign-in, emails, payments and AI answers.
