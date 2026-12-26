@@ -22,10 +22,10 @@
   if (!dash) return;
 
   var M = {
-    en: { offline: 'You are offline. Check your connection and try again.', newNet: 'You are on a different network. Please sign in again.', passSet: 'Password changed. Use the new one here and in the app.', linkOld: 'This link has expired or was already used. Sign in, or ask for a new one.', waitSend: 'Send again in {s} s', delOrder: 'A paid order is still open. Contact support.', wayPass: 'Email and password', forPlan: 'Create an account or sign in to get {p}.', passSent: 'We sent you a link to set a new password.', signAgain: 'Sign in again, then delete your account.', deleted: 'Your account is deleted.', delPlan: 'Your plan still renews. Cancel it in Billing first.', badEmail: 'That email looks wrong.', needPass: 'Enter your password.', weakPass: 'Use at least 8 characters.', invalidCreds: 'Email or password is wrong. Joined in the app? Use “Forgot password?”.', exists: 'An account already exists for this email. Sign in instead.', tooMany: 'Too many attempts. Try again later.', disabled: 'This account is disabled. Contact support.', fail: 'Something went wrong. Please try again.', loading: 'Loading…', signedOut: 'You are signed out.', sessionEnded: 'Your session ended. Sign in again.', sentVerify: 'We sent you a confirmation link.', notYet: 'Your email is not confirmed yet. Open the link we sent, then try again.', resetSent: 'If an account exists for this address, we sent a link to set a new password.', trialUsed: 'The free trial was already used on this account.', trialDone: 'Your free key is ready.', copied: 'Copied.', copyFail: 'Copy failed. Select the key and copy it by hand.', hi: 'Hi, {n}', left: '{n} left · {p} used', capToday: 'Requests today', capTrial: 'Free requests used', trialLine: 'of {limit}', todayLine: 'of {limit}\nResets at {teh}\u00a0Tehran · {ber}\u00a0Berlin', totalLine: '{n} requests since {d}', keyEnding: 'Ends in {h}', keyCreated: 'Key created on {d}. Its ending was not stored.', keyNone: 'The key ending is not stored for this key.', renewsOn: 'Renews on {d}', endsOn: 'Ends on {d}', ipFull: 'You can list up to 10 addresses.', ipBad: 'Enter one IP address or a small range: up to /24, or /48 for IPv6.', ipSaved: 'Addresses saved.', ipMine: 'Your current address is {ip}.', linkOk: 'Key linked.', linkUsed: 'This key is already linked to an account.', linkFail: 'We could not link this key. Check it and try again.', linkMail: 'This key cannot be linked here. Sign in with the email you used to buy it, or contact support.', billFail: 'Billing is not available right now. Try again later.', tier_starter: 'Starter', tier_pro: 'Pro', tier_business: 'Business', tier_trial: 'Free trial', remove: 'Remove', st_active: 'Active', st_past_due: 'Payment late', st_canceled: 'Cancelled', st_blocked: 'Blocked' },
-    fa: { offline: 'اینترنت شما قطع است. اتصال را بررسی کنید و دوباره امتحان کنید.', newNet: 'شبکهٔ شما عوض شده است. لطفاً دوباره وارد شوید.', passSet: 'رمز عبور تغییر کرد. از این پس همین رمز را در سایت و اپ به کار ببرید.', linkOld: 'این پیوند منقضی شده یا پیش‌تر استفاده شده است. وارد شوید یا پیوند تازه بگیرید.', waitSend: 'ارسال دوباره تا {s} ثانیه', delOrder: 'یک سفارش پرداخت‌شده هنوز باز است. با پشتیبانی تماس بگیرید.', wayPass: 'ایمیل و رمز', forPlan: 'برای گرفتن پلن {p} حساب بسازید یا وارد شوید.', passSent: 'پیوند تعیین رمز جدید را برایتان فرستادیم.', signAgain: 'دوباره وارد شوید و بعد حساب را حذف کنید.', deleted: 'حساب شما حذف شد.', delPlan: 'پلن شما هنوز تمدید می‌شود. اول آن را در «پرداخت» لغو کنید.', badEmail: 'این ایمیل درست به نظر نمی‌رسد.', needPass: 'رمز عبور را وارد کنید.', weakPass: 'دست‌کم ۸ نویسه بنویسید.', invalidCreds: 'ایمیل یا رمز عبور درست نیست. اگر در اپ ثبت‌نام کرده‌اید، «رمز را فراموش کردید؟» را بزنید.', exists: 'برای این ایمیل از قبل حساب هست. وارد شوید.', tooMany: 'تلاش‌های زیادی شد. بعداً دوباره امتحان کنید.', disabled: 'این حساب غیرفعال است. با پشتیبانی تماس بگیرید.', fail: 'مشکلی پیش آمد. دوباره امتحان کنید.', loading: 'در حال بارگذاری…', signedOut: 'از حساب خارج شدید.', sessionEnded: 'نشست شما تمام شد. دوباره وارد شوید.', sentVerify: 'پیوند تأیید را برایتان فرستادیم.', notYet: 'ایمیل شما هنوز تأیید نشده است. پیوندی را که فرستادیم باز کنید و دوباره امتحان کنید.', resetSent: 'اگر برای این نشانی حسابی باشد، پیوند تعیین رمز جدید فرستاده شده است.', trialUsed: 'آزمایش رایگان قبلاً برای این حساب استفاده شده است.', trialDone: 'کلید رایگان شما آماده است.', copied: 'کپی شد.', copyFail: 'کپی نشد. کلید را انتخاب کنید و دستی کپی کنید.', hi: 'سلام، {n}', left: '{n} باقی مانده · {p} مصرف‌شده', capToday: 'درخواست‌های امروز', capTrial: 'درخواست‌های رایگان استفاده‌شده', trialLine: 'از {limit}', todayLine: 'از {limit}\nصفر می‌شود: {teh}\u00a0بامداد\u00a0تهران · {ber}\u00a0بامداد\u00a0برلین', totalLine: '{n} درخواست از {d}', keyEnding: 'پایان کلید: {h}', keyCreated: 'کلید در {d} ساخته شد. پایان آن ذخیره نشده است.', keyNone: 'پایان این کلید ذخیره نشده است.', renewsOn: 'تمدید در {d}', endsOn: 'پایان در {d}', ipFull: 'می‌توانید تا ۱۰ نشانی فهرست کنید.', ipBad: 'یک نشانی IP یا یک بازهٔ کوچک بنویسید: حداکثر \u2066/24\u2069 و برای IPv6 حداکثر \u2066/48\u2069.', ipSaved: 'نشانی‌ها ذخیره شد.', ipMine: 'نشانی فعلی شما {ip} است.', linkOk: 'کلید به حسابتان وصل شد.', linkUsed: 'این کلید از قبل به یک حساب وصل است.', linkFail: 'این کلید وصل نشد. آن را بررسی کنید و دوباره امتحان کنید.', linkMail: 'این کلید را نمی‌شود اینجا وصل کرد. با ایمیلی که با آن خرید کرده‌اید وارد شوید یا با پشتیبانی تماس بگیرید.', billFail: 'پرداخت فعلاً در دسترس نیست. بعداً دوباره امتحان کنید.', tier_starter: 'استارتر', tier_pro: 'پرو', tier_business: 'بیزنس', tier_trial: 'آزمایش رایگان', remove: 'حذف', st_active: 'فعال', st_past_due: 'پرداخت عقب افتاده', st_canceled: 'لغو شده', st_blocked: 'مسدود' },
-    de: { offline: 'Sie sind offline. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.', newNet: 'Sie sind in einem anderen Netzwerk. Bitte melden Sie sich erneut an.', passSet: 'Passwort geändert. Verwenden Sie das neue hier und in der App.', linkOld: 'Dieser Link ist abgelaufen oder wurde schon verwendet. Melden Sie sich an oder fordern Sie einen neuen an.', waitSend: 'Erneut senden in {s} s', delOrder: 'Eine bezahlte Bestellung ist noch offen. Wenden Sie sich an den Support.', wayPass: 'E-Mail und Passwort', forPlan: 'Erstellen Sie ein Konto oder melden Sie sich an, um {p} zu erhalten.', passSent: 'Wir haben Ihnen einen Link für ein neues Passwort geschickt.', signAgain: 'Melden Sie sich erneut an und löschen Sie dann Ihr Konto.', deleted: 'Ihr Konto ist gelöscht.', delPlan: 'Ihr Tarif verlängert sich noch. Kündigen Sie ihn zuerst unter „Abrechnung“.', badEmail: 'Diese E-Mail-Adresse sieht falsch aus.', needPass: 'Geben Sie Ihr Passwort ein.', weakPass: 'Verwenden Sie mindestens 8 Zeichen.', invalidCreds: 'E-Mail oder Passwort ist falsch. In der App registriert? Nutzen Sie „Passwort vergessen?“.', exists: 'Für diese E-Mail gibt es bereits ein Konto. Melden Sie sich an.', tooMany: 'Zu viele Versuche. Versuchen Sie es später erneut.', disabled: 'Dieses Konto ist deaktiviert. Wenden Sie sich an den Support.', fail: 'Etwas ist schiefgegangen. Bitte versuchen Sie es erneut.', loading: 'Wird geladen…', signedOut: 'Sie sind abgemeldet.', sessionEnded: 'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.', sentVerify: 'Wir haben Ihnen einen Bestätigungslink gesendet.', notYet: 'Ihre E-Mail ist noch nicht bestätigt. Öffnen Sie den Link, den wir gesendet haben, und versuchen Sie es erneut.', resetSent: 'Wenn es ein Konto für diese Adresse gibt, haben wir einen Link zum Festlegen eines neuen Passworts gesendet.', trialUsed: 'Die kostenlose Testphase wurde für dieses Konto bereits genutzt.', trialDone: 'Ihr kostenloser Schlüssel ist bereit.', copied: 'Kopiert.', copyFail: 'Kopieren fehlgeschlagen. Wählen Sie den Schlüssel aus und kopieren Sie ihn von Hand.', hi: 'Hallo, {n}', left: 'Noch {n} · {p} genutzt', capToday: 'Anfragen heute', capTrial: 'Kostenlose Anfragen genutzt', trialLine: 'von {limit}', todayLine: 'von {limit}\nReset um {teh}\u00a0Teheran · {ber}\u00a0Berlin', totalLine: '{n} Anfragen seit {d}', keyEnding: 'Endet auf {h}', keyCreated: 'Schlüssel erstellt am {d}. Das Ende wurde nicht gespeichert.', keyNone: 'Das Ende dieses Schlüssels wurde nicht gespeichert.', renewsOn: 'Verlängert sich am {d}', endsOn: 'Endet am {d}', ipFull: 'Sie können bis zu 10 Adressen eintragen.', ipBad: 'Geben Sie eine IP-Adresse oder einen kleinen Bereich ein: höchstens /24, bei IPv6 höchstens /48.', ipSaved: 'Adressen gespeichert.', ipMine: 'Ihre aktuelle Adresse ist {ip}.', linkOk: 'Schlüssel verknüpft.', linkUsed: 'Dieser Schlüssel ist bereits mit einem Konto verknüpft.', linkFail: 'Dieser Schlüssel konnte nicht verknüpft werden. Prüfen Sie ihn und versuchen Sie es erneut.', linkMail: 'Dieser Schlüssel kann hier nicht verknüpft werden. Melden Sie sich mit der E-Mail-Adresse an, mit der Sie ihn gekauft haben, oder wenden Sie sich an den Support.', billFail: 'Die Abrechnung ist gerade nicht verfügbar. Versuchen Sie es später erneut.', tier_starter: 'Starter', tier_pro: 'Pro', tier_business: 'Business', tier_trial: 'Kostenlose Testphase', remove: 'Entfernen', st_active: 'Aktiv', st_past_due: 'Zahlung überfällig', st_canceled: 'Gekündigt', st_blocked: 'Gesperrt' },
-    tr: { offline: 'Çevrimdışısınız. Bağlantınızı kontrol edip yeniden deneyin.', newNet: 'Farklı bir ağdasınız. Lütfen yeniden giriş yapın.', passSet: 'Şifre değişti. Yenisini burada ve uygulamada kullanın.', linkOld: 'Bu bağlantının süresi dolmuş ya da daha önce kullanılmış. Giriş yapın veya yenisini isteyin.', waitSend: 'Yeniden gönder: {s} sn', delOrder: 'Ödenmiş bir sipariş hâlâ açık. Destekle iletişime geçin.', wayPass: 'E-posta ve şifre', forPlan: '{p} planını almak için hesap oluşturun veya giriş yapın.', passSent: 'Yeni şifre belirlemeniz için bir bağlantı gönderdik.', signAgain: 'Yeniden giriş yapın, sonra hesabınızı silin.', deleted: 'Hesabınız silindi.', delPlan: 'Planınız hâlâ yenileniyor. Önce “Fatura” bölümünden iptal edin.', badEmail: 'Bu e-posta adresi yanlış görünüyor.', needPass: 'Şifrenizi girin.', weakPass: 'En az 8 karakter kullanın.', invalidCreds: 'E-posta veya şifre yanlış. Uygulamadan mı katıldınız? “Şifrenizi mi unuttunuz?” seçeneğini kullanın.', exists: 'Bu e-posta için zaten bir hesap var. Giriş yapın.', tooMany: 'Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.', disabled: 'Bu hesap devre dışı. Destekle iletişime geçin.', fail: 'Bir sorun oluştu. Lütfen tekrar deneyin.', loading: 'Yükleniyor…', signedOut: 'Oturumunuz kapatıldı.', sessionEnded: 'Oturumunuz sona erdi. Yeniden giriş yapın.', sentVerify: 'Size bir doğrulama bağlantısı gönderdik.', notYet: 'E-postanız henüz doğrulanmadı. Gönderdiğimiz bağlantıyı açın, sonra tekrar deneyin.', resetSent: 'Bu adrese ait bir hesap varsa, yeni şifre belirlemeniz için bir bağlantı gönderdik.', trialUsed: 'Bu hesapta ücretsiz deneme zaten kullanıldı.', trialDone: 'Ücretsiz anahtarınız hazır.', copied: 'Kopyalandı.', copyFail: 'Kopyalanamadı. Anahtarı seçip elle kopyalayın.', hi: 'Merhaba, {n}', left: '{n} kaldı · {p} kullanıldı', capToday: 'Bugünkü istekler', capTrial: 'Kullanılan ücretsiz istekler', trialLine: 'Sınır {limit}', todayLine: 'Sınır {limit}\nSıfırlanma: {teh}\u00a0Tahran · {ber}\u00a0Berlin', totalLine: '{d} tarihinden beri {n} istek', keyEnding: 'Son karakterler: {h}', keyCreated: 'Anahtar {d} tarihinde oluşturuldu. Son karakterleri kaydedilmedi.', keyNone: 'Bu anahtarın son karakterleri kaydedilmedi.', renewsOn: 'Yenilenme: {d}', endsOn: 'Bitiş: {d}', ipFull: 'En fazla 10 adres ekleyebilirsiniz.', ipBad: 'Bir IP adresi veya küçük bir aralık girin: en fazla /24, IPv6 için en fazla /48.', ipSaved: 'Adresler kaydedildi.', ipMine: 'Mevcut adresiniz: {ip}.', linkOk: 'Anahtar bağlandı.', linkUsed: 'Bu anahtar zaten bir hesaba bağlı.', linkFail: 'Bu anahtar bağlanamadı. Kontrol edip tekrar deneyin.', linkMail: 'Bu anahtar buradan bağlanamaz. Satın alırken kullandığınız e-posta ile giriş yapın veya destekle iletişime geçin.', billFail: 'Faturalandırma şu anda kullanılamıyor. Daha sonra tekrar deneyin.', tier_starter: 'Starter', tier_pro: 'Pro', tier_business: 'Business', tier_trial: 'Ücretsiz deneme', remove: 'Kaldır', st_active: 'Aktif', st_past_due: 'Ödeme gecikti', st_canceled: 'İptal edildi', st_blocked: 'Engellendi' }
+    en: { offline: 'You are offline. Check your connection and try again.', newNet: 'You are on a different network. Please sign in again.', passSet: 'Password changed. Use the new one here and in the app.', linkOld: 'This link has expired or was already used. Sign in, or ask for a new one.', waitSend: 'Send again in {s} s', delOrder: 'A paid order is still open. Contact support.', wayPass: 'Email and password', forPlan: 'Create an account or sign in to get {p}.', passSent: 'We sent you a link to set a new password.', signAgain: 'Sign in again, then delete your account.', deleted: 'Your account is deleted.', delPlan: 'Your plan still renews. Cancel it in Billing first.', badEmail: 'That email looks wrong.', needPass: 'Enter your password.', weakPass: 'Use at least 8 characters.', invalidCreds: 'Email or password is wrong. Joined in the app? Use “Forgot password?”.', exists: 'An account already exists for this email. Sign in instead.', tooMany: 'Too many attempts. Try again later.', disabled: 'This account is disabled. Contact support.', fail: 'Something went wrong. Please try again.', loading: 'Loading…', signedOut: 'You are signed out.', sessionEnded: 'Your session ended. Sign in again.', sentVerify: 'We sent you a confirmation link.', notYet: 'Your email is not confirmed yet. Open the link we sent, then try again.', resetSent: 'If an account exists for this address, we sent a link to set a new password.', trialUsed: 'The free trial was already used on this account.', trialDone: 'Your free key is ready.', copied: 'Copied.', copyFail: 'Copy failed. Select the key and copy it by hand.', hi: 'Hi, {n}', left: '{n} left · {p} used', capToday: 'Requests today', capTrial: 'Free requests used', trialLine: 'of {limit}', todayLine: 'of {limit}\nResets at {teh}\u00a0Tehran · {ber}\u00a0Berlin', totalLine: '{n} requests since {d}', keyEnding: 'Ends in {h}', keyCreated: 'Key created on {d}. Its ending was not stored.', keyNone: 'The key ending is not stored for this key.', renewsOn: 'Renews on {d}', endsOn: 'Ends on {d}', ipFull: 'You can list up to 10 addresses.', ipBad: 'Enter one IP address or a small range: up to /24, or /48 for IPv6.', ipSaved: 'Addresses saved.', ipMine: 'Your current address is {ip}.', linkOk: 'Key linked.', linkUsed: 'This key is already linked to an account.', linkFail: 'We could not link this key. Check it and try again.', linkMail: 'This key cannot be linked here. Sign in with the email you used to buy it, or contact support.', billFail: 'Billing is not available right now. Try again later.', tier_starter: 'Starter', tier_pro: 'Pro', tier_business: 'Business', tier_trial: 'Free trial', remove: 'Remove', st_active: 'Active', st_past_due: 'Payment late', st_canceled: 'Cancelled', st_blocked: 'Blocked', on: 'On', off: 'Off', twoOn: 'Two-step sign-in is on.', twoHas: 'Two-step sign-in is already on. No recovery code? Turn it off and on again.', twoOff: 'Two-step sign-in is off.', needCode: 'Enter your code to continue.', wrongCode: 'That code is not right.', wrongRec: 'That recovery code is not right.', codeUsed: 'That code was already used; wait for the next one.', codeExpired: 'That took too long; please start again.', recAgain: 'Enter a code from your app. If the new entry works, turn two-step sign-in off and on to get a new recovery code. If not, use your recovery code again.', locked: 'Too many wrong codes; try again after {t}.', unavail: 'The service is unavailable; try again in a few minutes.', codeCopyFail: 'Copy failed; select the text and copy it by hand.' },
+    fa: { offline: 'اینترنت شما قطع است. اتصال را بررسی کنید و دوباره امتحان کنید.', newNet: 'شبکهٔ شما عوض شده است. لطفاً دوباره وارد شوید.', passSet: 'رمز عبور تغییر کرد. از این پس همین رمز را در سایت و اپ به کار ببرید.', linkOld: 'این پیوند منقضی شده یا پیش‌تر استفاده شده است. وارد شوید یا پیوند تازه بگیرید.', waitSend: 'ارسال دوباره تا {s} ثانیه', delOrder: 'یک سفارش پرداخت‌شده هنوز باز است. با پشتیبانی تماس بگیرید.', wayPass: 'ایمیل و رمز', forPlan: 'برای گرفتن پلن {p} حساب بسازید یا وارد شوید.', passSent: 'پیوند تعیین رمز جدید را برایتان فرستادیم.', signAgain: 'دوباره وارد شوید و بعد حساب را حذف کنید.', deleted: 'حساب شما حذف شد.', delPlan: 'پلن شما هنوز تمدید می‌شود. اول آن را در «پرداخت» لغو کنید.', badEmail: 'این ایمیل درست به نظر نمی‌رسد.', needPass: 'رمز عبور را وارد کنید.', weakPass: 'دست‌کم ۸ نویسه بنویسید.', invalidCreds: 'ایمیل یا رمز عبور درست نیست. اگر در اپ ثبت‌نام کرده‌اید، «رمز را فراموش کردید؟» را بزنید.', exists: 'برای این ایمیل از قبل حساب هست. وارد شوید.', tooMany: 'تلاش‌های زیادی شد. بعداً دوباره امتحان کنید.', disabled: 'این حساب غیرفعال است. با پشتیبانی تماس بگیرید.', fail: 'مشکلی پیش آمد. دوباره امتحان کنید.', loading: 'در حال بارگذاری…', signedOut: 'از حساب خارج شدید.', sessionEnded: 'نشست شما تمام شد. دوباره وارد شوید.', sentVerify: 'پیوند تأیید را برایتان فرستادیم.', notYet: 'ایمیل شما هنوز تأیید نشده است. پیوندی را که فرستادیم باز کنید و دوباره امتحان کنید.', resetSent: 'اگر برای این نشانی حسابی باشد، پیوند تعیین رمز جدید فرستاده شده است.', trialUsed: 'آزمایش رایگان قبلاً برای این حساب استفاده شده است.', trialDone: 'کلید رایگان شما آماده است.', copied: 'کپی شد.', copyFail: 'کپی نشد. کلید را انتخاب کنید و دستی کپی کنید.', hi: 'سلام، {n}', left: '{n} باقی مانده · {p} مصرف‌شده', capToday: 'درخواست‌های امروز', capTrial: 'درخواست‌های رایگان استفاده‌شده', trialLine: 'از {limit}', todayLine: 'از {limit}\nصفر می‌شود: {teh}\u00a0بامداد\u00a0تهران · {ber}\u00a0بامداد\u00a0برلین', totalLine: '{n} درخواست از {d}', keyEnding: 'پایان کلید: {h}', keyCreated: 'کلید در {d} ساخته شد. پایان آن ذخیره نشده است.', keyNone: 'پایان این کلید ذخیره نشده است.', renewsOn: 'تمدید در {d}', endsOn: 'پایان در {d}', ipFull: 'می‌توانید تا ۱۰ نشانی فهرست کنید.', ipBad: 'یک نشانی IP یا یک بازهٔ کوچک بنویسید: حداکثر \u2066/24\u2069 و برای IPv6 حداکثر \u2066/48\u2069.', ipSaved: 'نشانی‌ها ذخیره شد.', ipMine: 'نشانی فعلی شما {ip} است.', linkOk: 'کلید به حسابتان وصل شد.', linkUsed: 'این کلید از قبل به یک حساب وصل است.', linkFail: 'این کلید وصل نشد. آن را بررسی کنید و دوباره امتحان کنید.', linkMail: 'این کلید را نمی‌شود اینجا وصل کرد. با ایمیلی که با آن خرید کرده‌اید وارد شوید یا با پشتیبانی تماس بگیرید.', billFail: 'پرداخت فعلاً در دسترس نیست. بعداً دوباره امتحان کنید.', tier_starter: 'استارتر', tier_pro: 'پرو', tier_business: 'بیزنس', tier_trial: 'آزمایش رایگان', remove: 'حذف', st_active: 'فعال', st_past_due: 'پرداخت عقب افتاده', st_canceled: 'لغو شده', st_blocked: 'مسدود', on: 'روشن', off: 'خاموش', twoOn: 'ورود دومرحله‌ای روشن است.', twoHas: 'ورود دومرحله‌ای از قبل روشن است. کد بازیابی ندارید؟ یک بار خاموش و روشنش کنید.', twoOff: 'ورود دومرحله‌ای خاموش است.', needCode: 'برای ادامه کد را وارد کنید.', wrongCode: 'این کد درست نیست.', wrongRec: 'این کد بازیابی درست نیست.', codeUsed: 'این کد قبلاً استفاده شده است؛ منتظر کد بعدی بمانید.', codeExpired: 'زمان تمام شد؛ از نو شروع کنید.', recAgain: 'کدی از برنامه وارد کنید. اگر مورد تازه کار کرد، ورود دومرحله‌ای را خاموش و روشن کنید تا کد بازیابی تازه بگیرید. اگر نه، دوباره کد بازیابی را بزنید.', locked: 'کدهای اشتباه زیادی وارد شد؛ بعد از ساعت {t} دوباره امتحان کنید.', unavail: 'سرویس در دسترس نیست؛ چند دقیقهٔ دیگر امتحان کنید.', codeCopyFail: 'کپی نشد؛ متن را انتخاب و دستی کپی کنید.' },
+    de: { offline: 'Sie sind offline. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.', newNet: 'Sie sind in einem anderen Netzwerk. Bitte melden Sie sich erneut an.', passSet: 'Passwort geändert. Verwenden Sie das neue hier und in der App.', linkOld: 'Dieser Link ist abgelaufen oder wurde schon verwendet. Melden Sie sich an oder fordern Sie einen neuen an.', waitSend: 'Erneut senden in {s} s', delOrder: 'Eine bezahlte Bestellung ist noch offen. Wenden Sie sich an den Support.', wayPass: 'E-Mail und Passwort', forPlan: 'Erstellen Sie ein Konto oder melden Sie sich an, um {p} zu erhalten.', passSent: 'Wir haben Ihnen einen Link für ein neues Passwort geschickt.', signAgain: 'Melden Sie sich erneut an und löschen Sie dann Ihr Konto.', deleted: 'Ihr Konto ist gelöscht.', delPlan: 'Ihr Tarif verlängert sich noch. Kündigen Sie ihn zuerst unter „Abrechnung“.', badEmail: 'Diese E-Mail-Adresse sieht falsch aus.', needPass: 'Geben Sie Ihr Passwort ein.', weakPass: 'Verwenden Sie mindestens 8 Zeichen.', invalidCreds: 'E-Mail oder Passwort ist falsch. In der App registriert? Nutzen Sie „Passwort vergessen?“.', exists: 'Für diese E-Mail gibt es bereits ein Konto. Melden Sie sich an.', tooMany: 'Zu viele Versuche. Versuchen Sie es später erneut.', disabled: 'Dieses Konto ist deaktiviert. Wenden Sie sich an den Support.', fail: 'Etwas ist schiefgegangen. Bitte versuchen Sie es erneut.', loading: 'Wird geladen…', signedOut: 'Sie sind abgemeldet.', sessionEnded: 'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.', sentVerify: 'Wir haben Ihnen einen Bestätigungslink gesendet.', notYet: 'Ihre E-Mail ist noch nicht bestätigt. Öffnen Sie den Link, den wir gesendet haben, und versuchen Sie es erneut.', resetSent: 'Wenn es ein Konto für diese Adresse gibt, haben wir einen Link zum Festlegen eines neuen Passworts gesendet.', trialUsed: 'Die kostenlose Testphase wurde für dieses Konto bereits genutzt.', trialDone: 'Ihr kostenloser Schlüssel ist bereit.', copied: 'Kopiert.', copyFail: 'Kopieren fehlgeschlagen. Wählen Sie den Schlüssel aus und kopieren Sie ihn von Hand.', hi: 'Hallo, {n}', left: 'Noch {n} · {p} genutzt', capToday: 'Anfragen heute', capTrial: 'Kostenlose Anfragen genutzt', trialLine: 'von {limit}', todayLine: 'von {limit}\nReset um {teh}\u00a0Teheran · {ber}\u00a0Berlin', totalLine: '{n} Anfragen seit {d}', keyEnding: 'Endet auf {h}', keyCreated: 'Schlüssel erstellt am {d}. Das Ende wurde nicht gespeichert.', keyNone: 'Das Ende dieses Schlüssels wurde nicht gespeichert.', renewsOn: 'Verlängert sich am {d}', endsOn: 'Endet am {d}', ipFull: 'Sie können bis zu 10 Adressen eintragen.', ipBad: 'Geben Sie eine IP-Adresse oder einen kleinen Bereich ein: höchstens /24, bei IPv6 höchstens /48.', ipSaved: 'Adressen gespeichert.', ipMine: 'Ihre aktuelle Adresse ist {ip}.', linkOk: 'Schlüssel verknüpft.', linkUsed: 'Dieser Schlüssel ist bereits mit einem Konto verknüpft.', linkFail: 'Dieser Schlüssel konnte nicht verknüpft werden. Prüfen Sie ihn und versuchen Sie es erneut.', linkMail: 'Dieser Schlüssel kann hier nicht verknüpft werden. Melden Sie sich mit der E-Mail-Adresse an, mit der Sie ihn gekauft haben, oder wenden Sie sich an den Support.', billFail: 'Die Abrechnung ist gerade nicht verfügbar. Versuchen Sie es später erneut.', tier_starter: 'Starter', tier_pro: 'Pro', tier_business: 'Business', tier_trial: 'Kostenlose Testphase', remove: 'Entfernen', st_active: 'Aktiv', st_past_due: 'Zahlung überfällig', st_canceled: 'Gekündigt', st_blocked: 'Gesperrt', on: 'Ein', off: 'Aus', twoOn: 'Die Zwei-Schritt-Anmeldung ist ein.', twoHas: 'Die Zwei-Schritt-Anmeldung ist schon ein. Kein Wiederherstellungscode? Schalten Sie sie aus und wieder ein.', twoOff: 'Die Zwei-Schritt-Anmeldung ist aus.', needCode: 'Geben Sie zum Fortfahren Ihren Code ein.', wrongCode: 'Dieser Code ist falsch.', wrongRec: 'Dieser Wiederherstellungscode ist falsch.', codeUsed: 'Dieser Code wurde schon verwendet; warten Sie auf den nächsten.', codeExpired: 'Das hat zu lange gedauert; bitte beginnen Sie neu.', recAgain: 'Geben Sie einen Code aus Ihrer App ein. Klappt es mit dem neuen Eintrag, schalten Sie die Zwei-Schritt-Anmeldung aus und wieder ein, um einen neuen Wiederherstellungscode zu erhalten. Falls nicht, nutzen Sie Ihren Wiederherstellungscode erneut.', locked: 'Zu viele falsche Codes; versuchen Sie es nach {t} Uhr erneut.', unavail: 'Der Dienst ist nicht verfügbar; versuchen Sie es in ein paar Minuten erneut.', codeCopyFail: 'Kopieren fehlgeschlagen; markieren Sie den Text und kopieren Sie ihn von Hand.' },
+    tr: { offline: 'Çevrimdışısınız. Bağlantınızı kontrol edip yeniden deneyin.', newNet: 'Farklı bir ağdasınız. Lütfen yeniden giriş yapın.', passSet: 'Şifre değişti. Yenisini burada ve uygulamada kullanın.', linkOld: 'Bu bağlantının süresi dolmuş ya da daha önce kullanılmış. Giriş yapın veya yenisini isteyin.', waitSend: 'Yeniden gönder: {s} sn', delOrder: 'Ödenmiş bir sipariş hâlâ açık. Destekle iletişime geçin.', wayPass: 'E-posta ve şifre', forPlan: '{p} planını almak için hesap oluşturun veya giriş yapın.', passSent: 'Yeni şifre belirlemeniz için bir bağlantı gönderdik.', signAgain: 'Yeniden giriş yapın, sonra hesabınızı silin.', deleted: 'Hesabınız silindi.', delPlan: 'Planınız hâlâ yenileniyor. Önce “Fatura” bölümünden iptal edin.', badEmail: 'Bu e-posta adresi yanlış görünüyor.', needPass: 'Şifrenizi girin.', weakPass: 'En az 8 karakter kullanın.', invalidCreds: 'E-posta veya şifre yanlış. Uygulamadan mı katıldınız? “Şifrenizi mi unuttunuz?” seçeneğini kullanın.', exists: 'Bu e-posta için zaten bir hesap var. Giriş yapın.', tooMany: 'Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.', disabled: 'Bu hesap devre dışı. Destekle iletişime geçin.', fail: 'Bir sorun oluştu. Lütfen tekrar deneyin.', loading: 'Yükleniyor…', signedOut: 'Oturumunuz kapatıldı.', sessionEnded: 'Oturumunuz sona erdi. Yeniden giriş yapın.', sentVerify: 'Size bir doğrulama bağlantısı gönderdik.', notYet: 'E-postanız henüz doğrulanmadı. Gönderdiğimiz bağlantıyı açın, sonra tekrar deneyin.', resetSent: 'Bu adrese ait bir hesap varsa, yeni şifre belirlemeniz için bir bağlantı gönderdik.', trialUsed: 'Bu hesapta ücretsiz deneme zaten kullanıldı.', trialDone: 'Ücretsiz anahtarınız hazır.', copied: 'Kopyalandı.', copyFail: 'Kopyalanamadı. Anahtarı seçip elle kopyalayın.', hi: 'Merhaba, {n}', left: '{n} kaldı · {p} kullanıldı', capToday: 'Bugünkü istekler', capTrial: 'Kullanılan ücretsiz istekler', trialLine: 'Sınır {limit}', todayLine: 'Sınır {limit}\nSıfırlanma: {teh}\u00a0Tahran · {ber}\u00a0Berlin', totalLine: '{d} tarihinden beri {n} istek', keyEnding: 'Son karakterler: {h}', keyCreated: 'Anahtar {d} tarihinde oluşturuldu. Son karakterleri kaydedilmedi.', keyNone: 'Bu anahtarın son karakterleri kaydedilmedi.', renewsOn: 'Yenilenme: {d}', endsOn: 'Bitiş: {d}', ipFull: 'En fazla 10 adres ekleyebilirsiniz.', ipBad: 'Bir IP adresi veya küçük bir aralık girin: en fazla /24, IPv6 için en fazla /48.', ipSaved: 'Adresler kaydedildi.', ipMine: 'Mevcut adresiniz: {ip}.', linkOk: 'Anahtar bağlandı.', linkUsed: 'Bu anahtar zaten bir hesaba bağlı.', linkFail: 'Bu anahtar bağlanamadı. Kontrol edip tekrar deneyin.', linkMail: 'Bu anahtar buradan bağlanamaz. Satın alırken kullandığınız e-posta ile giriş yapın veya destekle iletişime geçin.', billFail: 'Faturalandırma şu anda kullanılamıyor. Daha sonra tekrar deneyin.', tier_starter: 'Starter', tier_pro: 'Pro', tier_business: 'Business', tier_trial: 'Ücretsiz deneme', remove: 'Kaldır', st_active: 'Aktif', st_past_due: 'Ödeme gecikti', st_canceled: 'İptal edildi', st_blocked: 'Engellendi', on: 'Açık', off: 'Kapalı', twoOn: 'İki adımlı giriş açık.', twoHas: 'İki adımlı giriş zaten açık. Kurtarma kodunuz yok mu? Kapatıp yeniden açın.', twoOff: 'İki adımlı giriş kapalı.', needCode: 'Devam etmek için kodunuzu girin.', wrongCode: 'Bu kod yanlış.', wrongRec: 'Bu kurtarma kodu yanlış.', codeUsed: 'Bu kod zaten kullanıldı; sonrakini bekleyin.', codeExpired: 'Süre doldu; lütfen baştan başlayın.', recAgain: 'Uygulamanızdan bir kod girin. Yeni kayıt çalışırsa yeni bir kurtarma kodu almak için iki adımlı girişi kapatıp açın. Çalışmazsa kurtarma kodunuzu yeniden kullanın.', locked: 'Çok fazla yanlış kod; {t} sonrasında tekrar deneyin.', unavail: 'Hizmet şu anda kullanılamıyor; birkaç dakika sonra tekrar deneyin.', codeCopyFail: 'Kopyalanamadı; metni seçip elle kopyalayın.' }
   };
   var LOCALE = { en: 'en-GB', fa: 'fa-IR', de: 'de-DE', tr: 'tr-TR' };
 
@@ -144,7 +144,7 @@
     show($('acPlans'), false);
     if (name !== 'acDash') { $('acNewConfirm').close(); $('acDays').close(); $('acApi').open = false; }
     show($('acApi'), name === 'acDash');
-    if (name === 'acOut' || name === 'acSoon') { ['acOutConfirm', 'acDelConfirm', 'acProfile'].forEach(function (d) { $(d).close(); }); }
+    if (name === 'acOut' || name === 'acSoon') { ['acOutConfirm', 'acDelConfirm', 'acProfile', 'acTwo'].forEach(function (d) { $(d).close(); }); }
     STATES.forEach(function (x) { show($(x), x === name); });
     show($('acLink'), name === 'acFree');
     $('acRoot').setAttribute('data-state', name);
@@ -186,7 +186,7 @@
     return false;
   }
   function owner(raw) { try { return JSON.parse(raw).localId; } catch (e) { return ''; } }
-  window.addEventListener('storage', function (e) { if (e.key === SESSION_KEY && owner(e.oldValue) !== owner(e.newValue)) window.location.reload(); });
+  window.addEventListener('storage', function (e) { if (e.key === SESSION_KEY && owner(e.oldValue) !== owner(e.newValue)) window.location.reload(); else if (e.key === SESSION_KEY && gate && !recovering && !working && proof() !== gate.used) closeTwo(); });
 
   function request(url, o) {
     var ctl = window.AbortController ? new AbortController() : null;
@@ -211,8 +211,9 @@
       return s === 200 ? null : firebase('sendOobCode', plain);
     }).then(function () { mailed(kind, email); });
   }
-  function keep(j, email, pw) {
+  function keep(j, email, pw, proof) {
     var s = { idToken: j.idToken, refreshToken: j.refreshToken, expiresAt: Date.now() + Number(j.expiresIn) * 1000, email: email || j.email, name: j.displayName || '', photo: j.photoUrl || '', localId: j.localId, pw: !!pw };
+    if (proof) s.proof = proof;
     save(s);
     return s;
   }
@@ -230,7 +231,7 @@
     return request(STS, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'X-Goog-Api-Key': firebaseKey }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(s.refreshToken) }).then(function (x) {
       if (x.s === 400) { clear(); throw new Error('signed_out'); }
       if (x.s !== 200) throw new Error('refresh_failed');
-      return keep({ idToken: x.j.id_token, refreshToken: x.j.refresh_token, expiresIn: x.j.expires_in, localId: x.j.user_id, displayName: s.name, photoUrl: s.photo }, s.email, s.pw);
+      return keep({ idToken: x.j.id_token, refreshToken: x.j.refresh_token, expiresIn: x.j.expires_in, localId: x.j.user_id, displayName: s.name, photoUrl: s.photo }, s.email, s.pw, (load() || s).proof);
     });
   }
   function fresh(force) {
@@ -242,18 +243,205 @@
   }
   function send(s, path, method, body) {
     var o = { method: method, headers: { authorization: 'Bearer ' + s.idToken } };
+    if (s.proof) o.headers['x-gheymat-proof'] = s.proof;
     if (body !== undefined) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(body); }
     return request(API + path, o);
   }
+  function proof() { return (load() || {}).proof; }
+  function prove(value) {
+    var s = load();
+    if (!s) return;
+    if (value) { s.proof = value; localStorage.removeItem(NET_KEY); } else delete s.proof;
+    save(s);
+  }
   function worker(path, method, body) {
+    var used = proof();
+    return call(path, method, body).then(function (x) {
+      if (x.s !== 403 || x.j.error !== 'code_needed') return x;
+      return (!load() || proof() !== used ? Promise.resolve() : askCode()).then(function () { return call(path, method, body); }).then(function (again) {
+        if (again.s === 403 && again.j.error === 'code_needed') throw new Error('code_needed');
+        return again;
+      });
+    });
+  }
+  function call(path, method, body) {
     return fresh(false).then(function (s) { return send(s, path, method, body); }).then(function (x) {
       return x.s === 401 ? fresh(true).then(function (s) { return send(s, path, method, body); }) : x;
     });
   }
 
+  var twoStep = null;
+  var gate = null;
+  var working = false;
+  var recovering = false;
+  var unsaved = false;
+  var otp = '';
+  function digits(v) { return v.replace(/[۰-۹٠-٩]/g, function (c) { return c.charCodeAt(0) & 15; }); }
+  function totp(v) { return digits(v).replace(/\D/g, ''); }
+  function recoveryCode(v) { return digits(v).toUpperCase().replace(/İ/g, 'I').replace(/[^A-Z0-9]/g, ''); }
+  function grouped(v) { return (v.replace(/[\s-]/g, '').match(/.{1,4}/g) || []); }
+  function wipe() {
+    otp = '';
+    ['acTwoQr', 'acTwoKey', 'acTwoRec', 'acTwoKeyNote', 'acTwoRecNote'].forEach(function (x) { $(x).textContent = ''; });
+    show($('acTwoQr'), false);
+    $('acTwoLink').removeAttribute('href');
+    $('acTwo').querySelectorAll('form').forEach(function (f) { f.reset(); });
+    $('acTwo').querySelectorAll('.cerr').forEach(function (x) { x.textContent = ''; });
+  }
+  function step(name) {
+    var box = $('acTwo');
+    var on = box.querySelector('[data-step="' + name + '"]');
+    box.querySelectorAll('[data-step]').forEach(function (x) { show(x, x === on); });
+    box.querySelectorAll('.cerr').forEach(function (x) { x.textContent = ''; });
+    box.setAttribute('aria-labelledby', 'acTwo-' + name);
+    if (!box.open) box.showModal();
+    (on.querySelector('input') || on.querySelector('button')).focus({ preventScroll: true });
+    box.scrollTop = 0;
+  }
+  function complain(text) {
+    var on = $('acTwo').querySelector('[data-step]:not([hidden])');
+    var field = on.querySelector('input');
+    note(on.querySelector('.cerr'), text, 'err');
+    (field || on.querySelector('button')).focus();
+  }
+  function askCode() {
+    if (!gate) {
+      gate = { used: proof() };
+      gate.done = new Promise(function (yes, no) { gate.yes = yes; gate.no = no; });
+      recovering = false;
+      say('');
+      step('code');
+    }
+    return gate.done;
+  }
+  function settle(error) {
+    var g = gate;
+    gate = null;
+    if (!g) return;
+    if (error) g.no(new Error(error)); else g.yes();
+  }
+  function closeTwo() { $('acTwo').close(); settle(); }
+  function twoWorking(btn, on) {
+    working = on;
+    busy(btn, on);
+    $('acTwo').querySelectorAll('.acTwoNo, #acTwoOut, #acTwoBack, #acTwoLost').forEach(function (b) { b.disabled = on; });
+  }
+  function twoCall(btn, path, body, done) {
+    if (working) return;
+    twoWorking(btn, true);
+    $('acTwo').querySelectorAll('.cerr').forEach(function (x) { x.textContent = ''; });
+    call('/v1/account/2fa/' + path, 'POST', body).then(function (x) {
+      twoWorking(btn, false);
+      var e = x.j.error;
+      if (x.s === 200) return done(x.j);
+      if (x.s === 401) return signedOut('sessionEnded');
+      if (e === 'already_on') { twoStep = true; closeTwo(); return say(t('twoHas'), 'ok'); }
+      if (e === 'not_on') {
+        twoStep = false;
+        prove('');
+        if (!gate) say(t('twoOff'), 'ok');
+        return closeTwo();
+      }
+      if (e === 'not_found' || e === 'no_key') { twoStep = null; closeTwo(); return say(t('fail'), 'err'); }
+      if (e === 'expired') { var again = recovering; step(again ? 'code' : 'start'); recovering = false; wipe(); if (again) return complain(t('recAgain')); }
+      if (e === 'locked' && x.j.until) return complain(t('locked', { t: new Intl.DateTimeFormat(LOCALE[lang()], { hour: '2-digit', minute: '2-digit' }).format(x.j.until) }));
+      complain(t({ wrong_code: path === 'recover' ? 'wrongRec' : 'wrongCode', code_used: 'codeUsed', expired: 'codeExpired', locked: 'tooMany', too_many_requests: 'tooMany', data_unavailable: 'unavail' }[e] || 'fail'));
+    }).catch(function (e) {
+      twoWorking(btn, false);
+      if (e.message === 'signed_out') return signedOut('sessionEnded');
+      complain(t('fail'));
+    });
+  }
+  function drawQr() {
+    var svg = '';
+    try { svg = otp && window.gheymatQr ? window.gheymatQr(otp) || '' : ''; } catch (e) { }
+    $('acTwoQr').innerHTML = svg;
+    show($('acTwoQr'), !!svg);
+  }
+  function enrol(j) {
+    wipe();
+    otp = String(j.uri || '');
+    $('acTwoKey').textContent = grouped(String(j.secret || '')).join(' ');
+    if (otp.indexOf('otpauth://totp/') === 0) $('acTwoLink').href = otp;
+    step('app');
+    if (window.gheymatQr) return drawQr();
+    var s = document.createElement('script');
+    s.src = '/qr.js?v=1';
+    s.onload = drawQr;
+    s.onerror = function () { s.remove(); };
+    document.head.appendChild(s);
+  }
+  function copyText(text, id) {
+    var out = $(id);
+    if (!navigator.clipboard) return note(out, t('codeCopyFail'), 'err');
+    navigator.clipboard.writeText(text).then(function () { note(out, t('copied'), 'ok'); }, function () { note(out, t('codeCopyFail'), 'err'); });
+  }
+  function onSubmit(form, field, path, key, clean, shape, done) {
+    $(form).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var body = {};
+      if (field) {
+        body[key] = clean($(field).value);
+        if (path === 'confirm') body.secret = $('acTwoKey').textContent.replace(/ /g, '');
+        if (!shape.test(body[key])) return complain(t(path === 'recover' ? 'wrongRec' : 'wrongCode'));
+      }
+      twoCall(e.target.querySelector('[type="submit"]'), path, body, done);
+    });
+  }
+  var SIX = /^\d{6}$/;
+  onSubmit('acTwoStart', '', 'start', '', null, null, function () { step('mail'); });
+  onSubmit('acTwoMailForm', 'acTwoMail', 'key', 'mail', totp, SIX, enrol);
+  onSubmit('acTwoAppForm', 'acTwoApp', 'confirm', 'code', totp, SIX, function (j) {
+    prove(j.proof);
+    twoStep = true;
+    unsaved = true;
+    wipe();
+    $('acTwoRec').textContent = grouped(String(j.recovery || '')).join('-');
+    step('saved');
+  });
+  onSubmit('acTwoCodeForm', 'acTwoCode', 'check', 'code', totp, SIX, function (j) { prove(j.proof); closeTwo(); });
+  onSubmit('acTwoRecForm', 'acTwoRecIn', 'recover', 'recovery', recoveryCode, /^[A-Z2-7]{16}$/, function (j) { recovering = true; enrol(j); });
+  onSubmit('acTwoOffForm', 'acTwoOffCode', 'off', 'code', totp, SIX, function () {
+    prove('');
+    twoStep = false;
+    closeTwo();
+    say(t('twoOff'), 'ok');
+  });
+  $('acTwoRow').addEventListener('click', function () {
+    $('acProfile').close();
+    recovering = false;
+    step(twoStep ? 'off' : 'start');
+  });
+  $('acTwoLost').addEventListener('click', function () { step('recover'); });
+  $('acTwoBack').addEventListener('click', function () { step('code'); });
+  $('acTwoOut').addEventListener('click', function () { if (uncopied) askOut(); else leave(); });
+  $('acTwoKeyCopy').addEventListener('click', function () { copyText($('acTwoKey').textContent.replace(/ /g, ''), 'acTwoKeyNote'); });
+  $('acTwoRecCopy').addEventListener('click', function () { copyText($('acTwoRec').textContent, 'acTwoRecNote'); });
+  $('acTwoSaved').addEventListener('click', function () {
+    unsaved = false;
+    wipe();
+    if (!recovering) { closeTwo(); return say(t('twoOn'), 'ok'); }
+    settle();
+    if ((load() || {}).pw) step('advice'); else $('acTwo').close();
+  });
+  $('acTwoPass').addEventListener('click', function () { $('acTwo').close(); $('acMPass').click(); });
+  $('acTwo').querySelectorAll('.acTwoNo').forEach(function (b) { b.addEventListener('click', function () { if (!gate) return closeTwo(); recovering = false; wipe(); step('code'); }); });
+  $('acTwo').addEventListener('cancel', function (e) { if (working || gate || unsaved) e.preventDefault(); });
+  $('acTwo').addEventListener('close', function () {
+    if (this.open) return;
+    if (unsaved) return this.showModal();
+    wipe();
+    settle('code_needed');
+    if (document.activeElement === document.body || this.contains(document.activeElement)) $('acMe').querySelector('summary').focus();
+  });
+
   function hideKey() { uncopied = false; $('acKey').textContent = ''; $('acCurl').textContent = ''; show($('acKeyBox'), false); }
   function signedOut(msg) {
     clear();
+    unsaved = false;
+    twoStep = null;
+    wipe();
+    settle('signed_out');
     hideKey();
     ['acInForm', 'acUpForm', 'acResetForm', 'acLinkForm', 'acIpForm'].forEach(function (f) { $(f).reset(); });
     ['acInErr', 'acUpErr', 'acResetErr', 'acLinkErr', 'acIpErr'].forEach(function (x) { err(x, ''); });
@@ -264,10 +452,10 @@
   }
   function wanted() { try { var p = sessionStorage.getItem(PLAN_KEY); return p === 'starter' || p === 'pro' ? p : ''; } catch (e) { return ''; } }
   function forget() { try { sessionStorage.removeItem(PLAN_KEY); } catch (e) { } }
-  function leave() { gone = true; uncopied = false; forget(); clear(); window.location.replace(window.location.pathname); }
+  function leave() { gone = true; uncopied = false; unsaved = false; forget(); clear(); window.location.replace(window.location.pathname); }
   function failed(e) {
     if (e && e.message === 'signed_out') return signedOut('sessionEnded');
-    say(t(e && e.message === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? 'tooMany' : 'fail'), 'err');
+    say(t(e && e.message === 'TOO_MANY_ATTEMPTS_TRY_LATER' ? 'tooMany' : e && e.message === 'code_needed' ? 'needCode' : 'fail'), 'err');
   }
 
   function canBuy(a) { return !a.blocked && !a.paidOrder && !(a.plan && a.plan.tier !== 'trial' && a.plan.status !== 'canceled'); }
@@ -295,7 +483,7 @@
       return x.s;
     }).catch(function (e) {
       if (e.message === 'signed_out') { signedOut('sessionEnded'); return 401; }
-      say(t('fail'), 'err');
+      say(t(e.message === 'code_needed' ? 'needCode' : 'fail'), 'err');
       state('acErr');
       return 0;
     });
@@ -310,6 +498,7 @@
   }
 
   function renderFree(a) {
+    if ('twoStep' in a) twoStep = a.twoStep;
     state('acFree');
     if (a.blocked) {
       ['acPaid', 'acFree', 'acLink', 'acTrial', 'acFreeLead'].forEach(function (x) { show($(x), false); });
@@ -380,6 +569,7 @@
     $('acPlans').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function renderDash(a) {
+    if ('twoStep' in a) twoStep = a.twoStep;
     state('acDash');
     var p = a.plan || {};
     var trial = p.tier === 'trial';
@@ -618,6 +808,9 @@
     $('acProfMail').textContent = s.email;
     $('acProfWay').textContent = s.pw ? t('wayPass') : 'Google';
     rests();
+    show($('acTwoRow'), twoStep === true || twoStep === false);
+    $('acTwoState').textContent = t(twoStep ? 'on' : 'off');
+    $('acTwoState').className = 'acPill' + (twoStep ? ' up' : '');
     $('acProfile').showModal();
   });
   $('acProfClose').addEventListener('click', function () { $('acProfile').close(); });
@@ -674,7 +867,7 @@
     }, function (e) {
       deleting(false);
       if (e.message === 'signed_out') return signedOut('sessionEnded');
-      err('acDelErr', t('fail'));
+      err('acDelErr', t(e.message === 'code_needed' ? 'needCode' : 'fail'));
     });
   });
   $('acRetry').addEventListener('click', function () { loadAccount(); });
@@ -917,7 +1110,7 @@
   });
   window.addEventListener('hashchange', function () { if (/[#&]code=/.test(window.location.hash)) window.location.reload(); });
 
-  window.addEventListener('beforeunload', function (e) { if (uncopied) e.preventDefault(); });
+  window.addEventListener('beforeunload', function (e) { if (uncopied || unsaved) e.preventDefault(); });
 
   if (!firebaseKey) {
     clear();

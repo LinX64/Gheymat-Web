@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.19 — 2026-12-26
+
+- The dashboard offers optional two-step sign-in in My profile: an emailed code to set it up, an authenticator app with a QR code, and a recovery code. It covers the dashboard, not the apps.
+- The privacy page says what two-step sign-in stores and when it is deleted, in all four languages.
+- The Telegram link opens the channel, and the Persian home title says Gheymat AI.
+
 ## 2.2.18 — 2026-12-26
 
 - The privacy page says what the private admin page can see and change, how long changes are recorded and what stays after deletion, in all four languages.

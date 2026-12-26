@@ -75,7 +75,7 @@ META = {
             "ogd": "Dollar, gold and coin prices in Tehran. Always fresh, always with the time.",
         },
         "fa": {
-            "title": "قیمت دلار، طلا و سکه امروز | اپ قیمت",
+            "title": "قیمت دلار، طلا و سکه امروز | Gheymat AI",
             "desc": "اپ قیمت: نرخ ارز و دلار آزاد تهران، طلا و سکه به تومان یا ریال، با ساعت هر نرخ. رایگان برای آیفون و اندروید، آفلاین هم کار می‌کند.",
             "ogt": "قیمت",
             "ogd": "قیمت دلار، طلا و سکه در تهران. همیشه به‌روز، هر قیمت با ساعتش.",
@@ -808,7 +808,7 @@ def ld_json(lang, page, faq):
         graph = [
             {"@type": "Organization", "@id": SITE + "/#org", "name": "Gheymat AI", "alternateName": ["Gheymat", "قیمت", "Gheimat", "Gheymat app"],
              "url": SITE + "/", "logo": SITE + img_url("img/icon.png"),
-             "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_fresh", "https://x.com/GheymatAI"]},
+             "sameAs": [APPSTORE, PLAY, "https://www.instagram.com/gheymat.app/", "https://t.me/gheymat_app_ai", "https://x.com/GheymatAI"]},
             {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Gheymat AI", "inLanguage": LANGS,
              "publisher": org},
             app_node(lang, "iOS 17, iPadOS, macOS, watchOS", APPSTORE, APP_SHOTS_IOS),
@@ -888,7 +888,7 @@ def head_html(lang, page, faq):
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
     a('<link rel="stylesheet" href="/styles.css?v=164">')
-    a('<link rel="stylesheet" href="/%s.css?v=22">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
+    a('<link rel="stylesheet" href="/%s.css?v=23">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
     if page == "account" or page.startswith("api"):
         a('<meta name="gheymat-firebase-web-key" content="%s">' % e(FIREBASE_WEB_KEY, quote=True))
     if page == "account":
@@ -1008,7 +1008,7 @@ def build(out):
                 f.write(render(lang, page, widgets))
         account = os.path.join(out, out_file(lang, "account"))
         shutil.copy(account, os.path.join(os.path.dirname(account), "login.html"))
-    for name in ("site.js", "home.js", "pages.js", "api.js", "account.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("site.js", "home.js", "pages.js", "api.js", "account.js", "qr.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
     with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
         css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
@@ -1269,7 +1269,7 @@ def check(out):
                     errs.append("sitemap.xml: missing " + page_url(lang, page))
     else:
         errs.append("sitemap.xml missing")
-    for name in ("styles.css", "home.css", "pages.css", "api.css", "site.js", "home.js", "pages.js", "api.js", "account.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("styles.css", "home.css", "pages.css", "api.css", "site.js", "home.js", "pages.js", "api.js", "account.js", "qr.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
     versions = {}

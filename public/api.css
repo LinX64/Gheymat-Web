@@ -392,6 +392,11 @@ body.in main .api.acct dialog.mdlg :is(h2, #_) ~ p.cerr { margin: 12px 0 0; colo
 .api.acct .acProfActs { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hair); }
 html[dir="rtl"] .api.acct #acProfMail { text-align: end; }
 .api.acct .acProfActs .acItem { padding-inline: 8px; }
+.api.acct #acTwoRow { white-space: normal; padding-block: 8px; }
+.api.acct #acTwoRow small { display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--sec); }
+.api.acct dialog.mdlg .apiform .cerr { margin: 8px 0 0; font-size: 15px; line-height: 20px; }
+.api.acct dialog.mdlg .acCode { display: block; margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: var(--inner); font-size: 17px; line-height: 24px; text-align: center; user-select: all; }
+.api.acct dialog.mdlg .acQr svg { display: block; width: 200px; height: 200px; margin: 16px auto 0; border-radius: 8px; }
 .api.acct .acPriv { margin-top: 12px; text-align: center; }
 .api.acct .acPriv a { color: inherit; }
 .api.acct .acLate { margin: 4px 0 12px; padding: 16px; border-radius: 16px; background: var(--inner); }

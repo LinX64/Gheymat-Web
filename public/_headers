@@ -93,6 +93,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /account.js
   Cache-Control: public, max-age=31536000, immutable
+/qr.js
+  Cache-Control: public, max-age=31536000, immutable
 /theme.js
   Cache-Control: public, max-age=31536000, immutable
 /manifest.webmanifest
