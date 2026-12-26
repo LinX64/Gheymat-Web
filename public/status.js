@@ -6,13 +6,13 @@
   var STALE = 15 * 60000, DAY = 86400000;
   var T = {
     operational: ['All systems operational', 'همهٔ سرویس‌ها کار می‌کنند', 'Alle Systeme funktionieren', 'Tüm sistemler çalışıyor'],
-    degraded: ['Some services have problems', 'بعضی سرویس‌ها مشکل دارند', 'Einige Dienste sind gestört', 'Bazı hizmetlerde sorun var'],
-    outage: ['All services are down', 'همهٔ سرویس‌ها قطع‌اند', 'Alle Dienste sind ausgefallen', 'Tüm hizmetler kapalı'],
+    degraded: ['Partial outage', 'اختلال در بخشی از سرویس‌ها', 'Teilweise gestört', 'Kısmi kesinti'],
+    outage: ['Major outage', 'همهٔ سرویس‌ها قطع‌اند', 'Alle Dienste sind ausgefallen', 'Tüm hizmetler kapalı'],
     unknown: ['Status is unavailable right now', 'وضعیت سرویس‌ها الان در دسترس نیست', 'Der Status ist gerade nicht verfügbar', 'Durum şu anda alınamıyor'],
     rowOperational: ['Operational', 'فعال', 'In Betrieb', 'Çalışıyor'],
-    rowDegraded: ['Partly down', 'اختلال در بخشی', 'Teilweise gestört', 'Kısmen kapalı'],
-    rowOutage: ['Down', 'قطع', 'Ausgefallen', 'Kapalı'],
-    rowPaused: ['Market closed', 'بازار بسته', 'Markt geschlossen', 'Piyasa kapalı'],
+    rowDegraded: ['Partial outage', 'اختلال در بخشی', 'Teilweise gestört', 'Kısmen kapalı'],
+    rowOutage: ['Outage', 'قطع', 'Ausgefallen', 'Kapalı'],
+    rowPaused: ['Paused', 'متوقف', 'Pausiert', 'Duraklatıldı'],
     rowUnknown: ['Unknown', 'نامشخص', 'Unbekannt', 'Bilinmiyor'],
     checked: ['Last checked {t}', 'آخرین بررسی: {t}', 'Zuletzt geprüft: {t}', 'Son kontrol: {t}'],
     bars: ['Last 90 days: {ok} without failed checks, {bad} with failed checks, {none} without data', '۹۰ روز گذشته: {ok} روز بدون خطا، {bad} روز با خطا، {none} روز بدون داده', 'Letzte 90 Tage: {ok} ohne Fehler, {bad} mit Fehlern, {none} ohne Daten', 'Son 90 gün: {ok} gün hatasız, {bad} gün hatalı, {none} gün verisiz'],
