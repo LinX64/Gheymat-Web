@@ -65,7 +65,7 @@
   }
 
   function valid(j) {
-    return Boolean(j) && ['operational', 'degraded', 'outage'].indexOf(j.state) >= 0 && Array.isArray(j.services) && j.services.length > 0 && Array.isArray(j.incidents) && Date.parse(j.checkedAt) > 0 &&
+    return Boolean(j) && ['operational', 'degraded', 'outage', 'unknown'].indexOf(j.state) >= 0 && Array.isArray(j.services) && j.services.length > 0 && Array.isArray(j.incidents) && Date.parse(j.checkedAt) > 0 &&
       j.services.every(function (s) { return ICON[s.state] && s.name && Array.isArray(s.days) && Array.isArray(s.endpoints) && s.endpoints.every(function (e) { return ICON[e.state] && e.name; }); });
   }
   function fresh(j) {
