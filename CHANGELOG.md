@@ -2,6 +2,10 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.21 — 2026-12-26
+
+- The "Developed & designed with ❤️ in Poland" line sits in the middle of the footer; on phones the whole bottom row is centred.
+
 ## 2.2.20 — 2026-12-26
 
 - The footer on every page has a language menu with a flag and a name, like the dashboard.
