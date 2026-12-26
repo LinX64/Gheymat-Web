@@ -48,5 +48,6 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - [Blog](https://gheymatapp.com/blog)
 - [How to read the AI brief and the next-week estimate](https://gheymatapp.com/how-to-read-the-ai-brief)
 - [Support](https://gheymatapp.com/support)
+- [Service status](https://gheymatapp.com/status)
 - [Download (App Store, Google Play)](https://gheymatapp.com/download)
 - [Delete your account](https://gheymatapp.com/delete-account)

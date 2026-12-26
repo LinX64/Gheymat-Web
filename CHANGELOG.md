@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.22 — 2026-12-27
+
+- New page: /status shows whether each service answers, checked every 5 minutes, with uptime and incidents for up to 90 days, in all four languages. It says what is not tested: sign-in, emails, payments and AI answers.
+- The footer of every page and the API pages link to it.
+
 ## 2.2.21 — 2026-12-26
 
 - The "Developed & designed with ❤️ in Poland" line sits in the middle of the footer; on phones the whole bottom row is centred.

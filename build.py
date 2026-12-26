@@ -163,6 +163,10 @@ META = {
         "en": {"title": "Gheymat AI support: write to us", "desc": "Contact Gheymat AI support: send a question, feedback or a bug report about the app, widgets, the Apple Watch app or Gheymat Pro, and get a reply by email."},
         "fa": {"title": "قیمت: پشتیبانی و تماس", "desc": "تماس با پشتیبانی اپ «قیمت»: سؤال، پیشنهاد یا گزارش مشکل دربارهٔ اپ، ویجت، اپل واچ یا قیمت پرو را بفرست و جوابش را با ایمیل بگیر."},
     },
+    "status": {
+        "en": {"title": "Gheymat AI status: are the services working?", "desc": "Live status of Gheymat AI: app prices, data API, accounts, checkout and website, with 90 days of uptime and past incidents."},
+        "fa": {"title": "وضعیت سرویس‌های قیمت", "desc": "وضعیت زندهٔ سرویس‌های «قیمت»: قیمت‌های اپ، API داده، حساب، پرداخت و سایت، با درصد دسترس‌پذیری ۹۰ روز و رخدادهای گذشته."},
+    },
     "delete-account": {
         "en": {"title": "Delete your Gheymat AI account", "desc": "How to delete your Gheymat AI account and its data: in the app under Profile, or by a request on the web. What is deleted, what is kept and how long it takes."},
         "fa": {"title": "قیمت: حذف حساب کاربری", "desc": "راه حذف حساب «قیمت» و داده‌هایش: از داخل اپ در بخش پروفایل یا با درخواست در وب. چه چیزی پاک می‌شود، چه چیزی می‌ماند و چقدر طول می‌کشد."},
@@ -225,6 +229,7 @@ TRANSLATED_META = {
         "api-success": {"title": "Ihr Gheymat-API-Schlüssel", "desc": "Ihre Zahlung ist bestätigt. Kopieren Sie jetzt Ihren Schlüssel für die Gheymat-Daten-API: Er wird nur einmal angezeigt."},
         "terms": {"title": "Gheymat KI Nutzungsbedingungen", "desc": "Nutzungsbedingungen für Gheymat KI und Gheymat Pro: Nutzung der App und ihrer Preise, Abos, Haftungsbeschränkung und Kontakt bei Fragen zu diesen Bedingungen."},
         "support": {"title": "Gheymat KI Support: Hilfe, FAQ und Kontakt", "desc": "Hilfe zu Gheymat KI: Antworten auf häufige Fragen zu Preisen, Widgets, der Apple-Watch-App und Gheymat Pro sowie Kontakt zum Support."},
+        "status": {"title": "Gheymat KI Status: Laufen die Dienste?", "desc": "Live-Status von Gheymat KI: App-Preise, Daten-API, Konten, Bezahlung und Website, mit Verfügbarkeit über 90 Tage und vergangenen Vorfällen."},
         "delete-account": {"title": "Gheymat KI-Konto löschen", "desc": "So löschen Sie Ihr Gheymat KI-Konto und seine Daten: in der App unter Profile oder per Anfrage im Web. Was gelöscht wird, was bleibt und wie lange es dauert."},
         "faq": {"title": "Gheymat KI FAQ: Fragen und Antworten", "desc": "Antworten auf häufige Fragen zu Gheymat KI: woher die Preise kommen, Gheymat Pro und Abos, Konto löschen, Widgets und die Apple-Watch-App."},
         "toman-vs-rial": {"title": "Toman und Rial: Was ist der Unterschied? | Gheymat KI", "desc": "Toman und Rial erklärt: 1 Toman sind 10 Rial. So rechnest du in Sekunden um und wechselst in der kostenlosen Gheymat KI-App zwischen Toman und Rial."},
@@ -253,6 +258,7 @@ TRANSLATED_META = {
         "api-success": {"title": "Gheymat API anahtarınız", "desc": "Ödemeniz onaylandı. Gheymat veri API anahtarınızı şimdi kopyalayın: yalnızca bir kez gösterilir."},
         "terms": {"title": "Gheymat AI Kullanım Koşulları", "desc": "Gheymat AI ve Gheymat Pro kullanım koşulları: uygulama ve fiyatların kullanımı, abonelikler, sorumluluk sınırları ve bu koşullara dair iletişim."},
         "support": {"title": "Gheymat AI destek: yardım, SSS ve iletişim", "desc": "Gheymat AI yardımı: fiyatlar, widget'lar, Apple Watch uygulaması ve Gheymat Pro hakkında sık sorulan soruların yanıtları ve destek iletişimi."},
+        "status": {"title": "Gheymat AI durumu: hizmetler çalışıyor mu?", "desc": "Gheymat AI canlı durumu: uygulama fiyatları, veri API'si, hesaplar, ödeme ve web sitesi; 90 günlük erişilebilirlik ve geçmiş olaylar."},
         "delete-account": {"title": "Gheymat AI hesabınızı silin", "desc": "Gheymat AI hesabınızı ve verilerini silme: uygulamada Profile bölümünden ya da web üzerinden talep ederek. Nelerin silindiği, nelerin kaldığı ve süre."},
         "faq": {"title": "Gheymat AI SSS: sorular ve yanıtlar", "desc": "Gheymat AI hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
         "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat AI", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat AI uygulamasında toman ile rial arasında geçin."},
@@ -270,7 +276,7 @@ for _code, _pages in TRANSLATED_META.items():
     for _p, _m in _pages.items():
         META[_p][_code] = _m
 
-for _p in ("account", "api", "api-docs", "api-reference", "api-success", "features", "pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
+for _p in ("account", "api", "api-docs", "api-reference", "api-success", "features", "pro", "watch", "download", "widgets", "about", "privacy", "terms", "support", "status", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"):
     for _l in LANGS:
         META[_p][_l]["ogt"] = META[_p][_l]["title"]
         META[_p][_l]["ogd"] = META[_p][_l]["desc"]
@@ -562,7 +568,7 @@ def have_widgets():
     return all(os.path.exists(os.path.join(PUBLIC, p)) for p in WIDGET_IMAGES)
 
 
-PAGES = ["index", "pro", "api", "api-docs", "api-reference", "api-success", "account", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"] + (list(rates.PAGES) if rates.DATA else [])
+PAGES = ["index", "pro", "api", "api-docs", "api-reference", "api-success", "account", "watch", "features"] + (["widgets"] if have_widgets() else []) + ["about", "privacy", "terms", "support", "status", "download", "delete-account", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "compare", "mesghal-alternative", "blog", "how-to-read-the-ai-brief"] + (list(rates.PAGES) if rates.DATA else [])
 if rates.DATA:
     for _slug, _page in rates.PAGES.items():
         META[_slug] = {l: {"title": t, "desc": d, "ogt": t.split(" | ")[0], "ogd": d} for l, t, d in zip(LANGS, _page["title"], _page["desc"])}
@@ -892,7 +898,7 @@ def head_html(lang, page, faq):
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
     a('<link rel="stylesheet" href="/styles.css?v=166">')
-    a('<link rel="stylesheet" href="/%s.css?v=24">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
+    a('<link rel="stylesheet" href="/%s.css?v=25">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
     if page == "account" or page.startswith("api"):
         a('<meta name="gheymat-firebase-web-key" content="%s">' % e(FIREBASE_WEB_KEY, quote=True))
     if page == "account":
@@ -1012,7 +1018,7 @@ def build(out):
                 f.write(render(lang, page, widgets))
         account = os.path.join(out, out_file(lang, "account"))
         shutil.copy(account, os.path.join(os.path.dirname(account), "login.html"))
-    for name in ("site.js", "home.js", "pages.js", "api.js", "account.js", "qr.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("site.js", "home.js", "pages.js", "status.js", "api.js", "account.js", "qr.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
     with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
         css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
@@ -1273,7 +1279,7 @@ def check(out):
                     errs.append("sitemap.xml: missing " + page_url(lang, page))
     else:
         errs.append("sitemap.xml missing")
-    for name in ("styles.css", "home.css", "pages.css", "api.css", "site.js", "home.js", "pages.js", "api.js", "account.js", "qr.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("styles.css", "home.css", "pages.css", "api.css", "site.js", "home.js", "pages.js", "status.js", "api.js", "account.js", "qr.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "404.html", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         if not os.path.isfile(os.path.join(out, name)):
             errs.append(name + " missing from output")
     versions = {}
