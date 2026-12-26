@@ -50,6 +50,7 @@ UI = {
         "Ersetzen Sie YOUR_API_KEY durch Ihren Schlüssel und senden Sie die Anfrage von Ihrem Server. Für eine Anfrage aus dem Browser nutzen Sie die interaktive API-Doku.",
         "YOUR_API_KEY yerine anahtarınızı yazın ve isteği sunucunuzdan çalıştırın. Tarayıcıdan istek göndermek için etkileşimli API belgelerini kullanın.",
     ),
+    "svcstatus": ("Service status", "وضعیت سرویس‌ها", "Dienststatus", "Hizmet durumu"),
     "endpoints": ("Endpoints", "نقاط دسترسی", "Endpunkte", "Uç noktalar"),
     "params": ("Parameters", "پارامترها", "Parameter", "Parametreler"),
     "response": ("Response fields", "فیلدهای پاسخ", "Antwortfelder", "Yanıt alanları"),
@@ -350,7 +351,7 @@ def main_html(spec):
     out = ['<main id="main">\n  <section class="api pg docs">\n    <div class="wrap">']
     out.append('<div class="api-hero"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span data-l="en">OpenAPI 3.1</span><span data-l="fa">OpenAPI 3.1</span><span data-l="de">OpenAPI 3.1</span><span data-l="tr">OpenAPI 3.1</span></span>')
     out.append('<h1>%s</h1><p class="lead">%s <code dir="ltr">%s</code></p>' % (ui("title"), ui("lead"), "https://data.gheymatapp.com/v1/openapi.json"))
-    out.append('<div class="cta"><a class="btn" href="/api#get-key"><span>%s</span></a><a class="btn ghost" href="/api"><span>%s</span></a></div></div>' % (ui("getkey"), ui("overview")))
+    out.append('<div class="cta"><a class="btn" href="/api#get-key"><span>%s</span></a><a class="btn ghost" href="/api"><span>%s</span></a><a class="btn ghost" href="/status"><span>%s</span></a></div></div>' % (ui("getkey"), ui("overview"), ui("svcstatus")))
     out.append('<div class="docs-layout"><nav class="dnav" aria-labelledby="dnavh"><p class="dnavh" id="dnavh">%s</p><ul>%s</ul></nav><div class="dmain">' % (ui("contents"), "".join(nav)))
     out.append('<section id="authentication"><h2>%s</h2><p>%s</p><p>%s <code dir="ltr">https://data.gheymatapp.com</code></p>' % (ui("auth"), ui("authp"), ui("base")))
     out.append(pre('curl -H "Authorization: Bearer %s" \\\n  "https://data.gheymatapp.com/v1/rates/usd"' % PLACEHOLDER))
@@ -403,7 +404,7 @@ def swagger_main():
     out = ['<main id="main">\n  <section class="api pg docs">\n    <div class="wrap">']
     out.append('<div class="api-hero"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span data-l="en">OpenAPI 3.1</span><span data-l="fa">OpenAPI 3.1</span><span data-l="de">OpenAPI 3.1</span><span data-l="tr">OpenAPI 3.1</span></span>')
     out.append('<h1>%s</h1><p class="lead">%s <code dir="ltr">%s</code></p>' % (ui("swtitle"), ui("swlead"), "https://gheymatapp.com/openapi.json"))
-    out.append('<div class="cta"><a class="btn" href="/api#get-key"><span>%s</span></a><a class="btn ghost" href="/api/reference"><span>%s</span></a></div></div>' % (ui("getkey"), ui("swstatic")))
+    out.append('<div class="cta"><a class="btn" href="/api#get-key"><span>%s</span></a><a class="btn ghost" href="/api/reference"><span>%s</span></a><a class="btn ghost" href="/status"><span>%s</span></a></div></div>' % (ui("getkey"), ui("swstatic"), ui("svcstatus")))
     out.append('<div id="swagger-ui" class="swg" dir="ltr"></div>')
     out.append('<noscript><p class="fine">%s <a href="/api/reference">%s</a></p></noscript>' % (ui("swnojs"), ui("swstatic")))
     out.append("</div>\n  </section>\n</main>")
