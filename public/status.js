@@ -52,7 +52,6 @@
     svg.setAttribute('aria-hidden', 'true');
     svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'));
     el.append(svg);
-    if (state === 'operational') el.append(make('span', 'sr', rowText(state)));
     mark(el, state);
     return el;
   }
@@ -79,9 +78,9 @@
 
   function newRow() {
     var el = make('li', 'st-row'), head = make('div', 'st-head');
-    var row = { el: el, name: make('h3'), state: make('span'), bars: make('div', 'st-bars'), uptime: make('span', 'st-up') };
+    var row = { el: el, name: make('h3'), state: make('span'), bars: make('div', 'st-bars'), word: make('span', 'sr'), uptime: make('span', 'st-up') };
     row.bars.setAttribute('role', 'img');
-    head.append(row.state, row.name, row.uptime);
+    head.append(row.state, row.name, row.word, row.uptime);
     el.append(head, row.bars);
     return row;
   }
@@ -101,6 +100,7 @@
     row.state.replaceWith(state);
     row.state = state;
     put(row.name, name(service));
+    put(row.word, now === 'operational' ? rowText(now) : '');
     put(row.uptime, now !== 'operational' ? rowText(now) : typeof service.uptime === 'number' ? percent.format(service.uptime / 100) : '');
     row.bars.setAttribute('aria-label', t('bars', { ok: number.format(count('ok')), bad: number.format(failed.length), none: number.format(count('none')) }));
     row.bars.replaceChildren.apply(row.bars, seen.map(function (d) {
@@ -118,14 +118,16 @@
   }
 
   function perService(incidents) {
-    var out = [], newestFirst = function (a, b) { return Date.parse(b.startedAt) - Date.parse(a.startedAt); };
-    incidents.slice().sort(newestFirst).forEach(function (x) {
-      var same = out.find(function (o) { return o.service === x.service && (!x.endedAt || Date.parse(x.endedAt) >= Date.parse(o.startedAt)); });
-      if (!same) return out.push({ service: x.service, startedAt: x.startedAt, endedAt: x.endedAt });
-      same.startedAt = x.startedAt;
-      same.endedAt = !same.endedAt || !x.endedAt ? null : Date.parse(x.endedAt) > Date.parse(same.endedAt) ? x.endedAt : same.endedAt;
+    var end = function (x) { return x.endedAt ? Date.parse(x.endedAt) : Infinity; }, latest = {}, out = [];
+    incidents.slice().sort(function (a, b) { return Date.parse(a.startedAt) - Date.parse(b.startedAt); }).forEach(function (x) {
+      var open = latest[x.service];
+      if (open && Date.parse(x.startedAt) <= end(open)) {
+        if (end(x) > end(open)) open.endedAt = x.endedAt;
+        return;
+      }
+      out.unshift(latest[x.service] = { service: x.service, startedAt: x.startedAt, endedAt: x.endedAt });
     });
-    return out.sort(newestFirst);
+    return out;
   }
 
   function drawIncidents(j) {
