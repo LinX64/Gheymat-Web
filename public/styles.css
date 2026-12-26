@@ -170,11 +170,10 @@ html { --nav-h: 64px; }
 .dd .panel { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 50; width: 320px; max-width: calc(100vw - 24px); padding: 16px; border-radius: 24px; background: var(--card); box-shadow: 0 0 0 1px var(--hair); }
 
 .langs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
-.langs svg { flex: none; width: 18px; height: 18px; margin-inline-end: 4px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .langs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: var(--r-pill); color: var(--sec); font-size: 15px; font-weight: 500; text-decoration: none; }
 .langs a:hover, .langs a[aria-current="true"] { color: var(--ink); }
 .langs a[aria-current="true"] { background: color-mix(in srgb, var(--ink) 9%, transparent); }
-@media (max-width: 480px) { .langs { gap: 0; margin-inline-start: -8px; } .langs svg { display: none; } .langs a { padding: 0 8px; } }
+@media (max-width: 480px) { .langs { gap: 0; margin-inline-start: -8px; } .langs a { padding: 0 8px; } }
 .langs a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 @media (prefers-reduced-motion: no-preference) { .dd[open] .panel, .dd[open] .scrim { animation: dd-in var(--t-std) var(--e-std); } }
 @keyframes dd-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -672,3 +671,10 @@ html:not(.js) .thm { display: none; }
 @media (max-width: 480px) { .toDash.toLogin { display: none; } .tools:has(.toDash:not(.toLogin)) #themeBtn { display: none; } }
 @media (max-width: 360px) { .nav:has(.toDash:not(.toLogin)) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 480px) { .nav .tools { gap: 6px; } }
+.dd.acLang > summary { gap: 8px; margin-inline: -6px; padding-inline: 6px; border-radius: 8px; background: none; color: var(--ink); font-size: 15px; }
+.dd.acLang > summary:hover { opacity: .7; }
+.acLang .flag.flag { display: block; width: 24px; height: 16px; margin: 0; fill: none; stroke: none; stroke-linecap: butt; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
+.acLang .panel.langs { position: absolute; inset-block: auto calc(100% + 8px); inset-inline: auto 0; display: grid; gap: 2px; width: 224px; min-width: 0; margin: 0; padding: 8px; border-radius: 24px; }
+.acLang:not([open]) .panel.langs { display: none; }
+.fbottom .acLang { margin-inline-start: auto; }
+.fbottom .acLang .panel.langs { background: var(--dialogSurface); }

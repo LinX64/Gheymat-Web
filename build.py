@@ -499,8 +499,12 @@ def out_file(lang, page):
     return ("" if lang == "en" else lang + "/") + ROUTES.get(page, page) + ".html"
 
 
+with open(os.path.join(ROOT, "partials", "langs.html"), encoding="utf-8") as _f:
+    LANG_MENU = _f.read().strip()
+
+
 def read(path):
-    return zoom.fill(cards.fill(source(path)))
+    return zoom.fill(cards.fill(source(path))).replace("<!--langs-->", LANG_MENU)
 
 
 def source(path):
@@ -887,8 +891,8 @@ def head_html(lang, page, faq):
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     if lang == "fa":
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=164">')
-    a('<link rel="stylesheet" href="/%s.css?v=23">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
+    a('<link rel="stylesheet" href="/styles.css?v=165">')
+    a('<link rel="stylesheet" href="/%s.css?v=24">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
     if page == "account" or page.startswith("api"):
         a('<meta name="gheymat-firebase-web-key" content="%s">' % e(FIREBASE_WEB_KEY, quote=True))
     if page == "account":
