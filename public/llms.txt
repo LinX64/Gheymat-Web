@@ -41,6 +41,7 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - [Toman vs rial](https://gheymatapp.com/toman-vs-rial)
 - [Dollar rate in Tehran, free market vs official](https://gheymatapp.com/dollar-rate-tehran)
 - [100 dollars to toman](https://gheymatapp.com/100-dollars-to-toman)
+- [Euro price](https://gheymatapp.com/euro-price)
 - [Dirham price](https://gheymatapp.com/dirham-price)
 - [18k gold price per gram](https://gheymatapp.com/gold-18k-price)
 - [Emami coin price](https://gheymatapp.com/emami-coin-price)
