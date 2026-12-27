@@ -699,8 +699,8 @@
     ringFrame = ringOn && !calm.matches ? requestAnimationFrame(spin) : 0;
   }
 
-  var market = 'usd', lineCode = 'usd', lineDays = 1, alertCode = 'usd', alertAt = null, question = 0, convertCode = 'usd', watchPeriod = '1M', macCode = 'usd', macPeriod = '1M';
-  var amountBox = $('#hAmount');
+  var market = 'usd', lineCode = 'usd', lineDays = 1, alertCode = 'usd', alertAt = null, question = 0, convertCode = 'usd', flipped = false, watchPeriod = '1M', macCode = 'usd', macPeriod = '1M';
+  var amountBox = $('#hAmount'), tomanLabel = $('#hTo').textContent;
   function pick(id, key, value) { $$('#' + id + ' button').forEach(function (b) { pressed(b, b.dataset[key] === String(value)); }); }
   function answers() {
     return [[t('q1'), moved('gram', 1) + ' ' + say('a1', { price: amount('gram') })], [t('q2'), say('a2', { price: num(100 * price('eur')) })], [t('q3'), moved('usd', 30) + ' ' + say('a3', { price: amount('usd') })]];
@@ -719,7 +719,12 @@
     $('#hAlertFar').innerHTML = say(alertAt < p ? 'under' : 'over', { pct: '<bdi>' + pct((alertAt - p) / p * 100) + '</bdi>' });
     pick('hAlertPick', 'alert', alertCode);
   }
-  function convertCard() { $('#hOut').textContent = num(digits(amountBox.value) * price(convertCode)); }
+  function convertCard() {
+    var v = digits(amountBox.value), p = price(convertCode);
+    $('#hOut').textContent = flipped ? num(v / p, 2) : num(v * p);
+    $('#hFrom').textContent = flipped ? tomanLabel : name(convertCode);
+    $('#hTo').textContent = flipped ? name(convertCode) : tomanLabel;
+  }
   function widgetRow(c) { return '<li>' + icon(c) + '<b>' + code(c) + '</b><span>' + live(c) + '</span>' + delta(change(c)) + '</li>'; }
   function put(id, html) { var e = $(id); if (e.lastHtml !== html) { e.lastHtml = html; e.innerHTML = html; } }
   function cards() {
@@ -765,7 +770,8 @@
     alertadd: function () { addAlert(alertCode, alertAt); emit(body); },
     alertflip: function (v) { alerts[v].on = !alerts[v].on; emit(body); },
     ask: function (v) { question = Number(v); },
-    rate: function (v, b) { convertCode = v; amountBox.value = num(Number(b.dataset.amt)); $$('[data-rate]').forEach(function (x) { pressed(x, x === b); }); $('#hFrom').textContent = name(v); },
+    rate: function (v, b) { convertCode = v; flipped = false; amountBox.value = num(Number(b.dataset.amt)); $$('[data-rate]').forEach(function (x) { pressed(x, x === b); }); },
+    flip: function () { amountBox.value = $('#hOut').textContent; flipped = !flipped; },
     theme: function (v, b) { theme = v; $$('[data-theme-art]').forEach(function (x) { pressed(x, x === b); }); drawTheme(); },
     watch: function (v) { watchPeriod = v; },
     mac: function (v) { macPeriod = v; },
@@ -788,7 +794,7 @@
   });
   $('#hAlertAt').addEventListener('input', function (e) { alertAt = Number(e.target.value); drawAlert(); });
   amountBox.addEventListener('input', function () {
-    var v = Math.min(digits(amountBox.value), 1e6);
+    var v = Math.min(digits(amountBox.value), flipped ? 1e10 : 1e6);
     if (!halfTyped(amountBox.value)) amountBox.value = v ? num(v, 2) : '';
     convertCard();
   });
