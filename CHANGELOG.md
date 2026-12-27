@@ -7,8 +7,9 @@ Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follo
 - Both converters, on the home page and on the price pages, have one round swap button in the centre, like the app.
 - The widgets page explains how to add a price widget on iPhone, the Lock Screen and Android, with answers to common questions.
 - The price pages answer common questions, and the footer of every page links to today's prices.
-- Clearer titles and descriptions for the widget, rial to lira and toman pages, in all four languages.
-- Each page carries only the styles it uses, and the small icons are lighter.
+- The euro price page is back, in all four languages.
+- Clearer titles and descriptions for the widgets page in all four languages, and for the rial to lira and toman pages in Turkish.
+- Almost every page carries only the styles it uses, and the small icons are lighter.
 
 ## 2.2.23 — 2026-12-27
 
