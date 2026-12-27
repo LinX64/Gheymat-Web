@@ -25,6 +25,12 @@ NAMES = {
 }
 
 PAGES = {
+    "euro-price": {
+        "code": "eur", "amount": 100, "days": 30,
+        "h1": ("Euro price in toman today", "قیمت یورو امروز", "Eurokurs heute in Toman", "Bugün euro kaç tümen (toman)?"),
+        "title": ("Euro price in Tehran today, in toman | Gheymat AI", "قیمت یورو امروز، بازار آزاد | قیمت", "Eurokurs heute in Teheran (Toman) | Gheymat AI", "Bugün euro kaç tümen? Tahran kuru | Gheymat AI"),
+        "desc": ("Today's free-market euro price in Tehran with the time it is from, 30-day high and low, chart and toman converter.", "قیمت امروز یورو در بازار آزاد تهران همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل به تومان.", "Aktueller Eurokurs auf dem freien Markt in Teheran mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Tahran serbest piyasasında güncel euro kuru, tümen (toman) olarak: saati, 30 günlük aralık, grafik ve çevirici."),
+    },
     "dirham-price": {
         "code": "aed", "amount": 100, "days": 30,
         "h1": ("UAE dirham price in toman today", "قیمت درهم امارات امروز", "Dirhamkurs heute in Toman", "Bugün dirhem kuru (toman)"),
@@ -58,6 +64,12 @@ PAGES = {
 }
 
 FAQ = {
+    "euro-price": (
+        (("How do I convert toman to euro?", "چطور تومان را به یورو تبدیل کنم؟", "Wie rechne ich Toman in Euro um?", "Tümen (toman) euroya nasıl çevrilir?"),
+         ("Divide the toman amount by the price of one euro; the converter above works both ways.", "مبلغ تومان را بر قیمت یک یورو تقسیم کن؛ تبدیل‌گر بالا هر دو طرف را حساب می‌کند.", "Teile den Toman-Betrag durch den Preis eines Euros; der Rechner oben kann beide Richtungen.", "Tümen tutarını 1 euronun fiyatına bölün; yukarıdaki çevirici iki yönde de hesaplar.")),
+        (("Is this the official euro rate?", "این نرخ رسمی یورو است؟", "Ist das der offizielle Eurokurs?", "Bu resmi euro kuru mu?"),
+         ("No, it is Tehran's free-market price, which differs from the official rate.", "نه، قیمت بازار آزاد تهران است و با نرخ رسمی فرق دارد.", "Nein, es ist der Preis auf Teherans freiem Markt; er weicht vom offiziellen Kurs ab.", "Hayır, Tahran serbest piyasa fiyatıdır; resmi kurdan farklıdır.")),
+    ),
     "dirham-price": (
         (("How do I convert toman to dirham?", "چطور تومان را به درهم تبدیل کنم؟", "Wie rechne ich Toman in Dirham um?", "Tümen (toman) dirheme nasıl çevrilir?"),
          ("Divide the toman amount by the price of one dirham; the converter above works both ways.", "مبلغ تومان را بر قیمت یک درهم تقسیم کن؛ تبدیل‌گر بالا هر دو طرف را حساب می‌کند.", "Teile den Toman-Betrag durch den Preis eines Dirhams; der Rechner oben kann beide Richtungen.", "Tümen tutarını 1 dirhemin fiyatına bölün; yukarıdaki çevirici iki yönde de hesaplar.")),
@@ -97,6 +109,7 @@ FAQ = {
 FOOTER = (
     (GUIDE, ("Dollar price", "قیمت دلار", "Dollarkurs", "Dolar kuru")),
     ("100-dollars-to-toman", ("100 dollars to toman", "۱۰۰ دلار به تومان", "100 Dollar in Toman", "100 dolar kaç tümen")),
+    ("euro-price", ("Euro price", "قیمت یورو", "Eurokurs", "Euro kuru")),
     ("dirham-price", ("Dirham price", "قیمت درهم", "Dirhamkurs", "Dirhem kuru")),
     ("gold-18k-price", ("18k gold price", "قیمت طلای ۱۸ عیار", "18-Karat-Goldpreis", "18 ayar altın fiyatı")),
     ("emami-coin-price", ("Emami coin price", "قیمت سکه امامی", "Preis der Emami-Münze", "Emami sikkesi fiyatı")),
