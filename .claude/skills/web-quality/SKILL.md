@@ -16,9 +16,9 @@ Static site, 4 languages (en fa de tr), built by `build.py`, served by Cloudflar
 ## Performance
 - Targets (mobile, 75th percentile): LCP under 2.5s, INP under 200ms, CLS under 0.1. Keep JS and CSS small; today `styles.css` ~65 KB (13 KB gz), `site.js` ~16 KB; `api.css` loads only on the API pages.
 - Images: under 200 KB each (audit warns at 200, fails at 400), webp with a jpg fallback in `<picture>`, numeric `width`/`height` on every `<img>` (CLS), `loading="lazy"` below the fold, `fetchpriority="high"` plus `loading="eager"` on the LCP image only. Never lazy and fetchpriority together (`check()` fails it).
-- `build.py` adds content hashes (`?h=`) to image URLs; never hand-bump images. Bump `styles.css?v=` and `theme.js?v=` in `build.py` `head_html()` plus `pages/404.html`, and `site.js?v=` in the closing `<script>` of each `pages/*.html` (not 404), whenever those files change.
+- `build.py` adds content hashes (`?h=`) to image URLs; never hand-bump images. Bump `styles.css?v=` in `build.py` `head_html()` plus `pages/404.html`, and `site.js?v=` in the closing `<script>` of each `pages/*.html` (not 404), whenever those files change.
 - No third-party scripts, no Google Fonts, no CDN CSS. Fonts are self-hosted woff2 in `public/fonts/` (Lexend, Vazirmatn), `font-display: swap`, the latin subset is preloaded in `head_html()`.
-- `theme.js` is the only blocking script on purpose (sets the theme before paint). Anything else in `<head>` needs `defer`.
+- `theme.js` is inlined in the head (sets the theme before paint), and so is the CSS each page uses (`inline_css()`). Anything else in `<head>` needs `defer`.
 - Paired `on-light`/`on-dark` images both ship in the HTML; mark only the visible hero pair eager, the rest lazy.
 
 ## SEO

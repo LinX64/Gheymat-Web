@@ -12,9 +12,9 @@ CODES = ("usd", "eur", "aed", "gram", "emami")
 GUIDE = "dollar-rate-tehran"
 AMOUNTS = (1, 10, 100, 1000)
 HERO = {"usd": "toman", "eur": "toman", "aed": "toman", "gbp": "toman", "try": "toman", "gram": "toman", "emami": "toman", "btc": "usd", "eth": "toman"}
-GUIDE_H1 = ("Dollar price in Tehran today", "قیمت دلار امروز در تهران", "Dollarkurs heute in Teheran", "Tahran'da bugün dolar kuru")
-GUIDE_TITLE = ("Dollar price in Tehran today, chart | Gheymat AI", "قیمت دلار امروز، بازار آزاد تهران | قیمت", "Dollarkurs heute in Teheran | Gheymat AI", "Tahran'da bugün dolar kuru | Gheymat AI")
-GUIDE_DESC = ("Today's free-market dollar price in toman with its time, 30-day high and low, chart and converter.", "قیمت امروز دلار بازار آزاد تهران به تومان همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل‌گر.", "Dollarkurs heute auf dem freien Markt in Toman mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Bugünkü serbest piyasa dolar kuru (toman): saati, 30 günlük en yüksek ve en düşük, grafik ve çevirici.")
+GUIDE_H1 = ("Dollar price in Tehran today", "قیمت دلار امروز در تهران", "Dollarkurs heute in Teheran", "Tahran'da bugün dolar kaç tümen?")
+GUIDE_TITLE = ("Dollar price in Tehran today, chart | Gheymat AI", "قیمت دلار امروز، بازار آزاد تهران | قیمت", "Dollarkurs heute in Teheran | Gheymat AI", "İran'da dolar kaç tümen? Bugünkü kur | Gheymat AI")
+GUIDE_DESC = ("Today's free-market dollar price in toman with its time, 30-day high and low, chart and converter.", "قیمت امروز دلار بازار آزاد تهران به تومان همراه با ساعت، بالاترین و پایین‌ترین ۳۰ روز، نمودار و تبدیل‌گر.", "Dollarkurs heute auf dem freien Markt in Toman mit Uhrzeit, 30-Tage-Hoch und -Tief, Diagramm und Rechner.", "Bugünkü Tahran serbest piyasa dolar kuru, tümen (toman) olarak: saati, 30 günlük en yüksek ve en düşük, grafik ve çevirici.")
 
 NAMES = {
     "usd": ("US dollar", "دلار آمریکا", "US-Dollar", "ABD doları"),
@@ -45,9 +45,9 @@ PAGES = {
     },
     "100-dollars-to-toman": {
         "code": "usd", "amount": 100, "days": 30,
-        "h1": ("100 dollars in toman today", "۱۰۰ دلار چند تومان است؟", "100 Dollar in Toman heute", "100 dolar kaç toman?"),
-        "title": ("100 dollars to toman today | Gheymat AI", "۱۰۰ دلار چند تومان؟ قیمت امروز | قیمت", "100 Dollar in Toman heute | Gheymat AI", "100 dolar kaç toman? Güncel | Gheymat AI"),
-        "desc": ("How much 100 US dollars is in toman at today's Tehran free-market rate, with the time, a table and a converter.", "۱۰۰ دلار با نرخ امروز بازار آزاد تهران چند تومان می‌شود؟ همراه با ساعت قیمت، جدول و تبدیل‌گر.", "Wie viel 100 US-Dollar zum heutigen Teheraner Freimarktkurs in Toman sind, mit Uhrzeit, Tabelle und Rechner.", "100 ABD doları bugünkü Tahran serbest piyasa kuruyla kaç toman eder: saat, tablo ve çevirici."),
+        "h1": ("100 dollars in toman today", "۱۰۰ دلار چند تومان است؟", "100 Dollar in Toman heute", "100 dolar kaç tümen (toman)?"),
+        "title": ("100 dollars to toman today | Gheymat AI", "۱۰۰ دلار چند تومان؟ قیمت امروز | قیمت", "100 Dollar in Toman heute | Gheymat AI", "100 dolar kaç tümen? Bugünkü kur | Gheymat AI"),
+        "desc": ("How much 100 US dollars is in toman at today's Tehran free-market rate, with the time, a table and a converter.", "۱۰۰ دلار با نرخ امروز بازار آزاد تهران چند تومان می‌شود؟ همراه با ساعت قیمت، جدول و تبدیل‌گر.", "Wie viel 100 US-Dollar zum heutigen Teheraner Freimarktkurs in Toman sind, mit Uhrzeit, Tabelle und Rechner.", "100 ABD doları bugünkü Tahran serbest piyasa kuruyla kaç tümen (toman) eder: saat, tablo ve çevirici."),
     },
     "dollar-to-toman-history": {
         "code": "usd", "amount": 1, "days": 365,
@@ -57,7 +57,55 @@ PAGES = {
     },
 }
 
+FAQ = {
+    "dirham-price": (
+        (("How do I convert toman to dirham?", "چطور تومان را به درهم تبدیل کنم؟", "Wie rechne ich Toman in Dirham um?", "Tümen (toman) dirheme nasıl çevrilir?"),
+         ("Divide the toman amount by the price of one dirham; the converter above works both ways.", "مبلغ تومان را بر قیمت یک درهم تقسیم کن؛ تبدیل‌گر بالا هر دو طرف را حساب می‌کند.", "Teile den Toman-Betrag durch den Preis eines Dirhams; der Rechner oben kann beide Richtungen.", "Tümen tutarını 1 dirhemin fiyatına bölün; yukarıdaki çevirici iki yönde de hesaplar.")),
+        (("How are the dirham and the dollar linked?", "درهم و دلار چه ربطی به هم دارند؟", "Wie hängen Dirham und Dollar zusammen?", "Dirhem ile doların ilişkisi nedir?"),
+         ("The dirham is pegged to the dollar: 1 dollar is 3.6725 dirhams.", "نرخ درهم به دلار ثابت است: هر دلار ۳٫۶۷۲۵ درهم.", "Der Dirham ist fest an den Dollar gebunden: 1 Dollar sind 3,6725 Dirham.", "Dirhem dolara sabitlenmiştir: 1 dolar 3,6725 dirhemdir.")),
+    ),
+    "gold-18k-price": (
+        (("How much gold is in 18k?", "طلای ۱۸ عیار چند درصد طلا دارد؟", "Wie viel Gold steckt in 18 Karat?", "18 ayar altında ne kadar altın var?"),
+         ("75%, which is why it is stamped 750.", "۷۵ درصد؛ برای همین به آن طلای ۷۵۰ هم می‌گویند.", "75 %, daher der Stempel 750.", "%75; bu yüzden 750 damgası taşır.")),
+        (("Why does jewellery cost more than this price?", "چرا طلای ساخته‌شده گران‌تر از این قیمت است؟", "Warum kostet Schmuck mehr als dieser Preis?", "Takı neden bu fiyattan pahalı?"),
+         ("The shop adds the making charge, its profit and tax.", "طلافروش اجرت ساخت، سود و مالیات را هم اضافه می‌کند.", "Das Geschäft rechnet Herstellung, Gewinn und Steuer dazu.", "Kuyumcu işçilik, kâr ve vergi ekler.")),
+        (("How do I get the gram price from the mithqal price?", "قیمت هر گرم را از روی مثقال چطور حساب کنم؟", "Wie komme ich vom Mithqal-Preis zum Grammpreis?", "Miskal fiyatından gram fiyatı nasıl bulunur?"),
+         ("Divide it by 4.3318: a mithqal is 4.6083 grams of 17k gold.", "آن را بر ۴٫۳۳۱۸ تقسیم کن: هر مثقال ۴٫۶۰۸۳ گرم طلای ۱۷ عیار است.", "Teile ihn durch 4,3318: Ein Mithqal sind 4,6083 Gramm 17-Karat-Gold.", "4,3318'e bölün: bir miskal 4,6083 gram 17 ayar altındır.")),
+    ),
+    "emami-coin-price": (
+        (("How much gold is in an Emami coin?", "سکه امامی چند گرم طلا دارد؟", "Wie viel Gold steckt in einer Emami-Münze?", "Emami sikkesinde ne kadar altın var?"),
+         ("It weighs about 8.13 grams, and 90% of that is gold.", "حدود ۸٫۱۳ گرم وزن دارد و ۹۰ درصد آن طلاست.", "Sie wiegt etwa 8,13 Gramm, davon sind 90 % Gold.", "Yaklaşık 8,13 gramdır ve %90'ı altındır.")),
+        (("How is it different from a Bahar Azadi coin?", "فرق سکه امامی با بهار آزادی چیست؟", "Was unterscheidet sie von der Bahar-Azadi-Münze?", "Bahar Azadi sikkesinden farkı ne?"),
+         ("The weight and gold are the same; the design and the market price differ.", "وزن و عیارشان یکی است؛ طرح و قیمت بازارشان فرق دارد.", "Gewicht und Goldgehalt sind gleich; Motiv und Marktpreis unterscheiden sich.", "Ağırlığı ve ayarı aynıdır; deseni ve piyasa fiyatı farklıdır.")),
+        (("What is the coin bubble?", "حباب سکه چیست؟", "Was ist die Münzblase?", "Sikke balonu nedir?"),
+         ("The gap between the market price and the value of the gold inside.", "فاصلهٔ قیمت بازار با ارزش طلای داخل سکه.", "Der Abstand zwischen Marktpreis und Wert des enthaltenen Goldes.", "Piyasa fiyatı ile içindeki altının değeri arasındaki fark.")),
+    ),
+    "100-dollars-to-toman": (
+        (("How do I work out any dollar amount in toman?", "هر مبلغ دلار را چطور به تومان حساب کنم؟", "Wie rechne ich jeden Dollarbetrag in Toman um?", "Herhangi bir dolar tutarı kaç tümen eder?"),
+         ("Multiply it by the price of 1 dollar; the converter above does it for you.", "آن را در قیمت یک دلار ضرب کن؛ تبدیل‌گر بالا خودش حساب می‌کند.", "Multipliziere ihn mit dem Preis von 1 Dollar; der Rechner oben macht das für dich.", "1 doların fiyatıyla çarpın; yukarıdaki çevirici bunu sizin için yapar.")),
+        (("How much is that in rials?", "به ریال چقدر می‌شود؟", "Wie viel ist das in Rial?", "Tümen, toman ve riyal aynı mı?"),
+         ("Ten times the toman amount: 1 toman is 10 rials.", "ده برابر مبلغ تومان: هر تومان ۱۰ ریال است.", "Das Zehnfache des Toman-Betrags: 1 Toman sind 10 Rial.", "Tümen ile toman aynıdır; 1 tümen 10 riyaldir.")),
+    ),
+    "dollar-to-toman-history": (
+        (("Which rate does this chart show?", "این نمودار کدام نرخ را نشان می‌دهد؟", "Welchen Kurs zeigt das Diagramm?", "Grafik hangi kuru gösteriyor?"),
+         ("Tehran's free-market price, one point a day, not the official rate.", "قیمت بازار آزاد تهران، روزی یک عدد؛ نه نرخ رسمی.", "Den Preis auf Teherans freiem Markt, ein Wert pro Tag, nicht den offiziellen Kurs.", "Resmi kuru değil, Tahran serbest piyasasının günlük fiyatını.")),
+        (("Can I see more than one year?", "بیشتر از یک سال را هم می‌توانم ببینم؟", "Kann ich mehr als ein Jahr sehen?", "Bir yıldan fazlasını görebilir miyim?"),
+         ("Yes, with Pro in the app: every day since 2018, and the dollar back to 1978.", "بله، با پرو در اپ: هر روز از ۱۳۹۷ و دلار از ۱۳۵۷.", "Ja, mit Pro in der App: täglich seit 2018, den Dollar zurück bis 1978.", "Evet, uygulamada Pro ile: 2018'den beri her gün, dolar ise 1978'e kadar.")),
+    ),
+}
+
+FOOTER = (
+    (GUIDE, ("Dollar price", "قیمت دلار", "Dollarkurs", "Dolar kuru")),
+    ("100-dollars-to-toman", ("100 dollars to toman", "۱۰۰ دلار به تومان", "100 Dollar in Toman", "100 dolar kaç tümen")),
+    ("dirham-price", ("Dirham price", "قیمت درهم", "Dirhamkurs", "Dirhem kuru")),
+    ("gold-18k-price", ("18k gold price", "قیمت طلای ۱۸ عیار", "18-Karat-Goldpreis", "18 ayar altın fiyatı")),
+    ("emami-coin-price", ("Emami coin price", "قیمت سکه امامی", "Preis der Emami-Münze", "Emami sikkesi fiyatı")),
+    ("dollar-to-toman-history", ("Dollar history", "تاریخچه قیمت دلار", "Dollar-Verlauf", "Dolar geçmişi")),
+)
+
 LABELS = {
+    "faq": ("Questions", "سؤال‌ها", "Fragen", "Sorular"),
+    "prices": ("Prices today", "قیمت امروز", "Preise heute", "Bugünkü fiyatlar"),
     "kicker": ("Today's price", "قیمت روز", "Tagespreis", "Günün fiyatı"),
     "per1": ("Per 1 dollar", "برای هر ۱ دلار", "Je 1 Dollar", "1 dolar için"),
     "toman": ("toman", "تومان", "Toman", "toman"),
@@ -216,6 +264,19 @@ def section(key, inner):
     return '<div class="sec"><h2>%s</h2>%s</div>' % (label(key), inner)
 
 
+def questions(slug):
+    return section("faq", '<div class="faq">%s</div>' % "".join("<details><summary>%s</summary><p>%s</p></details>" % (spans(q), spans(a)) for q, a in FAQ[slug]))
+
+
+def footer(source, page):
+    if not DATA:
+        return source
+    items = "".join('<a href="/%s"%s>%s</a>' % (slug, ' aria-current="page"' if slug == page else "", spans(name)) for slug, name in FOOTER)
+    column = '<nav class="fcol" aria-labelledby="fh3"><p class="fh" id="fh3">%s</p>%s</nav>' % (label("prices"), items)
+    source = re.sub(r'<a href="/%s"[^>]*>(?:(?!</a>).)*</a>(?=<a href="/toman-vs-rial")' % GUIDE, "", source)
+    return source.replace('<nav class="fcol" aria-labelledby="fh1">', column + '<nav class="fcol" aria-labelledby="fh1">')
+
+
 def links(skip):
     items = [('/' + slug, p["h1"]) for slug, p in PAGES.items() if slug != skip]
     if skip != GUIDE:
@@ -247,11 +308,12 @@ def article(slug, template):
     page = PAGES[slug]
     main = ('<main id="main">\n<section class="pg guide"><div class="wrap"><div class="kicker">%s</div><h1>%s</h1>' % (label("kicker"), spans(page["h1"]))
             + block(slug, page["code"], page["amount"], page["days"])
+            + questions(slug)
             + section("more", links(slug))
             + "</div></section>\n</main>")
     final = re.search(r'<section class="final">.*?</section>', template, flags=re.S).group(0)
     main = main.replace("</main>", final + "\n</main>")
-    template = template.replace(' aria-current="page"', "")
+    template = template.replace(' aria-current="page"', "").replace('<a href="/%s">' % slug, '<a href="/%s" aria-current="page">' % slug)
     return re.sub(r'<main id="main">.*</main>', lambda _: main, template, flags=re.S)
 
 
