@@ -112,12 +112,14 @@ html[lang="fa"] .hm .h-c h3 { line-height: 1.35; }
 .h-gray { margin: 18px 0 6px; } .h-gray button { background: var(--inner); color: var(--ink); }
 .h-dk button { background: rgba(10,10,11,.1); color: #0a0a0b; } .h-dk [aria-pressed="true"] { background: #0a0a0b; color: #fff; }
 
-.h-conv { padding: 20px; }
-.h-conv label { display: block; }
+.h-conv { display: grid; gap: 6px; padding: 10px; }
+.h-conv label, .h-o { display: block; min-width: 0; padding: 14px 18px; border-radius: 20px; background: var(--inner); }
+.h-flip { position: relative; z-index: 1; display: grid; place-items: center; justify-self: center; box-sizing: content-box; width: 44px; height: 44px; margin: -31px 0; padding: 0; border: 6px solid var(--card); border-radius: 50%; background: var(--sel); color: var(--selInk); cursor: pointer; transition: transform .42s var(--spring); }
+.h-flip svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .h-flip:active { transform: scale(.9); }
+.h-conv .h-src { padding: 4px 18px 6px; }
 .h-conv input { width: 100%; box-sizing: border-box; padding: 0; border: 0; border-radius: 6px; background: none; font-size: clamp(34px, 3.5vw, 52px); line-height: 1.2; font-weight: 600; letter-spacing: -.03em; outline-offset: 6px; }
 html[dir="rtl"] .h-conv input { text-align: right; }
 .h-conv output { display: block; font-size: clamp(28px, 2.9vw, 44px); line-height: 1.25; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.h-o { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hair); }
 
 .h-hist { padding-bottom: 0; }
 .h-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-top: 22px; }

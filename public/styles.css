@@ -334,6 +334,7 @@ section { padding: clamp(32px, 6vw, 64px) 0 0; }
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--hair); padding: 56px 0 28px; color: var(--sec); font-size: 15px; }
 .fgrid { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; align-items: start; }
+.fgrid:where(:has(#fh3)) { grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr)); }
 .fbrand .brand { color: var(--ink); }
 .ftag { margin: 10px 0 18px; max-width: 34ch; color: var(--sec); line-height: 1.5; }
 .fsoc { display: flex; flex-wrap: wrap; gap: 8px; }
