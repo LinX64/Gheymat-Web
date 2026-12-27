@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import base64
 import datetime
 import hashlib
 import html
@@ -113,12 +114,12 @@ META = {
     },
     "widgets": {
         "en": {
-            "title": "Gheymat AI: Home Screen and Lock Screen widgets",
-            "desc": "Prices at a glance on the Home Screen, Lock Screen and StandBy, with a short guide to add a widget and fix one that is not updating.",
+            "title": "Dollar price widget for iPhone and Android | Gheymat AI",
+            "desc": "Put the Tehran dollar, gold and coin price on your iPhone Home Screen or Lock Screen, or on Android. Free widget, with the time of every price.",
         },
         "fa": {
-            "title": "قیمت: ویجت قیمت دلار برای آیفون، اندروید، مک و اپل واچ",
-            "desc": "ویجت قیمت ارز برای آیفون، آیپد، مک، اپل واچ و اندروید، با ساعت هر نرخ. با راهنمای اضافه کردن ویجت و رفع مشکل به‌روزرسانی.",
+            "title": "ویجت قیمت دلار روی صفحه گوشی، آیفون و اندروید | قیمت",
+            "desc": "قیمت دلار، طلا و سکه را روی صفحه اصلی یا صفحه قفل آیفون و روی گوشی اندروید بیاور. ویجت رایگان با ساعت هر نرخ، برای مک و اپل واچ هم.",
         },
     },
     "privacy": {
@@ -219,7 +220,7 @@ TRANSLATED_META = {
         "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie Rekorde und Market map."},
         "download": {"title": "Gheymat KI herunterladen: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat KI im App Store oder bei Google Play laden: iPhone, iPad, Apple Watch, Mac und Android. Dollar-, Gold- und Münzpreise in Teheran, ohne Werbung."},
         "watch": {"title": "Gheymat KI für Apple Watch: Kurse am Handgelenk", "desc": "Deine Favoriten, Kurs und Diagramm für jeden Zeitraum bis zu einem Jahr und Komplikationen auf dem Ziffernblatt. Die Watch-App ist kostenlos."},
-        "widgets": {"title": "Gheymat KI: Widgets für Startbildschirm und Sperrbildschirm", "desc": "Preise auf einen Blick auf Startbildschirm, Sperrbildschirm und in StandBy, mit Anleitung zum Hinzufügen und Reparieren von Widgets."},
+        "widgets": {"title": "Dollarkurs-Widget für iPhone und Android | Gheymat KI", "desc": "Dollar-, Gold- und Münzpreise aus Teheran auf iPhone-Startbildschirm, Sperrbildschirm oder Android-Handy. Kostenloses Widget mit Uhrzeit bei jedem Preis."},
         "about": {"title": "Über Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat KI gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
         "privacy": {"title": "Gheymat KI Datenschutzerklärung", "desc": "Wie Gheymat KI mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
         "api": {"title": "Gheymat Daten-API: Kurse, Verlauf, Prognosen", "desc": "JSON-API mit über 80 Kurscodes: kombinierte Kurse, Kreuzkurse, Tagesverlauf und Wochenprognosen, aktuell zu Teheraner Marktzeiten."},
@@ -248,7 +249,7 @@ TRANSLATED_META = {
         "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Rekorlar, Market map ve Coin bubble gibi Pro araçları."},
         "download": {"title": "Gheymat AI'ı indirin: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat AI'ı App Store veya Google Play'den edinin: iPhone, iPad, Apple Watch, Mac ve Android. Tahran dolar, altın ve sikke fiyatları, reklamsız."},
         "watch": {"title": "Gheymat AI Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
-        "widgets": {"title": "Gheymat AI: Ana Ekran ve Kilit Ekranı widget'ları", "desc": "Ana Ekran, Kilit Ekranı ve StandBy'da bir bakışta fiyatlar; widget ekleme ve güncellenmeyen widget'ı düzeltme için kısa rehber."},
+        "widgets": {"title": "Dolar kuru widget'ı: iPhone ve Android | Gheymat AI", "desc": "Tahran dolar, altın ve sikke fiyatını iPhone Ana Ekranı'na, Kilit Ekranı'na veya Android telefonunuza ekleyin. Ücretsiz widget, her fiyat saatiyle."},
         "about": {"title": "Gheymat AI hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat AI neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
         "privacy": {"title": "Gheymat AI Gizlilik Politikası", "desc": "Gheymat AI verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
         "api": {"title": "Gheymat veri API'si: kurlar, geçmiş, tahminler", "desc": "80+ kur kodu için JSON API: birleşik kurlar, çapraz kurlar, günlük geçmiş ve gelecek hafta tahminleri, Tahran piyasa saatlerinde güncel."},
@@ -261,11 +262,11 @@ TRANSLATED_META = {
         "status": {"title": "Gheymat AI durumu: hizmetler çalışıyor mu?", "desc": "Gheymat AI canlı durumu: uygulama fiyatları, veri API'si, hesaplar, ödeme ve web sitesi; 90 günlük erişilebilirlik ve geçmiş olaylar."},
         "delete-account": {"title": "Gheymat AI hesabınızı silin", "desc": "Gheymat AI hesabınızı ve verilerini silme: uygulamada Profile bölümünden ya da web üzerinden talep ederek. Nelerin silindiği, nelerin kaldığı ve süre."},
         "faq": {"title": "Gheymat AI SSS: sorular ve yanıtlar", "desc": "Gheymat AI hakkında sık sorulan soruların yanıtları: fiyatlar nereden geliyor, Gheymat Pro ve abonelikler, hesabı silme, widget'lar ve Apple Watch uygulaması."},
-        "toman-vs-rial": {"title": "Toman ve rial: fark nedir? | Gheymat AI", "desc": "Toman ve rial açıklaması: 1 toman 10 rialdir. Saniyeler içinde nasıl çevireceğinizi öğrenin ve ücretsiz Gheymat AI uygulamasında toman ile rial arasında geçin."},
+        "toman-vs-rial": {"title": "İran tümeni (toman) ve riyal: fark nedir? | Gheymat AI", "desc": "Tümen (toman) ve riyal açıklaması: 1 tümen 10 riyaldir. Nasıl çevrilir öğrenin, ücretsiz Gheymat AI uygulamasında ikisi arasında geçin."},
         "dollar-rate-tehran": {"title": "Tahran'da dolar kuru: serbest piyasa ve resmi", "desc": "Tahran serbest piyasa dolar kuru nedir, alış ve satış fiyatı, resmi kurdan neden farklı olduğu ve Gheymat AI'ın doları saatiyle nasıl gösterdiği."},
         "free-market-vs-official-rate": {"title": "İran'da serbest piyasa ve resmi kur | Gheymat AI", "desc": "İran'ın neden hem serbest piyasa hem resmi kuru olduğu, yurt dışındaki aileler ve tüccarların hangisini kullandığı ve Gheymat AI'ın hangisini gösterdiği."},
         "rial-to-aed": {"title": "Toman ve rial'den BAE dirhemi (AED) | Gheymat AI", "desc": "Dubai'deki kişi ve firmalar için toman ve rial nasıl okunur, BAE dirhemi (AED) karşılığına nasıl çevrilir; çeviriciyle birlikte."},
-        "rial-to-try": {"title": "Toman ve rial'den Türk lirası (TRY) | Gheymat AI", "desc": "İstanbul'daki kişi ve firmalar için toman ve rial nasıl okunur, Türk lirası (TRY) karşılığına nasıl çevrilir; çeviriciyle birlikte."},
+        "rial-to-try": {"title": "1 TL kaç tümen? İran parası çevirici | Gheymat AI", "desc": "1 Türk lirası kaç İran tümeni (toman) eder, İran tümeni kaç TL? Tahran serbest piyasa kuru ve iki yönlü çevirici."},
         "compare": {"title": "Gheymat AI, Mesghal, Alanchand ve Chand karşılaştırması", "desc": "İran fiyat uygulamalarını karşılaştırın: Gheymat AI, Mesghal, Alanchand ve Chand. Yapay zeka tahmini, reklam, widget, Apple Watch, geçmiş ve fiyat."},
         "mesghal-alternative": {"title": "Yapay zekalı, reklamsız Mesghal alternatifi | Gheymat AI", "desc": "Mesghal alternatifi mi arıyorsunuz? Gheymat AI; yapay zeka tahmini, yapay zeka haberleri ve Ask Gheymat sunar, reklamsızdır. Özellikleri karşılaştırın."},
         "blog": {"title": "Gheymat AI blogu: İran fiyatlarını okumak", "desc": "Gheymat AI'dan rehberler ve notlar: yapay zeka özetini, gelecek hafta tahminini ve Tahran serbest piyasa fiyatlarını nasıl okursunuz."},
@@ -521,7 +522,7 @@ def source(path):
     if rates.DATA and path[:-5] in rates.PAGES:
         return rates.article(path[:-5], read("rial-to-aed.html").replace("web-rial-to-aed", "web-" + path[:-5]))
     with open(os.path.join(PAGES_DIR, path), encoding="utf-8", newline="") as f:
-        source = f.read()
+        source = rates.footer(f.read(), path[:-5])
     if path == "index.html":
         return home(source)
     if path == "account.html":
@@ -579,7 +580,7 @@ ROUTES = {"api-success": "api/success", "api-docs": "api/docs", "api-reference":
 FIREBASE_WEB_KEY = "AIzaSyCftKL_6kq-27dSrSFIRjV9gUS-fBLBA6g"
 GOOGLE_CLIENT_ID = "445417248416-88onk8ic9o7v5ir0v4s1ebm1ab04bddf.apps.googleusercontent.com"
 INDEXED = [p for p in PAGES if p not in NOINDEX]
-FAQ_PAGES = ("api", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief")
+FAQ_PAGES = ("api", "faq", "toman-vs-rial", "dollar-rate-tehran", "free-market-vs-official-rate", "rial-to-aed", "rial-to-try", "how-to-read-the-ai-brief", "widgets", *rates.FAQ)
 
 
 def build_tag(name, attrs, selfclose=False):
@@ -811,6 +812,58 @@ def app_node(lang, os_name, store, shots=APP_SHOTS):
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}}
 
 
+with open(os.path.join(PUBLIC, "theme.js"), encoding="utf-8") as _f:
+    THEME = _f.read().strip()
+THEME_HASH = "'sha256-%s'" % base64.b64encode(hashlib.sha256(THEME.encode()).digest()).decode()
+FONTS = {"tr": ("lexend-latin-ext",), "fa": ("vazirmatn-arabic", "vazirmatn-latin")}
+CSS_GROUP = re.compile(r"\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)")
+
+
+def stylesheet(name):
+    with open(os.path.join(PUBLIC, name + ".css"), encoding="utf-8") as f:
+        css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
+    return minify_css(css + stylesheet("pages") if name == "api" else css)
+
+
+def css_rules(css):
+    depth = start = 0
+    for m in re.finditer("[{}]", css):
+        depth += 1 if m.group() == "{" else -1
+        if not depth:
+            yield css[start:m.end()].strip()
+            start = m.end()
+
+
+def used_css(css, words):
+    prefixes = tuple(w for w in words if w.endswith("-"))
+    out = []
+    for rule in css_rules(css):
+        head, body = rule.split("{", 1)
+        if head.startswith(("@media", "@supports")):
+            inner = used_css(body[:-1], words)
+            out.append(head + "{" + inner + "}" if inner else "")
+        elif head.startswith("@"):
+            out.append(rule)
+        else:
+            groups = iter(CSS_GROUP.findall(head))
+            kept = []
+            for part in CSS_GROUP.sub("\0", head).split(","):
+                selector = re.sub("\0", lambda _: next(groups), part)
+                if all(t in words or t.startswith(prefixes) for t in re.findall(r"[.#]([\w-]+)", part)):
+                    kept.append(selector)
+            out.append(",".join(kept) + "{" + body if kept else "")
+    return "".join(out)
+
+
+def inline_css(out, page):
+    sheets = [stylesheet("styles"), stylesheet("home" if page == "index" else "api" if page.startswith("api") else "pages")]
+    text = out
+    for name in re.findall(r'<script src="/([\w-]+\.js)', out):
+        with open(os.path.join(PUBLIC, name), encoding="utf-8") as f:
+            text += f.read()
+    return out.replace("@@CSS@@", "<style>%s</style>" % used_css("".join(sheets), set(re.findall(r"[\w-]+", text))), 1)
+
+
 def ld_json(lang, page, faq):
     org = {"@id": SITE + "/#org"}
     site = {"@id": SITE + "/#site"}
@@ -836,7 +889,7 @@ def ld_json(lang, page, faq):
                     "description": m["desc"], "inLanguage": lang, "isPartOf": site}
         crumbs = {"@type": "BreadcrumbList", "@id": u + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Gheymat AI", "item": page_url(lang, "index")},
-            {"@type": "ListItem", "position": 2, "name": m["title"], "item": u}]}
+            {"@type": "ListItem", "position": 2, "name": m["title"].split(" | ")[0], "item": u}]}
         graph = [main, crumbs]
         if page == POST:
             graph.insert(1, {"@type": "BlogPosting", "@id": u + "#post", "headline": m["title"].split(" | ")[0], "datePublished": "2026-12-15",
@@ -858,7 +911,7 @@ def head_html(lang, page, faq):
     a = L.append
     a('<meta charset="utf-8">')
     a('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
-    a('<script src="/theme.js?v=12"></script>')
+    a("<script>%s</script>" % THEME)
     a("<title>%s</title>" % e(m["title"]))
     a('<meta name="description" content="%s">' % e(m["desc"], quote=True))
     a('<meta property="og:title" content="%s">' % e(m["ogt"], quote=True))
@@ -895,10 +948,13 @@ def head_html(lang, page, faq):
     a('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
     a('<link rel="manifest" href="/manifest.webmanifest">')
     a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
-    if lang == "fa":
-        a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/vazirmatn-arabic.woff2"))
-    a('<link rel="stylesheet" href="/styles.css?v=166">')
-    a('<link rel="stylesheet" href="/%s.css?v=26">' % ("home" if page == "index" else "api" if page.startswith("api") or page == "account" else "pages"))
+    for font in FONTS.get(lang, ()):
+        a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/%s.woff2" % font))
+    if page in NOINDEX:
+        a('<link rel="stylesheet" href="/styles.css?v=167">')
+        a('<link rel="stylesheet" href="/api.css?v=27">')
+    else:
+        a("@@CSS@@")
     if page == "account" or page.startswith("api"):
         a('<meta name="gheymat-firebase-web-key" content="%s">' % e(FIREBASE_WEB_KEY, quote=True))
     if page == "account":
@@ -958,10 +1014,11 @@ def render(lang, page, widgets):
     if page in FAQ_PAGES and not p.faq:
         raise ValueError("no FAQ found")
     out = "".join(p.out).replace("@@HEAD@@", head_html(lang, page, p.faq), 1)
-    if page == "index":
-        return out
-    out = finish(out)
-    return out.replace("</body>", '<script src="/pages.js?v=4" defer></script>\n</body>', 1) if 'class="cv ' in out else out
+    if page != "index":
+        out = finish(out)
+        if 'class="cv ' in out:
+            out = out.replace("</body>", '<script src="/pages.js?v=4" defer></script>\n</body>', 1)
+    return inline_css(out, page)
 
 
 def lastmod(path):
@@ -1018,21 +1075,15 @@ def build(out):
                 f.write(render(lang, page, widgets))
         account = os.path.join(out, out_file(lang, "account"))
         shutil.copy(account, os.path.join(os.path.dirname(account), "login.html"))
-    for name in ("site.js", "home.js", "pages.js", "status.js", "api.js", "account.js", "qr.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_headers", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
+    for name in ("site.js", "home.js", "pages.js", "status.js", "api.js", "account.js", "qr.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
-    with open(os.path.join(PUBLIC, "styles.css"), encoding="utf-8") as f:
-        css = re.sub(r"url\(/(fonts/[^)]+\.woff2)\)", lambda m: "url(%s)" % img_url(m.group(1)), f.read())
-    with open(os.path.join(out, "styles.css"), "w", encoding="utf-8", newline="") as f:
-        f.write(minify_css(css))
-    for name in ("home.css", "pages.css", "api.css"):
-        with open(os.path.join(PUBLIC, name), encoding="utf-8") as f:
-            css = f.read()
-        if name == "pages.css":
-            pages_css = css
-        elif name == "api.css":
-            css += pages_css
-        with open(os.path.join(out, name), "w", encoding="utf-8", newline="") as f:
-            f.write(minify_css(css))
+    with open(os.path.join(PUBLIC, "_headers"), encoding="utf-8") as f:
+        headers = f.read().replace("script-src 'self'", "script-src 'self' " + THEME_HASH)
+    with open(os.path.join(out, "_headers"), "w", encoding="utf-8", newline="") as f:
+        f.write(headers)
+    for name in ("styles", "home", "pages", "api"):
+        with open(os.path.join(out, name + ".css"), "w", encoding="utf-8", newline="") as f:
+            f.write(stylesheet(name))
     with open(os.path.join(PUBLIC, "manifest.webmanifest"), encoding="utf-8") as f:
         manifest = f.read()
     for rel in ("img/icon-192.png", "img/icon-512.png"):

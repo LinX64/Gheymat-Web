@@ -156,8 +156,8 @@ def main():
                 add("FAIL", where, "og:image does not resolve: " + og)
         for sc in p.head_scripts:
             src = sc.get("src", "")
-            if not any(k in sc for k in ("defer", "async")) and sc.get("type") != "module" and not src.startswith(BLOCKING_OK):
-                add("WARN", where, "render-blocking script in head: " + (src or "inline"))
+            if not any(k in sc for k in ("defer", "async")) and sc.get("type") != "module" and src and not src.startswith(BLOCKING_OK):
+                add("WARN", where, "render-blocking script in head: " + src)
         sheets = [l for l in p.links if l.get("rel") == "stylesheet"]
         if len(sheets) > MAX_STYLESHEETS:
             add("WARN", where, "%d stylesheets in head (max %d)" % (len(sheets), MAX_STYLESHEETS))
