@@ -2,6 +2,14 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.24 — 2026-12-27
+
+- Both converters, on the home page and on the price pages, have one round swap button in the centre, like the app.
+- The widgets page explains how to add a price widget on iPhone, the Lock Screen and Android, with answers to common questions.
+- The price pages answer common questions, and the footer of every page links to today's prices.
+- Clearer titles and descriptions for the widget, rial to lira and toman pages, in all four languages.
+- Each page carries only the styles it uses, and the small icons are lighter.
+
 ## 2.2.23 — 2026-12-27
 
 - The status page is simpler: smaller text, one card with generic service names, their state or uptime, and past incidents. No endpoint lists or explanations.
