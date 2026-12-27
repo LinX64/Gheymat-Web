@@ -82,7 +82,7 @@ FAQ = {
     ),
     "100-dollars-to-toman": (
         (("How do I work out any dollar amount in toman?", "هر مبلغ دلار را چطور به تومان حساب کنم؟", "Wie rechne ich jeden Dollarbetrag in Toman um?", "Herhangi bir dolar tutarı kaç tümen eder?"),
-         ("Multiply it by the price of 1 dollar; the converter above does it for you.", "آن را در قیمت یک دلار ضرب کن؛ تبدیل‌گر بالا خودش حساب می‌کند.", "Nimm ihn mal den Preis von 1 Dollar; der Rechner oben macht das für dich.", "1 doların fiyatıyla çarpın; yukarıdaki çevirici bunu sizin için yapar.")),
+         ("Multiply it by the price of 1 dollar; the converter above does it for you.", "آن را در قیمت یک دلار ضرب کن؛ تبدیل‌گر بالا خودش حساب می‌کند.", "Multipliziere ihn mit dem Preis von 1 Dollar; der Rechner oben macht das für dich.", "1 doların fiyatıyla çarpın; yukarıdaki çevirici bunu sizin için yapar.")),
         (("How much is that in rials?", "به ریال چقدر می‌شود؟", "Wie viel ist das in Rial?", "Tümen, toman ve riyal aynı mı?"),
          ("Ten times the toman amount: 1 toman is 10 rials.", "ده برابر مبلغ تومان: هر تومان ۱۰ ریال است.", "Das Zehnfache des Toman-Betrags: 1 Toman sind 10 Rial.", "Tümen ile toman aynıdır; 1 tümen 10 riyaldir.")),
     ),
@@ -99,7 +99,7 @@ FOOTER = (
     ("100-dollars-to-toman", ("100 dollars to toman", "۱۰۰ دلار به تومان", "100 Dollar in Toman", "100 dolar kaç tümen")),
     ("dirham-price", ("Dirham price", "قیمت درهم", "Dirhamkurs", "Dirhem kuru")),
     ("gold-18k-price", ("18k gold price", "قیمت طلای ۱۸ عیار", "18-Karat-Goldpreis", "18 ayar altın fiyatı")),
-    ("emami-coin-price", ("Emami coin price", "قیمت سکه امامی", "Emami-Münzpreis", "Emami sikkesi fiyatı")),
+    ("emami-coin-price", ("Emami coin price", "قیمت سکه امامی", "Preis der Emami-Münze", "Emami sikkesi fiyatı")),
     ("dollar-to-toman-history", ("Dollar history", "تاریخچه قیمت دلار", "Dollar-Verlauf", "Dolar geçmişi")),
 )
 

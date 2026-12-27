@@ -81,11 +81,11 @@ html[dir="rtl"] .cv-line { inset: auto 0 0 auto; -webkit-mask: linear-gradient(2
 .cv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .cv-chips button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--inner); color: inherit; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; }
 .cv-chips button[aria-pressed="true"] { background: var(--sel); color: var(--selInk); }
-.cv.cv-one { grid-template-columns: minmax(0, 1fr); } .cv-one .cv-form { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; min-height: 0; } .cv-one .cv-swap { margin: 0 -34px; } .cv-one .cv-swap svg { transform: rotate(90deg); } .cv-one .cv-chips { grid-column: 1 / -1; } .cv-one .cv-form.swapped > .cv-chips { order: 1; }
+.cv.cv-one { grid-template-columns: minmax(0, 1fr); } .cv-one .cv-form { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; min-height: 0; } .cv-one .cv-swap { margin: 0 -34px; } .cv-one .cv-swap + .cv-f { padding-inline-start: 38px; } .cv-one .cv-swap svg { transform: rotate(90deg); } .cv-one .cv-chips { grid-column: 1 / -1; } .cv-one .cv-form.swapped > .cv-chips { order: 1; }
 @media (max-width: 800px) {
   .cv { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 16px; border-radius: 32px; } .cv-now { padding-inline: 10px; } .cv-form { min-height: 0; padding: 10px; border-radius: 26px; }
   .cv-line { position: relative; width: calc(100% + 32px); height: 110px; margin: -8px -16px; -webkit-mask: none; mask: none; order: 1; } .cv-form { order: 2; }
-  .cv-one .cv-form { grid-template-columns: minmax(0, 1fr); } .cv-one .cv-swap { margin: -34px 0; } .cv-one .cv-swap svg { transform: none; }
+  .cv-one .cv-form { grid-template-columns: minmax(0, 1fr); } .cv-one .cv-swap { margin: -34px 0; } .cv-one .cv-swap + .cv-f { padding-inline-start: 22px; } .cv-one .cv-swap svg { transform: none; }
 }
 html:not(.js) :is(.cv-swap, .cv-chips) { display: none; }
 

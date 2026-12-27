@@ -721,7 +721,7 @@
   }
   function convertCard() {
     var v = digits(amountBox.value), p = price(convertCode);
-    $('#hOut').textContent = flipped ? num(v / p, 2) : num(v * p);
+    $('#hOut').textContent = flipped ? num(v / p, v < p ? 6 : 2) : num(v * p);
     $('#hFrom').textContent = flipped ? tomanLabel : name(convertCode);
     $('#hTo').textContent = flipped ? name(convertCode) : tomanLabel;
   }
@@ -794,7 +794,7 @@
   });
   $('#hAlertAt').addEventListener('input', function (e) { alertAt = Number(e.target.value); drawAlert(); });
   amountBox.addEventListener('input', function () {
-    var v = Math.min(digits(amountBox.value), flipped ? 1e10 : 1e6);
+    var v = Math.min(digits(amountBox.value), flipped ? 1e12 : 1e6);
     if (!halfTyped(amountBox.value)) amountBox.value = v ? num(v, 2) : '';
     convertCard();
   });
