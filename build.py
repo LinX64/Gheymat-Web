@@ -951,7 +951,7 @@ def head_html(lang, page, faq):
     for font in FONTS.get(lang, ()):
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/%s.woff2" % font))
     if page in NOINDEX:
-        a('<link rel="stylesheet" href="/styles.css?v=167">')
+        a('<link rel="stylesheet" href="/styles.css?v=168">')
         a('<link rel="stylesheet" href="/api.css?v=27">')
     else:
         a("@@CSS@@")
@@ -1057,6 +1057,15 @@ def sitemap():
     return "\n".join(L) + "\n"
 
 
+def dedent(path):
+    with open(path, encoding="utf-8") as f:
+        code = f.read()
+    if "`" in code or "\\\n" in code:
+        return
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write("".join(line.lstrip() for line in code.splitlines(True)))
+
+
 def build(out):
     out = os.path.abspath(out)
     if out == ROOT or ROOT.startswith(out + os.sep):
@@ -1077,6 +1086,7 @@ def build(out):
         shutil.copy(account, os.path.join(os.path.dirname(account), "login.html"))
     for name in ("site.js", "home.js", "pages.js", "status.js", "api.js", "account.js", "qr.js", "swagger-init.js", "swagger-theme.css", "openapi.json", "theme.js", "_redirects", "robots.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "fe45005bf86cd602f4d2011ae7089699.txt"):
         shutil.copy(os.path.join(PUBLIC, name), os.path.join(out, name))
+    dedent(os.path.join(out, "home.js"))
     with open(os.path.join(PUBLIC, "_headers"), encoding="utf-8") as f:
         headers = f.read().replace("script-src 'self'", "script-src 'self' " + THEME_HASH)
     with open(os.path.join(out, "_headers"), "w", encoding="utf-8", newline="") as f:
