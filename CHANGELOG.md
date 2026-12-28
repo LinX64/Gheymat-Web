@@ -2,6 +2,10 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.25 — 2026-12-28
+
+- The home page starts faster: less work for the browser while it loads, and pages no longer fetch font files they do not need.
+
 ## 2.2.24 — 2026-12-27
 
 - Both converters, on the home page and on the price pages, have one round swap button in the centre, like the app.
