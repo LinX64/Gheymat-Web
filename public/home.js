@@ -244,7 +244,7 @@
     var start = el.getAttribute('data-start');
     var S = { view: start, code: 'usd', period: '1Y', cat: '', side: 'u', find: '', range: 1, from: 'usd', to: 'usd', amount: 100, add: false, pick: 'usd', target: null };
     var caption = $('figcaption', el.parentNode);
-    var points = [], plot = null;
+    var points = [], plot = null, scrolled = false;
 
     function row(c, words) {
       words = Array.isArray(words) ? words : [name(c), sub(c)];
@@ -354,10 +354,9 @@
       $$('[data-out]', el).forEach(function (e) { e.textContent = short(value / toman(e.getAttribute('data-out'))); });
     }
     function render(keep) {
-      var y = el.scrollTop;
       plot = null;
       el.innerHTML = '<div class="p-status" aria-hidden="true" dir="ltr"><span>9:41</span><span>' + ICONS.sig + ICONS.wifi + ICONS.batt + '</span></div><div class="p-v p-' + S.view + '-v">' + views[S.view]() + '</div><div class="p-tabs">' + ['prices', 'markets', 'insights', 'convert'].map(function (k) { return '<button type="button" data-v="' + k + '" aria-pressed="' + (k === S.view) + '">' + ICONS[k] + '<span>' + t(k) + '</span></button>'; }).join('') + '</div><span class="p-home" aria-hidden="true"></span>';
-      el.scrollTop = keep ? y : 0;
+      if (!keep && scrolled) el.scrollTop = 0;
       caption.textContent = S.view === 'prices' ? name(S.code) : t(S.view);
       if (S.view === 'prices') chart();
       if (S.view === 'convert') convert();
@@ -417,6 +416,7 @@
     el.addEventListener('pointermove', function (e) { if (!resting(e)) track(e); });
     window.addEventListener('scroll', unscrub, { passive: true });
     el.addEventListener('pointerdown', track);
+    el.addEventListener('scroll', function () { scrolled = el.scrollTop > 0; }, { passive: true });
     el.addEventListener('click', function () { el.classList.add('on'); });
     el.addEventListener('pointerleave', unscrub);
     document.addEventListener('pointerdown', function (e) { if (!el.contains(e.target)) el.classList.remove('on'); });
@@ -465,7 +465,7 @@
   var hero = $('.h-hero'), stage = $('.h-stage'), intro = $('.h-intro'), introBox = $('.h-in'), headline = $('.h-line'), phones = $$('.h-ph');
   var captions = phones.map(function (p) { return $('figcaption', p); });
   var FAN = [[-0.98, 0.05, -13, 0.8], [-0.55, 0.02, -7, 0.9], [0, 0, 0, 1], [0.55, 0.02, 7, 0.9], [0.98, 0.05, 13, 0.8]];
-  var stageArt, small, big, end, position = 0, started = 0, frame = 0;
+  var stageArt, small, big, end, position = 0, goal = 0, started = 0, frame = 0;
   function layout() {
     stageArt = fit($('#hLines'));
     small = stageArt.w <= 760;
@@ -502,7 +502,7 @@
   function target() { return clamp((window.scrollY - hero.offsetTop) / Math.max(1, hero.offsetHeight - window.innerHeight), 0, 1); }
   function tick() {
     var last = position;
-    position = target();
+    position = goal;
     draw(position);
     frame = position !== last || performance.now() - started < 1200 ? requestAnimationFrame(tick) : 0;
   }
@@ -841,19 +841,21 @@
     }).catch(function () {});
   }
 
+  var offset = window.scrollY;
+  position = goal = target();
+  front();
   $$('.h-ph .live').forEach(phone);
   amountBox.value = num(100);
   body.classList.add('h-on');
-  front();
-  position = target();
   started = performance.now();
   wake();
-  window.addEventListener('scroll', function () { if (target() !== position) wake(); }, { passive: true });
+  window.addEventListener('scroll', function () { goal = target(); if (goal !== position) wake(); }, { passive: true });
   var lastWidth = window.innerWidth, lastHeight = window.innerHeight;
   window.addEventListener('resize', function () {
     if (window.innerWidth === lastWidth && Math.abs(window.innerHeight - lastHeight) < 120) return;
     lastWidth = window.innerWidth;
     lastHeight = window.innerHeight;
+    goal = target();
     art();
     wake();
   });
@@ -870,6 +872,6 @@
     setInterval(pull, 60000);
     document.addEventListener('visibilitychange', pull);
   }];
-  if (location.hash || window.scrollY || !entry || entry.type !== 'navigate') chores.forEach(function (f) { f(); });
-  else (function next() { setTimeout(function () { chores.shift()(); if (chores.length) next(); }, 0); })();
+  if (location.hash || offset || !entry || entry.type !== 'navigate') chores.forEach(function (f) { f(); });
+  else (function next() { requestAnimationFrame(function () { setTimeout(function () { chores.shift()(); if (chores.length) next(); }, 0); }); })();
 })();
