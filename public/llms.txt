@@ -32,7 +32,7 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - [Home](https://gheymatapp.com/)
 - [Persian home](https://gheymatapp.com/fa/)
 - [Data API](https://gheymatapp.com/api): JSON rates, history, estimates; paid Starter and Pro plans by card checkout. [Docs](https://gheymatapp.com/api/docs), [reference](https://gheymatapp.com/api/reference)
-- [MCP server](https://gheymatapp.com/api#mcp): the same key over Model Context Protocol at `https://data.gheymatapp.com/v1/mcp`; read-only tools for prices, history and estimates
+- [MCP server](https://gheymatapp.com/api#mcp): the same key over Model Context Protocol at `https://data.gheymatapp.com/v1/mcp`; read-only tools for prices, history and estimates, for clients that can send a fixed Authorization header
 - [Gheymat Pro](https://gheymatapp.com/pro)
 - [Features](https://gheymatapp.com/features)
 - [Dollar price widget for iPhone and Android, with how to add it](https://gheymatapp.com/widgets)
