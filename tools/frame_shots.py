@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "public/img/feat"
@@ -35,6 +35,11 @@ V3_FX = {
     "markets": ("markets", (0, 340, 1320, 1328)),
 }
 V3_WHOLE_CARDS = {"convert": 476, "insights": 186}
+V3_DUO_ALERTS = (48, 636, 1098, 1596)
+V3_DUO_ALERTS_HEIGHT = 453
+V3_DUO_HISTORY = (0, 780, 1212, 1984)
+V3_DUO_HISTORY_MARGIN = 36
+V3_MAC_RADIUS = 38
 V3_SCREENS = {"v2-prices-dark": "prices", "v2-markets-dark": "markets", "v2-insights-dark": "insights"}
 V3_WATCH = {
     "watch-s01-favorites": "w01-favorites-dark",
@@ -92,7 +97,7 @@ BANDS_FA = {
     "04-convert": ("04-convert", 0.125, 0.50),
     "09-favourites": ("02-markets", 0.665, 0.84),
 }
-ANDROID_BAND = (0.07, 0.40)
+ANDROID_BAND = (0.05, 0.38)
 
 
 def bezel():
@@ -160,11 +165,11 @@ def neutral(raw_path, size, light=False):
     return canvas.resize(size, Image.LANCZOS)
 
 
-def window(raw_path):
+def window(raw_path, radius=MAC_RADIUS):
     im = Image.open(raw_path).convert("RGB")
     im = im.crop((MAC_EDGE, MAC_EDGE, im.width - MAC_EDGE, im.height - MAC_EDGE)).convert("RGBA")
     mask = Image.new("L", im.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=MAC_RADIUS, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=radius, fill=255)
     im.putalpha(mask)
     return im.resize((MAC_W, round(im.height * MAC_W / im.width)), Image.LANCZOS)
 
@@ -215,10 +220,10 @@ def android():
     size = (OUT_W, round(im.height * OUT_W / im.width))
     en = neutral(AND_RAW / "01_hero.png", size)
     fa = neutral(FA_RAW / "01_hero.png", size)
-    save(en, "10-android", OUT)
-    save(fa, "10-android", OUT / "fa")
-    save(band(en, *ANDROID_BAND), "10-android-band", OUT)
-    save(band(fa, *ANDROID_BAND), "10-android-band", OUT / "fa")
+    save(lighter(en), "10-android", OUT, exact=True)
+    save(lighter(fa), "10-android", OUT / "fa", exact=True)
+    save(lighter(band(en, *ANDROID_BAND)), "10-android-band", OUT, exact=True)
+    save(lighter(band(fa, *ANDROID_BAND)), "10-android-band", OUT / "fa", exact=True)
 
 
 FX_RADIUS = 96
@@ -313,6 +318,13 @@ def lighter(im):
     return Image.merge("RGBA", [channel.point(lambda v: v & 252) for channel in im.split()[:3]] + [im.getchannel("A")])
 
 
+def whole_card(im, height):
+    card = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+    canvas = Image.new("RGBA", (720, height), (0, 0, 0, 0))
+    canvas.paste(card, ((720 - card.width) // 2, 0))
+    return canvas
+
+
 def v3():
     frame, screen = bezel()
     for lang, names, bands_of, directory in (("en", V3_EN, V3_BANDS, OUT), ("fa", V3_FA, V3_BANDS_FA, OUT / "fa")):
@@ -328,11 +340,15 @@ def v3():
     for stem, (name, box) in V3_FX.items():
         im = fx(v3_raw("en-" + name), box)
         if stem in V3_WHOLE_CARDS:
-            height = V3_WHOLE_CARDS[stem]
-            card = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
-            im = Image.new("RGBA", (720, height), (0, 0, 0, 0))
-            im.paste(card, ((720 - card.width) // 2, 0))
+            im = whole_card(im, V3_WHOLE_CARDS[stem])
         save(lighter(im), stem, REPO / "public/img/fx", exact=True)
+    alerts = fx(V3_RAW / "duo/alerts.png", V3_DUO_ALERTS)
+    save(lighter(whole_card(alerts, V3_DUO_ALERTS_HEIGHT)), "alerts", REPO / "public/img/fx", exact=True)
+    detail = Image.open(V3_RAW / "duo/detail.png").convert("RGB")
+    detail = ImageOps.expand(detail, (V3_DUO_HISTORY_MARGIN, 0, 0, 0), detail.getpixel((0, V3_DUO_HISTORY[1])))
+    save(lighter(fx(detail, V3_DUO_HISTORY)), "history", REPO / "public/img/fx", exact=True)
+    save(lighter(window(V3_RAW / "mac/mac-01-prices-dark.png", V3_MAC_RADIUS)), "mac-prices-dark", REPO / "public/img", exact=True)
+    android()
     for stem, name in V3_SCREENS.items():
         im = v3_raw("en-" + name).resize((560, 1217), Image.LANCZOS)
         im.save(REPO / "public/img" / (stem + ".jpg"), quality=86, optimize=True, progressive=True)
