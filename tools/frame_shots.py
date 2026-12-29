@@ -13,6 +13,34 @@ AND_RAW = Path("/Users/mohsen/StudioProjects/Gheymat-Android/docs/play/graphics/
 BEZEL_HOLE = (75, 66, 1395, 2934)
 OUT_W = 600
 LIGHT_RAW = Path("/Users/mohsen/Documents/gheymat-captures/site-light-2026-12-16")
+V3_RAW = Path("/Users/mohsen/Documents/gheymat-captures/store-3.0.0")
+V3_SILENT_ICON = (300, 64, 356, 134)
+V3_EN = {"02-markets": "markets", "03-detail": "detail", "04-convert": "convert", "05-insights": "insights", "06-ask": "ask", "09-favourites": "prices"}
+V3_FA = {"02-markets": "markets", "03-detail": "detail", "04-convert": "convert", "05-insights": "insights", "07-alerts": "alerts", "09-favourites": "prices"}
+V3_BANDS = {
+    "02-markets": ("02-markets", 0.10, 0.49),
+    "03-detail": ("03-detail", 0.12, 0.64),
+    "04-convert": ("04-convert", 0.28, 0.656),
+    "05-news": ("05-insights", 0.11, 0.56),
+    "06-ask": ("06-ask", 0.12, 0.56),
+    "07-alerts": ("07-alerts", 0.11, 0.4993),
+    "09-favourites": ("09-favourites", 0.60, 0.88),
+}
+V3_BANDS_FA = {**V3_BANDS, "09-favourites": ("09-favourites", 0.62, 0.795)}
+V3_FX = {
+    "ask": ("ask", (48, 2601, 1272, 2776)),
+    "convert": ("convert", (46, 868, 1274, 1902)),
+    "favourites": ("prices", (48, 1898, 1272, 2352)),
+    "insights": ("insights", (48, 414, 1272, 730)),
+    "markets": ("markets", (0, 340, 1320, 1328)),
+}
+V3_SCREENS = {"v2-prices-dark": "prices", "v2-markets-dark": "markets", "v2-insights-dark": "insights"}
+V3_WATCH = {
+    "watch-s01-favorites": "w01-favorites-dark",
+    "watch-s02-detail-usd": "w02-detail-usd-dark",
+    "watch-s03-detail-usd-year": "w03-detail-usd-year-dark",
+    "watch-s05-complications": "w05-complications-dark",
+}
 BAR_SRC = EN_RAW / "v2-alerts-dark.png"
 BAR_ROWS = (40, 150)
 MAC_RAW = Path("/Users/mohsen/StudioProjects/Gheymat/build/raw-mac-1.9.1")
@@ -102,7 +130,7 @@ def light_bar(raw):
 
 
 def iphone(raw_path, frame, screen, light=False):
-    raw = Image.open(raw_path).convert("RGB")
+    raw = raw_path if isinstance(raw_path, Image.Image) else Image.open(raw_path).convert("RGB")
     raw = light_bar(raw) if light else fix_battery(raw)
     canvas = Image.new("RGBA", frame.size, (0, 0, 0, 0))
     canvas.paste(raw.crop((0, 0, screen.width, screen.height)), BEZEL_HOLE[:2], screen)
@@ -214,7 +242,8 @@ FX_LIGHT = {
 
 
 def fx(raw_path, box):
-    im = Image.open(raw_path).convert("RGBA").crop(box)
+    source = raw_path if isinstance(raw_path, Image.Image) else Image.open(raw_path)
+    im = source.convert("RGBA").crop(box)
     mask = Image.new("L", im.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=FX_RADIUS, fill=255)
     im.putalpha(mask)
@@ -272,7 +301,50 @@ def widgets():
         save(widget(LIGHT_RAW / "widgets" / (name + "-light.png"), box), stem, REPO / "public/img/light", exact=True)
 
 
+def v3_raw(name):
+    im = Image.open(V3_RAW / (name + ".png")).convert("RGB")
+    x0, y0, x1, y1 = V3_SILENT_ICON
+    im.paste(im.crop((x1 + 4, y0, 2 * x1 + 4 - x0, y1)), (x0, y0))
+    return im
+
+
+def lighter(im):
+    return Image.merge("RGBA", [channel.point(lambda v: v & 252) for channel in im.split()[:3]] + [im.getchannel("A")])
+
+
+def v3():
+    frame, screen = bezel()
+    for lang, names, bands_of, directory in (("en", V3_EN, V3_BANDS, OUT), ("fa", V3_FA, V3_BANDS_FA, OUT / "fa")):
+        for stem, name in names.items():
+            im = iphone(v3_raw(lang + "-" + name), frame, screen)
+            im = im.resize((OUT_W, round(im.height * OUT_W / im.width)), Image.LANCZOS)
+            save(lighter(im), stem, directory, exact=True)
+            for band_stem, spec in bands_of.items():
+                if spec[0] == stem:
+                    save(lighter(band(im, *spec[1:])), band_stem + "-band", directory, exact=True)
+            if lang == "en" and stem == "02-markets":
+                save(lighter(im), "dl-iphone", REPO / "public/img", exact=True)
+    for stem, (name, box) in V3_FX.items():
+        im = fx(v3_raw("en-" + name), box)
+        if stem == "convert":
+            card = im.resize((round(im.width * 476 / im.height), 476), Image.LANCZOS)
+            im = Image.new("RGBA", (720, 476), (0, 0, 0, 0))
+            im.paste(card, ((720 - card.width) // 2, 0))
+        save(lighter(im), stem, REPO / "public/img/fx", exact=True)
+    for stem, name in V3_SCREENS.items():
+        im = v3_raw("en-" + name).resize((560, 1217), Image.LANCZOS)
+        im.save(REPO / "public/img" / (stem + ".jpg"), quality=86, optimize=True, progressive=True)
+        im.save(REPO / "public/img" / (stem + ".webp"), "WEBP", quality=82, method=6)
+    for stem, name in V3_WATCH.items():
+        raw = Image.open(V3_RAW / "watch" / (name + ".png")).convert("RGB")
+        canvas = Image.new("RGB", (300, 367), (0, 0, 0))
+        canvas.paste(raw.resize((300, 358), Image.LANCZOS), (0, 4))
+        save(canvas, stem, REPO / "public/img", exact=True)
+
+
 def main():
+    if sys.argv[1:] == ["v3"]:
+        return v3()
     if sys.argv[1:] == ["widgets"]:
         return widgets()
     if sys.argv[1:] == ["light"]:
