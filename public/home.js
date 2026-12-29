@@ -753,6 +753,7 @@
     $('#hUp').textContent = num(codes.filter(function (c) { return way(change(c)) === 'u'; }).length);
     $('#hDown').textContent = num(codes.filter(function (c) { return way(change(c)) === 'd'; }).length);
     $('#hMarket').innerHTML = '<div>' + icon(market) + '<span><small>' + name(market) + '</small><b>' + live(market) + '</b> <small class="h-i">' + unit(market) + '</small><br>' + delta(change(market)) + '</span></div>' + spark(market, 30, true);
+    $$('.h-chips button').forEach(function (b) { var c = b.dataset.rate || b.dataset.chart || b.dataset.brief || b.dataset.alert; if (c && ROWS[c] && !$('.p-fl', b)) b.insertAdjacentHTML('afterbegin', icon(c)); });
     $('#hMarkets').innerHTML = codes.map(function (c) { return '<button type="button" data-market="' + c + '" aria-pressed="' + (c === market) + '">' + icon(c) + '<span>' + name(c) + '</span></button>'; }).join('');
     $('#hAlerts').innerHTML = alerts.map(function (a, i) { return [a, i]; }).slice(-2).reverse().map(function (x) { return '<li>' + icon(x[0].c) + '<span class="h-n">' + name(x[0].c) + '<small>' + rule(x[0]) + '</small></span><button type="button" class="h-sw" data-alertflip="' + x[1] + '" role="switch" aria-checked="' + x[0].on + '" aria-label="' + name(x[0].c) + ', ' + rule(x[0]) + '"></button></li>'; }).join('');
     $$('[data-star]').forEach(function (e) { e.parentNode.hidden = codes.indexOf(e.dataset.star) < 0; });
