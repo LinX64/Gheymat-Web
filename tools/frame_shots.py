@@ -30,10 +30,11 @@ V3_BANDS_FA = {**V3_BANDS, "09-favourites": ("09-favourites", 0.62, 0.795)}
 V3_FX = {
     "ask": ("ask", (48, 2601, 1272, 2776)),
     "convert": ("convert", (46, 868, 1274, 1902)),
-    "favourites": ("prices", (48, 1898, 1272, 2352)),
-    "insights": ("insights", (48, 414, 1272, 730)),
+    "favourites": ("prices", (0, 1880, 1320, 2369)),
+    "insights": ("insights", (46, 385, 1272, 840)),
     "markets": ("markets", (0, 340, 1320, 1328)),
 }
+V3_WHOLE_CARDS = {"convert": 476, "insights": 186}
 V3_SCREENS = {"v2-prices-dark": "prices", "v2-markets-dark": "markets", "v2-insights-dark": "insights"}
 V3_WATCH = {
     "watch-s01-favorites": "w01-favorites-dark",
@@ -326,9 +327,10 @@ def v3():
                 save(lighter(im), "dl-iphone", REPO / "public/img", exact=True)
     for stem, (name, box) in V3_FX.items():
         im = fx(v3_raw("en-" + name), box)
-        if stem == "convert":
-            card = im.resize((round(im.width * 476 / im.height), 476), Image.LANCZOS)
-            im = Image.new("RGBA", (720, 476), (0, 0, 0, 0))
+        if stem in V3_WHOLE_CARDS:
+            height = V3_WHOLE_CARDS[stem]
+            card = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+            im = Image.new("RGBA", (720, height), (0, 0, 0, 0))
             im.paste(card, ((720 - card.width) // 2, 0))
         save(lighter(im), stem, REPO / "public/img/fx", exact=True)
     for stem, name in V3_SCREENS.items():
