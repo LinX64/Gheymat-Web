@@ -48,7 +48,9 @@ Static marketing site for the Gheymat AI app (gheymatapp.com), served by Cloudfl
 
 ## Deploy and branches
 
-- `.github/workflows/deploy.yml` builds and runs `wrangler pages deploy` on every push to `develop` and `master`.
+- `.github/workflows/ci.yml` checks every PR to `develop` and `master`: Python and JavaScript errors, the build, the page audit (`tools/web_audit.py`), the Worker bundles, the workflows, and CodeQL.
+- `.github/workflows/deploy.yml` builds and runs `wrangler pages deploy` on every push to `develop` and `master`. It stops when the API key is found in the built pages, and checks that the new build is live.
+- The repo is public: no keys, private notes or customer data in code, PRs or screenshots. Keys live in GitHub Secrets, Worker secrets and the Keychain.
   - `master` is production, gheymatapp.com.
   - `develop` deploys as the Pages branch preview (the `develop` alias of the `gheymat-site` project).
 - Work goes in a feature branch from `develop`, then a PR to `develop`.
