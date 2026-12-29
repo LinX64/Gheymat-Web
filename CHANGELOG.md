@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.26 — 2026-12-29
+
+- The API page shows how to use an API key from AI assistants over MCP, with the setup for Claude Code and Cursor, in all four languages.
+- The API terms allow the key in an AI assistant that only you use, on your own computer.
+
 ## 2.2.25 — 2026-12-28
 
 - The home page starts faster: less work for the browser while it loads, and pages no longer fetch font files they do not need.
