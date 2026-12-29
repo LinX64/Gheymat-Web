@@ -17,6 +17,9 @@
     "markets": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><rect x=\"3\" y=\"11\" width=\"5\" height=\"10\" rx=\"1.5\"/><rect x=\"9.5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1.5\"/><rect x=\"16\" y=\"8\" width=\"5\" height=\"13\" rx=\"1.5\"/></svg>",
     "insights": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z\"/></svg>",
     "convert": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M15 3l6 5-6 5v-3H4V6h11z\"/><path d=\"M9 11l-6 5 6 5v-3h11v-4H9z\"/></svg>",
+    "invest": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><rect x=\"4\" y=\"7\" width=\"6\" height=\"10\" rx=\"1.5\"/><rect x=\"6\" y=\"3\" width=\"2\" height=\"18\" rx=\"1\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"11\" rx=\"1.5\"/><rect x=\"16\" y=\"2\" width=\"2\" height=\"19\" rx=\"1\"/></svg>",
+    "learn": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 10 12 5 2 10l10 5z\"/><path d=\"M6 12v5c3 2 9 2 12 0v-5M22 10v6\"/></svg>",
+    "practice": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg>",
     "sig": "<svg width=\"19\" height=\"12\" viewBox=\"0 0 19 12\" fill=\"currentColor\"><rect x=\"0\" y=\"8\" width=\"3.4\" height=\"4\" rx=\"1\"></rect><rect x=\"5.2\" y=\"5.5\" width=\"3.4\" height=\"6.5\" rx=\"1\"></rect><rect x=\"10.4\" y=\"2.8\" width=\"3.4\" height=\"9.2\" rx=\"1\"></rect><rect x=\"15.6\" y=\"0\" width=\"3.4\" height=\"12\" rx=\"1\"></rect></svg>",
     "wifi": "<svg width=\"17\" height=\"12\" viewBox=\"0 0 17 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M1.5 4.2a10 10 0 0 1 14 0\"></path><path d=\"M4 7a6.5 6.5 0 0 1 9 0\"></path><circle cx=\"8.5\" cy=\"10\" r=\"1\" fill=\"currentColor\"></circle></svg>",
     "batt": "<svg width=\"27\" height=\"13\" viewBox=\"0 0 27 13\"><rect x=\"0.5\" y=\"0.5\" width=\"23\" height=\"12\" rx=\"3.5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".4\"></rect><rect x=\"2\" y=\"2\" width=\"20\" height=\"9\" rx=\"2.2\" fill=\"currentColor\"></rect><path d=\"M25 4.5v4a2 2 0 0 0 0-4z\" fill=\"currentColor\" fill-opacity=\".4\"></path></svg>",
@@ -54,6 +57,16 @@
   var PERIODS = { '1W': 7, '1M': 30, '3M': 90, '1Y': 365 };
   var SPANS = { '1W': 'w1', '1M': 'm1', '3M': 'm3', '1Y': 'y1' };
   var T = {
+    "since": ["since {date}", "از {date}", "seit {date}", "{date} sonrası"],
+    "searchbar": ["Search", "جستجو", "Suchen", "Ara"],
+    "invest": ["Invest", "سرمایه", "Invest", "Yatırım"],
+    "worldmarkets": ["World markets", "بازارهای جهانی", "Weltmärkte", "Dünya piyasaları"],
+    "seemarkets": ["See all markets", "دیدن همهٔ بازارها", "Alle Märkte ansehen", "Tüm piyasaları gör"],
+    "learn": ["Learn", "آموزش", "Lernen", "Öğren"],
+    "practice": ["Practice", "تمرین", "Üben", "Alıştırma"],
+    "metals": ["Metals", "فلزات", "Metalle", "Metaller"],
+    "energy": ["Energy", "انرژی", "Energie", "Enerji"],
+    "forex": ["Forex", "فارکس", "Forex", "Forex"],
     "ai": ["AI", "هوش مصنوعی", "KI", "YZ"],
     "pro": ["Pro", "پرو", "Pro", "Pro"],
     "ask": ["Ask", "بپرس", "Fragen", "Sor"],
@@ -183,6 +196,7 @@
     var points = history[c].filter(function (p) { return p[0] >= since && p[0] < now; });
     return (points.length ? points : history[c].slice(-1)).concat([[now, price(c)]]);
   }
+  function late(points, days) { return points[0][0] - today() + days * DAY > 3 * DAY; }
   function name(c) { return ROWS[c][3][L]; }
   var SHORT = { usd: 'دلار', eur: 'یورو', aed: 'درهم', gbp: 'پوند', 'try': 'لیر', gram: 'طلای ۱۸', emami: 'امامی', btc: 'بیت‌کوین', eth: 'اتریوم' };
   function code(c) { return fa ? SHORT[c] : ROWS[c][1]; }
@@ -251,7 +265,7 @@
       return '<button type="button" class="p-row" data-open="' + c + '">' + icon(c) + '<span class="p-nm"><b>' + words[0] + '</b><span>' + words[1] + '</span></span><span class="p-pr"><b>' + live(c) + '</b>' + delta(change(c)) + '</span></button>';
     }
     function top(middle, end) { return '<div class="p-top"><span class="p-round p-me" aria-hidden="true">' + ICONS.user + '</span>' + middle + (end || '') + '</div>'; }
-    function ask() { return '<a class="p-ask" href="' + PRO + '">' + ICONS.ask + '<span>' + t('ask') + '</span></a>'; }
+    function ask() { return '<a class="p-round p-ask" href="' + PRO + '">' + ICONS.ask + '<span class="sr">' + t('ask') + '</span></a>'; }
     function heading(k) { return '<b class="p-title">' + t(k) + '</b>'; }
     function cells(list, days) { return '<div class="p-mv">' + list.map(function (c) { return '<button type="button" data-open="' + c + '">' + icon(c) + '<b>' + code(c) + '</b>' + delta(change(c, days)) + '</button>'; }).join('') + '</div>'; }
     function segment(key, options) { return '<div class="p-seg">' + options.map(function (o) { return '<button type="button" data-' + key + '="' + o[0] + '" aria-pressed="' + (S[key] === o[0]) + '">' + t(o[1]) + '</button>'; }).join('') + '</div>'; }
@@ -288,6 +302,12 @@
           + '<div class="p-card p-movers"><p>' + t('movers') + '</p>' + segment('range', [[1, 'tabtoday'], [7, 'tabweek']]) + cells(most, S.range) + '</div>'
           + '<div class="p-card">' + ['news', 'nextweek'].map(function (k) { return '<a class="p-row p-money" href="' + PRO + '"><span>' + t(k) + '</span><i class="p-tag">' + t('pro') + '</i></a>'; }).join('') + '</div>';
       },
+      invest: function () {
+        return '<div class="p-top"><a class="p-find" href="' + PRO + '">' + ICONS.find + t('searchbar') + '</a>' + ask() + '</div><p class="p-big">' + t('worldmarkets') + '</p><a class="p-go" href="' + PRO + '">' + t('seemarkets') + '</a>'
+          + (codes.indexOf('btc') >= 0 ? '<div class="p-card">' + row('btc') + spark('btc', 30, true) + '</div>' : '')
+          + '<div class="p-tools">' + ['learn', 'practice'].map(function (k) { return '<a href="' + PRO + '"><span class="p-round">' + ICONS[k] + '</span>' + t(k) + '</a>'; }).join('') + '</div>'
+          + '<div class="p-card">' + ['metals', 'energy', 'forex'].map(function (k) { return '<a class="p-row p-money" href="' + PRO + '"><span>' + t(k) + '</span><i class="p-tag">' + t('pro') + '</i></a>'; }).join('') + '</div>';
+      },
       convert: function () {
         var from = S.from, to = from === 'toman' ? S.to : 'toman';
         var side = function (c) { return '<span class="p-side">' + (c === 'toman' ? flag('ir') : icon(c)) + '<span>' + (c === 'toman' ? t('tomanname') : fa || ROWS[c][0] !== 'currencies' ? name(c) : code(c)) + '</span></span>'; };
@@ -312,11 +332,11 @@
     function chart() {
       points = series(S.code, PERIODS[S.period]);
       plot = scale(points, 428, 200, 30, 34);
-      var diff = plot.last - plot.first, f = S.period === '1Y' ? month : dayShort, n = points.length;
+      var diff = plot.last - plot.first, short = late(points, PERIODS[S.period]), f = S.period === '1Y' && !short ? month : dayShort, n = points.length;
       $('.p-ln', el).setAttribute('d', plot.line);
       $('.p-area', el).setAttribute('d', plot.line + 'V200H0Z');
       el.setAttribute('data-dir', diff < 0 ? 'dn' : 'up');
-      $('.p-chip', el).innerHTML = '<bdi>' + (diff < 0 ? '▼ ' : '▲ ') + pct(diff / plot.first * 100) + '</bdi> · <bdi dir="ltr">' + (diff < 0 ? '−' : '+') + num(Math.abs(diff)) + '</bdi> ' + t(SPANS[S.period]);
+      $('.p-chip', el).innerHTML = '<bdi>' + (diff < 0 ? '▼ ' : '▲ ') + pct(diff / plot.first * 100) + '</bdi> · <bdi dir="ltr">' + (diff < 0 ? '−' : '+') + num(Math.abs(diff)) + '</bdi> ' + (short ? say('since', { date: dayShort.format(points[0][0]) }) : t(SPANS[S.period]));
       $$('.p-days span', el).forEach(function (e, i) { e.textContent = f.format(points[Math.round(i / 2 * (n - 1))][0]); });
       [['low', plot.lo], ['high', plot.hi]].forEach(function (x, k) {
         var i = points.map(function (p) { return p[1]; }).indexOf(x[1]), ring = $$('.p-ring', el)[k], note = $$('.p-ext', el)[k], hide = i === n - 1;
@@ -355,7 +375,7 @@
     }
     function render(keep) {
       plot = null;
-      el.innerHTML = '<div class="p-status" aria-hidden="true" dir="ltr"><span>9:41</span><span>' + ICONS.sig + ICONS.wifi + ICONS.batt + '</span></div><div class="p-v p-' + S.view + '-v">' + views[S.view]() + '</div><div class="p-tabs">' + ['prices', 'markets', 'insights', 'convert'].map(function (k) { return '<button type="button" data-v="' + k + '" aria-pressed="' + (k === S.view) + '">' + ICONS[k] + '<span>' + t(k) + '</span></button>'; }).join('') + '</div><span class="p-home" aria-hidden="true"></span>';
+      el.innerHTML = '<div class="p-status" aria-hidden="true" dir="ltr"><span>9:41</span><span>' + ICONS.sig + ICONS.wifi + ICONS.batt + '</span></div><div class="p-v p-' + S.view + '-v">' + views[S.view]() + '</div><div class="p-tabs">' + ['prices', 'markets', 'insights', 'invest', 'convert'].map(function (k) { return '<button type="button" data-v="' + k + '" aria-pressed="' + (k === S.view) + '">' + ICONS[k] + '<span class="sr">' + t(k) + '</span></button>'; }).join('') + '</div><span class="p-home" aria-hidden="true"></span>';
       if (!keep && scrolled) el.scrollTop = 0;
       caption.textContent = S.view === 'prices' ? name(S.code) : t(S.view);
       if (S.view === 'prices') chart();
@@ -753,7 +773,7 @@
     $('#hWatchGold').innerHTML = '<p>' + time + '<br>' + name('gram') + '</p><strong>' + live('gram') + '</strong><small>' + t('toman') + '</small>' + delta(change('gram')) + spark('gram', 30);
     var w = series('usd', PERIODS[watchPeriod]);
     $('#hWatchMain').innerHTML = '<p>' + time + '<br>' + flag('us') + code('usd') + '</p><strong>' + live('usd') + ' <small>' + t('toman') + '</small></strong>' + delta((w[w.length - 1][1] - w[0][1]) / w[0][1] * 100) + spark('usd', PERIODS[watchPeriod]) + '<span class="h-wper">' + ['1W', '1M', '1Y'].map(function (k) { return '<button type="button" data-watch="' + k + '" aria-pressed="' + (k === watchPeriod) + '">' + t(k) + '</button>'; }).join('') + '</span>';
-    var m = series(macCode, PERIODS[macPeriod]), f = macPeriod === '1Y' ? month : dayShort;
+    var m = series(macCode, PERIODS[macPeriod]), f = macPeriod === '1Y' && !late(m, 365) ? month : dayShort;
     $('#hMac').innerHTML = '<aside aria-hidden="true"><span class="h-dots"><i></i><i></i><i></i></span>' + ['prices', 'insights', 'convert', 'settings'].map(function (k, i) { return '<span' + (i ? '' : ' class="on"') + '>' + ICONS[k] + t(k) + '</span>'; }).join('') + '</aside><div><p class="h-mt"><b>' + t('prices') + '</b><small>' + stamp() + '</small></p><p class="h-mp">' + icon(macCode) + '<b>' + name(macCode) + '</b>' + delta(change(macCode)) + '</p><strong>' + live(macCode) + ' <small>' + unit(macCode) + '</small></strong>' + spark(macCode, PERIODS[macPeriod], true) + '<span class="h-mdays" dir="ltr"><span>' + f.format(m[0][0]) + '</span><span>' + f.format(m[m.length - 1][0]) + '</span></span><span class="h-mper">' + Object.keys(PERIODS).map(function (k) { return '<button type="button" data-mac="' + k + '" aria-pressed="' + (k === macPeriod) + '">' + t(k) + '</button>'; }).join('') + '</span><span class="h-mfav">' + ['usd', 'eur', 'aed', 'gram', 'btc'].filter(function (c) { return c !== macCode && codes.indexOf(c) >= 0; }).slice(0, 4).map(function (c) { return '<button type="button" data-macopen="' + c + '"><span>' + icon(c) + code(c) + '</span><b>' + live(c) + '</b>' + delta(change(c)) + '</button>'; }).join('') + '</span></div>';
     drawAlert();
     convertCard();
