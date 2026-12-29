@@ -34,7 +34,15 @@ jobs:
           if [ -n "$GHEYMAT_API_KEY" ] && [ -f rates.py ]; then python3 rates.py; echo "ready=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Build
-        run: python3 build.py out
+        run: |
+          python3 build.py out
+          git rev-parse HEAD > out/build.txt
+
+      - name: No API key in the pages
+        env:
+          GHEYMAT_API_KEY: ${{ secrets.GHEYMAT_API_KEY }}
+        run: |
+          if [ -n "$GHEYMAT_API_KEY" ] && grep -rqF -- "$GHEYMAT_API_KEY" out; then echo "::error::the API key is in the built pages"; exit 1; fi
 
       - name: Deploy
         if: github.event_name != 'schedule' || steps.rates.outputs.ready == 'true'
@@ -44,3 +52,16 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
           BRANCH: ${{ github.event_name == 'schedule' && 'master' || github.ref_name }}
         run: npx --yes wrangler@4.160.1 pages deploy out --project-name gheymat-site --branch "$BRANCH" --commit-dirty=true
+
+      - name: Check the deployed site
+        if: github.event_name != 'schedule' || steps.rates.outputs.ready == 'true'
+        env:
+          SITE: ${{ (github.event_name == 'schedule' || github.ref_name == 'master') && 'https://gheymat-site.pages.dev' || 'https://develop.gheymat-site.pages.dev' }}
+        run: |
+          want=$(cat out/build.txt)
+          for _ in $(seq 12); do
+            if [ "$(curl -fsS "$SITE/build.txt?run=$GITHUB_RUN_ID" || true)" = "$want" ]; then curl -fsS -o /dev/null "$SITE/" && curl -fsS -o /dev/null "$SITE/fa/" && exit 0; fi
+            sleep 10
+          done
+          echo "::error::the new build is not live on $SITE"
+          exit 1
