@@ -3,7 +3,7 @@ import json
 import math
 
 import rates
-from rates import LANGS, spans
+from rates import spans
 
 ROWS = {
     "usd": ("currencies", "USD", "us", ("US dollar", "دلار آمریکا", "US-Dollar", "ABD doları")),

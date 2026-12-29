@@ -48,7 +48,7 @@ class Page(HTMLParser):
             for n in self.names:
                 if any(t[1] is n[1] for t in self.stack):
                     n[3] = n[3] or bool(a.get("alt"))
-        elif tag in ("a", "button"):
+        elif tag in ("a", "button") and not any(t[0] == "template" for t in self.stack):
             rec = [tag, a, "", bool(a.get("aria-label") or a.get("aria-labelledby") or a.get("title"))]
             self.names.append(rec)
         if tag not in VOID:
