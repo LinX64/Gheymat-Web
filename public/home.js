@@ -304,7 +304,7 @@
       },
       invest: function () {
         return '<div class="p-top"><a class="p-find" href="' + PRO + '">' + ICONS.find + t('searchbar') + '</a>' + ask() + '</div><p class="p-big">' + t('worldmarkets') + '</p><a class="p-go" href="' + PRO + '">' + t('seemarkets') + '</a>'
-          + (codes.indexOf('btc') >= 0 ? '<div class="p-card">' + row('btc') + spark('btc', 30, true) + '</div>' : '')
+          + (codes.indexOf('btc') >= 0 ? '<div class="p-card">' + row('btc') + spark('btc', 30, true) + '</div>' + age() : '')
           + '<div class="p-tools">' + ['learn', 'practice'].map(function (k) { return '<a href="' + PRO + '"><span class="p-round">' + ICONS[k] + '</span>' + t(k) + '</a>'; }).join('') + '</div>'
           + '<div class="p-card">' + ['metals', 'energy', 'forex'].map(function (k) { return '<a class="p-row p-money" href="' + PRO + '"><span>' + t(k) + '</span><i class="p-tag">' + t('pro') + '</i></a>'; }).join('') + '</div>';
       },
