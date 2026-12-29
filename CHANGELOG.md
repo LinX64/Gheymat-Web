@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 2.2.27 — 2026-12-29
+
+- The sign-in link with the person icon is in the header of every page, on tablets and computers. On phones it is the first entry in the menu.
+- Every change is checked automatically before it is merged, and every deploy confirms that the new version is live.
+
 ## 2.2.26 — 2026-12-29
 
 - The API page shows how to use an API key from AI assistants over MCP, with the setup for Claude Code and Cursor, in all four languages.
