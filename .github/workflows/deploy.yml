@@ -36,7 +36,7 @@ jobs:
       - name: Build
         run: |
           python3 build.py out
-          git rev-parse HEAD > out/build.txt
+          echo "$(git rev-parse HEAD) $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > out/build.txt
 
       - name: No API key in the pages
         env:
@@ -54,7 +54,7 @@ jobs:
         run: npx --yes wrangler@4.160.1 pages deploy out --project-name gheymat-site --branch "$BRANCH" --commit-dirty=true
 
       - name: Check the deployed site
-        if: github.event_name != 'schedule' || steps.rates.outputs.ready == 'true'
+        if: (github.event_name != 'schedule' || steps.rates.outputs.ready == 'true') && (github.ref_name == 'develop' || github.ref_name == 'master')
         env:
           SITE: ${{ (github.event_name == 'schedule' || github.ref_name == 'master') && 'https://gheymat-site.pages.dev' || 'https://develop.gheymat-site.pages.dev' }}
         run: |
