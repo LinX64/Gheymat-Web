@@ -292,10 +292,10 @@ OG_ALT = {
     "tr": "Tahran dolar, altın ve sikke fiyatlarını gösteren Gheymat AI uygulaması",
 }
 APP_DESC = {
-    "en": "Tehran free-market rates for currencies, gold, coins and 7 cryptocurrencies, each with the time it is from.",
-    "fa": "نرخ بازار آزاد تهران برای ارز، طلا، سکه و ۷ رمزارز، کنار هرکدوم ساعتش.",
-    "de": "Freie Marktkurse aus Teheran für Währungen, Gold, Münzen und 7 Kryptowährungen, jeweils mit der Uhrzeit des Kurses.",
-    "tr": "Tahran serbest piyasa kurları: para birimleri, altın, sikkeler ve 7 kripto para, her birinde verinin saatiyle.",
+    "en": "Tehran free-market rates for currencies, over 50 cryptocurrencies, gold and coins, each with the time it is from.",
+    "fa": "نرخ بازار آزاد تهران برای بیش از ۵۰ ارز و بیش از ۵۰ رمزارز، طلا و سکه، کنار هرکدوم ساعتش.",
+    "de": "Freie Marktkurse aus Teheran für über 50 Währungen, über 50 Kryptowährungen, Gold und Münzen, jeweils mit der Uhrzeit des Kurses.",
+    "tr": "Tahran serbest piyasa kurları: 50'den fazla döviz, 50'den fazla kripto para, altın ve sikkeler, her birinde verinin saatiyle.",
 }
 LANG_NAME = {
     "en": "English",
