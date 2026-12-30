@@ -227,6 +227,7 @@ html[lang="fa"] .in :is(.wat, .pro) .steps li::before { content: counter(n, pers
 .zl { display: block; width: 100%; height: auto; margin-top: 14px; overflow: visible; } .zl path { fill: none; stroke: var(--up); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .zl .two { stroke: var(--au); } .zl .cone { fill: color-mix(in srgb, var(--up) 18%, transparent); stroke: none; } .zl .area { fill: color-mix(in srgb, var(--up) 14%, transparent); stroke: none; } .zl .mid { stroke-dasharray: 5 9; stroke-width: 2.5; } .zl .lo { stroke: var(--down); } .zl .dot { fill: var(--ink); stroke: var(--card); stroke-width: 3; }
 .z:has(> .zl), .zoom .zl { direction: inherit; }
 .zs { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 14px; color: var(--sec); } .k { display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; border-radius: 50%; background: var(--up); } .k.two { background: var(--au); }
+.z .zx, .wg .zx { display: block; font-size: 12px; font-weight: 400; line-height: 1.4; text-align: center; } .z .zx { margin-top: 12px; }
 .zg { direction: ltr; position: relative; height: 12px; margin-top: 18px; border-radius: 99px; background: color-mix(in srgb, var(--up) 24%, transparent); } .zg i { position: absolute; top: -5px; left: calc(36% - 11px); width: 22px; height: 22px; border-radius: 50%; background: var(--up); border: 4px solid var(--card); box-sizing: border-box; }
 html[dir="rtl"] .zg + .zs { flex-direction: row-reverse; }
 .z-ask { display: grid; justify-items: center; gap: 12px; } .zq { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 99px; background: var(--raised); font-weight: 500; } .zq .zi { width: 18px; height: 18px; } .zb { display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 6px 6px 6px 20px; border-radius: 99px; border: 1px solid var(--hair); color: var(--sec); } .zb i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--au); color: #0a0a0b; } html[dir="rtl"] .zb { padding: 6px 20px 6px 6px; }
@@ -241,7 +242,7 @@ html[dir="rtl"] .zg + .zs { flex-direction: row-reverse; }
 .in .steps-on .sec > .ico { display: grid; margin: 0 auto 20px; } .in .steps-on .sec:nth-of-type(2n) > .ico { background: var(--hue2); } .in .steps-on .sec:nth-of-type(3n) > .ico { background: var(--hue3); } .in .steps-on .sec:nth-of-type(4n) > .ico { background: var(--hue4); }
 @media (max-width: 400px) { .z { --zp: 18px; } .z .zv { font-size: 24px; } .zr { gap: 10px; } .z-conv .ze { font-size: 19px; } .z .zf, .zc { width: 34px; height: 34px; } }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .js .zoom.reveal { transform: translateY(28px) scale(.97); }
   .js .zoom.reveal.in { transform: none; }
   .js .zoom .draw { stroke-dasharray: 1; stroke-dashoffset: 1; } .js .zoom.in .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s .25s cubic-bezier(.4, 0, .2, 1); } .js .zoom.in .draw.two { transition-delay: .6s; }

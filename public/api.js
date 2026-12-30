@@ -4,10 +4,10 @@
   var root = document.documentElement;
   var emailRe = /^(?=.{6,120}$)(?=[^@]{1,64}@)[A-Za-z0-9_%+-]+(\.[A-Za-z0-9_%+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+([A-Za-z]{2,63})$/;
   var msgs = {
-    en: { sending: 'Opening checkout…', signIn: 'Sign in to continue.', signInLink: 'Sign in', verify: 'Confirm your email first.', linked: 'This account already has a paid plan. No key? Contact support.', accountLink: 'Open your account', needEmail: 'Enter your email.', email: 'That email looks wrong.', consent: 'Accept the terms to continue.', limit: 'Too many attempts. Try again later.', fail: 'Something went wrong. Please try again.', claiming: 'Creating your key…', ready: 'Your key is ready.', copied: 'Copied.', copyFail: 'Copy failed. Select the key and copy it by hand.', used: 'This key was already shown. If you do not have it, sign in and get a new one, or contact support.', unpaid: 'Payment is not confirmed yet. Wait a moment and reload this page.', canceled: 'This subscription is cancelled, so no key was issued.', bad: 'This link is not valid.', failClaim: 'We could not create your key. Reload this page, or contact support.', badInput: 'Check your email and plan, then try again.', origin: 'Open this page on gheymatapp.com to continue.', tooLong: 'Your note is too long. Shorten it and try again.', unavailable: 'The service is temporarily unavailable. Try again in a few minutes.', unknown: 'We could not find this payment. Check the link or contact support.', forbidden: 'This key can only be shown in the browser where you started checkout. If you switched browsers, contact support.', code: 'Enter your two-step code first.', codeLink: 'Enter code' },
-    fa: { sending: 'در حال باز کردن صفحه پرداخت…', signIn: 'برای ادامه وارد شوید.', signInLink: 'ورود', verify: 'اول ایمیلتان را تأیید کنید.', linked: 'این حساب از قبل پلن پولی دارد. کلید ندارید؟ با پشتیبانی تماس بگیرید.', accountLink: 'به حسابتان بروید', needEmail: 'ایمیل‌تان را وارد کنید.', email: 'ایمیل درست نیست.', consent: 'برای ادامه شرایط را بپذیرید.', limit: 'تلاش‌های زیاد. بعداً دوباره امتحان کنید.', fail: 'مشکلی پیش آمد. دوباره تلاش کنید.', claiming: 'در حال ساخت کلید شما…', ready: 'کلید شما آماده است.', copied: 'کپی شد.', copyFail: 'کپی نشد. کلید را انتخاب و دستی کپی کنید.', used: 'این کلید قبلاً نشان داده شده. اگر آن را ندارید، وارد حساب شوید و کلید تازه بگیرید، یا با پشتیبانی تماس بگیرید.', unpaid: 'پرداخت هنوز تأیید نشده. کمی صبر کنید و صفحه را دوباره باز کنید.', canceled: 'این اشتراک لغو شده، پس کلیدی صادر نشد.', bad: 'این پیوند معتبر نیست.', failClaim: 'نتوانستیم کلید شما را بسازیم. صفحه را دوباره باز کنید یا با پشتیبانی تماس بگیرید.', badInput: 'ایمیل و پلن را بررسی کنید و دوباره تلاش کنید.', origin: 'برای ادامه این صفحه را در gheymatapp.com باز کنید.', tooLong: 'توضیحتان خیلی بلند است. کوتاهش کنید و دوباره تلاش کنید.', unavailable: 'سرویس موقتاً در دسترس نیست. چند دقیقه بعد دوباره تلاش کنید.', unknown: 'این پرداخت پیدا نشد. پیوند را بررسی کنید یا با پشتیبانی تماس بگیرید.', forbidden: 'این کلید فقط در مرورگری نشان داده می‌شود که پرداخت را در آن شروع کرده‌اید. اگر مرورگر را عوض کرده‌اید، با پشتیبانی تماس بگیرید.', code: 'اول کد ورود دومرحله‌ای را وارد کنید.', codeLink: 'وارد کردن کد' },
-    de: { sending: 'Zahlungsseite wird geöffnet…', signIn: 'Melden Sie sich an, um fortzufahren.', signInLink: 'Anmelden', verify: 'Bestätigen Sie zuerst Ihre E-Mail-Adresse.', linked: 'Dieses Konto hat bereits einen bezahlten Tarif. Kein Schlüssel? Wenden Sie sich an den Support.', accountLink: 'Zu Ihrem Konto', needEmail: 'Geben Sie Ihre E-Mail-Adresse ein.', email: 'Die E-Mail-Adresse sieht falsch aus.', consent: 'Akzeptieren Sie die Bedingungen, um fortzufahren.', limit: 'Zu viele Versuche. Versuchen Sie es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal.', claiming: 'Ihr Schlüssel wird erstellt…', ready: 'Ihr Schlüssel ist bereit.', copied: 'Kopiert.', copyFail: 'Kopieren fehlgeschlagen. Markieren Sie den Schlüssel und kopieren Sie ihn von Hand.', used: 'Dieser Schlüssel wurde bereits angezeigt. Falls er Ihnen fehlt, melden Sie sich an und holen Sie sich einen neuen, oder schreiben Sie dem Support.', unpaid: 'Die Zahlung ist noch nicht bestätigt. Warten Sie kurz und laden Sie die Seite neu.', canceled: 'Dieses Abonnement ist gekündigt, daher wurde kein Schlüssel ausgestellt.', bad: 'Dieser Link ist ungültig.', failClaim: 'Wir konnten Ihren Schlüssel nicht erstellen. Laden Sie die Seite neu oder wenden Sie sich an den Support.', badInput: 'Prüfen Sie E-Mail und Stufe und versuchen Sie es noch einmal.', origin: 'Öffnen Sie diese Seite auf gheymatapp.com, um fortzufahren.', tooLong: 'Ihr Hinweis ist zu lang. Kürzen Sie ihn und versuchen Sie es noch einmal.', unavailable: 'Der Dienst ist vorübergehend nicht verfügbar. Versuchen Sie es in einigen Minuten noch einmal.', unknown: 'Wir konnten diese Zahlung nicht finden. Prüfen Sie den Link oder wenden Sie sich an den Support.', forbidden: 'Dieser Schlüssel kann nur in dem Browser angezeigt werden, in dem Sie die Zahlung gestartet haben. Bei einem Browserwechsel wenden Sie sich an den Support.', code: 'Geben Sie zuerst Ihren Code für die Zwei-Schritt-Anmeldung ein.', codeLink: 'Code eingeben' },
-    tr: { sending: 'Ödeme sayfası açılıyor…', signIn: 'Devam etmek için giriş yapın.', signInLink: 'Giriş yap', verify: 'Önce e-postanızı doğrulayın.', linked: 'Bu hesabın zaten ücretli bir planı var. Anahtarınız yok mu? Destekle iletişime geçin.', accountLink: 'Hesabınıza gidin', needEmail: 'E-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', consent: 'Devam etmek için koşulları kabul edin.', limit: 'Çok fazla deneme. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.', claiming: 'Anahtarınız oluşturuluyor…', ready: 'Anahtarınız hazır.', copied: 'Kopyalandı.', copyFail: 'Kopyalanamadı. Anahtarı seçip elle kopyalayın.', used: 'Bu anahtar daha önce gösterildi. Elinizde yoksa giriş yapıp yeni bir anahtar alın veya destekle iletişime geçin.', unpaid: 'Ödeme henüz onaylanmadı. Biraz bekleyip sayfayı yeniden yükleyin.', canceled: 'Bu abonelik iptal edildi, bu yüzden anahtar verilmedi.', bad: 'Bu bağlantı geçerli değil.', failClaim: 'Anahtarınız oluşturulamadı. Sayfayı yeniden yükleyin veya destekle iletişime geçin.', badInput: 'E-postanızı ve planı kontrol edip tekrar deneyin.', origin: 'Devam etmek için bu sayfayı gheymatapp.com üzerinde açın.', tooLong: 'Notunuz çok uzun. Kısaltıp tekrar deneyin.', unavailable: 'Hizmet geçici olarak kullanılamıyor. Birkaç dakika sonra tekrar deneyin.', unknown: 'Bu ödeme bulunamadı. Bağlantıyı kontrol edin veya destekle iletişime geçin.', forbidden: 'Bu anahtar yalnızca ödemeyi başlattığınız tarayıcıda gösterilebilir. Tarayıcı değiştirdiyseniz destekle iletişime geçin.', code: 'Önce iki adımlı giriş kodunuzu girin.', codeLink: 'Kodu gir' }
+    en: { sending: 'Opening checkout…', signIn: 'Sign in to continue.', signInLink: 'Sign in', verify: 'Confirm your email first.', linked: 'This account already has a paid plan. To change it, or if you have no key, contact support.', accountLink: 'Open your account', needEmail: 'Enter your email.', email: 'That email looks wrong.', consent: 'Accept the terms to continue.', limit: 'Too many attempts. Try again later.', fail: 'Something went wrong. Please try again.', claiming: 'Creating your key…', ready: 'Your key is ready.', copied: 'Copied.', copyFail: 'Copy failed. Select the key and copy it by hand.', used: 'This key was already shown. If you do not have it, sign in and get a new one, or contact support.', unpaid: 'Payment is not confirmed yet. Wait a moment and reload this page.', canceled: 'This subscription is cancelled, so no key was issued.', bad: 'This link is not valid.', failClaim: 'We could not create your key. Reload this page, or contact support.', badInput: 'Check your email and plan, then try again.', origin: 'Open this page on gheymatapp.com to continue.', tooLong: 'Your note is too long. Shorten it and try again.', unavailable: 'The service is temporarily unavailable. Try again in a few minutes.', unknown: 'We could not find this payment. Check the link or contact support.', forbidden: 'This key can only be shown in the browser where you started checkout. If you switched browsers, contact support.', code: 'Enter your two-step code first.', codeLink: 'Enter code' },
+    fa: { sending: 'در حال باز کردن صفحه پرداخت…', signIn: 'برای ادامه وارد شوید.', signInLink: 'ورود', verify: 'اول ایمیلتان را تأیید کنید.', linked: 'این حساب از قبل پلن پولی دارد. برای تغییر پلن، یا اگر کلید ندارید، با پشتیبانی تماس بگیرید.', accountLink: 'به حسابتان بروید', needEmail: 'ایمیل‌تان را وارد کنید.', email: 'ایمیل درست نیست.', consent: 'برای ادامه شرایط را بپذیرید.', limit: 'تلاش‌های زیاد. بعداً دوباره امتحان کنید.', fail: 'مشکلی پیش آمد. دوباره تلاش کنید.', claiming: 'در حال ساخت کلید شما…', ready: 'کلید شما آماده است.', copied: 'کپی شد.', copyFail: 'کپی نشد. کلید را انتخاب و دستی کپی کنید.', used: 'این کلید قبلاً نشان داده شده. اگر آن را ندارید، وارد حساب شوید و کلید تازه بگیرید، یا با پشتیبانی تماس بگیرید.', unpaid: 'پرداخت هنوز تأیید نشده. کمی صبر کنید و صفحه را دوباره باز کنید.', canceled: 'این اشتراک لغو شده، پس کلیدی صادر نشد.', bad: 'این پیوند معتبر نیست.', failClaim: 'نتوانستیم کلید شما را بسازیم. صفحه را دوباره باز کنید یا با پشتیبانی تماس بگیرید.', badInput: 'ایمیل و پلن را بررسی کنید و دوباره تلاش کنید.', origin: 'برای ادامه این صفحه را در gheymatapp.com باز کنید.', tooLong: 'توضیحتان خیلی بلند است. کوتاهش کنید و دوباره تلاش کنید.', unavailable: 'سرویس موقتاً در دسترس نیست. چند دقیقه بعد دوباره تلاش کنید.', unknown: 'این پرداخت پیدا نشد. پیوند را بررسی کنید یا با پشتیبانی تماس بگیرید.', forbidden: 'این کلید فقط در مرورگری نشان داده می‌شود که پرداخت را در آن شروع کرده‌اید. اگر مرورگر را عوض کرده‌اید، با پشتیبانی تماس بگیرید.', code: 'اول کد ورود دومرحله‌ای را وارد کنید.', codeLink: 'وارد کردن کد' },
+    de: { sending: 'Zahlungsseite wird geöffnet…', signIn: 'Melden Sie sich an, um fortzufahren.', signInLink: 'Anmelden', verify: 'Bestätigen Sie zuerst Ihre E-Mail-Adresse.', linked: 'Dieses Konto hat bereits einen bezahlten Tarif. Für einen Tarifwechsel oder wenn Ihnen der Schlüssel fehlt, wenden Sie sich an den Support.', accountLink: 'Zu Ihrem Konto', needEmail: 'Geben Sie Ihre E-Mail-Adresse ein.', email: 'Die E-Mail-Adresse sieht falsch aus.', consent: 'Akzeptieren Sie die Bedingungen, um fortzufahren.', limit: 'Zu viele Versuche. Versuchen Sie es später noch einmal.', fail: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal.', claiming: 'Ihr Schlüssel wird erstellt…', ready: 'Ihr Schlüssel ist bereit.', copied: 'Kopiert.', copyFail: 'Kopieren fehlgeschlagen. Markieren Sie den Schlüssel und kopieren Sie ihn von Hand.', used: 'Dieser Schlüssel wurde bereits angezeigt. Falls er Ihnen fehlt, melden Sie sich an und holen Sie sich einen neuen, oder schreiben Sie dem Support.', unpaid: 'Die Zahlung ist noch nicht bestätigt. Warten Sie kurz und laden Sie die Seite neu.', canceled: 'Dieses Abonnement ist gekündigt, daher wurde kein Schlüssel ausgestellt.', bad: 'Dieser Link ist ungültig.', failClaim: 'Wir konnten Ihren Schlüssel nicht erstellen. Laden Sie die Seite neu oder wenden Sie sich an den Support.', badInput: 'Prüfen Sie E-Mail und Stufe und versuchen Sie es noch einmal.', origin: 'Öffnen Sie diese Seite auf gheymatapp.com, um fortzufahren.', tooLong: 'Ihr Hinweis ist zu lang. Kürzen Sie ihn und versuchen Sie es noch einmal.', unavailable: 'Der Dienst ist vorübergehend nicht verfügbar. Versuchen Sie es in einigen Minuten noch einmal.', unknown: 'Wir konnten diese Zahlung nicht finden. Prüfen Sie den Link oder wenden Sie sich an den Support.', forbidden: 'Dieser Schlüssel kann nur in dem Browser angezeigt werden, in dem Sie die Zahlung gestartet haben. Bei einem Browserwechsel wenden Sie sich an den Support.', code: 'Geben Sie zuerst Ihren Code für die Zwei-Schritt-Anmeldung ein.', codeLink: 'Code eingeben' },
+    tr: { sending: 'Ödeme sayfası açılıyor…', signIn: 'Devam etmek için giriş yapın.', signInLink: 'Giriş yap', verify: 'Önce e-postanızı doğrulayın.', linked: 'Bu hesabın zaten ücretli bir planı var. Planı değiştirmek için veya anahtarınız yoksa destekle iletişime geçin.', accountLink: 'Hesabınıza gidin', needEmail: 'E-posta adresinizi girin.', email: 'E-posta adresi yanlış görünüyor.', consent: 'Devam etmek için koşulları kabul edin.', limit: 'Çok fazla deneme. Daha sonra tekrar deneyin.', fail: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.', claiming: 'Anahtarınız oluşturuluyor…', ready: 'Anahtarınız hazır.', copied: 'Kopyalandı.', copyFail: 'Kopyalanamadı. Anahtarı seçip elle kopyalayın.', used: 'Bu anahtar daha önce gösterildi. Elinizde yoksa giriş yapıp yeni bir anahtar alın veya destekle iletişime geçin.', unpaid: 'Ödeme henüz onaylanmadı. Biraz bekleyip sayfayı yeniden yükleyin.', canceled: 'Bu abonelik iptal edildi, bu yüzden anahtar verilmedi.', bad: 'Bu bağlantı geçerli değil.', failClaim: 'Anahtarınız oluşturulamadı. Sayfayı yeniden yükleyin veya destekle iletişime geçin.', badInput: 'E-postanızı ve planı kontrol edip tekrar deneyin.', origin: 'Devam etmek için bu sayfayı gheymatapp.com üzerinde açın.', tooLong: 'Notunuz çok uzun. Kısaltıp tekrar deneyin.', unavailable: 'Hizmet geçici olarak kullanılamıyor. Birkaç dakika sonra tekrar deneyin.', unknown: 'Bu ödeme bulunamadı. Bağlantıyı kontrol edin veya destekle iletişime geçin.', forbidden: 'Bu anahtar yalnızca ödemeyi başlattığınız tarayıcıda gösterilebilir. Tarayıcı değiştirdiyseniz destekle iletişime geçin.', code: 'Önce iki adımlı giriş kodunuzu girin.', codeLink: 'Kodu gir' }
   };
   var checkoutErrors = { invalid_token: 'signIn', account_required: 'signIn', code_needed: 'code', email_not_verified: 'verify', already_linked: 'linked', bad_request: 'badInput', forbidden_origin: 'origin', method_not_allowed: 'fail', payload_too_large: 'tooLong', too_many_requests: 'limit', data_unavailable: 'unavailable' };
   var claimErrors = { bad_request: 'bad', forbidden_origin: 'origin', method_not_allowed: 'failClaim', unknown_session: 'unknown', payment_required: 'unpaid', not_active: 'canceled', already_claimed: 'used', forbidden: 'forbidden', too_many_requests: 'limit', data_unavailable: 'unavailable' };
@@ -21,6 +21,15 @@
   }
   function storeNonce(n) { try { window.sessionStorage.setItem(NONCE_KEY, n); } catch (err) { return false; } return true; }
   function readNonce() { try { return window.sessionStorage.getItem(NONCE_KEY) || ''; } catch (err) { return ''; } }
+  var LANG_KEY = 'gheymat_claim_lang';
+  function keepLang() { try { window.sessionStorage.setItem(LANG_KEY, root.getAttribute('data-lang')); } catch (err) { } }
+  function takeLang() {
+    try {
+      var l = window.sessionStorage.getItem(LANG_KEY) || '';
+      window.sessionStorage.removeItem(LANG_KEY);
+      return l;
+    } catch (err) { return ''; }
+  }
   var SESSION_KEY = 'gheymat_claim_session';
   function readSession() { try { return window.sessionStorage.getItem(SESSION_KEY) || ''; } catch (err) { return ''; } }
   function keepClaimState(id) {
@@ -44,7 +53,7 @@
   var ACCOUNT_KEY = 'gheymat-account';
   var PLAN_KEY = 'gheymat-plan';
   var accountsOpen = !!(document.querySelector('meta[name="gheymat-firebase-web-key"]') || {}).content;
-  function accountPage() { var l = root.getAttribute('data-lang') || 'en'; return (l === 'en' ? '' : '/' + l) + '/login'; }
+  function accountPage() { return { fa: '/fa/login', de: '/de/login', tr: '/tr/login' }[root.getAttribute('data-lang')] || '/login'; }
   function keepPlan(tier) { try { window.sessionStorage.setItem(PLAN_KEY, tier || 'pro'); } catch (err) { } }
   function takePlan() {
     try {
@@ -61,6 +70,8 @@
     } catch (err) { return null; }
   }
   function owner(raw) { try { return JSON.parse(raw).localId; } catch (err) { return ''; } }
+  var unsavedKey = '';
+  function copied(t) { if (String(t).indexOf(unsavedKey) > -1) unsavedKey = ''; }
   var fillEmail = null;
   var form = document.getElementById('apiForm');
   if (form) {
@@ -117,7 +128,7 @@
       var headers = { 'content-type': 'application/json' };
       var session = accountSession();
       if (session) headers.authorization = 'Bearer ' + session.idToken;
-      else if (accountStored()) { accountNote('signIn', 'signInLink'); return; }
+      else if (accountStored()) { keepPlan(tier.value); window.location.assign(accountPage()); return; }
       if (session && session.proof) headers['x-gheymat-proof'] = session.proof;
       var nonce = newNonce();
       var body = { email: email, tier: tier.value, nonce: nonce };
@@ -135,6 +146,7 @@
         try { var u = new URL(url); host = u.protocol === 'https:' ? u.hostname : ''; } catch (err) { host = ''; }
         if (host === 'stripe.com' || host.slice(-11) === '.stripe.com') {
           if (!storeNonce(nonce)) { setBusy(false); say('err', m.fail); return; }
+          keepLang();
           window.location.assign(url);
           return;
         }
@@ -156,6 +168,11 @@
 
   var keyBox = document.getElementById('sKeyBox');
   if (keyBox) {
+    var paidIn = takeLang();
+    if (root.getAttribute('data-lang') === 'en' && /^(fa|de|tr)$/.test(paidIn)) {
+      window.location.replace('/' + paidIn + window.location.pathname + window.location.search);
+      return;
+    }
     var sStatus = document.getElementById('sStatus');
     var sLead = document.getElementById('sLead');
     var sKey = document.getElementById('sKey');
@@ -165,16 +182,16 @@
     var m0 = text();
     var id = new URLSearchParams(window.location.search).get('session_id') || readSession();
     var nonce = readNonce();
-    if (!/^cs_[A-Za-z0-9_]{8,200}$/.test(id) || !/^[A-Za-z0-9_-]{43}$/.test(nonce)) {
-      clearClaimState();
+    var idOk = /^cs_[A-Za-z0-9_]{8,200}$/.test(id);
+    if (!idOk || !/^[A-Za-z0-9_-]{43}$/.test(nonce)) {
       sLead.hidden = true;
-      sayS('err', m0.bad);
+      sayS('err', !id ? m0.used : idOk ? m0.forbidden : m0.bad);
     } else {
       sayS('', m0.claiming);
       var settled = { 200: 1, 400: 1, 403: 1, 404: 1, 409: 1, 410: 1 };
       var delays = [2000, 4000, 8000, 15000];
-      var giveUp = function (t, retryable) {
-        if (retryable) keepClaimState(id); else clearClaimState();
+      var giveUp = function (t, shown) {
+        if (shown) clearClaimState(); else keepClaimState(id);
         sLead.hidden = true;
         sayS('err', t);
       };
@@ -188,16 +205,17 @@
           if (x.s === 200 && typeof x.j.key === 'string' && x.j.key) {
             clearClaimState();
             sKey.textContent = x.j.key;
+            unsavedKey = x.j.key;
             sCurl.textContent = 'curl -H "Authorization: Bearer ' + x.j.key + '" ' + API + '/v1/rates';
             keyBox.hidden = false;
             sayS('ok', m.ready);
             return;
           }
           if (!settled[x.s] && n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
-          giveUp(m[claimErrors[x.j.error] || 'failClaim'], !settled[x.s]);
+          giveUp(m[claimErrors[x.j.error] || 'failClaim'], x.j.error === 'already_claimed');
         }).catch(function () {
           if (n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
-          giveUp(text().failClaim, true);
+          giveUp(text().failClaim, false);
         });
       };
       attempt(0);
@@ -205,11 +223,13 @@
         var m = text();
         var value = sKey.textContent;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(value).then(function () { sayS('ok', m.copied); }, function () { sayS('err', m.copyFail); });
+          navigator.clipboard.writeText(value).then(function () { copied(value); sayS('ok', m.copied); }, function () { sayS('err', m.copyFail); });
         } else {
           sayS('err', m.copyFail);
         }
       });
+      document.addEventListener('copy', function () { copied(window.getSelection()); });
+      window.addEventListener('beforeunload', function (e) { if (unsavedKey) e.preventDefault(); });
     }
   }
   var copyLabels = { en: ['Copy', 'Copied', 'Copy failed'], fa: ['کپی', 'کپی شد', 'کپی نشد'], de: ['Kopieren', 'Kopiert', 'Fehlgeschlagen'], tr: ['Kopyala', 'Kopyalandı', 'Kopyalanamadı'] };
@@ -246,7 +266,7 @@
         setTimeout(function () { b.textContent = copyLabel(0); }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code.textContent).then(function () { done(true); }, function () { done(false); });
+        navigator.clipboard.writeText(code.textContent).then(function () { copied(code.textContent); done(true); }, function () { done(false); });
       } else {
         done(false);
       }
