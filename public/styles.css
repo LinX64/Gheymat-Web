@@ -345,7 +345,7 @@ footer a.soc svg { width: 18px; height: 18px; flex: none; }
 .fh { margin: 0 0 8px; color: var(--ink); font-weight: 600; font-size: 15px; }
 .fcol a { display: inline-flex; align-items: center; min-height: 36px; color: var(--sec); text-decoration: none; transition: color var(--t-std) var(--e-std); }
 .fcol a:hover { color: var(--ink); }
-.fcol a:lang(de) { hyphens: auto; overflow-wrap: anywhere; }
+.fcol a[href$="/terms"]:lang(de) { hyphens: auto; overflow-wrap: anywhere; }
 .fcol a[aria-current="page"] { color: var(--ink); font-weight: 500; }
 .fbottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hair); color: var(--ter); font-size: 14px; }
 .made { display: inline-flex; align-items: center; gap: 6px; }

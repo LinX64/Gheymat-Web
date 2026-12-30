@@ -89,7 +89,7 @@
     "y1": ["past year", "یک سال اخیر", "1 Jahr", "1 yıl"],
     "high": ["High", "بالاترین", "Hoch", "En yüksek"],
     "low": ["Low", "پایین‌ترین", "Tief", "En düşük"],
-    "example": ["Example data", "قیمت نمونه", "Beispieldaten", "Örnek veri"],
+    "example": ["Example data", "دادهٔ نمونه", "Beispieldaten", "Örnek veri"],
     "fav": ["Favourites", "علاقه‌مندی‌ها", "Favoriten", "Favoriler"],
     "brief": ["Today's AI brief", "خلاصهٔ هوشمند امروز", "Heutiger KI-Überblick", "Bugünün AI özeti"],
     "map": ["Market map", "نقشه بازار", "Marktkarte", "Piyasa haritası"],
@@ -229,19 +229,22 @@
   function halfTyped(text) { return (L > 1 ? /,\d{0,3}$/ : /[.٫][\d۰-۹]{0,3}$/).test(text); }
   function sign(e) {
     var box = e.target, end = box.selectionStart, point = L > 1 ? /,/ : /[.٫]/, typed = box.dataset.typed, mark = L > 1 ? '.' : ',';
-    if (!box.value) box.dataset.typed = '';
+    if (box.value.length < 2) typed = box.dataset.typed = '';
     if (e.inputType === 'insertText' && typed === mark && end === box.value.length && /^[1-9۱-۹][\d۰-۹]{0,2}[.٫,][\d۰-۹]{3}$/.test(box.value)) {
       box.value = box.value.replace(point, '');
-      box.dataset.typed = 'group';
+      box.dataset.typed = 'group' + mark;
       return;
     }
     if (e.inputType !== 'insertText' || !/^[.,٫]$/.test(e.data)) return;
     var head = box.value.slice(0, end - 1), tail = box.value.slice(end), add = ['.', '٫', ',', ','][L];
     if (!tail && typed && typed !== '٫' && point.test(head) && /^[1-9۱-۹][\d۰-۹]{0,2}[.٫,][\d۰-۹]{3}$/.test(head)) {
       head = head.replace(point, '');
-      if (e.data === typed) add = '';
+      if (e.data === typed) {
+        add = '';
+        typed = box.dataset.typed = 'group' + e.data;
+      }
     }
-    if (point.test(head + tail) || typed === 'group' && e.data === mark) add = '';
+    if (point.test(head + tail) || typed === 'group' + e.data) add = '';
     if (add) box.dataset.typed = e.data;
     box.value = head + add + tail;
     box.setSelectionRange(head.length + add.length, head.length + add.length);
@@ -829,8 +832,8 @@
     alertadd: function () { addAlert(alertCode, alertAt); emit(body); },
     alertflip: function (v) { alerts[v].on = !alerts[v].on; emit(body); },
     ask: function (v) { question = Number(v); },
-    rate: function (v, b) { convertCode = v; flipped = false; amountBox.value = num(Number(b.dataset.amt)); $$('[data-rate]').forEach(function (x) { pressed(x, x === b); }); },
-    flip: function () { amountBox.value = $('#hOut').textContent; flipped = !flipped; },
+    rate: function (v, b) { convertCode = v; flipped = false; amountBox.dataset.typed = ''; amountBox.value = num(Number(b.dataset.amt)); $$('[data-rate]').forEach(function (x) { pressed(x, x === b); }); },
+    flip: function () { amountBox.dataset.typed = ''; amountBox.value = $('#hOut').textContent; flipped = !flipped; },
     theme: function (v, b) { theme = v; $$('[data-theme-art]').forEach(function (x) { pressed(x, x === b); }); drawTheme(); },
     watch: function (v) { watchPeriod = v; },
     mac: function (v) { macPeriod = v; },

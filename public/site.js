@@ -181,8 +181,7 @@
     var to = lang !== 'en' && twin(lang);
     if (to) window.location.replace(to);
   }
-  var visit = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-  var busyPage = (visit && visit.type === 'back_forward') || /^\/api\/success/.test(window.location.pathname) || document.referrer.indexOf(window.location.origin + '/') === 0 || (document.getElementById('acRoot') && (window.location.hash || signedIn));
+  var busyPage = /^\/api\/success/.test(window.location.pathname) || document.referrer.indexOf(window.location.origin + '/') === 0 || (document.getElementById('acRoot') && (window.location.hash || signedIn));
   if (lng === 'en' && !busyPage && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) {
     var mine = get('lang') || (get('langHint') === 'off' ? 'en' : '');
     var first = String(navigator.language || '').toLowerCase().split('-')[0];

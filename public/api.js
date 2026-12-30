@@ -184,15 +184,14 @@
     var nonce = readNonce();
     var idOk = /^cs_[A-Za-z0-9_]{8,200}$/.test(id);
     if (!idOk || !/^[A-Za-z0-9_-]{43}$/.test(nonce)) {
-      if (!idOk) clearClaimState();
       sLead.hidden = true;
       sayS('err', !id ? m0.used : idOk ? m0.forbidden : m0.bad);
     } else {
       sayS('', m0.claiming);
       var settled = { 200: 1, 400: 1, 403: 1, 404: 1, 409: 1, 410: 1 };
       var delays = [2000, 4000, 8000, 15000];
-      var giveUp = function (t, retryable) {
-        if (retryable) keepClaimState(id); else clearClaimState();
+      var giveUp = function (t, shown) {
+        if (shown) clearClaimState(); else keepClaimState(id);
         sLead.hidden = true;
         sayS('err', t);
       };
@@ -213,10 +212,10 @@
             return;
           }
           if (!settled[x.s] && n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
-          giveUp(m[claimErrors[x.j.error] || 'failClaim'], !settled[x.s]);
+          giveUp(m[claimErrors[x.j.error] || 'failClaim'], x.j.error === 'already_claimed');
         }).catch(function () {
           if (n < delays.length) { setTimeout(function () { attempt(n + 1); }, delays[n]); return; }
-          giveUp(text().failClaim, true);
+          giveUp(text().failClaim, false);
         });
       };
       attempt(0);
