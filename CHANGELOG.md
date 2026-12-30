@@ -2,6 +2,16 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 3.0.2 — 2026-12-30
+
+- API key page: it asks before you leave until the key is copied, explains a reload or another browser correctly, and opens in the buyer's language.
+- Converters read a typed dot or comma correctly in all four languages, and the cursor stays in place.
+- The home page dot turns grey when prices are older than 20 minutes, and the drawn devices show the visitor's own time.
+- Drawn cards say "Example data", and history back to 2018 says it needs Pro. Texts about low confidence, Preferences, Apple Watch and history match the app.
+- The phone menu closes when keyboard focus leaves it, German pages fit narrow phones, and support shows an email address without JavaScript.
+- API docs lead to the plans, and the dashboard says how to change a plan.
+- The live-price service gives up on a slow backup after 8 seconds.
+
 ## 3.0.1 — 2026-12-30
 
 - Links from our ads: the App Store and Google Play links on the page carry the name of the ad, so downloads can be counted per ad. The privacy page says so in all four languages.
