@@ -95,11 +95,11 @@ META = {
     "watch": {
         "en": {
             "title": "Gheymat AI for Apple Watch: rates on your wrist",
-            "desc": "Your favourites, the rate and chart for any range up to a year, and complications on the watch face. The watch app is free.",
+            "desc": "Your favourites, each rate with its chart, main currencies up to a year, and complications on the watch face. The watch app is free.",
         },
         "fa": {
             "title": "قیمت ارز روی اپل واچ: نرخ‌ها روی مچت",
-            "desc": "علاقه‌مندی‌هایت، نرخ و نمودار هر بازه تا یک سال و کامپلیکیشن صفحهٔ ساعت، همه روی مچت. اپ ساعت قیمت رایگان است و ساعت هر نرخ را هم نشان می‌دهد.",
+            "desc": "علاقه‌مندی‌هایت، نرخ‌ها با نمودار، ارزهای اصلی تا یک سال، و کامپلیکیشن صفحهٔ ساعت، همه روی مچت. اپ ساعت قیمت رایگان است و ساعت هر نرخ را هم نشان می‌دهد.",
         },
     },
     "about": {
@@ -219,7 +219,7 @@ TRANSLATED_META = {
         "index": {"title": "Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran heute", "desc": "Dollarkurs in Teheran, Gold- und Münzpreise in Toman oder Rial, mit der Uhrzeit bei jedem Preis. Kostenlos für iPhone und Android, auch offline nutzbar.", "ogt": "Gheymat KI", "ogd": "Dollar-, Gold- und Münzpreise in Teheran. Immer aktuell, immer mit Uhrzeit."},
         "pro": {"title": "Gheymat Pro: Prognosen, Nachrichten und Pro-Tools", "desc": "Prognosen für die nächste Woche mit wahrscheinlicher Spanne, Nachrichten, die Preise bewegen, Ask Gheymat und Pro-Tools wie Rekorde und Market map."},
         "download": {"title": "Gheymat KI herunterladen: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat KI im App Store oder bei Google Play laden: iPhone, iPad, Apple Watch, Mac und Android. Dollar-, Gold- und Münzpreise in Teheran, ohne Werbung."},
-        "watch": {"title": "Gheymat KI für Apple Watch: Kurse am Handgelenk", "desc": "Deine Favoriten, Kurs und Diagramm für jeden Zeitraum bis zu einem Jahr und Komplikationen auf dem Ziffernblatt. Die Watch-App ist kostenlos."},
+        "watch": {"title": "Gheymat KI für Apple Watch: Kurse am Handgelenk", "desc": "Deine Favoriten, Kurse mit Diagramm, Hauptwährungen bis zu einem Jahr, und Komplikationen auf dem Ziffernblatt. Die Watch-App ist kostenlos."},
         "widgets": {"title": "Dollarkurs-Widget für iPhone und Android | Gheymat KI", "desc": "Dollar-, Gold- und Münzpreise aus Teheran auf iPhone-Startbildschirm, Sperrbildschirm oder Android-Handy. Kostenloses Widget mit Uhrzeit bei jedem Preis."},
         "about": {"title": "Über Gheymat KI: Dollar-, Gold- und Münzpreise in Teheran", "desc": "Warum es Gheymat KI gibt: Dollar-, Gold- und Münzpreise aus Teheran, mit Uhrzeit bei jedem Preis, von einem unabhängigen Entwickler. Lies die Geschichte."},
         "privacy": {"title": "Gheymat KI Datenschutzerklärung", "desc": "Wie Gheymat KI mit Ihren Daten umgeht: was die App und diese Website erfassen, was auf Ihrem Gerät bleibt und wie Sie uns bei Datenschutzfragen erreichen."},
@@ -248,7 +248,7 @@ TRANSLATED_META = {
         "index": {"title": "Gheymat AI: bugün Tahran'da dolar, altın ve sikke fiyatları", "desc": "Tahran'da dolar kuru, altın ve sikke fiyatları toman veya rial olarak, her fiyatın saatiyle. iPhone ve Android için ücretsiz, çevrimdışı da çalışır.", "ogt": "Gheymat AI", "ogd": "Tahran'da dolar, altın ve sikke fiyatları. Her zaman güncel, her zaman saatiyle."},
         "pro": {"title": "Gheymat Pro: fiyat tahminleri, haberler ve Pro araçları", "desc": "Fiyatları etkileyen haberler, olası aralıkla gelecek hafta tahminleri, Ask Gheymat ve Rekorlar, Market map ve Coin bubble gibi Pro araçları."},
         "download": {"title": "Gheymat AI'ı indirin: iPhone, iPad, Watch, Mac, Android", "desc": "Gheymat AI'ı App Store veya Google Play'den edinin: iPhone, iPad, Apple Watch, Mac ve Android. Tahran dolar, altın ve sikke fiyatları, reklamsız."},
-        "watch": {"title": "Gheymat AI Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, bir yıla kadar her aralık için kur ve grafik, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
+        "watch": {"title": "Gheymat AI Apple Watch için: kurlar bileğinizde", "desc": "Favorileriniz, grafikli kurlar, ana dövizlerde bir yıla kadar geçmiş, saat yüzünde komplikasyonlar. Saat uygulaması ücretsiz, fiyatlar bileğinizde bir bakışta."},
         "widgets": {"title": "Dolar kuru widget'ı: iPhone ve Android | Gheymat AI", "desc": "Tahran dolar, altın ve sikke fiyatını iPhone Ana Ekranı'na, Kilit Ekranı'na veya Android telefonunuza ekleyin. Ücretsiz widget, her fiyat saatiyle."},
         "about": {"title": "Gheymat AI hakkında: Tahran dolar, altın ve sikke fiyatları", "desc": "Gheymat AI neden var: her fiyatın saatiyle Tahran dolar, altın ve sikke fiyatları, bağımsız bir geliştiricinin yaptığı uygulama. Hikayeyi okuyun."},
         "privacy": {"title": "Gheymat AI Gizlilik Politikası", "desc": "Gheymat AI verilerinizle nasıl ilgilenir: uygulama ve bu web sitesi neleri toplar, neler cihazınızda kalır ve gizlilik soruları için bize nasıl ulaşırsınız."},
@@ -616,7 +616,7 @@ class Rewriter(HTMLParser):
     def fix_href(self, href):
         if href == "#main":
             return href
-        if href.startswith(("https://", "http://")):
+        if href.startswith(("https://", "http://", "mailto:")):
             return href
         path, sep, frag = href.partition("#")
         if path == "":
@@ -648,7 +648,7 @@ class Rewriter(HTMLParser):
         light = light_variant(d.get("src", "")) if tag == "img" and not {"on-dark", "on-light"} & set(class_tokens(d)) else None
         if light:
             def themed(src, cls):
-                own = [(k, v) for k, v in attrs if k not in ("src", "class", "height") and not (k == "fetchpriority" and cls == "on-dark")]
+                own = [(k, v) for k, v in attrs if k not in ("src", "class", "height")]
                 return [("class", (d.get("class", "") + " " + cls).strip()), ("src", src)] + own
             return self.rewrite(tag, themed(light, "on-light"), raw, selfclose) + self.rewrite(tag, themed(d["src"], "on-dark"), raw, selfclose)
         new = []
@@ -680,6 +680,8 @@ class Rewriter(HTMLParser):
             if not self.hero_done and "fetchpriority" not in keys and "lazy" not in [v for k, v in new if k == "loading"] and any("phone" in class_tokens(e[3]) for e in self.stack if e[3]):
                 new.append(("fetchpriority", "high"))
                 self.hero_done = True
+            if {"on-dark", "on-light"} & set(class_tokens(d)):
+                new = [(k, v) for k, v in new if k != "fetchpriority"]
             changed = True
             webp = os.path.splitext(src)[0] + ".webp"
             if src.startswith("img/") and os.path.isfile(os.path.join(PUBLIC, webp)):
@@ -940,19 +942,20 @@ def head_html(lang, page, faq):
     a('<link rel="alternate" hreflang="x-default" href="%s">' % page_url("en", page))
     a('<meta name="robots" content="%s">' % ("index, follow, max-image-preview:large" if page == "index" else "noindex, nofollow" if page in NOINDEX else "index, follow"))
     a('<script type="application/ld+json">%s</script>' % ld_json(lang, page, faq))
-    a('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">')
+    a('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">')
     a('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b">')
     a('<meta name="apple-itunes-app" content="app-id=6823214886">')
     a('<link rel="icon" href="/favicon.ico" sizes="32x32">')
     a('<link rel="icon" href="%s" type="image/png">' % img_url("img/favicon.png"))
     a('<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
     a('<link rel="manifest" href="/manifest.webmanifest">')
-    a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
+    if lang != "fa":
+        a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/lexend-latin.woff2"))
     for font in FONTS.get(lang, ()):
         a('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % img_url("fonts/%s.woff2" % font))
     if page in NOINDEX:
-        a('<link rel="stylesheet" href="/styles.css?v=168">')
-        a('<link rel="stylesheet" href="/api.css?v=28">')
+        a('<link rel="stylesheet" href="/styles.css?v=169">')
+        a('<link rel="stylesheet" href="/api.css?v=29">')
     else:
         a("@@CSS@@")
     if page == "account" or page.startswith("api"):
@@ -1017,7 +1020,7 @@ def render(lang, page, widgets):
     if page != "index":
         out = finish(out)
         if 'class="cv ' in out:
-            out = out.replace("</body>", '<script src="/pages.js?v=4" defer></script>\n</body>', 1)
+            out = out.replace("</body>", '<script src="/pages.js?v=5" defer></script>\n</body>', 1)
     return inline_css(out, page)
 
 
@@ -1282,7 +1285,7 @@ def check(out):
                 if not re.fullmatch(r"\d+", img.get("width", "")) or not re.fullmatch(r"\d+", img.get("height", "")):
                     errs.append("%s: img %s lacks numeric width/height" % (name, img.get("src")))
             for tag, k, v in t.links:
-                if not (v.startswith("/") and not v.startswith("//")) and not v.startswith("https://") and v != "#main":
+                if not (v.startswith("/") and not v.startswith("//")) and not v.startswith(("https://", "mailto:")) and v != "#main":
                     errs.append("%s: relative or odd %s=%r on <%s>" % (name, k, v, tag))
                 elif v.startswith("/") and not resolves(out, v):
                     errs.append("%s: %s=%r does not resolve to a file" % (name, k, v))

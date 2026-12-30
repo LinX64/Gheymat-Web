@@ -345,6 +345,7 @@ footer a.soc svg { width: 18px; height: 18px; flex: none; }
 .fh { margin: 0 0 8px; color: var(--ink); font-weight: 600; font-size: 15px; }
 .fcol a { display: inline-flex; align-items: center; min-height: 36px; color: var(--sec); text-decoration: none; transition: color var(--t-std) var(--e-std); }
 .fcol a:hover { color: var(--ink); }
+.fcol a:lang(de) { hyphens: auto; overflow-wrap: anywhere; }
 .fcol a[aria-current="page"] { color: var(--ink); font-weight: 500; }
 .fbottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hair); color: var(--ter); font-size: 14px; }
 .made { display: inline-flex; align-items: center; gap: 6px; }
@@ -402,6 +403,7 @@ html[dir="rtl"] .cbar span { animation-name: cbar-rtl; }
   .btn:active, .dd > summary:active, .nav-links a.l:active, .faq summary:active { transform: none; }
 
 }
+@media print { .js .reveal { opacity: 1; transform: none; transition: none !important; } }
 
 /* Theme-matched screenshots: light by default, dark when the page is dark */
 :root img.on-dark { display: none; }
@@ -669,8 +671,8 @@ html:not(.js) .thm { display: none; }
 @media (min-width: 961px) { .nav-links a.navDash { display: none; } }
 .toDash { display: flex; align-items: center; justify-content: center; gap: 8px; width: auto; padding-inline: 14px 16px; border-radius: var(--r-pill); font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 @media (max-width: 600px), (min-width: 961px) and (max-width: 1140px) { .toDash { width: 44px; padding: 0; } .toDash span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
-@media (max-width: 480px) { .toDash.toLogin { display: none; } .tools:has(.toDash:not(.toLogin)) #themeBtn { display: none; } }
-@media (max-width: 360px) { .nav:has(.toDash:not(.toLogin)) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 480px) { .toDash.toLogin { display: none; } }
+@media (max-width: 374px) { .nav:has(.toDash:not(.toLogin)) .brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 480px) { .nav .tools { gap: 6px; } }
 .dd.acLang > summary { gap: 8px; margin-inline: -6px; padding-inline: 6px; border-radius: 8px; background: none; color: var(--ink); font-size: 15px; }
 .dd.acLang > summary:hover { opacity: .7; }
