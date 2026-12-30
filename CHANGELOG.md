@@ -2,6 +2,12 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 3.0.3 — 2026-12-30
+
+### Changed
+
+- The privacy page says that Ask and Help are answered by Claude, an AI by Anthropic, and lists what is sent with a question. In English, Persian, German and Turkish.
+
 ## 3.0.2 — 2026-12-30
 
 - API key page: it asks before you leave until the key is copied, explains a reload or another browser correctly, and opens in the buyer's language.
