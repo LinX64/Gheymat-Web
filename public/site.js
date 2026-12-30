@@ -4,6 +4,17 @@
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
+  var query = new URLSearchParams(location.search);
+  var campaign = query.get('utm_campaign') || '';
+  if (/^[\w-]{1,30}$/.test(campaign)) {
+    var referrer = ['utm_source', 'utm_medium', 'utm_campaign'].filter(function (k) { return query.get(k); }).map(function (k) { return k + '=' + encodeURIComponent(query.get(k)); }).join('&');
+    document.querySelectorAll('a[href^="https://apps.apple.com/"], a[href^="https://play.google.com/store/"]').forEach(function (a) {
+      var url = new URL(a.href);
+      if (url.hostname === 'apps.apple.com') url.searchParams.set('ct', campaign); else url.searchParams.set('referrer', referrer);
+      a.href = url.href;
+    });
+  }
+
   var dark = window.matchMedia('(prefers-color-scheme: dark)');
   var themeBtn = document.getElementById('themeBtn');
   function isDark() { return root.hasAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : dark.matches; }

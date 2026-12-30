@@ -2,6 +2,11 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 3.0.1 — 2026-12-30
+
+- Links from our ads: the App Store and Google Play links on the page carry the name of the ad, so downloads can be counted per ad. The privacy page says so in all four languages.
+- Texts say "over 50 currencies and over 50 cryptocurrencies" everywhere, and the English description is clearer.
+
 ## 3.0.0 — 2026-12-30
 
 - The site shows app 3.0: the home page phones have the fifth tab, Invest, and follow the final 3.0 screens, with a "New in 3.0" badge.
