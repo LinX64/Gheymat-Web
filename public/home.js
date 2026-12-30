@@ -55,6 +55,7 @@
   var CATS = [["currencies", ["Currencies", "ارزها", "Währungen", "Döviz"]], ["gold", ["Gold", "طلا", "Gold", "Altın"]], ["coins", ["Coins", "سکه", "Münzen", "Sikkeler"]], ["crypto", ["Crypto", "رمزارز", "Krypto", "Kripto"]]];
   var GLYPHS = { btc: '₿', eth: 'Ξ' };
   var AMOUNTS = { currencies: [100, 200, 500, 1000, 2000, 5000], gold: [1, 5, 10, 50, 100, 500], coins: [1, 2, 5, 10, 25, 50], crypto: [0.01, 0.1, 0.5, 1, 5, 10] };
+  var TABS = ['prices', 'markets', 'insights', 'invest', 'convert'];
   var PERIODS = { '1W': 7, '1M': 30, '3M': 90, '1Y': 365 };
   var SPANS = { '1W': 'w1', '1M': 'm1', '3M': 'm3', '1Y': 'y1' };
   var T = {
@@ -209,7 +210,7 @@
   function unit(c) { return t(c === 'btc' ? 'dollars' : 'toman'); }
   function way(v) { var r = Math.round(v * 10); return r < 0 ? 'd' : r > 0 ? 'u' : 'z'; }
   function delta(v) { var k = way(v); return '<i class="p-d ' + k + '"><bdi>' + { d: '▼ ', u: '▲ ', z: '' }[k] + pct(v) + '</bdi></i>'; }
-  function flag(f) { return '<img class="p-fl" src="' + data.flags[f] + '" alt="" width="128" height="128">'; }
+  function flag(f) { return '<img class="p-fl" src="' + encodeURI(data.flags[f]) + '" alt="" width="128" height="128">'; }
   function icon(c) { return ROWS[c][2] ? flag(ROWS[c][2]) : '<span class="p-fl p-tile">' + (GLYPHS[c] || ICONS.gold) + '</span>'; }
   function stamp() { return data.example ? t('example') : say('asof', { time: stampFormat.format(new Date(data.updatedAt)) }); }
   function fresh(text) { return '<i class="p-live' + (data.example || Date.now() - Date.parse(data.updatedAt) >= DAY ? ' p-old' : '') + '"></i>' + text; }
@@ -265,7 +266,7 @@
   function addAlert(c, x) { alerts.push({ c: c, x: x, on: true, up: x > price(c) }); }
 
   function phone(el) {
-    var start = el.getAttribute('data-start');
+    var start = TABS[TABS.indexOf(el.getAttribute('data-start'))];
     var S = { view: start, code: 'usd', period: '1Y', find: '', range: 1, from: 'usd', to: 'usd', amount: 2000, add: false, pick: 'usd', target: null };
     var caption = $('figcaption', el.parentNode);
     var points = [], plot = null, scrolled = false;
@@ -384,7 +385,7 @@
     function render(keep) {
       plot = null;
       el.setAttribute('data-view', S.view);
-      el.innerHTML = '<div class="p-status" aria-hidden="true" dir="ltr"><span>9:41</span><span>' + ICONS.sig + ICONS.wifi + ICONS.batt + '</span></div><div class="p-v p-' + S.view + '-v">' + views[S.view]() + '</div><div class="p-tabs">' + ['prices', 'markets', 'insights', 'invest', 'convert'].map(function (k) { return '<button type="button" data-v="' + k + '" aria-pressed="' + (k === S.view) + '">' + ICONS[k] + '<span class="sr">' + t(k) + '</span></button>'; }).join('') + '</div>';
+      el.innerHTML = '<div class="p-status" aria-hidden="true" dir="ltr"><span>9:41</span><span>' + ICONS.sig + ICONS.wifi + ICONS.batt + '</span></div><div class="p-v p-' + S.view + '-v">' + views[S.view]() + '</div><div class="p-tabs">' + TABS.map(function (k) { return '<button type="button" data-v="' + k + '" aria-pressed="' + (k === S.view) + '">' + ICONS[k] + '<span class="sr">' + t(k) + '</span></button>'; }).join('') + '</div>';
       if (!keep && scrolled) el.scrollTop = 0;
       caption.textContent = S.view === 'prices' ? name(S.code) : t(S.view);
       if (S.view === 'prices') chart();
@@ -795,7 +796,7 @@
     per: function (v, b) { chartDays = Number(v); chartAt = -1; $$('[data-per]').forEach(function (x) { pressed(x, x === b); }); },
     brief: function (v) { lineCode = v; },
     days: function (v) { lineDays = Number(v); },
-    alert: function (v) { alertCode = v; alertAt = null; },
+    alert: function (v) { alertCode = codes[codes.indexOf(v)]; alertAt = null; },
     alertadd: function () { addAlert(alertCode, alertAt); emit(body); },
     alertflip: function (v) { alerts[v].on = !alerts[v].on; emit(body); },
     ask: function (v) { question = Number(v); },
