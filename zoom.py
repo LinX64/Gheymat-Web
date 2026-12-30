@@ -69,6 +69,7 @@ PRACTICE = ("Practice", "تمرین", "Üben", "Alıştırma")
 NOT_REAL = ("Not real money", "پول واقعی نیست", "Kein echtes Geld", "Gerçek para değil")
 TARGET = ("Target", "هدف", "Ziel", "Hedef")
 WRONG = ("Wrong", "نادرست", "Falsch", "Geçersiz")
+EXAMPLE = ("Example data", "دادهٔ نمونه", "Beispieldaten", "Örnek veri")
 LINE = "M0 92 20 84 38 88 58 70 78 74 98 58 118 62 138 44 158 52 178 38 200 42"
 RISE = "M0 128 24 118 46 122 70 100 96 104 122 82 150 86 176 58 204 64 232 36 262 42 290 18 320 22"
 
@@ -102,6 +103,10 @@ def span_range():
     return '<p class="zv"><mark>%s – %s</mark></p>' % (numbers(262000), numbers(271000))
 
 
+def example():
+    return '<small class="zx">%s</small>' % spans(EXAMPLE)
+
+
 def brief():
     return '<div class="z z-gold">%s<p>%s<br>%s</p></div>' % (head(TODAY, "<em>%s</em>" % spans(AI), icon("spark")), spans(HEAD), spans(TAIL))
 
@@ -111,17 +116,17 @@ def news():
 
 
 def week():
-    return ('<div class="z">%s%s<small>%s</small><svg class="zl" viewBox="0 0 400 130" aria-hidden="true"><path class="cone" d="M200 42 400 8V84Z"/><path class="draw" pathLength="1" d="%s"/><path class="mid" d="M200 42 400 46"/><circle class="dot" cx="200" cy="42" r="6"/></svg></div>'
-            % (head(WEEK, "<em>%s</em>" % spans(ESTIMATE)), span_range(), spans(HIT), LINE))
+    return ('<div class="z">%s%s<small>%s</small><svg class="zl" viewBox="0 0 400 130" aria-hidden="true"><path class="cone" d="M200 42 400 8V84Z"/><path class="draw" pathLength="1" d="%s"/><path class="mid" d="M200 42 400 46"/><circle class="dot" cx="200" cy="42" r="6"/></svg>%s</div>'
+            % (head(WEEK, "<em>%s</em>" % spans(ESTIMATE)), span_range(), spans(HIT), LINE, example()))
 
 
 def verdict():
-    return ('<div class="z">%s<p class="zv">%s <small>%s</small></p><div class="zg"><i></i></div><div class="zs"><span>%s</span><span>%s</span></div></div>'
-            % (head(VERDICT, '<em class="z-up">%s%s</em>' % (icon("check"), spans(LANDED))), numbers(265200), spans(TOMAN), numbers(262000), numbers(271000)))
+    return ('<div class="z">%s<p class="zv">%s <small>%s</small></p><div class="zg"><i></i></div><div class="zs"><span>%s</span><span>%s</span></div>%s</div>'
+            % (head(VERDICT, '<em class="z-up">%s%s</em>' % (icon("check"), spans(LANDED))), numbers(265200), spans(TOMAN), numbers(262000), numbers(271000), example()))
 
 
 def note():
-    return '<div class="z z-note">%s</div>' % row('<i class="zc z-bell">%s</i>' % icon("bell"), LEFT, spans(ABOVE))
+    return '<div class="z z-note">%s%s</div>' % (row('<i class="zc z-bell">%s</i>' % icon("bell"), LEFT, spans(ABOVE)), example())
 
 
 def ask():
@@ -129,7 +134,7 @@ def ask():
 
 
 def alerts():
-    return '<div class="z">%s%s%s</div>' % (row(flag("us"), OVER, spans(AWAY), icon("bell")), row('<i class="zc z-au">%s</i>' % icon("gem"), MOVES, spans(TOGO), icon("bell")), row('<i class="zc z-au">%s</i>' % icon("coin"), COIN, spans(NEAR), icon("bell")))
+    return '<div class="z">%s%s%s%s</div>' % (row(flag("us"), OVER, spans(AWAY), icon("bell")), row('<i class="zc z-au">%s</i>' % icon("gem"), MOVES, spans(TOGO), icon("bell")), row('<i class="zc z-au">%s</i>' % icon("coin"), COIN, spans(NEAR), icon("bell")), example())
 
 
 def compare():
@@ -139,38 +144,38 @@ def compare():
 
 def tiles():
     cells = ((USD, "0.9", "up"), (CAD, "0.8", "up"), (EUR, "0.5", "up"), (AED, "0.6", "up"), (GBP, "0.1", "down"))
-    return '<div class="z">%s<div class="zm">%s</div></div>' % (head(MAP), "".join('<span class="t-%s"><b>%s</b>%s</span>' % (way, spans(name), change(move, way)) for name, move, way in cells))
+    return '<div class="z">%s<div class="zm">%s</div>%s</div>' % (head(MAP), "".join('<span class="t-%s"><b>%s</b>%s</span>' % (way, spans(name), change(move, way)) for name, move, way in cells), example())
 
 
 def chart():
-    return ('<div class="z">%s<p class="zv"><mark>%s</mark> <small>%s</small></p>%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="area" d="%sV140H0Z"/><path class="draw" pathLength="1" d="%s"/></svg></div>'
-            % (head(USD, "", flag("us")), numbers(265200), spans(TOMAN), change("0.9"), RISE, RISE))
+    return ('<div class="z">%s<p class="zv"><mark>%s</mark> <small>%s</small></p>%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="area" d="%sV140H0Z"/><path class="draw" pathLength="1" d="%s"/></svg>%s</div>'
+            % (head(USD, "", flag("us")), numbers(265200), spans(TOMAN), change("0.9"), RISE, RISE, example()))
 
 
 def markets():
-    return '<div class="z">%s%s%s%s</div>' % (
+    return '<div class="z">%s%s%s%s%s</div>' % (
         row(flag("us"), USD, end=price(265200, change("0.9"))), row(flag("eu"), EUR, end=price(294800, change("0.5"))),
-        row(flag("ae"), AED, end=price(72200, change("0.6"))), row('<i class="zc z-au">%s</i>' % icon("gem"), GRAM, end=price(26136940, change("0.8"))))
+        row(flag("ae"), AED, end=price(72200, change("0.6"))), row('<i class="zc z-au">%s</i>' % icon("gem"), GRAM, end=price(26136940, change("0.8"))), example())
 
 
 def convert():
-    return '<div class="z z-conv">%s<i class="zc">%s</i>%s</div>' % (
+    return '<div class="z z-conv">%s<i class="zc">%s</i>%s%s</div>' % (
         row(flag("us"), USD, end='<span class="ze"><b>%s</b></span>' % numbers(100)), icon("swap"),
-        row(flag("ir"), TOMAN, end='<span class="ze"><mark>%s</mark></span>' % numbers(26520000)))
+        row(flag("ir"), TOMAN, end='<span class="ze"><mark>%s</mark></span>' % numbers(26520000)), example())
 
 
 def favourites():
-    return '<div class="z">%s%s%s%s</div>' % (head(FAVOURITES, icon("star", "zi z-star")), row(flag("us"), USD, end=price(265200, change("0.9"))), row(flag("eu"), EUR, end=price(294800, change("0.5"))), row(flag("ae"), AED, end=price(72200, change("0.6"))))
+    return '<div class="z">%s%s%s%s%s</div>' % (head(FAVOURITES, icon("star", "zi z-star")), row(flag("us"), USD, end=price(265200, change("0.9"))), row(flag("eu"), EUR, end=price(294800, change("0.5"))), row(flag("ae"), AED, end=price(72200, change("0.6"))), example())
 
 
 def cars():
     listed = ((DENA, IKCO, 3290000000), (SHAHIN, SAIPA, 3565000000), (TARA, IKCO, 3720000000))
-    return '<div class="z">%s%s</div>' % (head(CARS, lead=icon("car")), "".join(row("", name, spans(maker), price(value, "<small>%s</small>" % spans(TOMAN))) for name, maker, value in listed))
+    return '<div class="z">%s%s%s</div>' % (head(CARS, lead=icon("car")), "".join(row("", name, spans(maker), price(value, "<small>%s</small>" % spans(TOMAN))) for name, maker, value in listed), example())
 
 
 def world():
     listed = (("coin", SILVER, "0.6", "down"), ("drop", BRENT, "1.6", "down"), ("flame", GAS, "3.2", "up"))
-    return '<div class="z">%s%s</div>' % (head(WORLD), "".join(row('<i class="zc">%s</i>' % icon(mark), name, end=change(move, way)) for mark, name, move, way in listed))
+    return '<div class="z">%s%s%s</div>' % (head(WORLD), "".join(row('<i class="zc">%s</i>' % icon(mark), name, end=change(move, way)) for mark, name, move, way in listed), example())
 
 
 def practice():
