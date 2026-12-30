@@ -14,6 +14,9 @@ ICONS = {
     "swap": '<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
     "send": '<path d="M12 19V5M5 12l7-7 7 7"/>',
     "star": '<path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>',
+    "car": '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+    "drop": '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    "flame": '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
 }
 USD = ("US dollar", "دلار آمریکا", "US-Dollar", "ABD doları")
 EUR = ("Euro", "یورو", "Euro", "Euro")
@@ -52,6 +55,20 @@ COIN = ("Emami above 265,000,000", "امامی بالاتر از ۲۶۵ میلی
 AWAY = ("1.8% away", "۱٫۸٪ تا هدف", "noch 1,8 %", "%1,8 kaldı")
 TOGO = ("1.2% to go", "۱٫۲٪ مانده", "noch 1,2 %", "%1,2 kaldı")
 NEAR = ("1.9% away", "۱٫۹٪ تا هدف", "noch 1,9 %", "%1,9 kaldı")
+CARS = ("Cars", "خودرو", "Autos", "Otomobiller")
+IKCO = ("Iran Khodro", "ایران خودرو", "Iran Khodro", "Iran Khodro")
+SAIPA = ("Saipa", "سایپا", "Saipa", "Saipa")
+DENA = ("Dena Plus MT6", "دنا پلاس MT6", "Dena Plus MT6", "Dena Plus MT6")
+SHAHIN = ("Shahin automatic G", "شاهین اتوماتیک G", "Shahin Automatik G", "Shahin otomatik G")
+TARA = ("Tara automatic V4", "تارا اتوماتیک V4", "Tara Automatik V4", "Tara otomatik V4")
+WORLD = ("World prices", "قیمت‌های جهانی", "Weltmarktpreise", "Dünya fiyatları")
+SILVER = ("Silver", "نقره", "Silber", "Gümüş")
+BRENT = ("Brent oil", "نفت برنت", "Brent-Öl", "Brent petrol")
+GAS = ("Natural gas", "گاز طبیعی", "Erdgas", "Doğal gaz")
+PRACTICE = ("Practice", "تمرین", "Üben", "Alıştırma")
+NOT_REAL = ("Not real money", "پول واقعی نیست", "Kein echtes Geld", "Gerçek para değil")
+TARGET = ("Target", "هدف", "Ziel", "Hedef")
+WRONG = ("Wrong", "نادرست", "Falsch", "Geçersiz")
 LINE = "M0 92 20 84 38 88 58 70 78 74 98 58 118 62 138 44 158 52 178 38 200 42"
 RISE = "M0 128 24 118 46 122 70 100 96 104 122 82 150 86 176 58 204 64 232 36 262 42 290 18 320 22"
 
@@ -146,7 +163,22 @@ def favourites():
     return '<div class="z">%s%s%s%s</div>' % (head(FAVOURITES, icon("star", "zi z-star")), row(flag("us"), USD, end=price(265200, change("0.9"))), row(flag("eu"), EUR, end=price(294800, change("0.5"))), row(flag("ae"), AED, end=price(72200, change("0.6"))))
 
 
-CARDS = {"brief": brief, "news": news, "week": week, "verdict": verdict, "note": note, "ask": ask, "alerts": alerts, "compare": compare, "map": tiles, "chart": chart, "markets": markets, "convert": convert, "favourites": favourites}
+def cars():
+    listed = ((DENA, IKCO, 3290000000), (SHAHIN, SAIPA, 3565000000), (TARA, IKCO, 3720000000))
+    return '<div class="z">%s%s</div>' % (head(CARS, lead=icon("car")), "".join(row("", name, spans(maker), price(value, "<small>%s</small>" % spans(TOMAN))) for name, maker, value in listed))
+
+
+def world():
+    listed = (("coin", SILVER, "0.6", "down"), ("drop", BRENT, "1.6", "down"), ("flame", GAS, "3.2", "up"))
+    return '<div class="z">%s%s</div>' % (head(WORLD), "".join(row('<i class="zc">%s</i>' % icon(mark), name, end=change(move, way)) for mark, name, move, way in listed))
+
+
+def practice():
+    return ('<div class="z">%s<svg class="zl" viewBox="0 0 280 110" aria-hidden="true"><path class="mid" d="M0 12H280"/><path class="mid lo" d="M0 104H280"/><path class="draw" pathLength="1" d="%s"/></svg><div class="zs"><span class="z-up">%s</span><span class="z-down">%s</span></div></div>'
+            % (head(PRACTICE, "<em>%s</em>" % spans(NOT_REAL)), LINE, spans(TARGET), spans(WRONG)))
+
+
+CARDS = {"brief": brief, "news": news, "week": week, "verdict": verdict, "note": note, "ask": ask, "alerts": alerts, "compare": compare, "map": tiles, "chart": chart, "markets": markets, "convert": convert, "favourites": favourites, "cars": cars, "world": world, "practice": practice}
 
 
 def fill(source):

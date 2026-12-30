@@ -2,6 +2,15 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 3.0.0 — 2026-12-30
+
+- The site shows app 3.0: the home page phones have the fifth tab, Invest, and follow the final 3.0 screens, with a "New in 3.0" badge.
+- Features has a "New in 3.0" block for car prices in Iran, world prices and practice trades, and Pro names Invest.
+- Every iPhone screenshot, in the dark and the light theme, English and Persian, is from app 3.0.0.
+- Compare pages list lessons and practice trades and car prices; FAQ and texts cover gold and coin history, cars, world prices and buying Pro without an account.
+- The share image shows 3.0.
+- Still from 2.x: the widget pictures, the themes card, the Android phone and the Mac window in the light theme.
+
 ## 2.2.27 — 2026-12-29
 
 - The sign-in link with the person icon is in the header of every page, on tablets and computers. On phones it is the first entry in the menu.
