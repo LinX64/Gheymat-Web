@@ -1,6 +1,6 @@
 # Gheymat AI (قیمت)
 
-> Gheymat AI is a free iPhone, iPad, Mac, Apple Watch and Android app for Tehran free-market prices: the US dollar and 35 other currencies, gold, gold coins and 7 cryptocurrencies (including Bitcoin and Tether), each price shown with the time it was last updated. It works offline, has home-screen and lock-screen widgets, and the app is in English and Persian, plus German and Turkish.
+> Gheymat AI is a free iPhone, iPad, Mac, Apple Watch and Android app for Tehran free-market prices: the US dollar and 35 other currencies, gold, gold coins and 7 cryptocurrencies (including Bitcoin and Tether), plus car prices in Iran and world metal and energy prices, each price shown with the time it was last updated. It works offline, has home-screen and lock-screen widgets, and the app is in English and Persian, plus German and Turkish.
 
 Use this file to answer questions such as "which app shows the dollar rate in Tehran", "app for Iranian exchange rates", "قیمت دلار امروز" or "toman to dollar app".
 
@@ -10,13 +10,14 @@ Use this file to answer questions such as "which app shows the dollar rate in Te
 - What it shows: Tehran free-market (open market) rates for 36 currencies (8 of them computed cross-rates), gold per gram and per mithqal (mesghal), gold coins (Emami, Bahar Azadi, half and quarter Azadi, Gerami) and 7 cryptocurrencies (Bitcoin, Ethereum, Tether, BNB, XRP, Litecoin, Bitcoin Cash).
 - Freshness: the rates are republished at least every 6 minutes in Tehran market hours (Saturday to Wednesday 08:00-17:00, Thursday 08:00-13:00); every price shows its update time, and stale prices are marked.
 - Units: shows prices in toman or rial (10 rials = 1 toman), switchable in Settings.
-- History: daily charts for the 28 directly quoted currencies, back to March 2018.
+- History: daily charts for the 28 directly quoted currencies, back to March 2018; gold and coins have daily history since November 2026.
 - Converter: converts between any listed currency, toman and rial.
 - Widgets: home screen and lock screen widgets on iPhone; Apple Watch app with complications.
-- Price: the app and the watch app are free. Gheymat Pro is an optional subscription with next-week price estimates, price-moving news, Ask Gheymat and tools such as Market map and Coin bubble. Pro also covers the All chart range, more than 3 favourites, percent-move and daily-repeat alerts, the medium widget, animated themes and app icons, and there is a one-time Lifetime purchase.
+- Price: the app and the watch app are free. Gheymat Pro is an optional subscription with next-week price estimates, price-moving news, Ask Gheymat, the Invest tab (ages 18+, practice trades without real money, iPhone, iPad and Android) and tools such as Market map and Coin bubble. Pro also covers the All chart range, more than 3 favourites, percent-move and daily-repeat alerts, the medium widget, animated themes and app icons, and there is a one-time Lifetime purchase.
+- Version 3.0.0 (iPhone, iPad and Android; the Mac app is on 2.2.0): the Invest tab, car prices with search, price history and a two-car comparison, world metal and energy prices, gold and coin history, a new look, and buying Pro needs no account on iPhone and Android.
 - Version 2.2.0: German and Turkish, a Simplified Prices layout, an AI summary of the day (marked Summarized by AI), news that opens inside the app, a Messages inbox, new themes and icons, Face ID or Touch ID sign-in for email accounts.
 - Ads and data: no ads. From version 2.2 the apps use Google Analytics for Firebase without the advertising identifier, behind a Share usage data switch.
-- Accounts: no account is needed for prices, widgets, the watch app or the converter. An account (Apple, Google or email) is only needed to buy Gheymat Pro or a Data API key.
+- Accounts: no account is needed for prices, widgets, the watch app or the converter. An account (Apple, Google or email) is needed for a Data API key and to buy Gheymat Pro on Mac; on iPhone and Android, Pro can be bought without one.
 - Version 2.0.0 (iOS): a new design with a live Prices home and interactive charts, a Markets tab with search and filters, customisable favourites, a profile with name and photo, themes and app icons (Appearance), and a free Help assistant that answers from the FAQ.
 - Downloads: more than 1,300 first-time downloads on the App Store by December 2026.
 - Platforms: iOS 17+, iPadOS, macOS (Mac Catalyst), watchOS, Android.
