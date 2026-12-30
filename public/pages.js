@@ -15,6 +15,26 @@
   }
   function halfTyped(text) { return (L > 1 ? /,\d{0,6}$/ : /[.٫][\d۰-۹]{0,6}$/).test(text); }
 
+  function sign(e) {
+    var box = e.target, end = box.selectionStart, point = L > 1 ? /,/ : /[.٫]/, typed = box.dataset.typed, mark = L > 1 ? '.' : ',';
+    if (!box.value) box.dataset.typed = '';
+    if (e.inputType === 'insertText' && typed === mark && end === box.value.length && /^[1-9۱-۹][\d۰-۹]{0,2}[.٫,][\d۰-۹]{3}$/.test(box.value)) {
+      box.value = box.value.replace(point, '');
+      box.dataset.typed = 'group';
+      return;
+    }
+    if (e.inputType !== 'insertText' || !/^[.,٫]$/.test(e.data)) return;
+    var head = box.value.slice(0, end - 1), tail = box.value.slice(end), add = ['.', '٫', ',', ','][L];
+    if (!tail && typed && typed !== '٫' && point.test(head) && /^[1-9۱-۹][\d۰-۹]{0,2}[.٫,][\d۰-۹]{3}$/.test(head)) {
+      head = head.replace(point, '');
+      if (e.data === typed) add = '';
+    }
+    if (point.test(head + tail) || typed === 'group' && e.data === mark) add = '';
+    if (add) box.dataset.typed = e.data;
+    box.value = head + add + tail;
+    box.setSelectionRange(head.length + add.length, head.length + add.length);
+  }
+
   var all = cards.map(function (el) {
     var from = el.querySelector('[data-from]'), to = el.querySelector('[data-to]'), now = el.querySelector('[data-now]'), form = el.querySelector('.cv-form');
     var self = { el: el, price: Number(el.dataset.price), last: from };
@@ -25,11 +45,13 @@
       if (now) now.textContent = show(self.price);
     };
     [from, to].forEach(function (box) {
-      box.addEventListener('input', function () {
+      box.addEventListener('input', function (e) {
         self.last = box;
-        if (!halfTyped(box.value)) box.value = box.value ? show(read(box.value)) : '';
+        sign(e);
+        if (box.selectionStart === box.value.length && !halfTyped(box.value)) box.value = box.value ? show(read(box.value)) : '';
         self.draw();
       });
+      box.addEventListener('blur', function () { box.dataset.typed = ''; if (box.value) box.value = format[6].format(read(box.value)); });
     });
     el.addEventListener('click', function (e) {
       var b = e.target.closest('button');
