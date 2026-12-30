@@ -169,6 +169,7 @@
           <section class="acCard">
             <h2><svg class="lu acT" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span data-l="en">Plan and key</span><span data-l="fa">پلن و کلید</span><span data-l="de">Tarif und Schlüssel</span><span data-l="tr">Plan ve anahtar</span></h2>
             <div class="acRow"><span class="acIco acPlanIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span><div><h3 id="acPlan"></h3><p id="acPlanMeta"></p></div><span class="acPill" id="acPlanSt"></span></div>
+            <p class="fine" id="acPlanHelp" hidden><span data-l="en">To change your plan, <a href="/support#contact" target="_blank" rel="noopener">contact support</a>.</span><span data-l="fa">برای تغییر پلن، <a href="/support#contact" target="_blank" rel="noopener">با پشتیبانی تماس بگیرید</a>.</span><span data-l="de">Für einen Tarifwechsel <a href="/support#contact" target="_blank" rel="noopener">wenden Sie sich an den Support</a>.</span><span data-l="tr">Planınızı değiştirmek için <a href="/support#contact" target="_blank" rel="noopener">destekle iletişime geçin</a>.</span></p>
             <div class="acLate" id="acLate" hidden><p><span data-l="en">The last payment failed, so your key is paused. Update your card to turn it on again.</span><span data-l="fa">پرداخت آخر ناموفق بود و کلید شما متوقف است. کارت را به‌روز کنید تا دوباره فعال شود.</span><span data-l="de">Die letzte Zahlung ist fehlgeschlagen, Ihr Schlüssel ist pausiert. Aktualisieren Sie Ihre Karte, um ihn wieder zu aktivieren.</span><span data-l="tr">Son ödeme başarısız oldu, anahtarınız duraklatıldı. Yeniden açmak için kartınızı güncelleyin.</span></p><button class="btn" type="button" id="acLatePay"><span><span data-l="en">Update card</span><span data-l="fa">به‌روزرسانی کارت</span><span data-l="de">Karte aktualisieren</span><span data-l="tr">Kartı güncelle</span></span></button></div>
             <div class="acRow"><span class="acIco"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg></span><div><h3><span data-l="en">Your key</span><span data-l="fa">کلید شما</span><span data-l="de">Ihr Schlüssel</span><span data-l="tr">Anahtarınız</span></h3><p id="acKeyHint"></p></div></div>
           </section>
@@ -294,7 +295,7 @@
       </dialog>
       <dialog class="mdlg pglass" id="acDelConfirm" aria-labelledby="acDelT" aria-describedby="acDelD">
         <h2 id="acDelT"><span data-l="en">Delete account?</span><span data-l="fa">حساب حذف شود؟</span><span data-l="de">Konto löschen?</span><span data-l="tr">Hesap silinsin mi?</span></h2>
-        <p id="acDelD"><span data-l="en">This deletes your Gheymat account here and in the apps, and stops the API key linked to it. It cannot be undone.</span><span data-l="fa">حساب «قیمت» شما اینجا و در اپ‌ها حذف می‌شود و کلید API متصل به آن از کار می‌افتد. این کار برگشت ندارد.</span><span data-l="de">Ihr Gheymat-Konto wird hier und in den Apps gelöscht, der verknüpfte API-Schlüssel funktioniert nicht mehr. Das lässt sich nicht rückgängig machen.</span><span data-l="tr">Gheymat hesabınız burada ve uygulamalarda silinir, hesaba bağlı API anahtarı çalışmaz. Bu işlem geri alınamaz.</span></p>
+        <p id="acDelD"><span data-l="en">This deletes your Gheymat account here and in the apps, and stops the API key linked to it. It cannot be undone. You may have to sign in again first.</span><span data-l="fa">حساب «قیمت» شما اینجا و در اپ‌ها حذف می‌شود و کلید API متصل به آن از کار می‌افتد. این کار برگشت ندارد. شاید لازم باشد اول دوباره وارد شوید.</span><span data-l="de">Ihr Gheymat-Konto wird hier und in den Apps gelöscht, der verknüpfte API-Schlüssel funktioniert nicht mehr. Das lässt sich nicht rückgängig machen. Eventuell müssen Sie sich vorher erneut anmelden.</span><span data-l="tr">Gheymat hesabınız burada ve uygulamalarda silinir, hesaba bağlı API anahtarı çalışmaz. Bu işlem geri alınamaz. Önce yeniden giriş yapmanız gerekebilir.</span></p>
         <p id="acDelPlan" hidden><span data-l="en">Your plan still renews. Cancel it in Billing first.</span><span data-l="fa">پلن شما هنوز تمدید می‌شود. اول آن را در «پرداخت» لغو کنید.</span><span data-l="de">Ihr Tarif verlängert sich noch. Kündigen Sie ihn zuerst unter „Abrechnung“.</span><span data-l="tr">Planınız hâlâ yenileniyor. Önce “Fatura” bölümünden iptal edin.</span></p>
         <p class="cerr" id="acDelErr" role="alert"></p>
         <div class="keyrow">
@@ -319,7 +320,7 @@
   </section>
 </main>
 
-<script src="/site.js?v=49"></script>
-<script src="/api.js?v=20"></script>
-<script src="/account.js?v=9"></script>
+<script src="/site.js?v=50"></script>
+<script src="/api.js?v=21"></script>
+<script src="/account.js?v=10"></script>
 </body></html>

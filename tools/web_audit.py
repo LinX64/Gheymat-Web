@@ -168,7 +168,7 @@ def main():
             first = big[0]
             if first.get("loading") == "lazy" and p.imgs.index(first) < 2:
                 add("WARN", where, "first large image is lazy (ok only if below the fold): " + first.get("src", ""))
-            elif first.get("loading") != "lazy" and first.get("fetchpriority") != "high":
+            elif first.get("loading") != "lazy" and first.get("fetchpriority") != "high" and not {"on-dark", "on-light"} & set(first.get("class", "").split()):
                 add("WARN", where, "LCP candidate lacks fetchpriority=high: " + first.get("src", ""))
         for i in p.imgs:
             alt = i.get("alt")

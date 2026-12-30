@@ -37,7 +37,7 @@ export default {
     let body = null;
     if (env.GHEYMAT_API_KEY) body = await latest(env.GHEYMAT_API_KEY).catch(() => null);
     const fresh = body !== null;
-    if (!fresh) body = await fetch(FALLBACK).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (!fresh) body = await fetch(FALLBACK, { signal: AbortSignal.timeout(8000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const headers = { "Content-Type": "application/json", "X-Content-Type-Options": "nosniff" };
     if (!body) return new Response("{}", { status: 503, headers: { ...headers, "Cache-Control": "no-store" } });
     const response = new Response(JSON.stringify(body), { headers: { ...headers, "Cache-Control": "public, max-age=" + (fresh ? TTL : 60) } });

@@ -478,7 +478,7 @@
       if (x.s === 403 && x.j.error === 'email_not_verified') { renderVerify(); return x.s; }
       if (x.s === 404) { clear(); say(''); state('acSoon'); return x.s; }
       if (x.s === 401) { signedOut('sessionEnded'); return x.s; }
-      say(t(x.s === 429 ? 'tooMany' : 'fail'), 'err');
+      say(t(x.s === 429 ? 'tooMany' : x.s === 503 ? 'unavail' : 'fail'), 'err');
       state('acErr');
       return x.s;
     }).catch(function (e) {
@@ -601,6 +601,7 @@
     if (!counting) { counting = 'on'; enterDash(bar); } else { counting = 'done'; $('acUsed').textContent = num(bar.value); }
     $('acLeft').textContent = t('left', { n: num(bar.max - bar.value), p: new Intl.NumberFormat(root.getAttribute('lang') || 'en', { style: 'percent' }).format(bar.value / bar.max) });
     $('acHi').textContent = t('hi', { n: $('acName').textContent.split(' ')[0] });
+    show($('acHi'), !!(load() || {}).name);
     var counts = (u.days || []).map(function (d) { return d.count; });
     var sum = function (list) { return list.reduce(function (n, c) { return n + c; }, 0); };
     $('acWeek').textContent = num(sum(counts.slice(-7)));
@@ -639,6 +640,7 @@
     ipState.yours = a.yourIp || '';
     show($('acBilling'), !!a.canManageBilling);
     show($('acLate'), p.status === 'past_due' && !!a.canManageBilling);
+    show($('acPlanHelp'), !a.blocked && !!p.tier && !trial && p.status !== 'canceled');
     show($('acInvoices'), !!a.canManageBilling);
     ['acUpgrade', 'acPlans'].forEach(function (x) { show($(x), canBuy(a)); });
     ['acNewSep', 'acNewKey'].forEach(function (x) { show($(x), !a.blocked && p.status !== 'canceled'); });
@@ -687,7 +689,7 @@
       }
       if (x.s === 401) return signedOut('sessionEnded');
       if (x.s === 400) return err('acIpErr', t('ipBad'));
-      note($('acIpStatus'), t('fail'), 'err');
+      note($('acIpStatus'), t(x.s === 429 ? 'tooMany' : 'fail'), 'err');
     }).catch(failed).then(function () { setIpBusy(false); });
   }
 
@@ -770,8 +772,8 @@
   $('acToReset').addEventListener('click', function () { $('acResetEmail').value = $('acInEmail').value; panel('acReset'); say(''); rests(); $('acResetEmail').focus(); });
   $('acResetEmail').addEventListener('input', rests);
   $('acResetBack').addEventListener('click', function () { panel('acIn'); say(''); $('acInEmail').focus(); });
-  $('acToUp').addEventListener('click', function () { panel('acUp'); say(''); $('acUpEmail').focus(); });
-  $('acToIn').addEventListener('click', function () { panel('acIn'); say(''); $('acInEmail').focus(); });
+  $('acToUp').addEventListener('click', function () { $('acUpEmail').value = $('acInEmail').value || $('acUpEmail').value; panel('acUp'); say(''); $('acUpEmail').focus(); });
+  $('acToIn').addEventListener('click', function () { $('acInEmail').value = $('acUpEmail').value || $('acInEmail').value; panel('acIn'); say(''); $('acInEmail').focus(); });
 
   $('acResend').addEventListener('click', function () {
     var btn = $('acResend');
@@ -905,7 +907,7 @@
       asking(false);
       $('acNewConfirm').close();
       if (!x) return;
-      if (x.s !== 200) { atApi(); return say(t('fail'), 'err'); }
+      if (x.s !== 200) { atApi(); return say(t(x.s === 429 ? 'tooMany' : 'fail'), 'err'); }
       showKey(x.j.key);
       return loadAccount();
     }).catch(function (e) { asking(false); $('acNewConfirm').close(); failed(e); });
@@ -954,7 +956,11 @@
     e.preventDefault();
     var v = $('acIpInput').value.trim();
     if (!ipValid(v)) return err('acIpErr', t('ipBad'));
-    if (ipState.list.indexOf(v) > -1) return err('acIpErr', '');
+    if (ipState.list.indexOf(v) > -1) {
+      err('acIpErr', '');
+      $('acIpInput').value = '';
+      return note($('acIpStatus'), t('ipSaved'), 'ok');
+    }
     saveIps(ipState.list.concat([v]), function () { $('acIpInput').value = ''; });
   });
   $('acIpMine').addEventListener('click', function () {
