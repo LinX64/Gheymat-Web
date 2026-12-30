@@ -53,7 +53,7 @@
   var ACCOUNT_KEY = 'gheymat-account';
   var PLAN_KEY = 'gheymat-plan';
   var accountsOpen = !!(document.querySelector('meta[name="gheymat-firebase-web-key"]') || {}).content;
-  function accountPage() { var l = root.getAttribute('data-lang') || 'en'; return (l === 'en' ? '' : '/' + l) + '/login'; }
+  function accountPage() { return { fa: '/fa/login', de: '/de/login', tr: '/tr/login' }[root.getAttribute('data-lang')] || '/login'; }
   function keepPlan(tier) { try { window.sessionStorage.setItem(PLAN_KEY, tier || 'pro'); } catch (err) { } }
   function takePlan() {
     try {
