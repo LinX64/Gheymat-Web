@@ -2,6 +2,23 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
+## 3.1.0 — 2026-12-31
+
+### Changed
+
+- The home badge says "New in 3.1": colour cards and Bitcoin. Features says "New in 3.1": colour cards, a card for your nearest price alert, and Bitcoin and Ethereum in dollars. The car, world price and practice examples moved under "Since 3.0" on Features; their texts stay.
+- The five phones on the home page show the 3.1 screens: a green price card with sand under the line, the nearest alert, Bitcoin and Ethereum in dollars, the dollar's year as a carpet, gold against the dollar, and a lira card for Istanbul.
+- The home page cards are painted in the 3.1 colours.
+- The home theme card lists Black instead of Minimal.
+- The price, Convert and Markets map examples follow the 3.1 colour cards; the Markets map shows a violet count.
+- The privacy page says that Contact us and Share an idea can send 1 to 3 photos, in all four languages, and is dated 2026-12-31.
+- llms.txt lists version 3.1.0.
+- Every chart has the grainy sand look of the app: price pages, converters, the home page, Pro, Features and the compare pages.
+- Features shows drawn 3.1 cards in place of old screenshots, and the cards have no dark panel inside. The home page cards match.
+- The phones move like the app: the line draws in, the last price pulses, the gold and dollar scale sways, and the Istanbul lights twinkle. All of it stops with reduced motion.
+- Sign in shows only on the API pages. Watch frames are light in the light theme.
+- The Markets count covers currencies only, as in the app.
+
 ## 3.0.3 — 2026-12-30
 
 ### Changed
