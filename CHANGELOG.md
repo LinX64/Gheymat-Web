@@ -2,7 +2,7 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
-## Unreleased
+## 3.1.1 — 2026-12-31
 
 ### Fixed
 
