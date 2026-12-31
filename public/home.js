@@ -244,6 +244,15 @@
     return Math.min(1e12, Number(s.replace(/[^\d.]/g, '')) || 0);
   }
   function halfTyped(text) { return (L > 1 ? /,\d{0,3}$/ : /[.٫][\d۰-۹]{0,3}$/).test(text); }
+  function pasted(e) {
+    var box = e.target, text = e.clipboardData ? e.clipboardData.getData('text').trim() : '';
+    if (box.type !== 'text' || box.selectionStart > 0 || box.selectionEnd < box.value.length) return;
+    if (!(L > 1 ? /^([0۰]?\.[\d۰-۹]+|[\d۰-۹,]+\.([\d۰-۹]{1,2}|[\d۰-۹]{4,}))$/ : /^([0۰]?,[\d۰-۹]+|[\d۰-۹.]+,([\d۰-۹]{1,2}|[\d۰-۹]{4,}))$/).test(text)) return;
+    e.preventDefault();
+    box.dataset.typed = '';
+    box.value = L > 1 ? text.replace(/,/g, '').replace('.', ',') : text.replace(/\./g, '').replace(',', '.');
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+  }
   function sign(e) {
     var box = e.target, end = box.selectionStart, point = L > 1 ? /,/ : /[.٫]/, typed = box.dataset.typed, mark = L > 1 ? '.' : ',';
     if (box.value.length < 2) typed = box.dataset.typed = '';
@@ -809,6 +818,11 @@
     moveOn = e[e.length - 1].isIntersecting;
     if (moveOn && !moveFrame && !calm.matches) moveFrame = requestAnimationFrame(move);
   }).observe(hero);
+  if (calm.addEventListener) calm.addEventListener('change', function () {
+    if (calm.matches) return;
+    if (moveOn && !moveFrame) moveFrame = requestAnimationFrame(move);
+    if (ringOn && !ringFrame) ringFrame = requestAnimationFrame(spin);
+  });
   function target() { return clamp((window.scrollY - hero.offsetTop) / Math.max(1, hero.offsetHeight - window.innerHeight), 0, 1); }
   function tick() {
     var last = position;
@@ -825,6 +839,7 @@
 
   var chartBox = $('#hChart'), chartArt, chartCode = 'usd', chartDays = 365, chartAt = -1;
   function drawChart() {
+    if (!chartArt) return;
     var g = chartArt.g, w = chartArt.w, h = chartArt.h, points = series(chartCode, chartDays), n = points.length, s = scale(points, w, h, h * 0.1, h * 0.08), i = chartAt < 0 ? n - 1 : Math.min(chartAt, n - 1);
     var colour = '#fff', parts = [[0, i, 1], [i, n - 1, 0.3]].filter(function (part) { return part[1] > part[0]; }), fade = g.createLinearGradient(0, 0, 0, h);
     fade.addColorStop(0, '#000');
@@ -871,6 +886,7 @@
     $('#hChartDay').textContent = dayLong.format(points[i][0]);
   }
   function scrubChart(e) {
+    if (!chartArt) return;
     var r = chartBox.getBoundingClientRect();
     chartAt = Math.round(clamp((e.clientX - r.left) / chartArt.w, 0, 1) * (series(chartCode, chartDays).length - 1));
     drawChart();
@@ -1117,6 +1133,7 @@
     if (digits(amountBox.value) > capped() || amountBox.selectionStart === amountBox.value.length && !halfTyped(amountBox.value)) amountBox.value = amountBox.value ? num(capped(), 3) : '';
     convertCard();
   });
+  document.addEventListener('paste', pasted);
   amountBox.addEventListener('blur', function () {
     amountBox.dataset.typed = '';
     if (amountBox.value) amountBox.value = num(capped(), 6);
