@@ -254,3 +254,11 @@
     dlg.close();
   });
 })();
+
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.target.classList.toggle('paint-on', e.isIntersecting); });
+  });
+  document.querySelectorAll('.paint:not(.paint-still), .h-stage').forEach(function (el) { io.observe(el); });
+})();

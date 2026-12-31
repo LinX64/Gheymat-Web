@@ -688,3 +688,15 @@ html:not(.js) .thm { display: none; }
   .fbottom .acLang .panel.langs { inset-inline: calc(50% - 112px) auto; }
 }
 .fbottom .acLang .panel.langs { background: var(--dialogSurface); }
+
+.paint { position: relative; isolation: isolate; overflow: hidden; }
+.paint::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(/img/grain.png) 0 0 / 96px 96px; pointer-events: none; }
+.paint::after { content: ""; position: absolute; inset: -40%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, var(--p-glow), transparent) 30% 25% / 60% 60% no-repeat, radial-gradient(closest-side, var(--p-shade), transparent) 80% 90% / 70% 70% no-repeat; }
+.paint.paint-teal { --p-glow: rgba(62,196,170,.08); --p-shade: rgba(4,50,63,.25); background: #0f766e; color: #fff; }
+.paint.paint-indigo { --p-glow: rgba(138,162,251,.18); --p-shade: rgba(28,13,150,.25); background: #4f46e5; color: #fff; }
+.paint.paint-violet { --p-glow: rgba(176,112,245,.25); --p-shade: rgba(42,8,116,.25); background: #6d28d9; color: #fff; }
+.paint.paint-cyan { --p-glow: rgba(92,206,224,.05); --p-shade: rgba(6,48,72,.25); background: #0e7490; color: #fff; }
+.paint.paint-coral { --p-glow: rgba(255,158,112,.12); --p-shade: rgba(116,22,16,.35); background: #c2412d; color: #fff; }
+.paint.paint-gold { --p-glow: rgba(255,236,176,.30); --p-shade: rgba(222,120,12,.25); background: #f2b33d; color: #0a0a0b; }
+@media (prefers-reduced-motion: no-preference) { :is(.paint.paint-on, .paint-on .paint:not(.paint-still))::after { animation: paint-drift 24s ease-in-out infinite alternate; } }
+@keyframes paint-drift { from { transform: translate3d(-3%, -2%, 0); } to { transform: translate3d(3%, 2%, 0); } }

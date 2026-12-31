@@ -69,6 +69,7 @@ PRACTICE = ("Practice", "تمرین", "Üben", "Alıştırma")
 NOT_REAL = ("Not real money", "پول واقعی نیست", "Kein echtes Geld", "Gerçek para değil")
 TARGET = ("Target", "هدف", "Ziel", "Hedef")
 WRONG = ("Wrong", "نادرست", "Falsch", "Geçersiz")
+COUNT = ("4 rising, 1 falling", "۴ بالا، ۱ پایین", "4 steigend, 1 fallend", "4 yükselen, 1 düşen")
 EXAMPLE = ("Example data", "دادهٔ نمونه", "Beispieldaten", "Örnek veri")
 LINE = "M0 92 20 84 38 88 58 70 78 74 98 58 118 62 138 44 158 52 178 38 200 42"
 RISE = "M0 128 24 118 46 122 70 100 96 104 122 82 150 86 176 58 204 64 232 36 262 42 290 18 320 22"
@@ -108,7 +109,7 @@ def example():
 
 
 def brief():
-    return '<div class="z z-gold">%s<p>%s<br>%s</p></div>' % (head(TODAY, "<em>%s</em>" % spans(AI), icon("spark")), spans(HEAD), spans(TAIL))
+    return '<div class="z paint paint-gold">%s<p>%s<br>%s</p></div>' % (head(TODAY, "<em>%s</em>" % spans(AI), icon("spark")), spans(HEAD), spans(TAIL))
 
 
 def news():
@@ -133,8 +134,19 @@ def ask():
     return '<div class="z z-ask"><i class="orb"></i><span class="zq">%s%s</span><span class="zq">%s%s</span><span class="zb">%s<i>%s</i></span></div>' % (icon("spark"), spans(QUESTION), icon("spark"), spans(GOLD), spans(ASK), icon("send"))
 
 
+DOLLAR_ALERT = ("Dollar alert", "هشدار دلار", "Dollar-Warnung", "Dolar uyarısı")
+LEFT = ("4,800 to go", "۴٬۸۰۰ مانده", "noch 4.800", "4.800 kaldı")
+NOW_AT = ("Now", "اکنون", "Jetzt", "Şimdi")
+GOAL = ("Target", "هدف", "Ziel", "Hedef")
+
+
 def alerts():
     return '<div class="z">%s%s%s%s</div>' % (row(flag("us"), OVER, spans(AWAY), icon("bell")), row('<i class="zc z-au">%s</i>' % icon("gem"), MOVES, spans(TOGO), icon("bell")), row('<i class="zc z-au">%s</i>' % icon("coin"), COIN, spans(NEAR), icon("bell")), example())
+
+
+def nearest():
+    return ('<div class="z paint paint-coral">%s<p class="zv"><mark>%s</mark></p><svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="draw" pathLength="1" d="M0 112 24 106 48 110 72 98 96 102 120 90 144 94 168 78 192 74"/><path class="zto" d="M192 74 288 28"/><circle cx="192" cy="74" r="6"/><circle class="zring" cx="288" cy="28" r="9"/><circle cx="288" cy="28" r="3"/></svg><div class="zs"><span>%s %s</span><span>%s %s</span></div>%s</div>'
+            % (head(DOLLAR_ALERT, "", icon("bell")), spans(LEFT), spans(NOW_AT), numbers(265200), spans(GOAL), numbers(270000), example()))
 
 
 def compare():
@@ -144,11 +156,11 @@ def compare():
 
 def tiles():
     cells = ((USD, "0.9", "up"), (CAD, "0.8", "up"), (EUR, "0.5", "up"), (AED, "0.6", "up"), (GBP, "0.1", "down"))
-    return '<div class="z">%s<div class="zm">%s</div>%s</div>' % (head(MAP), "".join('<span class="t-%s"><b>%s</b>%s</span>' % (way, spans(name), change(move, way)) for name, move, way in cells), example())
+    return '<div class="z">%s<div class="zm">%s</div><p class="zcount z-violet">%s</p>%s</div>' % (head(MAP), "".join('<span class="t-%s"><b>%s</b>%s</span>' % (way, spans(name), change(move, way)) for name, move, way in cells), spans(COUNT), example())
 
 
 def chart():
-    return ('<div class="z">%s<p class="zv"><mark>%s</mark> <small>%s</small></p>%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="area" d="%sV140H0Z"/><path class="draw" pathLength="1" d="%s"/></svg>%s</div>'
+    return ('<div class="z paint paint-teal paint-still">%s<p class="zv"><mark>%s</mark> <small>%s</small></p>%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><defs><pattern id="zsand" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff" fill-opacity=".45"/></pattern></defs><path class="area" d="%sV140H0Z"/><path class="draw" pathLength="1" d="%s"/></svg>%s</div>'
             % (head(USD, "", flag("us")), numbers(265200), spans(TOMAN), change("0.9"), RISE, RISE, example()))
 
 
@@ -161,7 +173,7 @@ def markets():
 def convert():
     return '<div class="z z-conv">%s<i class="zc">%s</i>%s%s</div>' % (
         row(flag("us"), USD, end='<span class="ze"><b>%s</b></span>' % numbers(100)), icon("swap"),
-        row(flag("ir"), TOMAN, end='<span class="ze"><mark>%s</mark></span>' % numbers(26520000)), example())
+        '<div class="z-green zres">%s</div>' % row(flag("ir"), TOMAN, end='<span class="ze"><mark>%s</mark></span>' % numbers(26520000)), example())
 
 
 def favourites():
@@ -183,7 +195,7 @@ def practice():
             % (head(PRACTICE, "<em>%s</em>" % spans(NOT_REAL)), LINE, spans(TARGET), spans(WRONG)))
 
 
-CARDS = {"brief": brief, "news": news, "week": week, "verdict": verdict, "note": note, "ask": ask, "alerts": alerts, "compare": compare, "map": tiles, "chart": chart, "markets": markets, "convert": convert, "favourites": favourites, "cars": cars, "world": world, "practice": practice}
+CARDS = {"brief": brief, "news": news, "week": week, "verdict": verdict, "note": note, "ask": ask, "alerts": alerts, "nearest": nearest, "compare": compare, "map": tiles, "chart": chart, "markets": markets, "convert": convert, "favourites": favourites, "cars": cars, "world": world, "practice": practice}
 
 
 def fill(source):
