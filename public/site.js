@@ -53,7 +53,7 @@
   var signedIn = false;
   try { signedIn = !!localStorage.getItem('gheymat-account'); } catch (e) { }
   var lng = root.getAttribute('data-lang') || 'en';
-  if (nav && !document.getElementById('acRoot')) {
+  if (nav && /^\/(?:(?:fa|de|tr)\/)?api(?:[-\/.]|$)/.test(location.pathname)) {
     var dash = document.createElement('a');
     dash.className = 'thm toDash' + (signedIn ? '' : ' toLogin');
     dash.href = (lng === 'en' ? '' : '/' + lng) + (signedIn ? '/account' : '/login');
@@ -253,4 +253,12 @@
   dlg.querySelector('[data-dlg-close]').addEventListener('click', function () {
     dlg.close();
   });
+})();
+
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.target.classList.toggle('paint-on', e.isIntersecting); });
+  });
+  document.querySelectorAll('.paint:not(.paint-still), .h-stage').forEach(function (el) { io.observe(el); });
 })();

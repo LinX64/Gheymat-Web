@@ -230,12 +230,25 @@ def series(code, days):
     return [(datetime.date.fromisoformat(d), p) for d, p in DATA["history"][code] if datetime.date.fromisoformat(d) > since]
 
 
+def outline(line):
+    return [tuple(map(float, p)) for p in re.findall(r"(-?[\d.]+) (-?[\d.]+)", line)]
+
+
+def grain(points, wide, tall, name="sand"):
+    return '<i class="%s" style="clip-path:polygon(%s)"></i>' % (name, ",".join("%.1f%% %.1f%%" % (x / wide * 100, y / tall * 100) for x, y in points))
+
+
+def sand(line, wide, tall):
+    points = outline(line)
+    return grain(points + [(points[-1][0], tall), (points[0][0], tall)], wide, tall)
+
+
 def chart(points):
     values = [p for _, p in points]
     low, high = min(values), max(values)
     span = high - low or 1
     line = " ".join("%.1f,%.1f" % (i * 600 / max(len(values) - 1, 1), 190 - (v - low) * 180 / span) for i, v in enumerate(values))
-    return ('<svg class="rchart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true" dir="ltr"><polyline points="%s"/></svg>' % line
+    return ('<span class="rplot">%s<svg class="rchart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true" dir="ltr"><polyline points="%s"/></svg></span>' % (sand(line.replace(",", " "), 600, 200), line)
             + '<p class="raxis" dir="ltr"><bdi>%s</bdi><bdi>%s</bdi></p>' % (dates(points[0][0]), dates(points[-1][0])))
 
 
