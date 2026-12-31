@@ -16,8 +16,12 @@
   var ICONS = {
     "prices": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M4 3a1 1 0 0 1 1 1v14h15a1 1 0 0 1 0 2H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M7 16v-3l4-5 3 3 5-6v11z\"/></svg>",
     "markets": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><rect x=\"3\" y=\"11\" width=\"5\" height=\"10\" rx=\"1.5\"/><rect x=\"9.5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1.5\"/><rect x=\"16\" y=\"8\" width=\"5\" height=\"13\" rx=\"1.5\"/></svg>",
-    "insights": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z\"/></svg>",
-    "convert": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M15 3l6 5-6 5v-3H4V6h11z\"/><path d=\"M9 11l-6 5 6 5v-3h11v-4H9z\"/></svg>",
+    "insights": '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 1.8a7.2 7.2 0 0 0-4.4 12.9c1 .8 1.6 1.7 1.7 2.7h5.4c.1-1 .7-1.9 1.7-2.7A7.2 7.2 0 0 0 12 1.8zM10 18.8h4a.9.9 0 0 1 0 1.8h-4a.9.9 0 0 1 0-1.8zM11 21.6h2a.8.8 0 0 1 0 1.6h-2a.8.8 0 0 1 0-1.6z"/></svg>',
+    "convert": '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><g transform="rotate(90 12 12)"><path d="M15 3l6 5-6 5v-3H4V6h11zM9 11l-6 5 6 5v-3h11v-4H9z"/></g></svg>',
+    "gap": solid("M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm12,152h-4v8a8,8,0,0,1-16,0v-8H104a8,8,0,0,1,0-16h36a12,12,0,0,0,0-24H116a28,28,0,0,1,0-56h4V72a8,8,0,0,1,16,0v8h16a8,8,0,0,1,0,16H116a12,12,0,0,0,0,24h24a28,28,0,0,1,0,56Z"),
+    "coin": solid("M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM56,146.87C36.41,141.4,24,132.39,24,124V109.93c8.16,5.78,19.09,10.44,32,13.57Zm80-23.37c12.91-3.13,23.84-7.79,32-13.57V124c0,8.39-12.41,17.4-32,22.87Zm-16,71.37C100.41,189.4,88,180.39,88,172v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41Zm0-44.62A163,163,0,0,1,96,152a163,163,0,0,1-24-1.75V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54Zm64,48a165.45,165.45,0,0,1-48,0V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54ZM232,172c0,8.39-12.41,17.4-32,22.87V171.5c12.91-3.13,23.84-7.79,32-13.57Z"),
+    "bank": solid("M248,208a8,8,0,0,1-8,8H16a8,8,0,0,1,0-16H240A8,8,0,0,1,248,208ZM16.3,98.18a8,8,0,0,1,3.51-9l104-64a8,8,0,0,1,8.38,0l104,64A8,8,0,0,1,232,104H208v64h16a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H48V104H24A8,8,0,0,1,16.3,98.18ZM144,160a8,8,0,0,0,16,0V112a8,8,0,0,0-16,0Zm-48,0a8,8,0,0,0,16,0V112a8,8,0,0,0-16,0Z"),
+    "near": solid("M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"),
     "invest": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><rect x=\"4\" y=\"7\" width=\"6\" height=\"10\" rx=\"1.5\"/><rect x=\"6\" y=\"3\" width=\"2\" height=\"18\" rx=\"1\"/><rect x=\"14\" y=\"5\" width=\"6\" height=\"11\" rx=\"1.5\"/><rect x=\"16\" y=\"2\" width=\"2\" height=\"19\" rx=\"1\"/></svg>",
     "learn": solid("M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"),
     "dates": solid("M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"),
@@ -55,6 +59,7 @@
   var CATS = [["currencies", ["Currencies", "ارزها", "Währungen", "Döviz"]], ["gold", ["Gold", "طلا", "Gold", "Altın"]], ["coins", ["Coins", "سکه", "Münzen", "Sikkeler"]], ["crypto", ["Crypto", "رمزارز", "Krypto", "Kripto"]]];
   var GLYPHS = { btc: '₿', eth: 'Ξ' };
   var AMOUNTS = { currencies: [100, 200, 500, 1000, 2000, 5000], gold: [1, 5, 10, 50, 100, 500], coins: [1, 2, 5, 10, 25, 50], crypto: [0.01, 0.1, 0.5, 1, 5, 10] };
+  var TILES = { verdict: ['indigo', 'weigh'], recap: ['teal', 'week'], learn: ['violet', 'page'], dates: ['teal', 'days'], setalert: ['teal', 'ring', 'alerts', 'bell'], invest: ['indigo', 'rise', 'invest'] };
   var TABS = ['prices', 'markets', 'insights', 'invest', 'convert'];
   var PERIODS = { '1W': 7, '1M': 30, '3M': 90, '1Y': 365 };
   var SPANS = { '1W': 'w1', '1M': 'm1', '3M': 'm3', '1Y': 'y1' };
@@ -62,9 +67,22 @@
     "since": ["since {date}", "از {date}", "seit {date}", "{date} sonrası"],
     "searchbar": ["Search", "جستجو", "Suchen", "Ara"],
     "invest": ["Invest", "سرمایه", "Invest", "Yatırım"],
-    "worldmarkets": ["World markets", "بازارهای جهانی", "Weltmärkte", "Dünya piyasaları"],
+    "noidea": ["No new idea", "ایدهٔ تازه‌ای نیست", "Keine neue Idee", "Yeni fikir yok"],
+    "dollar": ["Dollar", "دلار", "Dollar", "Dolar"],
+    "dollarin": ["Dollar in {year}", "دلار در {year}", "Dollar {year}", "{year} yılında dolar"],
+    "month": ["This month", "این ماه", "Dieser Monat", "Bu ay"],
+    "coinweek": ["Bitcoin, last 7 days", "بیت‌کوین، ۷ روز گذشته", "Bitcoin, letzte 7 Tage", "Bitcoin, son 7 gün"],
+    "alertfor": ["{name} alert", "هشدار {name}", "{name}: Warnung", "{name} uyarısı"],
+    "togo": ["{price} to go", "{price} مانده", "noch {price}", "{price} kaldı"],
+    "goal": ["Target", "هدف", "Ziel", "Hedef"],
+    "setalert": ["Set alert", "ساخت هشدار", "Warnung", "Uyarı kur"],
+    "trip": ["{n} lira in Istanbul", "{n} لیر در استانبول", "{n} Lira in Istanbul", "İstanbul’da {n} lira"],
+    "tools": ["Tools", "ابزارها", "Werkzeuge", "Araçlar"],
+    "gap": ["Tether", "تتر", "Tether", "Tether"],
+    "coin": ["Coin", "سکه", "Münze", "Sikke"],
+    "bank": ["Bank times", "ساعت بانک‌ها", "Bankzeiten", "Banka saatleri"],
+    "near": ["Near you", "نزدیک شما", "In der Nähe", "Yakınınızda"],
     "risk": ["Not advice. You can lose money.", "مشاوره نیست. ممکن است پول از دست بدهید.", "Keine Beratung. Du kannst Geld verlieren.", "Tavsiye değil. Para kaybedebilirsiniz."],
-    "seemarkets": ["See all markets", "دیدن همهٔ بازارها", "Alle Märkte ansehen", "Tüm piyasaları gör"],
     "learn": ["Learn", "آموزش", "Lernen", "Öğren"],
     "dates": ["Dates", "تاریخ‌ها", "Termine", "Tarihler"],
     "now": ["Now", "اکنون", "Jetzt", "Şimdi"],
@@ -92,7 +110,6 @@
     "example": ["Example data", "دادهٔ نمونه", "Beispieldaten", "Örnek veri"],
     "fav": ["Favourites", "علاقه‌مندی‌ها", "Favoriten", "Favoriler"],
     "brief": ["Today's AI brief", "خلاصهٔ هوشمند امروز", "Heutiger KI-Überblick", "Bugünün AI özeti"],
-    "map": ["Market map", "نقشه بازار", "Marktkarte", "Piyasa haritası"],
     "verdict": ["Verdict", "نتیجه", "Check", "Sonuç"],
     "recap": ["Recap", "خلاصه", "Rückblick", "Haftalık"],
     "youralerts": ["Your alerts", "هشدارهای من", "Deine Warnungen", "Uyarılarınız"],
@@ -181,7 +198,7 @@
     history[c] = values.map(function (v, i) { return [last - (values.length - 1 - i) * DAY, v]; });
   });
   var codes = Object.keys(ROWS).filter(function (c) { return data.rates[c] && history[c] && history[c].length > 1; });
-  var listeners = [];
+  var listeners = [], resized = [];
   var changed = {};
 
   function today() { return Math.floor((Date.parse(data.updatedAt) + 126e5) / DAY) * DAY; }
@@ -271,11 +288,173 @@
   function route(pair) {
     var ends = REGIONS.filter(function (r) { return pair.indexOf(r[0]) >= 0; }).map(function (r) { return [(r[1] + r[2]) / 2, (r[3] + r[4]) / 2]; });
     if (ends.length < 2) return '';
-    return '<path class="p-arc" d="M' + ends[0] + 'Q' + (ends[0][0] + ends[1][0]) / 2 + ' ' + ((ends[0][1] + ends[1][1]) / 2 - Math.abs(ends[0][0] - ends[1][0]) * 0.36) + ' ' + ends[1] + '"/>';
+    return '<path class="p-arc" d="M' + ends[0] + 'Q' + (ends[0][0] + ends[1][0]) / 2 + ' ' + ((ends[0][1] + ends[1][1]) / 2 - Math.abs(ends[0][0] - ends[1][0]) * 0.36) + ' ' + ends[1] + '"/><circle class="p-go-dot" r="2.4"><animateMotion dur="6s" repeatCount="indefinite" path="M' + ends[0] + 'Q' + (ends[0][0] + ends[1][0]) / 2 + ' ' + ((ends[0][1] + ends[1][1]) / 2 - Math.abs(ends[0][0] - ends[1][0]) * 0.36) + ' ' + ends[1] + '"/></circle>';
   }
-  function peaks() {
-    return '<svg class="p-peaks" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true">' + [[365, 10, 130], [180, 50, 90], [90, 100, 50]].map(function (p) { return '<path d="' + scale(series('btc', p[0]), 440, 260, p[1], p[2]).line + 'V260H0Z"/>'; }).join('') + '</svg>';
+  var calendar = new Intl.DateTimeFormat('en-US-u-ca-' + (fa ? 'persian' : 'gregory') + '-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
+  function parts(at) { return calendar.formatToParts(at).reduce(function (all, p) { all[p.type] = parseInt(p.value, 10); return all; }, {}); }
+  function begins(yearly) {
+    var at = today(), p = parts(at);
+    while (p.day !== 1 || yearly && p.month !== 1) { at -= p.day === 1 ? DAY : (p.day - 1) * DAY; p = parts(at); }
+    return at;
   }
+  function since(c, start) {
+    var past = history[c].filter(function (p) { return p[0] < start; }), base = past.length ? past[past.length - 1] : history[c][0];
+    return base[0] - start > 2 * DAY ? null : (price(c) - base[1]) / base[1] * 100;
+  }
+  function weekly(start) {
+    var points = history.usd.filter(function (p) { return p[0] >= start && p[0] < today(); }).concat([[today(), price('usd')]]), out = [];
+    for (var i = 6; i < points.length; i += 7) out.push(points[i][1]);
+    if (points.length % 7) out.push(price('usd'));
+    var lo = Math.min.apply(0, out), hi = Math.max.apply(0, out);
+    return out.map(function (v) { return hi > lo ? (v - lo) / (hi - lo) : 0.5; });
+  }
+  function dollars(c, days) {
+    var usd = {};
+    if (c === 'btc') return series(c, days);
+    series('usd', days).forEach(function (p) { usd[p[0]] = p[1]; });
+    return series(c, days).filter(function (p) { return usd[p[0]]; }).map(function (p) { return [p[0], p[1] / usd[p[0]]]; });
+  }
+  function cash(v) { return '$' + num(v, v >= 1000 ? 0 : 2); }
+  function turn(v) { return '<bdi><i class="p-tri">' + { d: '▼ ', u: '▲ ', z: '' }[way(v)] + '</i>' + pct(v) + '</bdi>'; }
+  function noise(i) { var x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); }
+  function dots(kind) {
+    var out = [], i, j, a, put = function (x, y, o) { out.push('<path opacity="' + (o || 1).toFixed(2) + '" d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h0"/>'); };
+    if (kind === 'ring') for (i = 0; i < 26; i++) { a = i / 26 * 6.283; put(35 + 26 * Math.cos(a), 35 + 26 * Math.sin(a), 0.75); if (i % 2) put(35 + 19 * Math.cos(a), 35 + 19 * Math.sin(a), 0.4); }
+    if (kind === 'rise') for (i = 0; i < 8; i++) for (j = 0; j < 6; j++) put(4 + i * 9, 60 - j * 9, j <= [0, 1, 0, 2, 2, 3, 4, 5][i] ? 1 : 0.28);
+    if (kind === 'weigh') for (i = 0; i < 4; i++) for (j = 0; j <= i; j++) { put(52 - i * 4.2 + j * 8.4, 20 + i * 8); put(18 - i * 4.2 + j * 8.4, 52 - i * 8, 0.45); }
+    if (kind === 'week') for (i = 0; i < 7; i++) for (j = 0; j < 5; j++) put(5 + i * 10, 14 + j * 10, 1 - i * 0.11);
+    if (kind === 'page') for (i = 0; i < 6; i++) for (j = 0; j < 6; j++) put(12 + i * 9, 10 + j * 9 + i * 1.3, i > 3 && j === 5 ? 0.25 : 0.85);
+    if (kind === 'days') for (i = 0; i < 6; i++) for (j = 0; j < 4; j++) put(8 + i * 11, 16 + j * 12, i === 3 && j === 1 ? 1 : 0.4);
+    if (kind === 'gather') for (i = -5; i <= 5; i++) for (j = -5; j <= 5; j++) if (Math.abs(i) + Math.abs(j) < 4 || !i || !j) put(35 + i * 6, 35 + j * 6, 1 - (Math.abs(i) + Math.abs(j)) * 0.08);
+    if (kind === 'pair') for (i = 0; i < 7; i++) { a = Math.sin(i / 6 * 3.14) * 4; put(4 + i * 10, 22 - a); put(4 + i * 10, 30 - a, 0.8); put(4 + i * 10, 46 + a, 0.5); }
+    return '<svg class="p-dots" viewBox="0 0 70 70" aria-hidden="true">' + out.join('') + '</svg>';
+  }
+  function stipple(g, w, h, colour, density) {
+    var state = 99, x, y;
+    g.fillStyle = colour;
+    for (y = 0; y < h; y += 0.8) for (x = 0; x < w; x += 0.8) {
+      state = (Math.imul(state, 1103515245) + 12345) & 0x7fffffff;
+      if ((state >> 8) % 4096 / 4096 < density(x, y)) g.fillRect(x, y, 0.8, 0.8);
+    }
+  }
+  function under(xy, x) {
+    for (var i = 1; i < xy.length; i++) if (x <= xy[i][0]) return mix(xy[i - 1][1], xy[i][1], (x - xy[i - 1][0]) / (xy[i][0] - xy[i - 1][0] || 1));
+    return Infinity;
+  }
+  function pen(g, xy, colour, width) {
+    g.beginPath();
+    xy.forEach(function (p) { g.lineTo(p[0], p[1]); });
+    g.lineCap = g.lineJoin = 'round';
+    g.lineWidth = width;
+    g.strokeStyle = colour;
+    g.stroke();
+  }
+  function disk(g, x, y, r, colour) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = colour; g.fill(); }
+  function shape(g, colour, xy) { g.beginPath(); xy.forEach(function (p) { g.lineTo(p[0], p[1]); }); g.closePath(); g.fillStyle = colour; g.fill(); }
+  function fitted(points, width, top, bottom) {
+    return scale(points, width, bottom, top, 0).xy;
+  }
+  var SCENES = {
+    sand: function (g, w, h, xy) { stipple(g, w, h, 'rgb(224,255,244)', function (x, y) { return y < under(xy, x) ? 0 : 0.62 * Math.pow(1 - y / h, 0.9); }); },
+    route: function (g, w, h, d) {
+      if (fa) { g.translate(w, 0); g.scale(-1, 1); }
+      var xy = fitted(d.points, w * 0.62, h - (d.up ? 68 : 82), h - (d.up ? 38 : 68)), now = xy[xy.length - 1], to = [w * 0.9, d.up ? 46 : Math.min(h - 40, now[1] + 30)], k, floor = g.createLinearGradient(0, h - 58, 0, h - 32);
+      stipple(g, now[0], h, 'rgb(255,236,220)', function (x, y) { var top = under(xy, x); return y < top ? 0 : 0.78 * Math.pow(1 - clamp((y - top) / 76, 0, 1), 1.4) * (0.35 + x / w); });
+      floor.addColorStop(0, 'rgba(112,26,16,0)');
+      floor.addColorStop(1, 'rgba(112,26,16,.95)');
+      g.fillStyle = floor;
+      g.fillRect(0, h - 58, w, 58);
+      pen(g, xy, '#fff', 3);
+      for (k = 0.13; k < 0.9; k += 0.095) disk(g, mix(now[0], to[0], k), mix(now[1], to[1], Math.pow(k, 1.3)), 1.7, 'rgba(255,255,255,.8)');
+      disk(g, now[0], now[1], 11, 'rgba(255,255,255,.25)');
+      disk(g, now[0], now[1], 7, '#fff');
+      disk(g, now[0], now[1], 3, '#c2412d');
+      g.beginPath();
+      g.arc(to[0], to[1], 9, 0, 7);
+      g.lineWidth = 2.5;
+      g.stroke();
+      disk(g, to[0], to[1], 3.2, '#fff');
+    },
+    week: function (g, w, h, d) {
+      var ink = d.c === 'btc' ? '58,28,0' : '232,236,255', xy = d.xy;
+      stipple(g, w - 26, h, 'rgb(' + ink + ')', function (x, y) { var top = under(xy, x); return y < top ? 0 : 0.7 * Math.pow(1 - clamp((y - top) / 70, 0, 1), 1.3); });
+      g.setLineDash([3, 4]);
+      pen(g, [[0, xy[0][1]], [w, xy[0][1]]], 'rgba(' + ink + ',.5)', 1.2);
+      g.setLineDash([]);
+      pen(g, xy, 'rgb(' + ink + ')', 2.6);
+    },
+    carpet: function (g, w, h, band) {
+      var K = w / 60, R = 5.9, top = h - 15 * R, Q = { r: '#9c2033', n: '#20245f', c: '#f7e4bf', g: '#e9a53a', t: '#2b948a' }, i, j;
+      for (i = 0; i < 60; i++) for (j = 0; j < 15; j++) {
+        var e = Math.min(i, 59 - i, j, 14 - j), dy = Math.abs(j - 7), m = 1.1 + band[Math.min(band.length - 1, Math.floor(clamp(i - 4, 0, 51) * band.length / 52))] * 4.7 - dy;
+        g.globalAlpha = 0.84 + 0.16 * noise(i * 3.3 + j * 9.1);
+        g.fillStyle = Q[e === 1 ? ((i + j) % 4 < 2 ? 'g' : 'c') : e < 3 ? 'n' : m > 0 ? (m < 1 ? 'c' : m < 2 || (i + dy) % 5 === 0 ? 'g' : 't') : (i + dy * 2) % 7 === 0 ? 'g' : 'r'];
+        g.fillRect(i * K + 0.35, top + j * R + 0.35, K - 0.7, R - 0.7);
+        g.globalAlpha = 0.25;
+        g.fillStyle = '#fff';
+        g.fillRect(i * K + 1, top + j * R + 0.8, 1, R - 1.6);
+      }
+    },
+    scale: function (g, w, h, ends) {
+      var brass = function (x) { var b = g.createLinearGradient(x - 20, 0, x + 20, 0); b.addColorStop(0, '#ffe3a0'); b.addColorStop(1, '#b8741a'); return b; };
+      g.translate(fa ? 96 : w - 96, 0);
+      g.scale(0.66, 0.66);
+      pen(g, [[0, 44], [0, 218]], brass(0), 7);
+      g.beginPath();
+      g.ellipse(0, 220, 40, 8, 0, 0, 7);
+      g.fillStyle = brass(0);
+      g.fill();
+      pen(g, ends, brass(0), 6);
+      ends.forEach(function (e, i) {
+        var pan = e[1] + 104;
+        [-38, 0, 38].forEach(function (d) { pen(g, [e, [e[0] + d, pan]], 'rgba(255,230,170,.85)', 1.8); });
+        if (!i) [[-17, -3], [17, -3], [0, -21]].forEach(function (b) {
+          var x = e[0] + b[0], y = pan + b[1], gold = g.createLinearGradient(0, y - 17, 0, y);
+          ['#ffe9ae', '#f2b33d', '#a8640c'].forEach(function (c, k) { gold.addColorStop(k / 2, c); });
+          shape(g, gold, [[x - 11.9, y - 17], [x + 11.9, y - 17], [x + 16.5, y], [x - 16.5, y]]);
+        });
+        g.beginPath();
+        g.moveTo(e[0] - 44, pan);
+        g.quadraticCurveTo(e[0], pan + 32, e[0] + 44, pan);
+        g.fillStyle = brass(e[0]);
+        g.fill();
+      });
+      disk(g, 0, 44, 8, '#ffeab0');
+    },
+    city: function (g, w, h) {
+      if (fa) { g.translate(w, 0); g.scale(-1, 1); }
+      var b = h - 34, night = '#3a1147', mosque = w - 90, tower = w - 24, hills = [[0, b]], x, i, k, sea = g.createLinearGradient(0, b, 0, h);
+      var box = function (x, y, wide, tall) { g.fillRect(x, y, wide, tall); };
+      for (x = 0; x <= w; x += 4) hills.push([x, b - 5 - 5 * Math.sin(x / 47 + 1) - 3 * Math.sin(x / 17)]);
+      shape(g, night, hills.concat([[w, b]]));
+      for (x = 6; x < w - 150; x += 11) { k = 10 + 9 * noise(x); box(x, b - k, 10, k); }
+      [[-40, 35], [40, 35], [-29, 29], [29, 29]].forEach(function (m) {
+        var at = mosque + m[0], tall = m[1];
+        box(at - 1.7, b - tall, 3.4, tall);
+        box(at - 3.2, b - tall * 0.62, 6.4, 2);
+        box(at - 3, b - tall * 0.82, 6, 1.8);
+        shape(g, night, [[at - 1.9, b - tall], [at, b - tall - 11], [at + 1.9, b - tall]]);
+      });
+      box(mosque - 26, b - 14, 52, 14);
+      box(mosque - 15, b - 16, 30, 5);
+      [[0, 15, 15], [-19, 12, 7], [19, 12, 7]].forEach(function (d) { g.beginPath(); g.arc(mosque + d[0], b - d[1], d[2], Math.PI, 0); g.fill(); box(mosque + d[0] - 0.8, b - d[1] - d[2] - 6, 1.6, 7); });
+      box(tower - 8, b - 34, 16, 34);
+      box(tower - 10, b - 37, 20, 4);
+      box(tower - 7, b - 43, 14, 7);
+      shape(g, night, [[tower - 9, b - 43], [tower, b - 62], [tower + 9, b - 43]]);
+      for (i = 0; i < 34; i++) disk(g, 6 + noise(i + 5) * (w - 12), b - 3 - noise(i + 60) * 9, 0.9, 'rgba(255,214,130,.65)');
+      sea.addColorStop(0, '#a63f73');
+      sea.addColorStop(1, '#3d1250');
+      g.fillStyle = sea;
+      box(0, b, w, 34);
+      for (i = 0; i < 26; i++) { g.fillStyle = 'rgba(255,206,160,' + (0.12 + 0.22 * noise(i + 80)) + ')'; box(noise(i + 31) * w - 10, b + 4 + noise(i + 9) * 28, 8 + 20 * noise(i + 2), 1.2); }
+      x = w * 0.19;
+      shape(g, '#fff3df', [[x - 17, b + 15], [x + 19, b + 15], [x + 14, b + 21], [x - 13, b + 21]]);
+      box(x - 11, b + 10, 21, 4);
+      g.fillStyle = '#d9562f';
+      box(x - 2, b + 4, 4, 6);
+    }
+  };
   function emit(source) { listeners.forEach(function (f) { f(source); }); }
 
   var alerts = [['usd', 1.018, true], ['gram', 1.014, true], ['emami', 1.015, true], ['eur', 0.984, false]].filter(function (a) { return codes.indexOf(a[0]) >= 0; }).map(function (a) {
@@ -292,19 +471,59 @@
     var start = TABS[TABS.indexOf(el.getAttribute('data-start'))];
     var S = { view: start, code: 'usd', period: '1Y', find: '', range: 1, from: 'usd', to: 'usd', amount: 2000, add: false, pick: 'usd', target: null };
     var caption = $('figcaption', el.parentNode);
-    var points = [], plot = null, scrolled = false;
+    var points = [], plot = null, scrolled = false, art = [];
 
     function disc(c) { return ROWS[c][2] ? icon(c) : '<span class="p-fl p-tile p-coin-' + c + '">' + (GLYPHS[c] || ICONS.ingots) + '</span>'; }
     function row(c, words) {
       words = words || [name(c), c === 'gram' || c === 'emami' ? fav(c)[1] : ROWS[c][1]];
       return '<button type="button" class="p-row" data-open="' + c + '">' + disc(c) + '<span class="p-nm"><b>' + words[0] + '</b><span>' + words[1] + '</span></span><span class="p-pr"><b>' + live(c) + '</b>' + delta(change(c)) + '</span></button>';
     }
-    function top(middle, end) { return '<div class="p-top">' + middle + (end || '') + '</div>'; }
+    function top(middle, end) { return '<div class="p-top"><span class="p-round p-me" aria-hidden="true">' + ICONS.user + '</span>' + middle + (end || '') + '</div>'; }
     function ask() { return '<a class="p-round p-ask" href="' + PRO + '">' + ICONS.ask + '<span class="sr">' + t('ask') + '</span></a>'; }
     function heading(k) { return '<b class="p-title">' + t(k) + '</b>'; }
     function cells(list, days) { return '<div class="p-mv">' + list.map(function (c) { return '<button type="button" data-open="' + c + '">' + disc(c) + '<b>' + (c === 'gram' ? CATS[1][1][L] : ROWS[c][1]) + '</b>' + delta(change(c, days)) + '</button>'; }).join('') + '</div>'; }
     function segment(key, options) { return '<div class="p-seg">' + options.map(function (o) { return '<button type="button" data-' + key + '="' + o[0] + '" aria-pressed="' + (S[key] === o[0]) + '">' + t(o[1]) + '</button>'; }).join('') + '</div>'; }
-    function tiles(list) { return '<div class="p-tools">' + list.map(function (k) { return '<a class="p-job-' + k + '" href="' + PRO + '">' + ICONS[k] + '<span>' + t(k) + '</span></a>'; }).join('') + '</div>'; }
+    function scene(k, d) { art.push(d); return '<canvas class="p-art" data-scene="' + k + '" data-n="' + (art.length - 1) + '" aria-hidden="true"></canvas>'; }
+    function paint() {
+      $$('.p-art', el).forEach(function (c) {
+        var unitWide = el.clientWidth / 440, r = Math.min(3, (window.devicePixelRatio || 1) * 1.6), g = c.getContext('2d'), w = c.clientWidth, h = c.clientHeight, d = art[c.dataset.n];
+        if (!w) return;
+        c.width = w * r;
+        c.height = h * r;
+        g.scale(unitWide * r, unitWide * r);
+        SCENES[c.dataset.scene](g, w / unitWide, h / unitWide, typeof d === 'function' ? d() : d);
+      });
+    }
+    function tiles(list) { return '<div class="p-tools">' + list.map(function (k) { var x = TILES[k], tag = x[2] ? 'button' : 'a'; return '<' + tag + ' class="paint paint-' + x[0] + '" ' + (x[2] ? 'type="button" data-v="' + x[2] + '"' : 'href="' + PRO + '"') + '>' + ICONS[x[3] || k] + dots(x[1]) + '<span>' + t(k) + '</span></' + tag + '>'; }).join('') + '</div>'; }
+    function boxes(list) { return '<span class="p-boxes">' + list.map(function (x) { return '<span>' + x[0] + '<b>' + x[1] + '</b></span>'; }).join('') + '</span>'; }
+    function strip(list) {
+      var s = scale(list, 402, 82, 6, 6), end = s.xy[s.xy.length - 1];
+      return '<svg class="p-strip" viewBox="0 0 408 82" aria-hidden="true"><path class="p-lim" d="M0 1H408M0 81H408"/><path d="' + s.line + '"/><circle cx="' + end[0] + '" cy="' + end[1] + '" r="5"/></svg>';
+    }
+    function coins() {
+      return ['btc', 'eth'].filter(function (c) { return codes.indexOf(c) >= 0; }).map(function (c) {
+        var p = dollars(c, 7), last = p[p.length - 1][1], v = (last / p[0][1] - 1) * 100, xy = p.length > 1 ? fitted(p, 172, fa ? 130 : 114, 156) : null;
+        return '<button type="button" class="p-pic paint p-paint-' + c + '" data-open="' + c + '">' + (xy ? scene('week', { c: c, xy: xy }) + '<i class="p-mark" style="top:calc(' + xy[xy.length - 1][1].toFixed(1) + ' * var(--u))">' + GLYPHS[c] + '</i>' : '') + '<span>' + name(c) + '</span><b><bdi>' + cash(last) + '</bdi></b><small>' + turn(v) + ' ' + t('w1') + '</small></button>';
+      }).join('');
+    }
+    function nearest() {
+      return alerts.filter(function (a) { return a.on && (a.up ? a.x > price(a.c) : a.x < price(a.c)); }).sort(function (a, b) { return Math.abs(a.x / price(a.c) - 1) - Math.abs(b.x / price(b.c) - 1); })[0];
+    }
+    function alertCard() {
+      var a = nearest();
+      return a ? '<button type="button" class="p-pic p-long paint p-paint-coral" data-v="alerts">' + scene('route', { points: series(a.c, 30), up: a.up }) + '<span>' + say('alertfor', { name: fa ? code(a.c) : name(a.c) }) + '</span><b>' + say('togo', { price: '<bdi>' + amount(a.c, Math.abs(a.x - price(a.c))) + '</bdi>' }) + '</b><small class="p-lead">' + t('now') + ' <bdi>' + amount(a.c) + '</bdi></small><small class="p-tail">' + t('goal') + ' <bdi>' + amount(a.c, a.x) + '</bdi></small></button>' : '';
+    }
+    function carpet() {
+      var start = codes.indexOf('usd') < 0 ? today() : begins(true), v = today() - start < 7 * DAY ? null : since('usd', start);
+      return v === null ? '' : '<button type="button" class="p-pic p-long p-rug paint paint-still p-paint-carpet" data-open="usd">' + scene('carpet', weekly(start)) + '<span>' + say('dollarin', { year: new Intl.NumberFormat(locale, { useGrouping: false }).format(parts(today()).year) }) + '</span><b>' + turn(v) + '</b></button>';
+    }
+    function balance() {
+      var ok = codes.indexOf('usd') >= 0 && codes.indexOf('gram') >= 0, start = ok && begins(), usd = ok ? since('usd', start) : null, gold = ok ? since('gram', start) : null;
+      if (usd === null || gold === null) return '';
+      var a = 0.15 * Math.sign(Math.round(usd * 10) - Math.round(gold * 10)), ends = [-1, 1].map(function (s) { return [s * 84 * Math.cos(a), 44 + s * 84 * Math.sin(a)]; }), both = [[t('dollar'), usd], [CATS[1][1][L], gold]];
+      if (gold > usd) both.reverse();
+      return '<div class="p-pic p-long paint p-paint-rose">' + scene('scale', ends) + '<i class="p-pan" style="' + (fa ? 'left:calc(' + (96 + ends[1][0] * 0.66) : 'right:calc(' + (96 - ends[1][0] * 0.66)) + ' * var(--u));top:calc(' + (ends[1][1] + 80) * 0.66 + ' * var(--u))">' + flag('us') + '</i><span>' + t('month') + '</span><b>' + both[0][0] + ' ' + turn(both[0][1]) + '</b><small class="p-lead">' + both[1][0] + ' ' + turn(both[1][1]) + '</small></div>';
+    }
     function links(list, href, end) { return list.map(function (k) { return '<a class="p-row p-money" href="' + href + '"><span>' + t(k) + '</span>' + end + '</a>'; }).join(''); }
     function title(text) { return '<p>' + text + ICONS.next + '</p>'; }
     function pro() { return '<i class="p-tag">' + t('pro') + '</i>'; }
@@ -312,40 +531,41 @@
       var q = S.find.toLocaleLowerCase(locale);
       return CATS.map(function (cat) {
         var found = codes.filter(function (c) { return ROWS[c][0] === cat[0] && (!q || (ROWS[c][1] + ' ' + ROWS[c][3].join(' ')).toLocaleLowerCase(locale).indexOf(q) >= 0); });
-        return (cat[0] === 'crypto' && !q ? '<div class="p-card p-list">' + links(['cars'], BASE + '/features', ICONS.next) + '</div><div class="p-card p-list">' + title(t('worldprices')) + links(['metals', 'energy'], BASE + '/features', ICONS.next) + '</div>' : '') + (found.length ? '<div class="p-card p-list">' + title(cat[1][L]) + found.map(function (c) { return row(c); }).join('') + '</div>' : '');
+        return (cat[0] === 'crypto' && !q ? '<div class="p-card p-list">' + links(['cars'], BASE + '/features', ICONS.next) + '</div><div class="p-card p-list">' + title(t('worldprices')) + links(['metals', 'energy'], BASE + '/features', ICONS.next) + '</div><div class="p-half">' + coins() + '</div>' : '') + (found.length ? '<div class="p-card p-list">' + title(cat[1][L]) + found.map(function (c) { return row(c); }).join('') + '</div>' : '');
       }).join('') || '<p class="p-age">' + t('nothing') + '</p>';
     }
 
     var views = {
       prices: function () {
         var c = S.code, size = amount(c).length > 9 ? 44 : amount(c).length > 7 ? 52 : 59;
-        return top('<span class="p-round p-me" aria-hidden="true">' + ICONS.user + '</span><span class="p-grow"></span>', '<button type="button" class="p-round" data-v="alerts" aria-label="' + t('alerts') + '">' + ICONS.bell + '</button>' + ask()) + '<button type="button" class="p-cur" data-next="1" aria-label="' + name(c) + ', ' + t('switch') + '">' + disc(c) + '<span>' + name(c) + '</span>' + ICONS.drop + '</button><div class="p-px"><b style="font-size:calc(' + size + ' * var(--u))">' + live(c) + '</b>' + (unit(c) ? '<span>' + unit(c) + '</span>' : '') + '</div><div class="p-line"><span class="p-chip"></span><span class="p-now">' + fresh(brief()) + '</span></div>'
-          + '<div class="p-chart" dir="ltr" tabindex="0" role="img" aria-label="' + name(c) + '"><svg viewBox="0 0 440 240" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fill-' + start + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".4"/><stop offset=".93" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="p-area" fill="url(#fill-' + start + ')"/><path class="p-ln"/><path class="p-cl" hidden/><circle class="p-ring" r="4"/><circle class="p-ring" r="4"/><circle class="p-pulse-dot" r="4"/><circle class="p-dot" r="4"/></svg><span class="p-ext" dir="auto"></span><span class="p-ext" dir="auto"></span><div class="p-tip" hidden></div></div><div class="p-days" dir="ltr"><span></span><span></span><span></span></div>'
-          + '<div class="p-per">' + Object.keys(PERIODS).map(function (k) { return '<button type="button" data-p="' + k + '" aria-pressed="' + (k === S.period) + '">' + t(k) + '</button>'; }).join('') + '</div><div class="p-card p-list p-fav"><p>' + t('fav') + '<span>' + t('edit') + '</span></p>' + ['usd', 'eur', 'aed', 'gram'].filter(function (x) { return x !== c && codes.indexOf(x) >= 0; }).slice(0, 3).map(function (x) { return row(x, fav(x)); }).join('') + '<button type="button" class="p-row" data-v="markets"><span class="p-fl p-tile p-add">' + ICONS.plus + '</span><span class="p-nm"><b>' + t('addfav') + '</b></span></button><button type="button" class="p-all" data-v="markets">' + t('seeall') + ICONS.next + '</button></div><button type="button" class="p-teaser" data-v="insights">' + ICONS.ask + '<span><b>' + t('brief') + '</b><span>' + t('head' + way(change('usd'))) + '</span></span></button>';
+        return top('<span class="p-grow"></span>', '<button type="button" class="p-round" data-v="alerts" aria-label="' + t('alerts') + '">' + ICONS.bell + '</button>' + ask()) + '<div class="p-hero paint paint-teal paint-still"><button type="button" class="p-cur" data-next="1" aria-label="' + name(c) + ', ' + t('switch') + '">' + disc(c) + '<span>' + name(c) + '</span>' + ICONS.drop + '</button><div class="p-px"><b style="font-size:calc(' + size + ' * var(--u))">' + live(c) + '</b>' + (unit(c) ? '<span>' + unit(c) + '</span>' : '') + '</div><div class="p-line"><span class="p-chip"></span>' + (data.example ? '<span class="p-now">' + t('example') + '</span>' : '') + '</div>'
+          + '<div class="p-chart" dir="ltr" tabindex="0" role="img" aria-label="' + name(c) + '"><div class="p-ink">' + scene('sand', function () { return plot.xy; }) + '<svg viewBox="0 0 408 140" aria-hidden="true"><path class="p-ln"/></svg></div><svg viewBox="0 0 408 140" aria-hidden="true"><path class="p-cl" hidden/><circle class="p-ring" r="4"/><circle class="p-dot" r="4.5"/></svg><span class="p-ext" dir="auto"></span><div class="p-tip" hidden></div></div><div class="p-days" dir="ltr"><span></span><span></span><span></span></div>'
+          + '<div class="p-per">' + Object.keys(PERIODS).map(function (k) { return '<button type="button" data-p="' + k + '" aria-pressed="' + (k === S.period) + '">' + t(k) + '</button>'; }).join('') + '</div></div><button type="button" class="p-brief paint paint-gold" data-v="insights">' + dots('gather') + '<b>' + t('head' + way(change('usd'))) + '</b><span>' + t('brief') + '</span></button><div class="p-card p-list p-fav"><p>' + t('fav') + '<span>' + t('edit') + '</span></p>' + ['usd', 'eur', 'aed', 'gram'].filter(function (x) { return x !== c && codes.indexOf(x) >= 0; }).slice(0, 3).map(function (x) { return row(x); }).join('') + '<button type="button" class="p-row" data-v="markets"><span class="p-fl p-tile p-add">' + ICONS.plus + '</span><span class="p-nm"><b>' + t('addfav') + '</b></span></button><button type="button" class="p-all" data-v="markets">' + t('seeall') + ICONS.next + '</button></div>' + alertCard() + tiles(['setalert', 'invest']);
       },
       markets: function () {
         var up = codes.filter(function (c) { return way(change(c)) === 'u'; }).length, down = codes.filter(function (c) { return way(change(c)) === 'd'; }).length;
         var best = codes.reduce(function (a, c) { return Math.abs(change(c)) > Math.abs(change(a)) ? c : a; });
         return top('<label class="p-search">' + ICONS.find + '<span class="sr">' + t('search') + '</span><input type="search" autocomplete="off" placeholder="' + t('searchbar') + '"></label>', ask())
-          + '<svg class="p-map" viewBox="0 0 330 144" aria-hidden="true">' + worldMap() + '</svg><div class="p-stats"><span class="u"><b>' + num(up) + '</b> ' + t('up') + '</span><span class="d"><b>' + num(down) + '</b> ' + t('down') + '</span></div><p class="p-age p-mover"><span>' + t('mover') + ' <bdi class="p-d ' + way(change(best)) + '">' + code(best) + ' <bdi dir="ltr">' + (change(best) < 0 ? '−' : '+') + pct(change(best)) + '</bdi></bdi></span><span>' + fresh(brief()) + '</span></p><a class="p-see" href="' + PRO + '">' + t('map') + '</a><div class="p-lists">' + lists() + '</div>';
+          + '<svg class="p-map" viewBox="0 0 330 144" aria-hidden="true">' + worldMap() + '</svg><a class="p-sum paint paint-violet" href="' + PRO + '">' + dots('pair') + '<b><span><i class="p-tri">▲ </i>' + num(up) + ' ' + t('up') + '</span><span><i class="p-tri">▼ </i>' + num(down) + ' ' + t('down') + '</span></b><span>' + t('mover') + ' ' + code(best) + ' ' + turn(change(best)) + ' · ' + brief() + '</span></a><div class="p-lists">' + lists() + '</div><div class="p-kit paint p-paint-cyan"><p>' + t('tools') + '</p>' + ['gap', 'coin', 'bank', 'near'].map(function (k) { return '<a href="' + PRO + '">' + ICONS[k] + '<b>' + t(k) + '</b></a>'; }).join('') + '</div>';
       },
       insights: function () {
-        return top('<span class="p-round p-none"></span>' + heading('insights'), ask()) + '<div class="p-gold"><span>' + t('brief') + '</span><b>' + moved('usd', 1).replace(/\.$/, '') + '</b><small>' + stamp() + '</small>' + ICONS.ask + '</div>' + tiles(['verdict', 'recap'])
-          + '<div class="p-card p-movers">' + title(t('movers')) + segment('range', [[1, 'tabtoday'], [7, 'tabweek']]) + cells(['usd', 'eur', 'gbp', 'aed', 'gram', 'btc', 'eth', 'try'].filter(function (c) { return codes.indexOf(c) >= 0; }), S.range) + '</div>'
+        var has = function (c) { return codes.indexOf(c) >= 0; }, three = [['usd', t('dollar')], ['eur', name('eur')], ['gram', CATS[1][1][L]]].filter(function (x) { return has(x[0]); });
+        return '<i class="p-scenic p-peaks"></i>' + top(heading('insights'), ask()) + '<div class="p-say"><b>' + t('head' + way(change('usd'))) + '</b><span>' + stamp() + '</span></div><button type="button" class="p-panel paint paint-gold" data-open="usd">' + strip(series('usd', 30)) + boxes(three.map(function (x) { return [x[1], turn(change(x[0]))]; })) + '<span class="p-foot">' + ICONS.recap + t('brief') + '</span></button>' + tiles(['verdict', 'recap'])
+          + '<div class="p-card p-movers">' + title(t('movers')) + segment('range', [[1, 'tabtoday'], [7, 'tabweek']]) + cells(['usd', 'eur', 'gbp', 'aed', 'gram', 'btc', 'eth', 'try'].filter(has), S.range) + '</div>' + carpet()
           + '<div class="p-card p-list"><p>' + t('news') + pro() + '</p><a class="p-all" href="' + PRO + '">' + t('seeall') + ICONS.next + '</a></div>';
       },
       invest: function () {
-        var has = function (c) { return codes.indexOf(c) >= 0; };
-        return top('<a class="p-find" href="' + PRO + '">' + ICONS.find + t('searchbar') + '</a>', ask()) + (has('btc') ? peaks() : '') + '<p class="p-big">' + t('worldmarkets') + '</p><a class="p-see" href="' + PRO + '">' + t('seemarkets') + ICONS.next + '</a>'
-          + (has('btc') ? '<div class="p-card p-idea">' + row('btc') + spark('btc', 30) + age() + '</div>' : '') + tiles(['learn', 'dates'])
-          + '<div class="p-card p-list"><p>' + t('markets') + '</p>' + (has('eth') ? '<button type="button" class="p-row" data-open="eth">' + disc('eth') + '<span class="p-nm"><b>' + name('eth') + '</b></span>' + spark('eth', 30) + delta(change('eth')) + '</button>' : '') + links(['metals', 'energy', 'forex'], PRO, pro()) + '</div><p class="p-age">' + t('risk') + '</p>';
+        var has = function (c) { return codes.indexOf(c) >= 0; }, week = has('btc') ? series('btc', 7) : [], values = week.map(function (p) { return p[1]; });
+        return '<i class="p-scenic p-dunes"></i>' + top(heading('invest'), ask()) + '<div class="p-say"><b>' + t('noidea') + '</b><span>' + t('risk') + '</span></div>'
+          + (has('btc') ? '<button type="button" class="p-panel paint paint-indigo" data-open="btc">' + strip(week) + boxes([[t('low'), cash(Math.min.apply(0, values))], [t('now'), cash(price('btc'))], [t('high'), cash(Math.max.apply(0, values))]]) + '<span class="p-foot">' + t('coinweek') + (data.example ? ' · ' + t('example') : '') + '</span></button>' : '') + tiles(['learn', 'dates']) + balance()
+          + '<div class="p-card p-list"><p>' + t('markets') + '</p>' + (has('eth') ? '<button type="button" class="p-row" data-open="eth">' + disc('eth') + '<span class="p-nm"><b>' + name('eth') + '</b></span>' + spark('eth', 30) + delta(change('eth')) + '</button>' : '') + links(['metals', 'energy', 'forex'], PRO, pro()) + '</div>';
       },
       convert: function () {
         var from = S.from, to = from === 'toman' ? S.to : 'toman';
         var side = function (c) { return '<span class="p-side">' + (c === 'toman' ? flag('ir') : disc(c)) + '<span>' + (c === 'toman' ? t('tomanname') : fa || ROWS[c][0] !== 'currencies' ? name(c) : code(c)) + '</span></span>'; };
         var pair = S.from === 'toman' ? S.to : S.from;
-        return top('<span class="p-round p-none"></span>' + heading('convert'), ask()) + '<svg class="p-map" viewBox="0 0 330 144" aria-hidden="true">' + worldMap('', [from, to]) + route([from, to]) + '</svg><div class="p-conv"><label class="p-card p-amt">' + side(from) + '<input type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-label="' + t('amount') + '" value="' + num(S.amount, 6) + '"></label><button type="button" class="p-swap" data-swap="1" aria-label="' + t('swap') + '">' + ICONS.swap + '</button><div class="p-card p-amt">' + side(to) + '<output dir="ltr"></output></div></div><p class="p-age"><bdi>' + num(1) + ' ' + code(pair) + ' = ' + num(toman(pair)) + '</bdi><span>' + fresh(brief()) + '</span></p>'
-          + '<div class="p-quick" dir="ltr">' + (from === 'toman' ? [1e6, 1e7, 1e8] : AMOUNTS[ROWS[from][0]]).map(function (v) { return '<button type="button" data-amount="' + v + '" aria-pressed="' + (S.amount === v) + '">' + num(v, 2) + '</button>'; }).join('') + '</div><div class="p-card p-outs">' + ['usd', 'eur', 'aed', 'gram', 'gbp', 'try'].filter(function (c) { return c !== from && c !== to && codes.indexOf(c) >= 0; }).slice(0, 5).map(function (c) { return '<button type="button" class="p-row" data-from="' + c + '">' + disc(c) + '<span class="p-nm"><b>' + name(c) + '</b>' + (c === 'gram' ? '<span>' + t('pergram') + '</span>' : '') + '</span><span class="p-pr"><b><span data-out="' + c + '"></span> <small>' + suffix(c) + '</small></b></span></button>'; }).join('') + '</div>';
+        return top(heading('convert'), ask()) + '<svg class="p-map" viewBox="0 0 330 144" aria-hidden="true">' + worldMap('', [from, to]) + route([from, to]) + '</svg><div class="p-conv"><label class="p-card p-amt">' + side(from) + '<input type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-label="' + t('amount') + '" value="' + num(S.amount, 6) + '"></label><button type="button" class="p-swap" data-swap="1" aria-label="' + t('swap') + '">' + ICONS.swap + '</button><div class="p-amt paint paint-teal paint-still">' + side(to) + '<output dir="ltr"></output></div></div><p class="p-age"><bdi>' + num(1) + ' ' + code(pair) + ' = ' + num(toman(pair)) + '</bdi><span>' + fresh(brief()) + '</span></p>'
+          + '<div class="p-quick" dir="ltr">' + (from === 'toman' ? [1e6, 5e6, 1e7, 5e7, 1e8] : AMOUNTS[ROWS[from][0]]).map(function (v) { return '<button type="button" data-amount="' + v + '" aria-pressed="' + (S.amount === v) + '">' + num(v, 2) + '</button>'; }).join('') + '</div><div class="p-card p-outs">' + ['usd', 'eur', 'aed', 'gram', 'gbp', 'try'].filter(function (c) { return c !== from && c !== to && codes.indexOf(c) >= 0; }).slice(0, 5).map(function (c) { return '<button type="button" class="p-row" data-from="' + c + '">' + disc(c) + '<span class="p-nm"><b>' + name(c) + '</b>' + (c === 'gram' ? '<span>' + t('pergram') + '</span>' : '') + '</span><span class="p-pr"><b><span data-out="' + c + '"></span> <small>' + suffix(c) + '</small></b></span></button>'; }).join('') + '</div>' + (codes.indexOf('try') >= 0 ? '<button type="button" class="p-pic p-long paint p-paint-dusk" data-trip="5000">' + scene('city') + '<span>' + say('trip', { n: num(5000) }) + '</span><b>' + num(5000 * price('try')) + ' <small>' + t('toman') + '</small></b></button>' : '');
       },
       alerts: function () {
         var sheet = '';
@@ -360,41 +580,38 @@
       }
     };
 
-    function dotAt(i) { $$('.p-dot, .p-pulse-dot', el).forEach(function (e) { e.setAttribute('cx', plot.xy[i][0]); e.setAttribute('cy', plot.xy[i][1]); }); }
+    function dotAt(i) { var e = $('.p-dot', el); e.setAttribute('cx', clamp(plot.xy[i][0], 6, 402)); e.setAttribute('cy', plot.xy[i][1]); }
     function chart() {
       points = series(S.code, PERIODS[S.period]);
-      plot = scale(points, 428, 240, 30, 40);
+      plot = scale(points, 408, 140, 24, 24);
       var diff = plot.last - plot.first, short = late(points, PERIODS[S.period]), f = S.period === '1Y' && !short ? month : dayShort, n = points.length;
       $('.p-ln', el).setAttribute('d', plot.line);
-      $('.p-area', el).setAttribute('d', plot.line + 'V240H0Z');
-      el.setAttribute('data-dir', diff < 0 ? 'dn' : 'up');
       $('.p-chip', el).innerHTML = '<bdi>' + (diff < 0 ? '▼ ' : '▲ ') + pct(diff / plot.first * 100) + '</bdi> · <bdi dir="ltr">' + (diff < 0 ? '−' : '+') + amount(S.code, Math.abs(diff)) + '</bdi> ' + (short ? say('since', { date: dayShort.format(points[0][0]) }) : t(SPANS[S.period]));
       $$('.p-days span', el).forEach(function (e, i) { e.textContent = i === 2 ? t('now') : f.format(points[Math.round(i / 2 * (n - 1))][0]); });
-      [['low', plot.lo], ['high', plot.hi]].forEach(function (x, k) {
-        var i = points.map(function (p) { return p[1]; }).indexOf(x[1]), ring = $$('.p-ring', el)[k], note = $$('.p-ext', el)[k], hide = i === n - 1;
-        ring.toggleAttribute('hidden', hide);
-        note.hidden = hide;
-        ring.setAttribute('cx', Math.max(5, plot.xy[i][0]));
-        ring.setAttribute('cy', plot.xy[i][1]);
-        note.innerHTML = t(x[0]) + ' <b><bdi dir="ltr">' + amount(S.code, x[1]) + '</bdi></b>';
-        note.style.left = clamp(plot.xy[i][0] / 4.4, 18, 80) + '%';
-        note.style.top = (plot.xy[i][1] + (k ? -30 : 10)) / 2.4 + '%';
-      });
+      var top = plot.xy[points.map(function (p) { return p[1]; }).lastIndexOf(plot.hi)], ring = $('.p-ring', el), note = $('.p-ext', el);
+      ring.setAttribute('cx', clamp(top[0], 6, 402));
+      ring.setAttribute('cy', top[1]);
+      note.innerHTML = t('high') + ' <bdi dir="ltr">' + amount(S.code, plot.hi) + '</bdi>';
+      note.style.left = clamp(top[0] / 4.08, 20, 80) + '%';
       dotAt(n - 1);
     }
     function scrub(i) {
       var tip = $('.p-tip', el), guide = $('.p-cl', el), x = plot.xy[i][0];
       dotAt(i);
       guide.toggleAttribute('hidden', false);
-      guide.setAttribute('d', 'M' + x + ' 0V240');
+      guide.setAttribute('d', 'M' + x + ' 18V140');
       tip.hidden = false;
-      tip.style.left = clamp(x / 4.4, 26, 74) + '%';
+      tip.style.left = clamp(x / 4.08, 26, 74) + '%';
+      $('.p-ext', el).hidden = true;
+      $('.p-ink', el).style.setProperty('--hold', x / 4.08 + '%');
       tip.textContent = amount(S.code, points[i][1]) + ' · ' + dayShort.format(points[i][0]);
     }
     function unscrub() {
       if (!plot || !$('.p-chart', el) || $('.p-tip', el).hidden) return;
       $('.p-tip', el).hidden = true;
       $('.p-cl', el).toggleAttribute('hidden', true);
+      $('.p-ext', el).hidden = false;
+      $('.p-ink', el).style.removeProperty('--hold');
       dotAt(points.length - 1);
     }
     function convert() {
@@ -406,13 +623,16 @@
       $$('[data-out]', el).forEach(function (e) { e.textContent = short(value / toman(e.getAttribute('data-out'))); });
     }
     function render(keep) {
+      var quick = keep && $('.p-quick', el), along = quick ? quick.scrollLeft : 0;
       plot = null;
+      art = [];
       el.setAttribute('data-view', S.view);
       el.innerHTML = '<div class="p-status" aria-hidden="true" dir="ltr"><span>9:41</span><span>' + ICONS.sig + ICONS.wifi + ICONS.batt + '</span></div><div class="p-v p-' + S.view + '-v">' + views[S.view]() + '</div><div class="p-tabs">' + TABS.map(function (k) { return '<button type="button" data-v="' + k + '" aria-pressed="' + (k === S.view) + '">' + ICONS[k] + '<span class="sr">' + t(k) + '</span></button>'; }).join('') + '</div>';
       if (!keep && scrolled) el.scrollTop = 0;
       caption.textContent = S.view === 'prices' ? name(S.code) : t(S.view);
       if (S.view === 'prices') chart();
-      if (S.view === 'convert') convert();
+      if (S.view === 'convert') { convert(); $('.p-quick', el).scrollLeft = along; }
+      paint();
       if (S.view === 'markets' && S.find) $('input', el).value = S.find;
     }
 
@@ -427,6 +647,7 @@
       else if (d.range) S.range = Number(d.range);
       else if (d.amount) S.amount = Number(d.amount);
       else if (d.from) { S.from = S.to = d.from; S.amount = ['gram', 'emami', 'btc', 'eth'].indexOf(d.from) >= 0 ? 1 : 100; }
+      else if (d.trip) { S.from = S.to = 'try'; S.amount = Number(d.trip); }
       else if (d.swap) { if (S.from === 'toman') { S.from = S.to; S.amount = 100; } else { S.to = S.from; S.from = 'toman'; S.amount = 1e7; } }
       else if (d.flip) alerts[d.flip].on = !alerts[d.flip].on;
       else if (d.add) { S.add = true; S.pick = 'usd'; S.target = null; }
@@ -471,7 +692,7 @@
       var box = e.target.closest('.p-chart');
       if (!box || !plot) { unscrub(); return; }
       var r = box.getBoundingClientRect();
-      scrub(Math.round(clamp((e.clientX - r.left) / r.width * 440 / 428, 0, 1) * (points.length - 1)));
+      scrub(Math.round(clamp((e.clientX - r.left) / r.width, 0, 1) * (points.length - 1)));
     }
     el.addEventListener('pointermove', function (e) { if (!resting(e)) track(e); });
     window.addEventListener('scroll', unscrub, { passive: true });
@@ -481,11 +702,12 @@
     el.addEventListener('pointerleave', unscrub);
     document.addEventListener('pointerdown', function (e) { if (!el.contains(e.target)) el.classList.remove('on'); });
     listeners.push(function (source) {
-      if (source === el || (source && S.view !== 'alerts')) return;
+      if (source === el || (source && S.view !== 'alerts' && S.view !== 'prices')) return;
       if (!source && el.contains(document.activeElement)) return;
       render(true);
     });
     render();
+    resized.push(paint);
   }
 
   function resting(e) { return e.pointerType === 'mouse' && e.movementX === 0 && e.movementY === 0; }
@@ -925,13 +1147,14 @@
     lastHeight = window.innerHeight;
     goal = target();
     art();
+    resized.forEach(function (f) { f(); });
     wake();
   });
   new MutationObserver(art).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   var dark = window.matchMedia('(prefers-color-scheme: dark)');
   if (dark.addEventListener) dark.addEventListener('change', art);
   var entry = performance.getEntriesByType('navigation')[0];
-  var chores = [cards, function () {
+  var chores = [function () { resized.forEach(function (f) { f(); }); }, cards, function () {
     back();
     new IntersectionObserver(function (e) { ringOn = e[e.length - 1].isIntersecting; if (ringOn && !ringFrame) ringFrame = requestAnimationFrame(spin); }).observe(ringBox);
   }, function () {
