@@ -1020,7 +1020,7 @@ def render(lang, page, widgets):
     if page != "index":
         out = finish(out)
         if 'class="cv ' in out:
-            out = out.replace("</body>", '<script src="/pages.js?v=5" defer></script>\n</body>', 1)
+            out = out.replace("</body>", '<script src="/pages.js?v=6" defer></script>\n</body>', 1)
     return inline_css(out, page)
 
 

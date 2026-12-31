@@ -252,6 +252,10 @@
       box.dataset.typed = 'group' + mark;
       return;
     }
+    if (e.inputType === 'insertFromPaste' && (L > 1 ? /^(0?\.\d+|[\d,]+\.\d{1,2})$/ : /^(0?,\d+|[\d.]+,\d{1,2})$/).test(box.value.trim())) {
+      box.value = L > 1 ? box.value.trim().replace(/,/g, '').replace('.', ',') : box.value.trim().replace(/\./g, '').replace(',', '.');
+      return;
+    }
     if (e.inputType !== 'insertText' || !/^[.,٫]$/.test(e.data)) return;
     var head = box.value.slice(0, end - 1), tail = box.value.slice(end), add = ['.', '٫', ',', ','][L];
     if (!tail && typed && typed !== '٫' && point.test(head) && /^[1-9۱-۹][\d۰-۹]{0,2}[.٫,][\d۰-۹]{3}$/.test(head)) {
@@ -809,6 +813,11 @@
     moveOn = e[e.length - 1].isIntersecting;
     if (moveOn && !moveFrame && !calm.matches) moveFrame = requestAnimationFrame(move);
   }).observe(hero);
+  if (calm.addEventListener) calm.addEventListener('change', function () {
+    if (calm.matches) return;
+    if (moveOn && !moveFrame) moveFrame = requestAnimationFrame(move);
+    if (ringOn && !ringFrame) ringFrame = requestAnimationFrame(spin);
+  });
   function target() { return clamp((window.scrollY - hero.offsetTop) / Math.max(1, hero.offsetHeight - window.innerHeight), 0, 1); }
   function tick() {
     var last = position;
@@ -825,6 +834,7 @@
 
   var chartBox = $('#hChart'), chartArt, chartCode = 'usd', chartDays = 365, chartAt = -1;
   function drawChart() {
+    if (!chartArt) return;
     var g = chartArt.g, w = chartArt.w, h = chartArt.h, points = series(chartCode, chartDays), n = points.length, s = scale(points, w, h, h * 0.1, h * 0.08), i = chartAt < 0 ? n - 1 : Math.min(chartAt, n - 1);
     var colour = '#fff', parts = [[0, i, 1], [i, n - 1, 0.3]].filter(function (part) { return part[1] > part[0]; }), fade = g.createLinearGradient(0, 0, 0, h);
     fade.addColorStop(0, '#000');
@@ -871,6 +881,7 @@
     $('#hChartDay').textContent = dayLong.format(points[i][0]);
   }
   function scrubChart(e) {
+    if (!chartArt) return;
     var r = chartBox.getBoundingClientRect();
     chartAt = Math.round(clamp((e.clientX - r.left) / chartArt.w, 0, 1) * (series(chartCode, chartDays).length - 1));
     drawChart();

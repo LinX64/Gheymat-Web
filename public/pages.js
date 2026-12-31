@@ -23,6 +23,10 @@
       box.dataset.typed = 'group' + mark;
       return;
     }
+    if (e.inputType === 'insertFromPaste' && (L > 1 ? /^(0?\.\d+|[\d,]+\.\d{1,2})$/ : /^(0?,\d+|[\d.]+,\d{1,2})$/).test(box.value.trim())) {
+      box.value = L > 1 ? box.value.trim().replace(/,/g, '').replace('.', ',') : box.value.trim().replace(/\./g, '').replace(',', '.');
+      return;
+    }
     if (e.inputType !== 'insertText' || !/^[.,٫]$/.test(e.data)) return;
     var head = box.value.slice(0, end - 1), tail = box.value.slice(end), add = ['.', '٫', ',', ','][L];
     if (!tail && typed && typed !== '٫' && point.test(head) && /^[1-9۱-۹][\d۰-۹]{0,2}[.٫,][\d۰-۹]{3}$/.test(head)) {
