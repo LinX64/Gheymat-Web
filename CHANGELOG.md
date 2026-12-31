@@ -2,7 +2,7 @@
 
 Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follows the app's MAJOR.MINOR (same number, same features).
 
-## Unreleased
+## 3.1.0 — 2026-12-31
 
 ### Changed
 
@@ -17,7 +17,7 @@ Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follo
 - Features shows drawn 3.1 cards in place of old screenshots, and the cards have no dark panel inside. The home page cards match.
 - The phones move like the app: the line draws in, the last price pulses, the gold and dollar scale sways, and the Istanbul lights twinkle. All of it stops with reduced motion.
 - Sign in shows only on the API pages. Watch frames are light in the light theme.
-- The Markets count on the phones covers currencies only, as in the app.
+- The Markets count covers currencies only, as in the app.
 
 ## 3.0.3 — 2026-12-30
 

@@ -1047,8 +1047,8 @@
   function cards() {
     var time = clock.format(new Date(data.updatedAt)), first = codes.slice(0, 3).concat(codes.indexOf('gram') >= 0 ? ['gram'] : []);
     $('#hMapArt').innerHTML = worldMap(market) + REGIONS.filter(function (r) { return codes.indexOf(r[0]) >= 0; }).map(function (r) { return '<rect data-market="' + r[0] + '" x="' + (r[1] - 3) + '" y="' + (r[3] - 3) + '" width="' + (r[2] - r[1] + 6) + '" height="' + (r[4] - r[3] + 6) + '"/>'; }).join('');
-    $('#hUp').textContent = num(codes.filter(function (c) { return way(change(c)) === 'u'; }).length);
-    $('#hDown').textContent = num(codes.filter(function (c) { return way(change(c)) === 'd'; }).length);
+    $('#hUp').textContent = num(codes.filter(function (c) { return ROWS[c][0] === 'currencies' && way(change(c)) === 'u'; }).length);
+    $('#hDown').textContent = num(codes.filter(function (c) { return ROWS[c][0] === 'currencies' && way(change(c)) === 'd'; }).length);
     $('#hMarket').innerHTML = '<div>' + icon(market) + '<span><small>' + name(market) + '</small><b>' + live(market) + '</b> <small class="h-i">' + unit(market) + '</small><br>' + delta(change(market)) + '</span></div>' + spark(market, 30, true);
     $$('.h-chips button').forEach(function (b) { var c = b.dataset.rate || b.dataset.chart || b.dataset.brief || b.dataset.alert; if (c && ROWS[c] && !$('.p-fl', b)) b.insertAdjacentHTML('afterbegin', icon(c)); });
     $('#hMarkets').innerHTML = codes.map(function (c) { return '<button type="button" data-market="' + c + '" aria-pressed="' + (c === market) + '">' + icon(c) + '<span>' + name(c) + '</span></button>'; }).join('');
