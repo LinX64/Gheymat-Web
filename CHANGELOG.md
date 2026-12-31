@@ -6,7 +6,7 @@ Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follo
 
 ### Fixed
 
-- Pasting an amount written in the other style, such as 0.5 on the German and Turkish pages or 1,5 on the English and Persian pages, keeps its decimals in every converter.
+- Pasting an amount written in the other style, such as 0.5 on the German and Turkish pages or 1,5 on the English and Persian pages, keeps its decimals in the converters.
 - The home page scenes start moving when reduced motion is switched off while the page is open.
 - Touching the history chart before the page has finished loading no longer causes an error.
 

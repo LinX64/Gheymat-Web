@@ -244,16 +244,21 @@
     return Math.min(1e12, Number(s.replace(/[^\d.]/g, '')) || 0);
   }
   function halfTyped(text) { return (L > 1 ? /,\d{0,3}$/ : /[.٫][\d۰-۹]{0,3}$/).test(text); }
+  function pasted(e) {
+    var box = e.target, text = e.clipboardData ? e.clipboardData.getData('text').trim() : '';
+    if (box.type !== 'text' || box.selectionStart > 0 || box.selectionEnd < box.value.length) return;
+    if (!(L > 1 ? /^([0۰]?\.[\d۰-۹]+|[\d۰-۹,]+\.([\d۰-۹]{1,2}|[\d۰-۹]{4,}))$/ : /^([0۰]?,[\d۰-۹]+|[\d۰-۹.]+,([\d۰-۹]{1,2}|[\d۰-۹]{4,}))$/).test(text)) return;
+    e.preventDefault();
+    box.dataset.typed = '';
+    box.value = L > 1 ? text.replace(/,/g, '').replace('.', ',') : text.replace(/\./g, '').replace(',', '.');
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+  }
   function sign(e) {
     var box = e.target, end = box.selectionStart, point = L > 1 ? /,/ : /[.٫]/, typed = box.dataset.typed, mark = L > 1 ? '.' : ',';
     if (box.value.length < 2) typed = box.dataset.typed = '';
     if (e.inputType === 'insertText' && typed === mark && end === box.value.length && /^[1-9۱-۹][\d۰-۹]{0,2}[.٫,][\d۰-۹]{3}$/.test(box.value)) {
       box.value = box.value.replace(point, '');
       box.dataset.typed = 'group' + mark;
-      return;
-    }
-    if (e.inputType === 'insertFromPaste' && (L > 1 ? /^(0?\.\d+|[\d,]+\.\d{1,2})$/ : /^(0?,\d+|[\d.]+,\d{1,2})$/).test(box.value.trim())) {
-      box.value = L > 1 ? box.value.trim().replace(/,/g, '').replace('.', ',') : box.value.trim().replace(/\./g, '').replace(',', '.');
       return;
     }
     if (e.inputType !== 'insertText' || !/^[.,٫]$/.test(e.data)) return;
@@ -1128,6 +1133,7 @@
     if (digits(amountBox.value) > capped() || amountBox.selectionStart === amountBox.value.length && !halfTyped(amountBox.value)) amountBox.value = amountBox.value ? num(capped(), 3) : '';
     convertCard();
   });
+  document.addEventListener('paste', pasted);
   amountBox.addEventListener('blur', function () {
     amountBox.dataset.typed = '';
     if (amountBox.value) amountBox.value = num(capped(), 6);
