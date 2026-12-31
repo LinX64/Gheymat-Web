@@ -53,7 +53,7 @@
   var signedIn = false;
   try { signedIn = !!localStorage.getItem('gheymat-account'); } catch (e) { }
   var lng = root.getAttribute('data-lang') || 'en';
-  if (nav && !document.getElementById('acRoot')) {
+  if (nav && /^\/(?:(?:fa|de|tr)\/)?api(?:[-\/.]|$)/.test(location.pathname)) {
     var dash = document.createElement('a');
     dash.className = 'thm toDash' + (signedIn ? '' : ' toLogin');
     dash.href = (lng === 'en' ? '' : '/' + lng) + (signedIn ? '/account' : '/login');

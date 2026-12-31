@@ -13,6 +13,11 @@ Site releases of gheymatapp.com (gheymat.pl until 2026-12-10). The version follo
 - The price, Convert and Markets map examples follow the 3.1 colour cards; the Markets map shows a violet count.
 - The privacy page says that Contact us and Share an idea can send 1 to 3 photos, in all four languages, and is dated 2026-12-31.
 - llms.txt lists version 3.1.0.
+- Every chart has the grainy sand look of the app: price pages, converters, the home page, Pro, Features and the compare pages.
+- Features shows drawn 3.1 cards in place of old screenshots, and the cards have no dark panel inside. The home page cards match.
+- The phones move like the app: the line draws in, the last price pulses, the gold and dollar scale sways, and the Istanbul lights twinkle. All of it stops with reduced motion.
+- Sign in shows only on the API pages. Watch frames are light in the light theme.
+- The Markets count on the phones covers currencies only, as in the app.
 
 ## 3.0.3 — 2026-12-30
 

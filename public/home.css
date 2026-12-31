@@ -10,7 +10,7 @@ html[lang="fa"] .hm :is(h1, h2, h3) { line-height: 1.25; }
 html[lang="fa"] .hm h2 { font-size: clamp(32px, 4.2vw, 66px); }
 html:is([lang="de"], [lang="tr"]) .hm h1 { font-size: clamp(32px, 3.3vw, 54px); }
 .hm :focus-visible { outline: 3px solid var(--up); outline-offset: 3px; }
-.hm button:active { transform: scale(.92); }
+.hm button { transition: transform .42s var(--spring); } .hm button:active { transform: scale(.92); }
 .hm .btn { min-height: 52px; padding: 0 26px; font-weight: 500; white-space: nowrap; }
 .hm .btn svg { width: 24px; height: 24px; }
 .hm .btn:not(.ghost) { color: var(--ctaFg); }
@@ -73,7 +73,7 @@ html[lang="fa"] .hm .h-c h3 { line-height: 1.35; }
 .h-spark { width: 100%; height: 70px; fill: none; direction: ltr; }
 .h-spark path { stroke: var(--up); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .h-spark.d path { stroke: var(--down); }
-.h-spark .f { stroke: none; fill: var(--up); opacity: .13; } .h-spark.d .f { stroke: none; fill: var(--down); }
+.h-plot { display: block; position: relative; height: 70px; color: var(--up); direction: ltr; } .h-plot:has(.d) { color: var(--down); } .h-plot .h-spark { position: absolute; inset: 0; height: 100%; margin: 0; }
 
 .h-world { padding: 24px; }
 #hMapArt { width: 100%; overflow: visible; fill: none; stroke-width: 2.6; stroke-linecap: round; }
@@ -131,8 +131,8 @@ html[dir="rtl"] .h-conv input { text-align: right; }
 
 .h-brief { margin-top: auto; padding-top: 20px; }
 #hBriefLine { flex: 1; display: flex; min-height: 90px; margin: 20px -32px 0; }
-#hBriefLine .h-spark { height: auto; min-height: 90px; }
-.hm #hBriefLine path { stroke: #0a0a0b; } .hm #hBriefLine .f { stroke: none; fill: #0a0a0b; opacity: .1; }
+#hBriefLine .h-plot { flex: 1; height: auto; min-height: 90px; color: #0a0a0b; }
+.hm #hBriefLine path { stroke: #0a0a0b; }
 .h-brief p { font-size: clamp(30px, 3.7vw, 58px); line-height: 1.1; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
 html[lang="fa"] .h-brief p { font-size: clamp(28px, 3.2vw, 50px); line-height: 1.4; }
 .h-goldc .h-src { display: block; margin-top: 12px; color: #0a0a0b; }
@@ -207,7 +207,7 @@ html[lang="fa"] .hm .h-dev h3 { line-height: 1.35; }
 .hm .h-mac p { display: flex; align-items: center; gap: 1.2cqw; font-size: 1.9cqw; color: var(--ink); } .h-mt { justify-content: space-between; } .h-mt b { font-size: 2.4cqw; } .hm .h-mt small { font-size: 1.6cqw; color: var(--sec); }
 .hm .h-mp { margin-top: 1.4cqw !important; } .h-mac .p-fl { width: 3.4cqw; height: 3.4cqw; font-size: 1.8cqw; } .hm .h-mac .p-d { font-size: 1.7cqw; }
 .h-mac strong { margin-top: .6cqw; font-size: 5.4cqw; line-height: 1.15; font-weight: 600; } .h-mac strong small { font-size: 2cqw; font-weight: 400; color: var(--sec); }
-.h-mac .h-spark { flex: 1; min-height: 0; height: auto; margin-top: 1cqw; }
+.h-mac .h-plot { flex: 1; min-height: 0; height: auto; margin-top: 1cqw; }
 .h-mdays { display: flex; justify-content: space-between; color: var(--sec); font-size: 1.5cqw; }
 .h-mper { display: flex; margin-top: .8cqw; border-radius: 99px; background: var(--card); } .h-mper button { flex: 1; min-height: 3.4cqw; padding: 0; border: 0; border-radius: 99px; background: none; font-size: 1.7cqw; font-weight: 500; } .h-mper [aria-pressed="true"] { background: var(--ink); color: var(--ground); }
 .h-mfav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2cqw; margin-top: 1.4cqw; }
@@ -475,3 +475,9 @@ html[dir="rtl"] .live .paint::after { background-position: -8% 20%, 60% 110%; }
 .live .p-amt.paint { margin: 0 calc(16 * var(--u)); } .live button.p-swap { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(52 * var(--u)); height: calc(52 * var(--u)); border-radius: 50%; background: var(--pop); box-shadow: 0 0 0 1px var(--hair), 0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(0,0,0,.18); display: grid; place-items: center; z-index: 1; } .live { --pop: #fff; } :root[data-theme="dark"] .live { --pop: #1f1f22; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .live { --pop: #1f1f22; } }
 .live .p-quick { display: flex; gap: calc(8 * var(--u)); margin-inline: 0; padding: 0 calc(16 * var(--u)); overflow-x: auto; scrollbar-width: none; } .live .p-quick button { flex: none; min-width: calc(84 * var(--u)); height: calc(44 * var(--u)); padding: 0 calc(18 * var(--u)); border-radius: calc(22 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 500; }
 .live .p-swap svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); } .p-fav > p > span { color: var(--ink); }
+.hm .paint .h-panel, .hm .h-hist { --ink: #fff; --ground: #0a0a0b; --sec: #fff; --up: #fff; --down: #fff; --hair: rgba(255,255,255,.22); --inner: rgba(255,255,255,.14); --sel: #fff; --selInk: #0a0a0b; color: #fff; }
+.hm .paint .h-panel { background: rgba(0,0,0,.14); } .hm .paint .h-conv { padding: 0; background: none; } .hm .h-conv .h-flip { border: 0; margin: -25px 0; }
+.hm .h-hist > p { color: #fff; } .hm #hMapArt .m-u { stroke: #a7f3d0; } .hm #hMapArt .m-d { stroke: #ffd0c8; } .hm .paint .h-na input { accent-color: #fff; } .hm .paint .h-na .btn { background: #fff; color: #0a0a0b; }
+.p-halo { fill: #fff; transform-box: fill-box; transform-origin: center; animation: p-halo 1.8s ease-out infinite; } @keyframes p-halo { from { transform: scale(1); opacity: .5; } to { transform: scale(3); opacity: 0; } }
+.p-in .p-ink { animation: p-draw 1.2s cubic-bezier(.2, .7, .2, 1) both; } @keyframes p-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .p-halo { display: none; } }

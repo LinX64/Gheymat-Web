@@ -1,6 +1,10 @@
 import re
 
-from rates import numbers, spans
+from rates import grain, numbers, sand, spans
+
+def plot(grains, svg):
+    return '<span class="zplot">%s%s</span>' % (grains, svg)
+
 
 MARKER = re.compile(r"<!--zoom:(\w+)-->")
 ICONS = {
@@ -117,8 +121,8 @@ def news():
 
 
 def week():
-    return ('<div class="z">%s%s<small>%s</small><svg class="zl" viewBox="0 0 400 130" aria-hidden="true"><path class="cone" d="M200 42 400 8V84Z"/><path class="draw" pathLength="1" d="%s"/><path class="mid" d="M200 42 400 46"/><circle class="dot" cx="200" cy="42" r="6"/></svg>%s</div>'
-            % (head(WEEK, "<em>%s</em>" % spans(ESTIMATE)), span_range(), spans(HIT), LINE, example()))
+    return ('<div class="z paint paint-indigo">%s%s<small>%s</small>%s%s</div>'
+            % (head(WEEK, "<em>%s</em>" % spans(ESTIMATE)), span_range(), spans(HIT), plot(sand(LINE, 400, 130) + grain([(200, 42), (400, 8), (400, 84)], 400, 130, "sand sand-cone"), '<svg class="zl" viewBox="0 0 400 130" aria-hidden="true"><path class="draw" pathLength="1" d="%s"/><path class="mid" d="M200 42 400 46"/><circle class="dot" cx="200" cy="42" r="6"/></svg>' % LINE), example()))
 
 
 def verdict():
@@ -145,13 +149,13 @@ def alerts():
 
 
 def nearest():
-    return ('<div class="z paint paint-coral">%s<p class="zv"><mark>%s</mark></p><svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="draw" pathLength="1" d="M0 112 24 106 48 110 72 98 96 102 120 90 144 94 168 78 192 74"/><path class="zto" d="M192 74 288 28"/><circle cx="192" cy="74" r="6"/><circle class="zring" cx="288" cy="28" r="9"/><circle cx="288" cy="28" r="3"/></svg><div class="zs"><span>%s %s</span><span>%s %s</span></div>%s</div>'
-            % (head(DOLLAR_ALERT, "", icon("bell")), spans(LEFT), spans(NOW_AT), numbers(265200), spans(GOAL), numbers(270000), example()))
+    return ('<div class="z paint paint-coral">%s<p class="zv"><mark>%s</mark></p><span class="zplot">%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="draw" pathLength="1" d="M0 112 24 106 48 110 72 98 96 102 120 90 144 94 168 78 192 74"/><path class="zto" d="M192 74 288 28"/><circle cx="192" cy="74" r="6"/><circle class="zring" cx="288" cy="28" r="9"/><circle cx="288" cy="28" r="3"/></svg></span><div class="zs"><span>%s %s</span><span>%s %s</span></div>%s</div>'
+            % (head(DOLLAR_ALERT, "", icon("bell")), spans(LEFT), sand("M0 112 24 106 48 110 72 98 96 102 120 90 144 94 168 78 192 74", 320, 140), spans(NOW_AT), numbers(265200), spans(GOAL), numbers(270000), example()))
 
 
 def compare():
-    return ('<div class="z">%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="draw" pathLength="1" d="%s"/><path class="draw two" pathLength="1" d="M0 112 28 116 54 98 82 106 110 92 138 98 168 78 198 84 226 66 256 74 288 56 320 60"/></svg><div class="zs"><span><i class="k"></i>%s</span><span><i class="k two"></i>%s</span></div></div>'
-            % (head(COMPARE), RISE, spans(USD), spans(EUR)))
+    return ('<div class="z paint paint-violet">%s<span class="zplot">%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="draw" pathLength="1" d="%s"/><path class="draw two" pathLength="1" d="M0 112 28 116 54 98 82 106 110 92 138 98 168 78 198 84 226 66 256 74 288 56 320 60"/></svg></span><div class="zs"><span><i class="k"></i>%s</span><span><i class="k two"></i>%s</span></div></div>'
+            % (head(COMPARE), sand(RISE, 320, 140), RISE, spans(USD), spans(EUR)))
 
 
 def tiles():
@@ -160,8 +164,8 @@ def tiles():
 
 
 def chart():
-    return ('<div class="z paint paint-teal paint-still">%s<p class="zv"><mark>%s</mark> <small>%s</small></p>%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><defs><pattern id="zsand" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff" fill-opacity=".45"/></pattern></defs><path class="area" d="%sV140H0Z"/><path class="draw" pathLength="1" d="%s"/></svg>%s</div>'
-            % (head(USD, "", flag("us")), numbers(265200), spans(TOMAN), change("0.9"), RISE, RISE, example()))
+    return ('<div class="z paint paint-teal paint-still">%s<p class="zv"><mark>%s</mark> <small>%s</small></p>%s<span class="zplot">%s<svg class="zl" viewBox="0 0 320 140" aria-hidden="true"><path class="draw" pathLength="1" d="%s"/></svg></span>%s</div>'
+            % (head(USD, "", flag("us")), numbers(265200), spans(TOMAN), change("0.9"), sand(RISE, 320, 140), RISE, example()))
 
 
 def markets():
@@ -171,9 +175,9 @@ def markets():
 
 
 def convert():
-    return '<div class="z z-conv">%s<i class="zc">%s</i>%s%s</div>' % (
-        row(flag("us"), USD, end='<span class="ze"><b>%s</b></span>' % numbers(100)), icon("swap"),
-        '<div class="z-green zres">%s</div>' % row(flag("ir"), TOMAN, end='<span class="ze"><mark>%s</mark></span>' % numbers(26520000)), example())
+    return '<div class="z z-conv paint paint-indigo">%s<i class="zc">%s</i>%s%s</div>' % (
+        '<div class="zres">%s</div>' % row(flag("us"), USD, end='<span class="ze"><b>%s</b></span>' % numbers(100)), icon("swap"),
+        '<div class="zres">%s</div>' % row(flag("ir"), TOMAN, end='<span class="ze"><mark>%s</mark></span>' % numbers(26520000)), example())
 
 
 def favourites():
@@ -191,11 +195,25 @@ def world():
 
 
 def practice():
-    return ('<div class="z">%s<svg class="zl" viewBox="0 0 280 110" aria-hidden="true"><path class="mid" d="M0 12H280"/><path class="mid lo" d="M0 104H280"/><path class="draw" pathLength="1" d="%s"/></svg><div class="zs"><span class="z-up">%s</span><span class="z-down">%s</span></div></div>'
-            % (head(PRACTICE, "<em>%s</em>" % spans(NOT_REAL)), LINE, spans(TARGET), spans(WRONG)))
+    return ('<div class="z paint paint-violet">%s<span class="zplot">%s<svg class="zl" viewBox="0 0 280 110" aria-hidden="true"><path class="mid" d="M0 12H280"/><path class="mid lo" d="M0 104H280"/><path class="draw" pathLength="1" d="%s"/></svg></span><div class="zs"><span class="z-up">%s</span><span class="z-down">%s</span></div></div>'
+            % (head(PRACTICE, "<em>%s</em>" % spans(NOT_REAL)), sand(LINE, 280, 110), LINE, spans(TARGET), spans(WRONG)))
 
 
-CARDS = {"brief": brief, "news": news, "week": week, "verdict": verdict, "note": note, "ask": ask, "alerts": alerts, "nearest": nearest, "compare": compare, "map": tiles, "chart": chart, "markets": markets, "convert": convert, "favourites": favourites, "cars": cars, "world": world, "practice": practice}
+PERIODS = (("1W", "۱ه", "1W", "1H"), ("1M", "۱م", "1M", "1A"), ("3M", "۳م", "3M", "3A"), ("1Y", "۱س", "1J", "1Y"))
+YEAR = "M0 168 22 160 40 164 62 150 84 156 104 138 124 142 146 146 168 120 190 126 212 112 234 118 256 92 278 98 300 84 322 88 344 58 366 64 388 40 410 48 432 26 454 34 480 30"
+
+
+def history():
+    return ('<div class="z z-bare"><p class="zv">%s <small>%s</small></p><span class="zplot">%s<svg class="zl" viewBox="0 0 480 190" aria-hidden="true"><path class="draw" pathLength="1" d="%s"/><circle class="dot" cx="480" cy="30" r="6"/></svg></span><div class="zper">%s</div>%s</div>'
+            % (numbers(265200), spans(TOMAN), sand(YEAR, 480, 190), YEAR, "".join("<span%s>%s</span>" % (' class="on"' if i == 3 else "", spans(p)) for i, p in enumerate(PERIODS)), example()))
+
+
+def exchange():
+    side = '<div class="zside"><span>%s%s</span><b>%s</b></div>'
+    return '<div class="z z-bare z-swap">%s<i class="zc">%s</i>%s%s</div>' % (side % (flag("eu"), spans(EUR), numbers(100)), icon("swap"), side % (flag("ir"), spans(TOMAN), numbers(29480000)), example())
+
+
+CARDS = {"history": history, "exchange": exchange, "brief": brief, "news": news, "week": week, "verdict": verdict, "note": note, "ask": ask, "alerts": alerts, "nearest": nearest, "compare": compare, "map": tiles, "chart": chart, "markets": markets, "convert": convert, "favourites": favourites, "cars": cars, "world": world, "practice": practice}
 
 
 def fill(source):

@@ -426,7 +426,7 @@ html[lang="fa"] ol { list-style-type: persian; }
 .ultra picture { position: relative; display: block; margin: 0 6cqw 0 2.5cqw; padding: 6cqw; border-radius: 24cqw / 21cqw;
   background: linear-gradient(150deg, var(--frameA) 0%, var(--frameB) 45%, var(--frameA) 70%, var(--frameB) 100%);
   box-shadow: 0 0 0 1px var(--rim), inset 0 0 0 1.3cqw var(--frameB), inset 0 0 0 2cqw var(--frameA); }
-.ultra img { display: block; width: 100%; height: auto; box-sizing: border-box; padding: 2.5cqw; border-radius: 16cqw / 14cqw; background: #000; box-shadow: 0 0 0 1.6cqw #000; }
+.ultra img { display: block; width: 100%; height: auto; box-sizing: border-box; padding: 2.5cqw; border-radius: 16cqw / 14cqw; background: #000; box-shadow: 0 0 0 .6cqw #000; }
 /* crown guard: one bulge on the right holding the crown and the side button */
 .ultra::before { content: ""; position: absolute; z-index: -1; right: 2.2%; top: 22%; width: 8%; height: 50%; border-radius: 0 45% 45% 0 / 0 18% 18% 0;
   background: linear-gradient(90deg, var(--frameB), var(--frameA) 60%, var(--frameB)); box-shadow: 0 0 0 1px var(--rim); }
@@ -700,3 +700,6 @@ html:not(.js) .thm { display: none; }
 .paint.paint-gold { --p-glow: rgba(255,236,176,.30); --p-shade: rgba(222,120,12,.25); background: #f2b33d; color: #0a0a0b; }
 @media (prefers-reduced-motion: no-preference) { :is(.paint.paint-on, .paint-on .paint:not(.paint-still))::after { animation: paint-drift 24s ease-in-out infinite alternate; } }
 @keyframes paint-drift { from { transform: translate3d(-3%, -2%, 0); } to { transform: translate3d(3%, 2%, 0); } }
+.sand { position: absolute; inset: 0; background: currentColor; pointer-events: none; -webkit-mask: url(/img/sand.png) 0 0 / 128px 128px, linear-gradient(#000, rgba(0,0,0,.08)); -webkit-mask-composite: source-in; mask: url(/img/sand.png) 0 0 / 128px 128px, linear-gradient(#000, rgba(0,0,0,.08)); mask-composite: intersect; }
+:root { --watchA: #ffffff; --watchB: #d6d6db; } :root[data-theme="dark"] { --watchA: #55555b; --watchB: #2c2c30; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --watchA: #55555b; --watchB: #2c2c30; } }
+.ultra, .h-watch { --frameA: var(--watchA); --frameB: var(--watchB); }
